@@ -704,6 +704,147 @@ class TestTxRollbackAndPolicy(unittest.TestCase):
             self.assertEqual(out["status"], "committed")
             self.assertEqual((ws / "note.txt").read_text(encoding="utf-8"), "status = new\n")
 
+    def test_git_nested_state_dir_with_unreadable_dir_skipped_safely(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="ag_git_state_") as td:
+            base = Path(os.path.realpath(td))
+            ws = base / "ws"
+            ws.mkdir()
+            subprocess.run(["git", "-C", os.fspath(ws), "init", "-q"], check=True)
+            state_dir = ws / ".git" / "ag_state"
+            bad_dir = state_dir / "stale_session" / "locked"
+            bad_dir.mkdir(parents=True)
+            os.chmod(bad_dir, 0o000)
+            try:
+                sess = tx_begin(ws, state_dir=state_dir, require_os_sandbox=False)
+                tx_abort(sess.session_id, state_dir=state_dir)
+
+                # Unrelated escaping symlink inside .git/hooks must still be rejected.
+                outside = base / "outside_hook"
+                outside.write_text("#!/bin/sh\n", encoding="utf-8")
+                os.symlink(outside, ws / ".git" / "hooks" / "pre-commit")
+                with self.assertRaises(TxError) as ctx:
+                    tx_begin(ws, state_dir=state_dir, require_os_sandbox=False)
+                self.assertEqual(ctx.exception.code, "LINKED_GIT_UNSAFE")
+            finally:
+                os.chmod(bad_dir, 0o700)
+
+    def test_commit_gate_host_edit_race_rejected_and_preserved(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="ag_gate_race_") as td:
+            base = Path(os.path.realpath(td))
+            ws = base / "ws"
+            state_dir = base / "state"
+            ws.mkdir()
+            (ws / "target.txt").write_text("ORIG\n", encoding="utf-8")
+            (ws / "other.txt").write_text("OTHER\n", encoding="utf-8")
+
+            # 1. Target modified during commit_gate in touched mode -> rejected & edit preserved.
+            sess1 = tx_begin(ws, state_dir=state_dir, require_os_sandbox=False)
+            (Path(sess1.sandbox_dir) / "target.txt").write_text("SANDBOX\n", encoding="utf-8")
+
+            def _edit_target_in_gate(_blast: BlastRadius) -> None:
+                (ws / "target.txt").write_text("HOST_EDIT\n", encoding="utf-8")
+
+            with self.assertRaises(TxError) as ctx1:
+                tx_commit(sess1.session_id, drift_mode="touched", commit_gate=_edit_target_in_gate, state_dir=state_dir)
+            self.assertEqual(ctx1.exception.code, "HOST_DRIFT_CONFLICT")
+            self.assertEqual((ws / "target.txt").read_text(encoding="utf-8"), "HOST_EDIT\n")
+            tx_abort(sess1.session_id, state_dir=state_dir)
+
+            # 2. Non-target modified during commit_gate in whole mode -> rejected.
+            (ws / "target.txt").write_text("ORIG\n", encoding="utf-8")
+            sess2 = tx_begin(ws, state_dir=state_dir, require_os_sandbox=False)
+            (Path(sess2.sandbox_dir) / "target.txt").write_text("SANDBOX2\n", encoding="utf-8")
+
+            def _edit_other_in_gate(_blast: BlastRadius) -> None:
+                (ws / "other.txt").write_text("OTHER_EDIT\n", encoding="utf-8")
+
+            with self.assertRaises(TxError) as ctx2:
+                tx_commit(sess2.session_id, drift_mode="whole", commit_gate=_edit_other_in_gate, state_dir=state_dir)
+            self.assertEqual(ctx2.exception.code, "HOST_DRIFT_CONFLICT")
+            self.assertEqual((ws / "target.txt").read_text(encoding="utf-8"), "ORIG\n")
+            tx_abort(sess2.session_id, state_dir=state_dir)
+
+            # 3. Host creates unexpected file at an added target path during commit_gate -> rejected.
+            (ws / "other.txt").write_text("OTHER\n", encoding="utf-8")
+            sess3 = tx_begin(ws, state_dir=state_dir, require_os_sandbox=False)
+            (Path(sess3.sandbox_dir) / "new.txt").write_text("SANDBOX_NEW\n", encoding="utf-8")
+
+            def _create_new_in_gate(_blast: BlastRadius) -> None:
+                (ws / "new.txt").write_text("HOST_NEW\n", encoding="utf-8")
+
+            with self.assertRaises(TxError) as ctx3:
+                tx_commit(sess3.session_id, drift_mode="touched", commit_gate=_create_new_in_gate, state_dir=state_dir)
+            self.assertEqual(ctx3.exception.code, "HOST_DRIFT_CONFLICT")
+            self.assertEqual((ws / "new.txt").read_text(encoding="utf-8"), "HOST_NEW\n")
+            tx_abort(sess3.session_id, state_dir=state_dir)
+
+            # 4. Mid-apply race on second file rolls back first file without clobbering concurrent host edit.
+            os.unlink(ws / "new.txt")
+            (ws / "a.txt").write_text("ORIG_A\n", encoding="utf-8")
+            (ws / "b.txt").write_text("ORIG_B\n", encoding="utf-8")
+            sess4 = tx_begin(ws, state_dir=state_dir, require_os_sandbox=False)
+            (Path(sess4.sandbox_dir) / "a.txt").write_text("SBX_A\n", encoding="utf-8")
+            (Path(sess4.sandbox_dir) / "b.txt").write_text("SBX_B\n", encoding="utf-8")
+
+            real_writer = ag_tx._write_file_atomic_from_sandbox
+
+            def _race_after_a(src: str, dst: str, mode: int) -> None:
+                real_writer(src, dst, mode)
+                if os.path.basename(dst) == "a.txt":
+                    (ws / "b.txt").write_text("CONCURRENT_B\n", encoding="utf-8")
+
+            with patch.object(ag_tx, "_write_file_atomic_from_sandbox", side_effect=_race_after_a):
+                with self.assertRaises(TxError) as ctx4:
+                    tx_commit(sess4.session_id, drift_mode="whole", state_dir=state_dir)
+            self.assertEqual(ctx4.exception.code, "HOST_DRIFT_CONFLICT")
+            self.assertEqual((ws / "a.txt").read_text(encoding="utf-8"), "ORIG_A\n")
+            self.assertEqual((ws / "b.txt").read_text(encoding="utf-8"), "CONCURRENT_B\n")
+            tx_abort(sess4.session_id, state_dir=state_dir)
+
+    def test_dirfd_helpers_reject_symlink_parent_for_delete_chmod_rmdir_and_symlink(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="ag_dirfd_ops_") as td:
+            base = Path(os.path.realpath(td))
+            ws = base / "ws"
+            outside = base / "outside"
+            ws.mkdir()
+            outside.mkdir()
+            victim = outside / "victim.txt"
+            victim.write_text("SAFE\n", encoding="utf-8")
+            os.chmod(victim, 0o600)
+            victim_dir = outside / "empty_dir"
+            victim_dir.mkdir()
+            os.symlink(outside, ws / "sym_parent")
+
+            with self.assertRaises(OSError):
+                ag_tx._unlink_nofollow(str(ws / "sym_parent" / "victim.txt"), root_dir=str(ws))
+            self.assertEqual(victim.read_text(encoding="utf-8"), "SAFE\n")
+
+            with self.assertRaises(OSError):
+                ag_tx._chmod_nofollow(str(ws / "sym_parent" / "victim.txt"), 0o666, root_dir=str(ws))
+            self.assertEqual(stat.S_IMODE(os.lstat(victim).st_mode), 0o600)
+
+            with self.assertRaises(OSError):
+                ag_tx._rmdir_nofollow(str(ws / "sym_parent" / "empty_dir"), root_dir=str(ws))
+            self.assertTrue(victim_dir.exists())
+
+            with self.assertRaises(OSError):
+                ag_tx._replace_symlink_atomic(str(ws / "sym_parent" / "new_link"), "victim.txt", root_dir=str(ws))
+            self.assertFalse((outside / "new_link").exists())
+
+            # Real directory operations via dir_fd succeed and do not leak fds.
+            real_sub = ws / "sub"
+            ag_tx._mkdir_nofollow(str(real_sub), 0o750, root_dir=str(ws))
+            self.assertTrue(real_sub.is_dir())
+            f = real_sub / "item.txt"
+            f.write_text("ok\n", encoding="utf-8")
+            os.chmod(f, 0o644)
+            ag_tx._chmod_nofollow(str(f), 0o600, root_dir=str(ws))
+            self.assertEqual(stat.S_IMODE(os.lstat(f).st_mode), 0o600)
+            self.assertTrue(ag_tx._unlink_nofollow(str(f), root_dir=str(ws)))
+            self.assertFalse(f.exists())
+            self.assertTrue(ag_tx._rmdir_nofollow(str(real_sub), root_dir=str(ws)))
+            self.assertFalse(real_sub.exists())
+
 
 if __name__ == "__main__":
     unittest.main()

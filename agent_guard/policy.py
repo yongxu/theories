@@ -41,9 +41,24 @@ _SECRET_KEY_SUBSTRINGS: tuple[str, ...] = (
     "TOKEN",
     "PASSWORD",
     "PASSWD",
+    "DBPASS",
     "CREDENTIAL",
+    "CREDS",
     "PRIVATE",
     "AUTH",
+)
+
+_NON_SECRET_TEMPLATE_KEYS: frozenset[str] = frozenset(
+    {
+        "MAX_TOKENS",
+        "MAX_INPUT_TOKENS",
+        "MAX_OUTPUT_TOKENS",
+        "MAX_COMPLETION_TOKENS",
+        "TOKEN_LIMIT",
+        "TOKENS_LIMIT",
+        "AWS_REGION",
+        "AWS_DEFAULT_REGION",
+    }
 )
 
 _EXACT_PLACEHOLDERS: frozenset[str] = frozenset(
@@ -93,6 +108,8 @@ _PROVIDER_PREFIX_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("sk_live_", re.compile(r"(?<![A-Za-z0-9_])sk_live_[A-Za-z0-9_-]{8,}")),
     ("sk_test_", re.compile(r"(?<![A-Za-z0-9_])sk_test_[A-Za-z0-9_-]{8,}")),
     ("pk_live_", re.compile(r"(?<![A-Za-z0-9_])pk_live_[A-Za-z0-9_-]{8,}")),
+    ("rk_live_", re.compile(r"(?<![A-Za-z0-9_])rk_live_[A-Za-z0-9_-]{8,}")),
+    ("SG.", re.compile(r"(?<![A-Za-z0-9_])SG\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}")),
     ("ghp_", re.compile(r"(?<![A-Za-z0-9_])ghp_[A-Za-z0-9]{8,}")),
     ("gho_", re.compile(r"(?<![A-Za-z0-9_])gho_[A-Za-z0-9]{8,}")),
     ("ghs_", re.compile(r"(?<![A-Za-z0-9_])ghs_[A-Za-z0-9]{8,}")),
@@ -112,6 +129,7 @@ _JWT_RE = re.compile(
     r"(?<![A-Za-z0-9_-])eyJ[A-Za-z0-9_-]{4,}\.[A-Za-z0-9_-]{4,}\.[A-Za-z0-9_-]{4,}(?![A-Za-z0-9_-])"
 )
 
+_COMMENT_ASSIGN_KEY_RE = re.compile(r"([A-Za-z_][A-Za-z0-9_]*)([ \t]*=[ \t]*)?")
 _URI_CREDS_RE = re.compile(r"://([^:@/\s'\"]+):([^@/\s'\"]+)@([^:/\s'\"]+)")
 _EXPORT_PREFIX_RE = re.compile(r"^export\s+")
 _INLINE_COMMENT_RE = re.compile(r"\s+#.*$")
@@ -242,21 +260,65 @@ def _is_high_entropy_secret_value(value: str) -> bool:
 
 
 def _scan_raw_text_for_secrets(text: str) -> tuple[bool, str]:
-    if _PRIVATE_KEY_HEADER_RE.search(text):
+    if "-----" in text and _PRIVATE_KEY_HEADER_RE.search(text):
         return True, "private key header detected"
     for label, pattern in _PROVIDER_PREFIX_PATTERNS:
+        if label not in text:
+            continue
         if pattern.search(text):
             return True, f"provider secret prefix ({label}) detected"
-    if _JWT_RE.search(text):
+    if "eyJ" in text and _JWT_RE.search(text):
         return True, "JWT token detected"
-    for match in _URI_CREDS_RE.finditer(text):
-        _user, password, host = match.group(1), match.group(2), match.group(3)
-        if _is_example_or_local_host(host):
-            continue
-        if _is_placeholder_value(password):
-            continue
-        return True, f"URI credentials detected for host {host}"
+    if "://" in text:
+        for match in _URI_CREDS_RE.finditer(text):
+            _user, password, host = match.group(1), match.group(2), match.group(3)
+            if _is_example_or_local_host(host):
+                continue
+            if _is_placeholder_value(password):
+                continue
+            return True, f"URI credentials detected for host {host}"
     return False, ""
+
+
+def _is_secret_key_name(key: str) -> bool:
+    key_upper = key.upper()
+    if key_upper in _NON_SECRET_TEMPLATE_KEYS:
+        return False
+    return any(tok in key_upper for tok in _SECRET_KEY_SUBSTRINGS)
+
+
+def _iter_comment_assignments(comment_body: str) -> list[tuple[str, str]]:
+    """Extract ``(key, value)`` assignments inside a comment line in strict O(n) time."""
+    if "=" not in comment_body:
+        return []
+    out: list[tuple[str, str]] = []
+    n = len(comment_body)
+    min_pos = 0
+    unclosed_quotes: set[str] = set()
+    wrap_stops = frozenset(" \t\r\n,;)]}")
+
+    for match in _COMMENT_ASSIGN_KEY_RE.finditer(comment_body):
+        if match.group(2) is None or match.start() < min_pos:
+            continue
+        key = match.group(1)
+        val_start = match.end()
+        if val_start >= n:
+            break
+        first = comment_body[val_start]
+        if first in ("'", '"'):
+            close_idx = -1 if first in unclosed_quotes else comment_body.find(first, val_start + 1)
+            if close_idx != -1:
+                out.append((key, comment_body[val_start + 1 : close_idx]))
+                min_pos = close_idx + 1
+                continue
+            unclosed_quotes.add(first)
+            val_start += 1
+        val_end = val_start
+        while val_end < n and comment_body[val_end] not in wrap_stops:
+            val_end += 1
+        out.append((key, comment_body[val_start:val_end]))
+        min_pos = val_end
+    return out
 
 
 def has_secret_like_content(content: bytes) -> tuple[bool, str]:
@@ -273,7 +335,15 @@ def has_secret_like_content(content: bytes) -> tuple[bool, str]:
 
     for raw_line in text.splitlines():
         line = raw_line.strip()
-        if not line or line.startswith("#"):
+        if not line:
+            continue
+        if line.startswith("#"):
+            comment_body = line.lstrip("#").strip()
+            for key, val in _iter_comment_assignments(comment_body):
+                if _is_placeholder_value(val):
+                    continue
+                if _is_secret_key_name(key) and _is_high_entropy_secret_value(val):
+                    return True, f"secret-like value assigned to {key} in comment"
             continue
         if _EXPORT_PREFIX_RE.match(line):
             line = _EXPORT_PREFIX_RE.sub("", line, count=1).strip()
@@ -290,10 +360,8 @@ def has_secret_like_content(content: bytes) -> tuple[bool, str]:
             val, _ = _strip_matching_quotes(val)
         if _is_placeholder_value(val):
             continue
-        key_upper = key.upper()
-        if any(tok in key_upper for tok in _SECRET_KEY_SUBSTRINGS):
-            if _is_high_entropy_secret_value(val):
-                return True, f"secret-like value assigned to {key}"
+        if _is_secret_key_name(key) and _is_high_entropy_secret_value(val):
+            return True, f"secret-like value assigned to {key}"
 
     return False, ""
 

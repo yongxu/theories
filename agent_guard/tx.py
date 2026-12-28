@@ -1116,7 +1116,20 @@ def _find_child_ci(directory: str, name_lower: str) -> str | None:
     return None
 
 
-def _check_single_git_entry(workspace_real: str, git_path: str, *, allow_in_workspace_gitfile: bool) -> None:
+def _is_rel_excluded(rel_posix: str, excluded_key: str | None) -> bool:
+    if not excluded_key:
+        return False
+    rel_key = _norm_rel_key(rel_posix)
+    return rel_key == excluded_key or rel_key.startswith(excluded_key + "/")
+
+
+def _check_single_git_entry(
+    workspace_real: str,
+    git_path: str,
+    *,
+    allow_in_workspace_gitfile: bool,
+    exclude_rel: str | None = None,
+) -> None:
     rel_git = os.path.relpath(git_path, workspace_real).replace(os.sep, "/")
     if os.path.islink(git_path):
         raw_target = os.readlink(git_path)
@@ -1186,16 +1199,37 @@ def _check_single_git_entry(workspace_real: str, git_path: str, *, allow_in_work
                     f"{rel_git}/objects/info/alternates detected; refusing to clone repository with shared object store",
                 )
 
+    excluded_key = _norm_rel_key(exclude_rel) if exclude_rel else None
+
     def _walk_onerror(err: OSError) -> None:
         raise TxError("SNAPSHOT_UNREADABLE", f"Cannot traverse git metadata directory: {err}") from err
 
     for dirpath, dirnames, filenames in os.walk(
         git_path, topdown=True, followlinks=False, onerror=_walk_onerror
     ):
-        for name in list(dirnames) + list(filenames):
+        kept_dirs: list[str] = []
+        for d in list(dirnames):
+            full_d = os.path.join(dirpath, d)
+            rel_d = os.path.relpath(full_d, workspace_real).replace(os.sep, "/")
+            if _is_rel_excluded(rel_d, excluded_key):
+                continue
+            if os.path.islink(full_d):
+                raw_target = os.readlink(full_d)
+                if _symlink_escapes(workspace_real, rel_d, raw_target):
+                    target_real = os.path.realpath(full_d)
+                    raise TxError(
+                        "LINKED_GIT_UNSAFE",
+                        f"Git metadata symlink escapes workspace: {rel_d} -> {target_real}",
+                    )
+                continue
+            kept_dirs.append(d)
+        dirnames[:] = kept_dirs
+        for name in filenames:
             full = os.path.join(dirpath, name)
+            rel = os.path.relpath(full, workspace_real).replace(os.sep, "/")
+            if _is_rel_excluded(rel, excluded_key):
+                continue
             if os.path.islink(full):
-                rel = os.path.relpath(full, workspace_real).replace(os.sep, "/")
                 raw_target = os.readlink(full)
                 if _symlink_escapes(workspace_real, rel, raw_target):
                     target_real = os.path.realpath(full)
@@ -1203,8 +1237,6 @@ def _check_single_git_entry(workspace_real: str, git_path: str, *, allow_in_work
                         "LINKED_GIT_UNSAFE",
                         f"Git metadata symlink escapes workspace: {rel} -> {target_real}",
                     )
-                if name in dirnames:
-                    dirnames.remove(name)
 
 
 def _check_git_safety(
@@ -1224,15 +1256,14 @@ def _check_git_safety(
         ):
             root_gitfile_allowed = True
         else:
-            _check_single_git_entry(workspace_real, root_git, allow_in_workspace_gitfile=False)
+            _check_single_git_entry(
+                workspace_real,
+                root_git,
+                allow_in_workspace_gitfile=False,
+                exclude_rel=exclude_rel,
+            )
 
     excluded_key = _norm_rel_key(exclude_rel) if exclude_rel else None
-
-    def _is_excluded(rel_posix: str) -> bool:
-        if not excluded_key:
-            return False
-        rel_key = _norm_rel_key(rel_posix)
-        return rel_key == excluded_key or rel_key.startswith(excluded_key + "/")
 
     def _walk_onerror(err: OSError) -> None:
         raise TxError("SNAPSHOT_UNREADABLE", f"Cannot traverse workspace during git safety check: {err}") from err
@@ -1247,7 +1278,7 @@ def _check_git_safety(
             if dirpath == workspace_real and d.lower() == ".git":
                 continue
             rel_d = os.path.relpath(os.path.join(dirpath, d), workspace_real).replace(os.sep, "/")
-            if _is_excluded(rel_d):
+            if _is_rel_excluded(rel_d, excluded_key):
                 continue
             kept_dirs.append(d)
         dirnames[:] = kept_dirs
@@ -1256,7 +1287,12 @@ def _check_git_safety(
         for name in list(dirnames) + list(filenames):
             if name.lower() == ".git":
                 nested_git = os.path.join(dirpath, name)
-                _check_single_git_entry(workspace_real, nested_git, allow_in_workspace_gitfile=True)
+                _check_single_git_entry(
+                    workspace_real,
+                    nested_git,
+                    allow_in_workspace_gitfile=True,
+                    exclude_rel=exclude_rel,
+                )
                 if name in dirnames:
                     dirnames.remove(name)
     return root_gitfile_allowed
@@ -2014,7 +2050,12 @@ def _matches_protected_pattern(rel_path: str, pattern: str) -> bool:
     return False
 
 
-def _open_parent_dir_fd_nofollow(dst_path: str, *, root_dir: str | None = None) -> tuple[int, str]:
+def _open_parent_dir_fd_nofollow(
+    dst_path: str,
+    *,
+    root_dir: str | None = None,
+    create_parents: bool = True,
+) -> tuple[int, str]:
     """Walk destination parent segments using ``O_DIRECTORY | O_NOFOLLOW`` and return ``(dir_fd, leaf)``."""
     o_directory = getattr(os, "O_DIRECTORY", 0)
     o_nofollow = getattr(os, "O_NOFOLLOW", 0)
@@ -2038,6 +2079,8 @@ def _open_parent_dir_fd_nofollow(dst_path: str, *, root_dir: str | None = None) 
                 try:
                     next_fd = os.open(seg, flags, dir_fd=cur_fd)
                 except FileNotFoundError:
+                    if not create_parents:
+                        raise
                     try:
                         os.mkdir(seg, 0o755, dir_fd=cur_fd)
                     except FileExistsError:
@@ -2050,7 +2093,8 @@ def _open_parent_dir_fd_nofollow(dst_path: str, *, root_dir: str | None = None) 
             cur_fd = next_fd
         return cur_fd, leaf
 
-    os.makedirs(parent, exist_ok=True)
+    if create_parents:
+        os.makedirs(parent, exist_ok=True)
     return os.open(parent, flags), leaf
 
 
@@ -2136,34 +2180,209 @@ def _write_file_atomic_from_sandbox(src_path: str, dst_path: str, mode: int) -> 
     _write_file_atomic_direct(src_path, dst_path, mode)
 
 
-def _chmod_nofollow(dst_path: str, mode: int) -> None:
-    if os.chmod in os.supports_follow_symlinks:
-        os.chmod(dst_path, mode, follow_symlinks=False)
-        return
-    flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0)
-    fd = os.open(dst_path, flags)
+def _stat_nofollow_dirfd(dst_path: str, *, root_dir: str | None = None) -> os.stat_result | None:
+    """Stat ``dst_path`` without following symlinks via an ``O_DIRECTORY | O_NOFOLLOW`` parent fd."""
     try:
-        st = os.fstat(fd)
-        if not stat.S_ISREG(st.st_mode):
-            raise TxError("COMMIT_FAILED", f"Refusing to chmod non-regular path: {dst_path}")
-        os.fchmod(fd, mode)
+        dir_fd, leaf = _open_parent_dir_fd_nofollow(dst_path, root_dir=root_dir, create_parents=False)
+    except FileNotFoundError:
+        return None
+    try:
+        return os.stat(leaf, dir_fd=dir_fd, follow_symlinks=False)
+    except FileNotFoundError:
+        return None
     finally:
-        _close_fd_quiet(fd)
+        _close_fd_quiet(dir_fd)
 
 
-def _replace_symlink_atomic(dst_path: str, target: str) -> None:
-    parent = os.path.dirname(dst_path)
-    os.makedirs(parent, exist_ok=True)
-    tmp_name = os.path.join(parent, f".tx_sym_{secrets.token_hex(8)}")
+def _unlink_nofollow(dst_path: str, *, root_dir: str | None = None) -> bool:
+    """Unlink a file or symlink via an ``O_DIRECTORY | O_NOFOLLOW`` parent fd."""
     try:
-        os.symlink(target, tmp_name)
-        os.replace(tmp_name, dst_path)
-    except BaseException:
+        dir_fd, leaf = _open_parent_dir_fd_nofollow(dst_path, root_dir=root_dir, create_parents=False)
+    except FileNotFoundError:
+        return False
+    try:
         try:
-            os.unlink(tmp_name)
+            os.unlink(leaf, dir_fd=dir_fd)
+        except FileNotFoundError:
+            return False
+        try:
+            os.fsync(dir_fd)
         except OSError:
             pass
+        return True
+    finally:
+        _close_fd_quiet(dir_fd)
+
+
+def _rmdir_nofollow(dst_path: str, *, root_dir: str | None = None) -> bool:
+    """Remove an empty directory via an ``O_DIRECTORY | O_NOFOLLOW`` parent fd."""
+    try:
+        dir_fd, leaf = _open_parent_dir_fd_nofollow(dst_path, root_dir=root_dir, create_parents=False)
+    except FileNotFoundError:
+        return False
+    try:
+        try:
+            os.rmdir(leaf, dir_fd=dir_fd)
+        except FileNotFoundError:
+            return False
+        try:
+            os.fsync(dir_fd)
+        except OSError:
+            pass
+        return True
+    finally:
+        _close_fd_quiet(dir_fd)
+
+
+def _mkdir_nofollow(dst_path: str, mode: int, *, root_dir: str | None = None) -> None:
+    """Create a directory via an ``O_DIRECTORY | O_NOFOLLOW`` parent fd, rejecting symlinks."""
+    dir_fd, leaf = _open_parent_dir_fd_nofollow(dst_path, root_dir=root_dir, create_parents=True)
+    try:
+        try:
+            os.mkdir(leaf, mode, dir_fd=dir_fd)
+        except FileExistsError:
+            st = os.stat(leaf, dir_fd=dir_fd, follow_symlinks=False)
+            if not stat.S_ISDIR(st.st_mode):
+                raise TxError("COMMIT_FAILED", f"Expected directory but found non-directory: {dst_path}")
+        try:
+            os.fsync(dir_fd)
+        except OSError:
+            pass
+    finally:
+        _close_fd_quiet(dir_fd)
+
+
+def _chmod_nofollow(
+    dst_path: str,
+    mode: int,
+    *,
+    root_dir: str | None = None,
+    allow_dir: bool = False,
+) -> None:
+    """Change file (or directory when ``allow_dir=True``) mode via ``O_DIRECTORY | O_NOFOLLOW`` parent fd."""
+    eff_root = root_dir if root_dir is not None else _ACTIVE_WRITE_ROOT.get()
+    dir_fd, leaf = _open_parent_dir_fd_nofollow(dst_path, root_dir=eff_root, create_parents=False)
+    try:
+        st = os.stat(leaf, dir_fd=dir_fd, follow_symlinks=False)
+        if not (stat.S_ISREG(st.st_mode) or (allow_dir and stat.S_ISDIR(st.st_mode))):
+            raise TxError("COMMIT_FAILED", f"Refusing to chmod non-regular path: {dst_path}")
+        if os.chmod in os.supports_follow_symlinks and os.chmod in os.supports_dir_fd:
+            try:
+                os.chmod(leaf, mode, dir_fd=dir_fd, follow_symlinks=False)
+                return
+            except NotImplementedError:
+                pass
+        o_nofollow = getattr(os, "O_NOFOLLOW", 0)
+        o_nonblock = getattr(os, "O_NONBLOCK", 0)
+        o_cloexec = getattr(os, "O_CLOEXEC", 0)
+        o_dir = getattr(os, "O_DIRECTORY", 0) if stat.S_ISDIR(st.st_mode) else 0
+        flags = os.O_RDONLY | o_nofollow | o_nonblock | o_cloexec | o_dir
+        fd = os.open(leaf, flags, dir_fd=dir_fd)
+        try:
+            fst = os.fstat(fd)
+            if not (stat.S_ISREG(fst.st_mode) or (allow_dir and stat.S_ISDIR(fst.st_mode))):
+                raise TxError("COMMIT_FAILED", f"Refusing to chmod non-regular path: {dst_path}")
+            os.fchmod(fd, mode)
+        finally:
+            _close_fd_quiet(fd)
+    finally:
+        _close_fd_quiet(dir_fd)
+
+
+def _replace_symlink_atomic(dst_path: str, target: str, *, root_dir: str | None = None) -> None:
+    eff_root = root_dir if root_dir is not None else _ACTIVE_WRITE_ROOT.get()
+    dir_fd, leaf = _open_parent_dir_fd_nofollow(dst_path, root_dir=eff_root, create_parents=True)
+    tmp_name = f".tx_sym_{secrets.token_hex(8)}"
+    tmp_created = False
+    try:
+        os.symlink(target, tmp_name, dir_fd=dir_fd)
+        tmp_created = True
+        os.replace(tmp_name, leaf, src_dir_fd=dir_fd, dst_dir_fd=dir_fd)
+        tmp_created = False
+        try:
+            os.fsync(dir_fd)
+        except OSError:
+            pass
+    except BaseException:
+        if tmp_created:
+            try:
+                os.unlink(tmp_name, dir_fd=dir_fd)
+            except OSError:
+                pass
         raise
+    finally:
+        _close_fd_quiet(dir_fd)
+
+
+def _verify_host_entry_matches(
+    workspace_real: str,
+    rel_path: str,
+    expected_entry: dict[str, Any] | None,
+    *,
+    expected_is_dir: bool = False,
+) -> tuple[bool, str]:
+    """Verify a live host entry matches expected snapshot metadata via ``O_DIRECTORY | O_NOFOLLOW``."""
+    dst = os.path.normpath(os.path.join(workspace_real, rel_path))
+    if not _is_within(dst, workspace_real):
+        return False, f"path escapes workspace: {rel_path}"
+    try:
+        dir_fd, leaf = _open_parent_dir_fd_nofollow(dst, root_dir=workspace_real, create_parents=False)
+    except FileNotFoundError:
+        if expected_entry is None and not expected_is_dir:
+            return True, ""
+        return False, f"parent directory vanished for {rel_path}"
+    except OSError as exc:
+        return False, f"parent directory unreadable or replaced by symlink for {rel_path}: {exc}"
+    try:
+        try:
+            st = os.stat(leaf, dir_fd=dir_fd, follow_symlinks=False)
+        except FileNotFoundError:
+            if expected_entry is None and not expected_is_dir:
+                return True, ""
+            return False, f"missing on host: {rel_path}"
+        if expected_entry is None:
+            if expected_is_dir and stat.S_ISDIR(st.st_mode):
+                return True, ""
+            return False, f"unexpected host entry appeared: {rel_path}"
+        if expected_entry["kind"] == "symlink":
+            if not stat.S_ISLNK(st.st_mode):
+                return False, f"expected symlink on host: {rel_path}"
+            if os.readlink(leaf, dir_fd=dir_fd) != expected_entry["target"]:
+                return False, f"symlink target changed on host: {rel_path}"
+            return True, ""
+        if expected_entry["kind"] == "file":
+            if not stat.S_ISREG(st.st_mode):
+                return False, f"expected regular file on host: {rel_path}"
+            if stat.S_IMODE(st.st_mode) != int(expected_entry["mode"]):
+                return False, f"file mode changed on host: {rel_path}"
+            if st.st_size != int(expected_entry["size"]):
+                return False, f"file size changed on host: {rel_path}"
+            o_nofollow = getattr(os, "O_NOFOLLOW", 0)
+            o_nonblock = getattr(os, "O_NONBLOCK", 0)
+            o_cloexec = getattr(os, "O_CLOEXEC", 0)
+            fd = os.open(leaf, os.O_RDONLY | o_nofollow | o_nonblock | o_cloexec, dir_fd=dir_fd)
+            try:
+                fst = os.fstat(fd)
+                if not stat.S_ISREG(fst.st_mode):
+                    return False, f"file replaced with non-regular entry on host: {rel_path}"
+                digest = hashlib.sha256()
+                total = 0
+                while True:
+                    chunk = os.read(fd, COPY_CHUNK_BYTES)
+                    if not chunk:
+                        break
+                    digest.update(chunk)
+                    total += len(chunk)
+            finally:
+                _close_fd_quiet(fd)
+            if total != int(expected_entry["size"]) or digest.hexdigest() != str(expected_entry["sha256"]):
+                return False, f"file content changed on host: {rel_path}"
+            return True, ""
+        return False, f"unsupported expected kind for {rel_path}"
+    except OSError as exc:
+        return False, f"cannot verify host entry {rel_path}: {exc}"
+    finally:
+        _close_fd_quiet(dir_fd)
 
 
 def _prune_empty_dirs(
@@ -2178,11 +2397,16 @@ def _prune_empty_dirs(
             full = os.path.join(workspace_real, cur)
             if not _is_within(full, workspace_real) or full == workspace_real:
                 break
-            if os.path.islink(full) or not os.path.isdir(full):
+            try:
+                st = _stat_nofollow_dirfd(full, root_dir=workspace_real)
+            except OSError:
+                break
+            if st is None or not stat.S_ISDIR(st.st_mode):
                 break
             try:
-                dir_mode = stat.S_IMODE(os.lstat(full).st_mode)
-                os.rmdir(full)
+                dir_mode = stat.S_IMODE(st.st_mode)
+                if not _rmdir_nofollow(full, root_dir=workspace_real):
+                    break
                 if pruned_out is not None:
                     pruned_out.append((cur, dir_mode))
             except OSError:
@@ -2194,25 +2418,39 @@ def _prune_empty_dirs(
 
 
 def _ensure_parent_dirs_tracked(workspace_real: str, rel_path: str, created_dirs: list[str]) -> None:
-    """Create missing parent directories for rel_path while recording newly created relative paths."""
+    """Create missing parent directories for rel_path via ``dir_fd`` while recording newly created paths."""
     parts = rel_path.split("/")[:-1]
     if not parts:
         return
+    o_directory = getattr(os, "O_DIRECTORY", 0)
+    o_nofollow = getattr(os, "O_NOFOLLOW", 0)
+    o_cloexec = getattr(os, "O_CLOEXEC", 0)
+    flags = os.O_RDONLY | o_directory | o_nofollow | o_cloexec
     cur_rel = ""
-    for part in parts:
-        cur_rel = f"{cur_rel}/{part}" if cur_rel else part
-        full = os.path.normpath(os.path.join(workspace_real, cur_rel))
-        if not _is_within(full, workspace_real):
-            raise TxError("COMMIT_FAILED", f"Resolved parent directory escapes workspace: {cur_rel}")
-        if not os.path.lexists(full):
-            os.mkdir(full)
-            created_dirs.append(cur_rel)
+    cur_fd = os.open(workspace_real, flags)
+    try:
+        for part in parts:
+            cur_rel = f"{cur_rel}/{part}" if cur_rel else part
+            if part in ("", ".", ".."):
+                raise TxError("COMMIT_FAILED", f"Invalid parent directory segment: {cur_rel}")
+            try:
+                next_fd = os.open(part, flags, dir_fd=cur_fd)
+            except FileNotFoundError:
+                os.mkdir(part, 0o755, dir_fd=cur_fd)
+                created_dirs.append(cur_rel)
+                next_fd = os.open(part, flags, dir_fd=cur_fd)
+            _close_fd_quiet(cur_fd)
+            cur_fd = next_fd
+    finally:
+        _close_fd_quiet(cur_fd)
 
 
 def _backup_host_for_rollback(
     workspace_real: str,
     rollback_dir: Path,
     affected_paths: list[str],
+    *,
+    expected_host: dict[str, dict[str, Any]] | None = None,
 ) -> dict[str, dict[str, Any]]:
     """Snapshot pre-commit host entries for all affected paths into rollback_dir."""
     if rollback_dir.exists():
@@ -2224,31 +2462,70 @@ def _backup_host_for_rollback(
     for idx, rel_path in enumerate(affected_paths):
         dst = os.path.normpath(os.path.join(workspace_real, rel_path))
         try:
-            st = os.lstat(dst)
+            dir_fd, leaf = _open_parent_dir_fd_nofollow(dst, root_dir=workspace_real, create_parents=False)
         except (FileNotFoundError, NotADirectoryError):
+            if expected_host is not None and rel_path in expected_host:
+                raise TxError("HOST_DRIFT_CONFLICT", f"Host entry vanished before backup: {rel_path}")
             records[rel_path] = {"kind": "missing"}
             continue
-        if stat.S_ISLNK(st.st_mode):
-            records[rel_path] = {
-                "kind": "symlink",
-                "target": os.readlink(dst),
-            }
-        elif stat.S_ISREG(st.st_mode):
-            bak_path = rollback_dir / f"{idx:06d}.bak"
-            mode = stat.S_IMODE(st.st_mode)
-            _write_file_atomic_direct(dst, os.fspath(bak_path), 0o600)
-            records[rel_path] = {
-                "kind": "file",
-                "mode": mode,
-                "backup": os.fspath(bak_path),
-            }
-        elif stat.S_ISDIR(st.st_mode):
-            records[rel_path] = {
-                "kind": "dir",
-                "mode": stat.S_IMODE(st.st_mode),
-            }
-        else:
-            raise TxError("COMMIT_FAILED", f"Refusing to commit over special host entry: {rel_path}")
+        try:
+            try:
+                st = os.stat(leaf, dir_fd=dir_fd, follow_symlinks=False)
+            except FileNotFoundError:
+                if expected_host is not None and rel_path in expected_host:
+                    raise TxError("HOST_DRIFT_CONFLICT", f"Host entry vanished before backup: {rel_path}")
+                records[rel_path] = {"kind": "missing"}
+                continue
+            if stat.S_ISLNK(st.st_mode):
+                target = os.readlink(leaf, dir_fd=dir_fd)
+                if expected_host is not None:
+                    exp = expected_host.get(rel_path)
+                    if exp is None or exp["kind"] != "symlink" or exp["target"] != target:
+                        raise TxError("HOST_DRIFT_CONFLICT", f"Host symlink changed before backup: {rel_path}")
+                records[rel_path] = {
+                    "kind": "symlink",
+                    "target": target,
+                }
+            elif stat.S_ISREG(st.st_mode):
+                mode = stat.S_IMODE(st.st_mode)
+                exp_sha: str | None = None
+                if expected_host is not None:
+                    exp = expected_host.get(rel_path)
+                    if exp is None or exp["kind"] != "file" or int(exp["mode"]) != mode or int(exp["size"]) != st.st_size:
+                        raise TxError("HOST_DRIFT_CONFLICT", f"Host file changed before backup: {rel_path}")
+                    exp_sha = str(exp["sha256"])
+                bak_path = rollback_dir / f"{idx:06d}.bak"
+                try:
+                    _write_file_atomic_direct(
+                        dst,
+                        os.fspath(bak_path),
+                        0o600,
+                        expected_sha256=exp_sha,
+                        parent_root=os.fspath(rollback_dir),
+                    )
+                except TxError as exc:
+                    if exp_sha is not None and "SHA-256 mismatch" in exc.message:
+                        raise TxError(
+                            "HOST_DRIFT_CONFLICT",
+                            f"Host file content changed during backup: {rel_path}",
+                        ) from exc
+                    raise
+                records[rel_path] = {
+                    "kind": "file",
+                    "mode": mode,
+                    "backup": os.fspath(bak_path),
+                }
+            elif stat.S_ISDIR(st.st_mode):
+                if expected_host is not None and rel_path in expected_host:
+                    raise TxError("HOST_DRIFT_CONFLICT", f"Host entry replaced with directory before backup: {rel_path}")
+                records[rel_path] = {
+                    "kind": "dir",
+                    "mode": stat.S_IMODE(st.st_mode),
+                }
+            else:
+                raise TxError("COMMIT_FAILED", f"Refusing to commit over special host entry: {rel_path}")
+        finally:
+            _close_fd_quiet(dir_fd)
 
     _write_json_atomic(rollback_dir / "journal.json", records)
     return records
@@ -2266,12 +2543,24 @@ def _rollback_host_mutations(
 
     def _ensure_parent_writable(path: str) -> None:
         parent = os.path.dirname(path)
-        if os.path.isdir(parent) and not os.path.islink(parent):
-            pmode = stat.S_IMODE(os.lstat(parent).st_mode)
+        if not _is_within(parent, workspace_real):
+            return
+        if parent == workspace_real:
+            pst = os.lstat(parent)
+            if stat.S_ISDIR(pst.st_mode):
+                pmode = stat.S_IMODE(pst.st_mode)
+                if (pmode & 0o700) != 0o700:
+                    if parent not in parent_restore_modes:
+                        parent_restore_modes[parent] = pmode
+                    os.chmod(parent, pmode | 0o700)
+            return
+        pst = _stat_nofollow_dirfd(parent, root_dir=workspace_real)
+        if pst is not None and stat.S_ISDIR(pst.st_mode):
+            pmode = stat.S_IMODE(pst.st_mode)
             if (pmode & 0o700) != 0o700:
                 if parent not in parent_restore_modes:
                     parent_restore_modes[parent] = pmode
-                os.chmod(parent, pmode | 0o700)
+                _chmod_nofollow(parent, pmode | 0o700, root_dir=workspace_real, allow_dir=True)
 
     reversed_mutated: list[str] = []
     seen_mutated: set[str] = set()
@@ -2290,35 +2579,39 @@ def _rollback_host_mutations(
         if not _is_within(dst, workspace_real):
             raise TxError("COMMIT_ROLLBACK_FAILED", f"Rollback path escapes workspace: {rel_path}")
         kind = rec["kind"]
+        st = _stat_nofollow_dirfd(dst, root_dir=workspace_real)
+        if st is None:
+            continue
         if kind == "missing":
-            if os.path.lexists(dst):
-                _ensure_parent_writable(dst)
-                if os.path.islink(dst) or not os.path.isdir(dst):
-                    os.unlink(dst)
-                else:
-                    _rmtree_force(dst)
+            _ensure_parent_writable(dst)
+            if stat.S_ISLNK(st.st_mode) or not stat.S_ISDIR(st.st_mode):
+                _unlink_nofollow(dst, root_dir=workspace_real)
+            else:
+                _rmtree_force(dst)
         elif kind == "dir":
-            if os.path.lexists(dst) and (os.path.islink(dst) or not os.path.isdir(dst)):
+            if stat.S_ISLNK(st.st_mode) or not stat.S_ISDIR(st.st_mode):
                 _ensure_parent_writable(dst)
-                os.unlink(dst)
+                _unlink_nofollow(dst, root_dir=workspace_real)
 
     for rel_dir, _ in sorted(pruned_dirs, key=lambda item: item[0].count("/")):
         full_dir = os.path.normpath(os.path.join(workspace_real, rel_dir))
         if not _is_within(full_dir, workspace_real):
             raise TxError("COMMIT_ROLLBACK_FAILED", f"Rollback directory escapes workspace: {rel_dir}")
-        if os.path.lexists(full_dir) and (os.path.islink(full_dir) or not os.path.isdir(full_dir)):
+        st = _stat_nofollow_dirfd(full_dir, root_dir=workspace_real)
+        if st is not None and (stat.S_ISLNK(st.st_mode) or not stat.S_ISDIR(st.st_mode)):
             _ensure_parent_writable(full_dir)
-            os.unlink(full_dir)
+            _unlink_nofollow(full_dir, root_dir=workspace_real)
 
     # Phase 2: remove newly created empty directories deepest-first.
     for rel_dir in sorted(set(created_dirs), key=lambda p: p.count("/"), reverse=True):
         full_dir = os.path.normpath(os.path.join(workspace_real, rel_dir))
         if not _is_within(full_dir, workspace_real):
             continue
-        if os.path.isdir(full_dir) and not os.path.islink(full_dir):
+        st = _stat_nofollow_dirfd(full_dir, root_dir=workspace_real)
+        if st is not None and stat.S_ISDIR(st.st_mode):
             _ensure_parent_writable(full_dir)
             try:
-                os.rmdir(full_dir)
+                _rmdir_nofollow(full_dir, root_dir=workspace_real)
             except OSError:
                 pass
 
@@ -2327,10 +2620,11 @@ def _rollback_host_mutations(
     for rel_dir, dmode in sorted(pruned_dirs, key=lambda item: item[0].count("/")):
         full_dir = os.path.normpath(os.path.join(workspace_real, rel_dir))
         pruned_modes[rel_dir] = dmode
-        if not os.path.lexists(full_dir):
+        st = _stat_nofollow_dirfd(full_dir, root_dir=workspace_real)
+        if st is None:
             _ensure_parent_writable(full_dir)
-            os.makedirs(full_dir, exist_ok=True)
-            os.chmod(full_dir, dmode | 0o700)
+            _mkdir_nofollow(full_dir, dmode | 0o700, root_dir=workspace_real)
+            _chmod_nofollow(full_dir, dmode | 0o700, root_dir=workspace_real, allow_dir=True)
 
     # Phase 4: restore pre-existing file, symlink, and dir backups.
     for rel_path in reversed_mutated:
@@ -2340,31 +2634,46 @@ def _rollback_host_mutations(
         dst = os.path.normpath(os.path.join(workspace_real, rel_path))
         _ensure_parent_writable(dst)
         kind = rec["kind"]
+        st = _stat_nofollow_dirfd(dst, root_dir=workspace_real)
         if kind == "file":
-            if os.path.isdir(dst) and not os.path.islink(dst):
-                os.rmdir(dst)
-            _write_file_atomic_direct(rec["backup"], dst, int(rec["mode"]))
+            if st is not None and stat.S_ISDIR(st.st_mode):
+                _rmdir_nofollow(dst, root_dir=workspace_real)
+            _write_file_atomic_direct(
+                rec["backup"],
+                dst,
+                int(rec["mode"]),
+                parent_root=workspace_real,
+            )
         elif kind == "symlink":
-            if os.path.isdir(dst) and not os.path.islink(dst):
-                os.rmdir(dst)
-            _replace_symlink_atomic(dst, rec["target"])
+            if st is not None and stat.S_ISDIR(st.st_mode):
+                _rmdir_nofollow(dst, root_dir=workspace_real)
+            _replace_symlink_atomic(dst, rec["target"], root_dir=workspace_real)
         elif kind == "dir":
-            if os.path.lexists(dst) and (os.path.islink(dst) or not os.path.isdir(dst)):
-                os.unlink(dst)
-            os.makedirs(dst, exist_ok=True)
+            if st is not None and (stat.S_ISLNK(st.st_mode) or not stat.S_ISDIR(st.st_mode)):
+                _unlink_nofollow(dst, root_dir=workspace_real)
+                st = None
             dmode = int(rec["mode"])
-            os.chmod(dst, dmode | 0o700)
+            if st is None:
+                _mkdir_nofollow(dst, dmode | 0o700, root_dir=workspace_real)
+            _chmod_nofollow(dst, dmode | 0o700, root_dir=workspace_real, allow_dir=True)
             pruned_modes[rel_path] = dmode
 
     # Phase 5: restore exact directory modes deepest-first.
     for rel_dir, dmode in sorted(pruned_modes.items(), key=lambda item: item[0].count("/"), reverse=True):
         full_dir = os.path.normpath(os.path.join(workspace_real, rel_dir))
-        if os.path.isdir(full_dir) and not os.path.islink(full_dir):
-            os.chmod(full_dir, dmode)
+        st = _stat_nofollow_dirfd(full_dir, root_dir=workspace_real)
+        if st is not None and stat.S_ISDIR(st.st_mode):
+            _chmod_nofollow(full_dir, dmode, root_dir=workspace_real, allow_dir=True)
 
     for parent_path, pmode in sorted(parent_restore_modes.items(), key=lambda item: item[0].count("/"), reverse=True):
-        if os.path.isdir(parent_path) and not os.path.islink(parent_path):
-            os.chmod(parent_path, pmode)
+        if parent_path == workspace_real:
+            pst = os.lstat(parent_path)
+            if stat.S_ISDIR(pst.st_mode):
+                os.chmod(parent_path, pmode)
+            continue
+        pst = _stat_nofollow_dirfd(parent_path, root_dir=workspace_real)
+        if pst is not None and stat.S_ISDIR(pst.st_mode):
+            _chmod_nofollow(parent_path, pmode, root_dir=workspace_real, allow_dir=True)
 
 
 def tx_begin(
@@ -2756,6 +3065,37 @@ def tx_commit(
                 f"Refusing to commit permission change(s): {', '.join(blast.permission_changes[:5])}",
             )
 
+        deleted_parent_dirs: set[str] = set()
+        to_write = sorted(set(blast.added) | set(blast.modified) | (set(blast.symlink_changes) & set(sandbox_now.keys())))
+        handled_writes = set(to_write)
+        chmod_only = sorted(p for p in blast.permission_changes if p not in handled_writes and p in sandbox_now)
+        affected_paths = sorted(set(blast.deleted) | set(to_write) | set(chmod_only))
+
+        # Capture which write targets are existing empty dirs being replaced before running commit_gate.
+        deleted_set = set(blast.deleted)
+        deleted_keys = {_norm_rel_key(p) for p in deleted_set}
+
+        def _has_deleted_ancestor(rel_path: str) -> bool:
+            parts = rel_path.split("/")[:-1]
+            cur = ""
+            for part in parts:
+                cur = f"{cur}/{part}" if cur else part
+                if _norm_rel_key(cur) in deleted_keys:
+                    return True
+            return False
+
+        expected_dirs_to_replace: set[str] = set()
+        for rel_path in to_write:
+            dst = os.path.normpath(os.path.join(workspace_real, rel_path))
+            if not _is_within(dst, workspace_real):
+                continue
+            _ensure_no_symlink_parents(workspace_real, rel_path)
+            if _has_deleted_ancestor(rel_path):
+                continue
+            st_pre = _stat_nofollow_dirfd(dst, root_dir=workspace_real)
+            if st_pre is not None and stat.S_ISDIR(st_pre.st_mode):
+                expected_dirs_to_replace.add(rel_path)
+
         if commit_gate is not None:
             try:
                 commit_gate(blast)
@@ -2764,13 +3104,54 @@ def tx_commit(
             except Exception as exc:
                 raise TxError("COMMIT_GATE_REJECTED", f"Commit gate rejected transaction: {exc}") from exc
 
-        deleted_parent_dirs: set[str] = set()
-        to_write = sorted(set(blast.added) | set(blast.modified) | (set(blast.symlink_changes) & set(sandbox_now.keys())))
-        handled_writes = set(to_write)
-        chmod_only = sorted(p for p in blast.permission_changes if p not in handled_writes and p in sandbox_now)
+            # Close commit_gate host-edit race window before backup or any host mutation.
+            if drift_mode == "whole":
+                post_gate_specials: list[str] = []
+                host_after_gate = _snapshot_tree(
+                    workspace_real,
+                    exclude_rel=exclude_rel,
+                    special_out=post_gate_specials,
+                    exclude_root_git=stripped_root_gitfile,
+                )
+                new_pg_specials = sorted(set(post_gate_specials) - baseline_specials)
+                if new_pg_specials:
+                    raise TxError(
+                        "SPECIAL_FILE_REJECTED",
+                        f"Host workspace gained special file(s) during commit_gate: {', '.join(new_pg_specials[:5])}",
+                    )
+                if host_after_gate != host_now:
+                    drift_pg = _diff_snapshots(host_now, host_after_gate)
+                    drifted_pg = sorted(
+                        set(drift_pg.added)
+                        | set(drift_pg.modified)
+                        | set(drift_pg.deleted)
+                        | set(drift_pg.permission_changes)
+                        | set(drift_pg.symlink_changes)
+                    )
+                    preview_pg = ", ".join(drifted_pg[:5])
+                    raise TxError(
+                        "HOST_DRIFT_CONFLICT",
+                        f"Host workspace changed during commit_gate ({len(drifted_pg)} path(s): {preview_pg})",
+                    )
+            gate_mismatches: list[str] = []
+            for rel_path in affected_paths:
+                if rel_path in handled_writes and _has_deleted_ancestor(rel_path):
+                    continue
+                ok, reason = _verify_host_entry_matches(
+                    workspace_real,
+                    rel_path,
+                    host_now.get(rel_path),
+                    expected_is_dir=(rel_path in expected_dirs_to_replace),
+                )
+                if not ok:
+                    gate_mismatches.append(reason)
+            if gate_mismatches:
+                raise TxError(
+                    "HOST_DRIFT_CONFLICT",
+                    f"Host workspace changed during commit_gate ({len(gate_mismatches)} path(s): {', '.join(gate_mismatches[:5])})",
+                )
 
         # Pre-validate every path before mutating the host workspace so failures never leave partial deletes.
-        deleted_set = set(blast.deleted)
         for rel_path in blast.deleted:
             dst = os.path.normpath(os.path.join(workspace_real, rel_path))
             if not _is_within(dst, workspace_real):
@@ -2781,7 +3162,10 @@ def tx_commit(
             if not _is_within(dst, workspace_real):
                 raise TxError("COMMIT_FAILED", f"Resolved write path escapes workspace: {rel_path}")
             _ensure_no_symlink_parents(workspace_real, rel_path)
-            if os.path.isdir(dst) and not os.path.islink(dst):
+            if _has_deleted_ancestor(rel_path):
+                continue
+            st_check = _stat_nofollow_dirfd(dst, root_dir=workspace_real)
+            if st_check is not None and stat.S_ISDIR(st_check.st_mode):
                 # Only safe if all remaining direct/nested entries are scheduled for deletion.
                 prefix = _norm_rel_key(rel_path) + "/"
                 for host_rel in host_now:
@@ -2797,8 +3181,12 @@ def tx_commit(
             _ensure_no_symlink_parents(workspace_real, rel_path)
 
         rollback_dir = sdir / "rollback"
-        affected_paths = sorted(set(blast.deleted) | set(to_write) | set(chmod_only))
-        backup_records = _backup_host_for_rollback(workspace_real, rollback_dir, affected_paths)
+        backup_records = _backup_host_for_rollback(
+            workspace_real,
+            rollback_dir,
+            affected_paths,
+            expected_host=host_now,
+        )
         mutated_paths: list[str] = []
         created_dirs: list[str] = []
         pruned_dirs: list[tuple[str, int]] = []
@@ -2808,31 +3196,47 @@ def tx_commit(
             for rel_path in blast.deleted:
                 dst = os.path.normpath(os.path.join(workspace_real, rel_path))
                 _ensure_no_symlink_parents(workspace_real, rel_path)
-                if os.path.lexists(dst):
-                    mutated_paths.append(rel_path)
-                    os.unlink(dst)
-                    parent = os.path.dirname(rel_path)
-                    if parent and parent != ".":
-                        deleted_parent_dirs.add(parent)
+                ok, reason = _verify_host_entry_matches(
+                    workspace_real,
+                    rel_path,
+                    host_now.get(rel_path),
+                )
+                if not ok:
+                    raise TxError("HOST_DRIFT_CONFLICT", f"Host target changed before delete: {reason}")
+                mutated_paths.append(rel_path)
+                _unlink_nofollow(dst, root_dir=workspace_real)
+                parent = os.path.dirname(rel_path)
+                if parent and parent != ".":
+                    deleted_parent_dirs.add(parent)
 
             # 2. Prune directories emptied by deletions (handles dir -> file/symlink replacements).
             if deleted_parent_dirs:
                 _prune_empty_dirs(workspace_real, deleted_parent_dirs, pruned_out=pruned_dirs)
+            pruned_dir_set = {rel_dir for rel_dir, _ in pruned_dirs}
 
             # 3. Also handle case where a new file/symlink replaces an existing empty directory.
             for rel_path in to_write:
                 dst = os.path.normpath(os.path.join(workspace_real, rel_path))
                 _ensure_no_symlink_parents(workspace_real, rel_path)
-                if os.path.isdir(dst) and not os.path.islink(dst):
-                    dmode = stat.S_IMODE(os.lstat(dst).st_mode)
+                ok, reason = _verify_host_entry_matches(
+                    workspace_real,
+                    rel_path,
+                    host_now.get(rel_path),
+                    expected_is_dir=(rel_path in expected_dirs_to_replace and rel_path not in pruned_dir_set),
+                )
+                if not ok:
+                    raise TxError("HOST_DRIFT_CONFLICT", f"Host target changed before write: {reason}")
+                st_dst = _stat_nofollow_dirfd(dst, root_dir=workspace_real)
+                if st_dst is not None and stat.S_ISDIR(st_dst.st_mode):
+                    dmode = stat.S_IMODE(st_dst.st_mode)
                     pruned_dirs.append((rel_path, dmode))
-                    os.rmdir(dst)
+                    _rmdir_nofollow(dst, root_dir=workspace_real)
                 _ensure_parent_dirs_tracked(workspace_real, rel_path, created_dirs)
                 mutated_paths.append(rel_path)
                 entry = sandbox_now[rel_path]
                 src = os.path.join(sandbox_real, rel_path)
                 if entry["kind"] == "symlink":
-                    _replace_symlink_atomic(dst, entry["target"])
+                    _replace_symlink_atomic(dst, entry["target"], root_dir=workspace_real)
                 else:
                     tok_sha = _ACTIVE_COPY_SHA256.set(str(entry["sha256"]))
                     tok_root = _ACTIVE_WRITE_ROOT.set(workspace_real)
@@ -2852,8 +3256,15 @@ def tx_commit(
                 _ensure_no_symlink_parents(workspace_real, rel_path)
                 entry = sandbox_now[rel_path]
                 if entry["kind"] == "file":
+                    ok, reason = _verify_host_entry_matches(
+                        workspace_real,
+                        rel_path,
+                        host_now.get(rel_path),
+                    )
+                    if not ok:
+                        raise TxError("HOST_DRIFT_CONFLICT", f"Host target changed before chmod: {reason}")
                     mutated_paths.append(rel_path)
-                    _chmod_nofollow(dst, int(entry["mode"]))
+                    _chmod_nofollow(dst, int(entry["mode"]), root_dir=workspace_real)
         except BaseException as exc:
             try:
                 _rollback_host_mutations(workspace_real, backup_records, mutated_paths, created_dirs, pruned_dirs)
@@ -2886,8 +3297,9 @@ def tx_commit(
                 },
             )
             if isinstance(exc, TxError):
+                code = exc.code if exc.code == "HOST_DRIFT_CONFLICT" else "COMMIT_FAILED"
                 raise TxError(
-                    "COMMIT_FAILED",
+                    code,
                     f"{exc.message} (rolled back cleanly)",
                 ) from exc
             if isinstance(exc, OSError):

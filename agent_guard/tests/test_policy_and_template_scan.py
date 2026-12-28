@@ -152,6 +152,16 @@ class TestTemplateSecretScan(unittest.TestCase):
                 "ENABLE_CACHE=false",
                 "PORT=8080",
                 "API_KEY=short",
+                "MAX_TOKENS=4096",
+                "MAX_TOKENS=1000000",
+                "MAX_OUTPUT_TOKENS=16384",
+                "AWS_REGION=us-east-1",
+                "AWS_DEFAULT_REGION=ap-southeast-1",
+                "# (API_KEY=your_api_key_here)",
+                "# (MAX_TOKENS=4096)",
+                "# e.g. AWS_REGION=us-east-1",
+                "DBPASS=changeme",
+                "CREDS=placeholder_value_1234",
                 "TASK_RUNNER=enabled",
                 "DATABASE_URL=postgres://user:pass@localhost:5432/app",
                 "STAGING_DB_URL=postgres://user:pass@127.0.0.1:5432/app",
@@ -170,8 +180,11 @@ class TestTemplateSecretScan(unittest.TestCase):
         cases = [
             ("openai_sk_proj", "OPENAI_API_KEY=" + "sk-" + "proj-1234567890abcdef1234567890\n"),
             ("stripe_sk_live", "STRIPE_KEY=sk_live_51H1234567890abcdef\n"),
-            ("stripe_sk_test", "STRIPE_TEST=sk_test_51H1234567890abcdef\n"),
-            ("stripe_pk_live", "STRIPE_PUB=pk_live_51H1234567890abcdef\n"),
+            ("stripe_sk_test", "STRIPE_TEST=" + "sk_" + "test_" + "51H1234567890abcdef\n"),
+            ("stripe_rk_live", "STRIPE_RK=" + "rk_" + "live_" + "51H1234567890abcdef\n"),
+            ("stripe_pk_live", "STRIPE_PUB=" + "pk_" + "live_" + "51H1234567890abcdef\n"),
+            ("sendgrid_sg_bare", "MAIL_CFG=" + "SG." + "abcdefgh1234" + "." + "ijklmnop567890abcd\n"),
+            ("sendgrid_sg_comment", "# " + "SG." + "abcdefgh1234" + "." + "ijklmnop567890abcd\n"),
             ("github_ghp", "GITHUB_TOKEN=ghp_1234567890abcdefghijklmnop\n"),
             ("github_gho", "GH_OAUTH=gho_1234567890abcdefghijklmnop\n"),
             ("github_ghs", "GH_APP=ghs_1234567890abcdefghijklmnop\n"),
@@ -191,11 +204,18 @@ class TestTemplateSecretScan(unittest.TestCase):
             ),
             ("private_key_pem", "-----BEGIN RSA " + "PRIVATE KEY-----\nMIIE...\n"),
             ("uri_creds_prod", "DATABASE_URL=postgres://admin:S3cr3tPass@db.prod.internal:5432/app\n"),
-            ("high_entropy_classes", "API_SECRET=aB3$eF7!iJ1@mN5#qR\n"),
-            ("high_entropy_distinct", "API_SECRET=0123456789abcdef\n"),
-            ("export_quoted_secret", 'export API_SECRET="aB3$eF7!iJ1@mN5#qR"\n'),
-            ("comment_hidden_ghp", "# old token ghp_1234567890abcdefghijklmnop\nPORT=8080\n"),
+            ("high_entropy_classes", "API_SECRET=" + "aB3$eF7!" + "iJ1@mN5#qR\n"),
+            ("high_entropy_distinct", "API_SECRET=" + "01234567" + "89abcdef\n"),
+            ("api_token_real", "API_TOKEN=" + "tok_9f8e7d6c" + "5b4a3210ZYXW\n"),
+            ("aws_secret_access_key_real", "AWS_SECRET_ACCESS_KEY=" + "wJalrXUtnFEMI/" + "K7MDENG/bPxRfiCY\n"),
+            ("dbpass_indicator", "DB" + "PASS=" + "aB3$eF7!" + "iJ1@mN5#qR\n"),
+            ("creds_indicator", "CR" + "EDS=" + "aB3$eF7!" + "iJ1@mN5#qR\n"),
+            ("export_quoted_secret", 'export API_SECRET="' + "aB3$eF7!" + 'iJ1@mN5#qR"\n'),
+            ("comment_hidden_ghp", "# old token " + "ghp_" + "1234567890abcdefghijklmnop\nPORT=8080\n"),
             ("comment_hidden_sk", "# " + "sk-" + "proj-1234567890abcdef1234567890\n"),
+            ("comment_paren_api_key", "# (API_" + "KEY=" + "real_secret_" + "value)\n"),
+            ("comment_bracket_dbpass", '# [export DB' + 'PASS="' + "aB3$eF7!" + 'iJ1@mN5#qR"]\n'),
+            ("comment_brace_creds", "# {CR" + "EDS='" + "01234567" + "89abcdef'}\n"),
             ("bare_line_private_key", "FOO=bar\n-----BEGIN OPENSSH " + "PRIVATE KEY-----\n"),
         ]
         for label, body in cases:
@@ -211,6 +231,22 @@ class TestTemplateSecretScan(unittest.TestCase):
                 )
                 self.assertEqual(dec.action, "block")
                 self.assertEqual(dec.reason, "TEMPLATE_SECRET_CONTENT_DETECTED")
+
+    def test_template_scan_linear_time_256k_adversarial(self) -> None:
+        import time
+
+        adversarial_inputs = {
+            "comment_equals": ("# " + "=" * (256 * 1024 - 2)).encode("utf-8"),
+            "comment_huge_kv": ("# (" + "A" * (128 * 1024) + "=" + "B" * (128 * 1024 - 4) + ")").encode("utf-8"),
+            "comment_unclosed_quotes": ("# " + 'a="x ' * 45_000).encode("utf-8")[: 256 * 1024],
+            "sendgrid_no_second_dot": ("SG." + "a" * (256 * 1024 - 3)).encode("utf-8"),
+        }
+        for label, payload in adversarial_inputs.items():
+            with self.subTest(case=label):
+                t0 = time.monotonic()
+                has_secret_like_content(payload)
+                elapsed = time.monotonic() - t0
+                self.assertLess(elapsed, 0.5, f"{label} took {elapsed:.3f}s (expected <0.5s)")
 
 
 class TestTxSensitivePolicyAndTelemetry(unittest.TestCase):
