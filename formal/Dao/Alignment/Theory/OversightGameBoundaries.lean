@@ -6,8 +6,9 @@ set_option genInjectivity false
 /-!
 # Oversight Game and Channel Boundaries
 
-This module collects eight discrete integer-scaled algebraic and game-theoretic results from the
-audit-game, continuous-channel detection, and commons-reversion analyses. All theorems work over
+This module collects discrete integer-scaled algebraic and game-theoretic results from the
+audit-game, continuous-channel detection, and commons-reversion analyses (including the Stage-3
+correlated-noise, bounded-stock-bias discrete step and shift lemmas). All theorems work over
 `Nat` and `Int` via exact cross-multiplication (no real exponentials, logarithms, Gaussian
 quantiles, or Lambert-W functions appear here).
 
@@ -59,6 +60,14 @@ are strictly single-peaked while the relative-premium thresholds for `N = 4`, `w
 `kappaTilde = [1/67, 1/34, 2/79, 1/5]` (strictly rising, falling, then rising); also proves the
 general strict bound `kappa_n < E_n` for `0 < E_{n-1} < E_n < D` and the patient-joining
 equivalence for `E_k = 1 - q/k`.
+
+**Main theorem.** `k2_corrBiasedStepBound` and `k2_corrBiasedDiscreteShiftBound` (with support
+`k2BoxResidual` and `k2_boxResidualOptimal`): for rational noise correlation `rN / rD` (`0 <= rD`)
+and bounded stock bias `|b_i| <= e`, the clipped midpoint residual `k2BoxResidual` is feasible and
+minimizes squared error over `[-e, e]`, giving the merged correlated biased step bound
+`(rD^2 - rN^2)*U^2 + R^2 <= rD*(rD*(U^2 + Vb^2) - 2*rN*U*Vb)` and the nonnegative-drift (`u_i >= 0`)
+discrete shift theorem `4*(rD - rN)*sG*sL*((x_n - e)^2 - (x_0 - e)^2) <= sum (rD*(U^2 + Vb^2) - 2*rN*U*Vb)*dt`
+(requires `u_i >= 0`; matches the continuous uncapped shift theorem when `x_0 = e`).
 
 ## Source -> Transformation -> Cost Ledger
 
@@ -1913,5 +1922,250 @@ theorem k3_hrelNonSinglePeakedAndJoining :
         (.mul (.var 1) (.mul (.var 2) (.add (.var 0) (.mul (.var 3) (.sub (.var 0) (.lit 1)))))) rfl
     rw [hrhsEq, zMulComm pi' qN]
     exact ⟨zLeCancelMulLeft hqN, zMulLeMulOfNonnegLeft (zLeOfLt hqN)⟩
+
+/-! ## Part 4: Stage-3 Correlated Biased Channel Discrete Lemmas -/
+
+/-- Signed residual after projecting `z` against an additive bias offset `b ∈ [-e, e]`:
+    minimizes `(z + b)^2` over `b ∈ [-e, e]` (when `0 ≤ e`). -/
+def k2BoxResidual (z e : Int) : Int :=
+  if e < z then
+    z - e
+  else if z < -e then
+    z + e
+  else
+    0
+
+/-- Feasibility and global optimality of `k2BoxResidual`: for `0 ≤ e`, the implied bias
+    `y - z` lies in `[-e, e]` and `y^2 ≤ (z + b)^2` for every `b ∈ [-e, e]`.
+    (Note: `he : 0 ≤ e` is required for feasibility `-e ≤ y - z ≤ e`.) -/
+theorem k2_boxResidualOptimal
+    (z e : Int) (he : 0 ≤ e) :
+    let y := k2BoxResidual z e
+    (-e ≤ y - z ∧ y - z ≤ e) ∧
+      ∀ b : Int, -e ≤ b → b ≤ e →
+        y * y ≤ (z + b) * (z + b) := by
+  dsimp only
+  unfold k2BoxResidual
+  have hsqLe : ∀ {a b : Int}, 0 ≤ a → a ≤ b → a * a ≤ b * b := fun ha hab =>
+    zLeTrans (zMulLeMulOfNonnegLeft ha hab) (zMulLeMulOfNonnegRight hab (zLeTrans ha hab))
+  have hnegSq : ∀ a : Int, (-a) * (-a) = a * a := fun a =>
+    zPolyEq [a] (.mul (.neg (.var 0)) (.neg (.var 0))) (.mul (.var 0) (.var 0)) rfl
+  cases zLeOrLt z e with
+  | inr hzGt =>
+    rw [if_pos hzGt]
+    refine ⟨⟨?_, ?_⟩, ?_⟩
+    · apply zLeOfSubNonneg
+      have hid : (z - e - z) - (-e) = 0 :=
+        zPolyEq [z, e] (.sub (.sub (.sub (.var 0) (.var 1)) (.var 0)) (.neg (.var 1))) (.lit 0) rfl
+      rw [hid]; exact zLeRefl 0
+    · apply zLeOfSubNonneg
+      have hid : e - (z - e - z) = 2 * e :=
+        zPolyEq [z, e] (.sub (.var 1) (.sub (.sub (.var 0) (.var 1)) (.var 0))) (.mul (.lit 2) (.var 1)) rfl
+      rw [hid]; exact zMulNonneg (zOfNatNonneg 2) he
+    · intro b hbLo _hbHi
+      have hyNn : 0 ≤ z - e := zSubNonnegOfLe (zLeOfLt hzGt)
+      have hle : z - e ≤ z + b := by
+        apply zLeOfSubNonneg
+        have hid : (z + b) - (z - e) = b - (-e) :=
+          zPolyEq [z, e, b] (.sub (.add (.var 0) (.var 2)) (.sub (.var 0) (.var 1)))
+            (.sub (.var 2) (.neg (.var 1))) rfl
+        rw [hid]; exact zSubNonnegOfLe hbLo
+      exact hsqLe hyNn hle
+  | inl hzLe =>
+    have hnotGt : ¬ e < z := fun h => zNotLeOfLt h hzLe
+    rw [if_neg hnotGt]
+    cases zLeOrLt (-e) z with
+    | inr hzLt =>
+      rw [if_pos hzLt]
+      refine ⟨⟨?_, ?_⟩, ?_⟩
+      · apply zLeOfSubNonneg
+        have hid : (z + e - z) - (-e) = 2 * e :=
+          zPolyEq [z, e] (.sub (.sub (.add (.var 0) (.var 1)) (.var 0)) (.neg (.var 1))) (.mul (.lit 2) (.var 1)) rfl
+        rw [hid]; exact zMulNonneg (zOfNatNonneg 2) he
+      · apply zLeOfSubNonneg
+        have hid : e - (z + e - z) = 0 :=
+          zPolyEq [z, e] (.sub (.var 1) (.sub (.add (.var 0) (.var 1)) (.var 0))) (.lit 0) rfl
+        rw [hid]; exact zLeRefl 0
+      · intro b _hbLo hbHi
+        have hnegY : -(z + e) = -e - z :=
+          zPolyEq [z, e] (.neg (.add (.var 0) (.var 1))) (.sub (.neg (.var 1)) (.var 0)) rfl
+        have hyNn : 0 ≤ -(z + e) := by rw [hnegY]; exact zSubNonnegOfLe (zLeOfLt hzLt)
+        have hle : -(z + e) ≤ -(z + b) := by
+          apply zLeOfSubNonneg
+          have hid : -(z + b) - (-(z + e)) = e - b :=
+            zPolyEq [z, e, b] (.sub (.neg (.add (.var 0) (.var 2))) (.neg (.add (.var 0) (.var 1))))
+              (.sub (.var 1) (.var 2)) rfl
+          rw [hid]; exact zSubNonnegOfLe hbHi
+        have h := hsqLe hyNn hle
+        rwa [hnegSq (z + e), hnegSq (z + b)] at h
+    | inl hzGe =>
+      have hnotLt : ¬ z < -e := fun h => zNotLeOfLt h hzGe
+      rw [if_neg hnotLt]
+      refine ⟨⟨?_, ?_⟩, ?_⟩
+      · apply zLeOfSubNonneg
+        have hid : (0 - z) - (-e) = e - z :=
+          zPolyEq [z, e] (.sub (.sub (.lit 0) (.var 0)) (.neg (.var 1))) (.sub (.var 1) (.var 0)) rfl
+        rw [hid]; exact zSubNonnegOfLe hzLe
+      · apply zLeOfSubNonneg
+        have hid : e - (0 - z) = z - (-e) :=
+          zPolyEq [z, e] (.sub (.var 1) (.sub (.lit 0) (.var 0))) (.sub (.var 0) (.neg (.var 1))) rfl
+        rw [hid]; exact zSubNonnegOfLe hzGe
+      · intro b _hbLo _hbHi
+        rw [zMulZero]; exact zSqNonneg (z + b)
+
+/-- Merged correlated biased midpoint step bound: with rational noise correlation `rN / rD`
+    (`0 ≤ rD`, renamed from `p, q` to avoid clashing with the K2 budget parameter `q`),
+    `0 ≤ sG`, `0 ≤ e`, and bounded bias `-e ≤ b ≤ e`,
+    `(rD^2 - rN^2) * U^2 + R^2 ≤ rD * (rD * (U^2 + Vb^2) - 2 * rN * U * Vb)`.
+    Note: for `rD > 0` and `|rN| < rD`, dividing by `rD^2` gives the whitened biased lower bound;
+    equality in the integer interior case may be unattained due to lattice divisibility. -/
+theorem k2_corrBiasedStepBound
+    (rN rD sG sL dt x u b e : Int)
+    (hrD : 0 ≤ rD) (hsG : 0 ≤ sG) (he : 0 ≤ e) (hbLo : -e ≤ b) (hbHi : b ≤ e) :
+    let x1 := x + u * dt
+    let U := 2 * sL * u
+    let Vb := sG * (x + x1 + 2 * b)
+    let P := rD * sG * (x + x1) - rN * U
+    let E := 2 * rD * sG * e
+    let R := k2BoxResidual P E
+    (rD * rD - rN * rN) * U * U + R * R ≤
+      rD * (rD * (U * U + Vb * Vb) - 2 * rN * U * Vb) := by
+  dsimp only
+  let x1 := x + u * dt
+  let U := 2 * sL * u
+  let Vb := sG * (x + x1 + 2 * b)
+  let P := rD * sG * (x + x1) - rN * U
+  let E := 2 * rD * sG * e
+  let scale := 2 * rD * sG
+  have hscale : 0 ≤ scale := zMulNonneg (zMulNonneg (zOfNatNonneg 2) hrD) hsG
+  have hE : 0 ≤ E := zMulNonneg hscale he
+  have hLo : -E ≤ scale * b := by
+    have h1 := zMulLeMulOfNonnegLeft hscale hbLo
+    have hL : scale * (-e) = -E :=
+      zPolyEq [rD, sG, e]
+        (.mul (.mul (.mul (.lit 2) (.var 0)) (.var 1)) (.neg (.var 2)))
+        (.neg (.mul (.mul (.mul (.lit 2) (.var 0)) (.var 1)) (.var 2))) rfl
+    rwa [hL] at h1
+  have hHi : scale * b ≤ E := zMulLeMulOfNonnegLeft hscale hbHi
+  have hopt := (k2_boxResidualOptimal P E hE).2 (scale * b) hLo hHi
+  have hshift : P + scale * b = rD * Vb - rN * U :=
+    zPolyEqFast [rN, rD, sG, x, x1, b, U]
+      (.add (.sub (.mul (.mul (.var 1) (.var 2)) (.add (.var 3) (.var 4))) (.mul (.var 0) (.var 6)))
+            (.mul (.mul (.mul (.lit 2) (.var 1)) (.var 2)) (.var 5)))
+      (.sub (.mul (.var 1) (.mul (.var 2) (.add (.add (.var 3) (.var 4)) (.mul (.lit 2) (.var 5)))))
+            (.mul (.var 0) (.var 6)))
+      (by decide)
+  rw [hshift] at hopt
+  have hsplit :
+      (rD * rD - rN * rN) * U * U + (rD * Vb - rN * U) * (rD * Vb - rN * U) =
+        rD * (rD * (U * U + Vb * Vb) - 2 * rN * U * Vb) :=
+    zPolyEqFast [rN, rD, U, Vb]
+      (.add (.mul (.mul (.sub (.mul (.var 1) (.var 1)) (.mul (.var 0) (.var 0))) (.var 2)) (.var 2))
+            (.mul (.sub (.mul (.var 1) (.var 3)) (.mul (.var 0) (.var 2)))
+                  (.sub (.mul (.var 1) (.var 3)) (.mul (.var 0) (.var 2)))))
+      (.mul (.var 1)
+            (.sub (.mul (.var 1) (.add (.mul (.var 2) (.var 2)) (.mul (.var 3) (.var 3))))
+                  (.mul (.mul (.mul (.lit 2) (.var 0)) (.var 2)) (.var 3))))
+      (by decide)
+  exact zLeTrans (zAddLeAddLeft ((rD * rD - rN * rN) * U * U) hopt) (zLeOfSubNonneg (by rw [hsplit, zSubSelf]; exact zLeRefl 0))
+
+/-- Accumulated `(endX, biasedEnergy)` along a list of `(u, b)` steps with fixed step size `dt`,
+    where `x_{i+1} = x_i + u_i * dt`, `U_i = 2 * sL * u_i`, `Vb_i = sG * (x_i + x_{i+1} + 2 * b_i)`,
+    and each step contributes `(rD * (U_i^2 + Vb_i^2) - 2 * rN * U_i * Vb_i) * dt`. -/
+def k2CorrBiasedFold (rN rD sG sL dt x0 : Int) : List (Int × Int) → Int × Int
+  | [] => (x0, 0)
+  | (u, b) :: rest =>
+      let x1 := x0 + u * dt
+      let U := 2 * sL * u
+      let Vb := sG * (x0 + x1 + 2 * b)
+      let term := (rD * (U * U + Vb * Vb) - 2 * rN * U * Vb) * dt
+      let (xEnd, sumRest) := k2CorrBiasedFold rN rD sG sL dt x1 rest
+      (xEnd, term + sumRest)
+
+/-- Discrete correlated biased shift theorem: for nonnegative drifts `u_i ≥ 0`, bounded biases
+    `-e ≤ b_i ≤ e`, `rN ≤ rD`, and nonnegative `rD, sG, sL, dt`,
+    `4 * (rD - rN) * sG * sL * ((x_n - e)^2 - (x_0 - e)^2) ≤ Σ (rD * (U_i^2 + Vb_i^2) - 2 * rN * U_i * Vb_i) * dt`.
+    Scope: `u_i ≥ 0` is essential (sign flips break the per-step `U * (Vb - W) ≥ 0` bound);
+    matches the continuous uncapped shift theorem when `x_0 = e`. -/
+theorem k2_corrBiasedDiscreteShiftBound
+    (rN rD sG sL dt x0 e : Int) (steps : List (Int × Int))
+    (hrLe : rN ≤ rD) (hrD : 0 ≤ rD) (hsG : 0 ≤ sG) (hsL : 0 ≤ sL) (hdt : 0 ≤ dt)
+    (hsteps : ∀ s ∈ steps, 0 ≤ s.1 ∧ -e ≤ s.2 ∧ s.2 ≤ e) :
+    let r := k2CorrBiasedFold rN rD sG sL dt x0 steps
+    4 * (rD - rN) * sG * sL * ((r.1 - e) * (r.1 - e) - (x0 - e) * (x0 - e)) ≤ r.2 := by
+  induction steps generalizing x0 with
+  | nil =>
+    dsimp only [k2CorrBiasedFold]
+    rw [zSubSelf, zMulZero]; exact zLeRefl 0
+  | cons hd rest ih =>
+    rcases hd with ⟨u, b⟩
+    have hhd := hsteps (u, b) (List.mem_cons_self ..)
+    have hrest := hsteps |> fun h => fun s hs => h s (List.mem_cons_of_mem (u, b) hs)
+    have hu : 0 ≤ u := hhd.1
+    have hbLo : -e ≤ b := hhd.2.1
+    dsimp only [k2CorrBiasedFold]
+    let x1 := x0 + u * dt
+    let U := 2 * sL * u
+    let Vb := sG * (x0 + x1 + 2 * b)
+    let W := sG * (x0 + x1 - 2 * e)
+    have hU : 0 ≤ U := zMulNonneg (zMulNonneg (zOfNatNonneg 2) hsL) hu
+    have hWleVb : W ≤ Vb := by
+      apply zLeOfSubNonneg
+      have hid : Vb - W = 2 * sG * (b - (-e)) :=
+        zPolyEqFast [sG, x0, x1, b, e]
+          (.sub (.mul (.var 0) (.add (.add (.var 1) (.var 2)) (.mul (.lit 2) (.var 3))))
+                (.mul (.var 0) (.sub (.add (.var 1) (.var 2)) (.mul (.lit 2) (.var 4)))))
+          (.mul (.mul (.lit 2) (.var 0)) (.sub (.var 3) (.neg (.var 4))))
+          (by decide)
+      rw [hid]
+      exact zMulNonneg (zMulNonneg (zOfNatNonneg 2) hsG) (zSubNonnegOfLe hbLo)
+    have hstep1 : 2 * (rD - rN) * U * W ≤ 2 * (rD - rN) * U * Vb :=
+      zMulLeMulOfNonnegLeft (zMulNonneg (zMulNonneg (zOfNatNonneg 2) (zSubNonnegOfLe hrLe)) hU) hWleVb
+    have hstep2 : 2 * (rD - rN) * U * Vb ≤ rD * (U * U + Vb * Vb) - 2 * rN * U * Vb := by
+      apply zLeOfSubNonneg
+      have hid : (rD * (U * U + Vb * Vb) - 2 * rN * U * Vb) - 2 * (rD - rN) * U * Vb =
+          rD * ((U - Vb) * (U - Vb)) :=
+        zPolyEqFast [rN, rD, U, Vb]
+          (.sub (.sub (.mul (.var 1) (.add (.mul (.var 2) (.var 2)) (.mul (.var 3) (.var 3))))
+                      (.mul (.mul (.mul (.lit 2) (.var 0)) (.var 2)) (.var 3)))
+                (.mul (.mul (.mul (.lit 2) (.sub (.var 1) (.var 0))) (.var 2)) (.var 3)))
+          (.mul (.var 1) (.mul (.sub (.var 2) (.var 3)) (.sub (.var 2) (.var 3))))
+          (by decide)
+      rw [hid]; exact zMulNonneg hrD (zSqNonneg (U - Vb))
+    have hstepCore : 4 * (rD - rN) * sG * sL * ((x1 - e) * (x1 - e) - (x0 - e) * (x0 - e)) ≤
+        (rD * (U * U + Vb * Vb) - 2 * rN * U * Vb) * dt := by
+      have hmul := zMulLeMulOfNonnegRight (zLeTrans hstep1 hstep2) hdt
+      have hdiffSq : (x1 - e) * (x1 - e) - (x0 - e) * (x0 - e) = u * dt * (x0 + x1 - 2 * e) :=
+        zPolyEqFast [x0, u, dt, e]
+          (.sub (.mul (.sub (.add (.var 0) (.mul (.var 1) (.var 2))) (.var 3))
+                      (.sub (.add (.var 0) (.mul (.var 1) (.var 2))) (.var 3)))
+                (.mul (.sub (.var 0) (.var 3)) (.sub (.var 0) (.var 3))))
+          (.mul (.mul (.var 1) (.var 2))
+                (.sub (.add (.var 0) (.add (.var 0) (.mul (.var 1) (.var 2)))) (.mul (.lit 2) (.var 3))))
+          (by decide)
+      have hL : 4 * (rD - rN) * sG * sL * ((x1 - e) * (x1 - e) - (x0 - e) * (x0 - e)) =
+          2 * (rD - rN) * U * W * dt := by
+        rw [hdiffSq]
+        exact zPolyEqFast [rD - rN, sG, sL, dt, u, x0 + x1 - 2 * e]
+          (.mul (.mul (.mul (.mul (.lit 4) (.var 0)) (.var 1)) (.var 2))
+                (.mul (.mul (.var 4) (.var 3)) (.var 5)))
+          (.mul (.mul (.mul (.mul (.lit 2) (.var 0)) (.mul (.mul (.lit 2) (.var 2)) (.var 4)))
+                      (.mul (.var 1) (.var 5)))
+                (.var 3))
+          (by decide)
+      rwa [← hL] at hmul
+    have hih := ih x1 hrest
+    dsimp only at hih
+    let r := k2CorrBiasedFold rN rD sG sL dt x1 rest
+    have htele :
+        4 * (rD - rN) * sG * sL * ((r.1 - e) * (r.1 - e) - (x0 - e) * (x0 - e)) =
+          4 * (rD - rN) * sG * sL * ((x1 - e) * (x1 - e) - (x0 - e) * (x0 - e)) +
+            4 * (rD - rN) * sG * sL * ((r.1 - e) * (r.1 - e) - (x1 - e) * (x1 - e)) :=
+      zPolyEqFast [4 * (rD - rN) * sG * sL, (x0 - e) * (x0 - e), (x1 - e) * (x1 - e), (r.1 - e) * (r.1 - e)]
+        (.mul (.var 0) (.sub (.var 3) (.var 1)))
+        (.add (.mul (.var 0) (.sub (.var 2) (.var 1))) (.mul (.var 0) (.sub (.var 3) (.var 2))))
+        (by decide)
+    rw [htele]
+    exact zAddLeAdd hstepCore hih
 
 end Dao.Alignment.Theory.OversightGameBoundaries
