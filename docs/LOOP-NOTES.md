@@ -13,7 +13,7 @@ Correct a row here when its evidence changes, and change the short row in the le
 
 **Status (synced 27 December 2026).** `evidential`. Formal: `pass`. Empirical: `n/a`. Runnable: `n/a`. Fidelity: `pass`. Outcome: `proved` (sunset only). Overall: **`closed` (`formal-only; R1 verified`)**.
 
-[`CoAlignment.lean`](../formal/Dao/Alignment/Theory/CoAlignment.lean) *(demoted from `spine` to `extension` in `bce0ef571a`; still has `10` direct importers plus `1` transitive `open` in `SpineChallengeContract.lean:45`)*, [`BrakeReview.lean`](../formal/Dao/Alignment/Theory/BrakeReview.lean), [`CoGovernance.lean`](../formal/Dao/Alignment/Quantitative/CoGovernance.lean), [`Axioms.lean`](../formal/Dao/Test/Axioms.lean), [`alignment-limits/paper-en.md`](papers/alignment-limits-and-co-alignment/paper-en.md). **Receipt**: `constitutionalBrakeProcess` narrowed to sunset-bounded; `BrakeReview` 0-ax `Init`-only; paper §5.5 distinguishes archived vs. live brake processes.
+[`CoAlignment.lean`](../formal/Dao/Alignment/Theory/CoAlignment.lean) *(demoted from `spine` to `extension` in `bce0ef571a`; still has `10` direct importers plus `2` transitive `open`s in `SpineChallengeContract.lean:45` and `ExtensionChallengeContract.lean:74`)*, [`BrakeReview.lean`](../formal/Dao/Alignment/Theory/BrakeReview.lean), [`CoGovernance.lean`](../formal/Dao/Alignment/Quantitative/CoGovernance.lean), [`Axioms.lean`](../formal/Dao/Test/Axioms.lean), [`alignment-limits/paper-en.md`](papers/alignment-limits-and-co-alignment/paper-en.md). **Receipt**: `constitutionalBrakeProcess` narrowed to sunset-bounded; `BrakeReview` 0-ax `Init`-only; paper §5.5 distinguishes archived vs. live brake processes.
 
 <a id="l2"></a>
 ## L2
