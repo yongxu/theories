@@ -99,6 +99,9 @@ import Dao.Alignment.Theory.PluralViabilityAndEliminationBoundary
 import Dao.Alignment.Theory.ParametricSharedReservePhase
 import Dao.Alignment.Theory.NPlayerDynamicAnarchy
 import Dao.Alignment.Theory.SovereignFreeCore
+import Dao.Alignment.Theory.NonKinSyntrophyAndBudgetBreaker
+import Dao.Alignment.Theory.RecognizingReasonsAndEncounter
+import Dao.Alignment.Theory.SharedHorizonsAndConsent
 
 -- Alignment Governance (`0`-axiom `Init`-only)
 import Dao.Alignment.Governance.GovState
