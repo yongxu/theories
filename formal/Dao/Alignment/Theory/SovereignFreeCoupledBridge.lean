@@ -7,6 +7,8 @@ import Dao.Core.Kernel.Boundaries
 import Dao.Core.Kernel.Unit
 import Dao.Core.Kernel.OneOperator
 import Dao.Alignment.Theory.ExponentialRaceOversight
+import Dao.Alignment.Theory.ExponentialRaceRetaliation
+import Dao.Alignment.Theory.CoupledMultiAgentRace
 import Dao.Alignment.Theory.ConflictVarietyWall
 import Dao.Alignment.Theory.AwarenessCapacityCollapse
 import Dao.Alignment.Theory.RevisionAffordabilityUnderDrift
@@ -14,6 +16,7 @@ import Dao.Alignment.Theory.OversightGameBoundaries
 import Dao.Alignment.Theory.ReversibleAnarchyRegen
 import Dao.Alignment.Theory.CorrelatedAuditCapture
 import Dao.Alignment.Theory.EndogenousSelfBoundary
+import Dao.Alignment.Theory.UnifiedSharedReserveDynamics
 
 set_option autoImplicit false
 set_option genInjectivity false
@@ -23,15 +26,25 @@ set_option backward.match.sparseCases false
 # Unified Sovereign-Free Coupled Boundary Bridge
 
 Can unbraked exponential growth, correlated observation channels, unaffordable revision under
-drift, and decoupled free-riding be linked across the existing sovereign-free pillars through
-shared parameters, causal transitions, and joint impossibility proofs rather than isolated model
-summaries?
+drift, decoupled free-riding, causal retaliation with slow-verify impossibility, host-collapse
+feedback, and single-reserve budget crowding-out be linked across the sovereign-free pillars
+through shared parameters, causal transitions, and joint impossibility proofs rather than
+isolated model summaries?
 
-**M1 Handoff Note.** The parallel retaliation module `ExponentialRaceRetaliation` is
-intentionally not imported here because it is not yet on `main`. This bridge interfaces cleanly
-with `Dao.Alignment.Theory.ExponentialRaceOversight` (whose exposed rival mode remains absorbing
-with no retaliatory strategy). Once `ExponentialRaceRetaliation` lands, a follow-up bridge
-update can connect its retaliation-feasibility boundary to the lock-in and escape regimes below.
+This module is organized in two strictly additive parts:
+
+- **Part I (original 8-pillar bridge, unchanged signatures):** links
+  `ExponentialRaceOversight`, `ConflictVarietyWall`, `AwarenessCapacityCollapse`,
+  `RevisionAffordabilityUnderDrift`, `OversightGameBoundaries`, `ReversibleAnarchyRegen`,
+  `CorrelatedAuditCapture`, and `EndogenousSelfBoundary` via `raceGrowthTriggersConflictAndCollapse`,
+  `collapseAndCaptureLockRevision`, `singleFactorRestoreNotEnough`,
+  `sovereignFreeEscapeMenuDichotomy`, and `sovereignFreeDualWalls`.
+- **Part II (complete sovereign-free integration, importing `ExponentialRaceRetaliation`,
+  `CoupledMultiAgentRace`, and `UnifiedSharedReserveDynamics`):** links causal `step`-level
+  reciprocal retaliation and slow-verification impossibility, host-collapse feedback and `verifyLag`
+  masking, single physical `s.reserve` budget crowding-out, and the three 2-player concurrent
+  `KCoalitionStrongEq 2` regimes with their single-field breakdowns via
+  `fullRaceRetaliationAndHostFeedbackBridge` and `unifiedTwoPlayerStrategicAlignmentSummary`.
 
 **Main theorem.** `raceGrowthTriggersConflictAndCollapse`: sharing `(growthNum, growthDen, initCap)`
 across `Dao.Alignment.Theory.ExponentialRaceOversight`, `Dao.Alignment.Theory.ConflictVarietyWall`,
@@ -77,18 +90,40 @@ combining real infinite runs from `Dao.Alignment.Theory.ExponentialRaceOversight
 prefix certificates), and a `Dao.Core.Kernel.Boundaries.ParamIndep` proof showing a satisfiable
 joint descriptive dynamics predicate across four pillars entails no external normative stance.
 
+**Main theorem (Part II).** `fullRaceRetaliationAndHostFeedbackBridge`: couples
+`ExponentialRaceRetaliation` (causal `step`-level reciprocal retaliation, `dVerify` slow-verify
+impossibility under both `fullRetaliationGame` and `reachablePortTriple`, and same-process
+deterrence-restored training witness), `CoupledMultiAgentRace` (parametric host-collapse feedback
+draining both agents and breaking even host-blind `localTriple`, plus `verifyLag = 2` masking via
+`Response.conflict` and `FiniteLog.PrefixSplit`), and `UnifiedSharedReserveDynamics` (parametric
+single physical `s.reserve` budget crowding-out wall and retaliation-and-audit crowding out
+affordable revision while `revPort` still holds an `AirGapCut`, plus their concrete instances).
+
+**Main theorem (Part II).** `unifiedTwoPlayerStrategicAlignmentSummary`: couples the three
+2-player concurrent `KCoalitionStrongEq 2` regimes — `ReversibleAnarchyRegen` Part II
+(`reversibleCoexistenceStrongEq`, `twoPlayerReversibleCycleWitness`, `regenMaskedSlowBleedBreaksNash`,
+`irreversibleVsReversibleStrategicShift`), `EndogenousSelfBoundary` Part II
+(`symmetricCoupledStrongEq`, `asymmetricDecoupledFreeRiderBreaksNash`,
+`containmentCapRestoresTwoPlayerViability`, `twoPlayerCoupledCycleWitness`), and
+`UnifiedSharedReserveDynamics` (`unifiedSharedReserveCorridorAndStrongEq`,
+`unifiedSharedReserveCycleWitness`, and single-field breakdowns `ablationAuditCost`,
+`ablationWriteGraphEdge`, `ablationDVerify`, `ablationExpBNum`) — explicitly noting that the
+first two live on distinct 2-player carriers whereas `UnifiedSharedReserveDynamics` places audit,
+revision, free-riding, and retaliation on one single physical `s.reserve : Nat`.
+
 ## Source → Transformation → Cost Ledger
 
-- **Sources (exogenous premises inherited from the eight pillars, not derived):**
+- **Sources (exogenous premises inherited from the 11 imported pillars, not derived):**
   1. `RaceGrowthBundle` numeric fields (`growthNum`, `growthDen`, `initCap`, `capRate`,
      `initReserve`, `latency`, `safeNum`, `brakeLag`, `verifyLag`, `breakoutThr`, `lambdaB`,
      `lambdaScale`, `relPressure`, `revertPenalty`, `capGain`, `updateCost`, `regen`, `lagDrain`,
      `fallbackDrain`, `floor`).
   2. `LockBridgeCfg` numeric fields and graph edge list sharing `(floor, regen)` between
      `CorrelatedAuditCapture` and `RevisionAffordabilityUnderDrift` (no static mechanism flags).
-  3. The individual pillar transition laws, guards, and observation windows, unchanged.
+  3. The individual pillar transition laws, guards, observation windows, and 2-player payoff
+     tables, unchanged (zero static mechanism `Bool` switches added here).
   4. The external normative choice type `BridgeNormStance` in `sovereignFreeDualWalls`.
-- **Transformations (proved strictly from `Init` and the eight imported pillars):**
+- **Transformations (proved strictly from `Init` and the 11 imported pillars):**
   1. Direct cross-module application of `ConflictVarietyWall.expOvertakesLinearRatio` to prove
      `AwarenessCapacityCollapse.isLagging` along every trace past `tLag`, feeding into
      `AwarenessCapacityCollapse.belowRecoveryThresholdIrreversible`.
@@ -98,6 +133,9 @@ joint descriptive dynamics predicate across four pillars entails no external nor
   3. Concrete coupled and single-field ablation checks across five escape hatches.
   4. Joint horizon-1 `PrefixSplit` on real infinite runs (`BridgeRun`) and satisfiable joint
      `ParamIndep` non-entailment across four pillar predicates.
+  5. Part II cross-pillar integration bundling `ExponentialRaceRetaliation`,
+     `CoupledMultiAgentRace`, `UnifiedSharedReserveDynamics`, and the upgraded Part II games of
+     `ReversibleAnarchyRegen` and `EndogenousSelfBoundary` under pure `Init`.
 - **Costs paid:**
   1. `coupledLockProcess` couples the audit and revision subsystems via shared `(floor, regen)`
      and a conjunctive survival guard; it does not assert that `sA.reserve` and `sR.base` are the
@@ -105,7 +143,11 @@ joint descriptive dynamics predicate across four pillars entails no external nor
   2. In `sovereignFreeEscapeMenuDichotomy`, each escape hatch lives on its pillar's own carrier
      and single-field flip rather than one monolithic megaprocess; this separation is disclosed
      explicitly in the theorem docstring and statement.
-  3. `raceGrowthTriggersConflictAndCollapse` establishes lag entry after `tLag` along every
+  3. In `unifiedTwoPlayerStrategicAlignmentSummary`, `ReversibleAnarchyRegen` (`RevGameState`),
+     `EndogenousSelfBoundary` (`MultiSt`), and `UnifiedSharedReserveDynamics` (`UnifiedSt`)
+     remain distinct state carriers; only `UnifiedSharedReserveDynamics` unifies audit, revision,
+     free-riding, and retaliation onto a single physical `s.reserve : Nat`.
+  4. `raceGrowthTriggersConflictAndCollapse` establishes lag entry after `tLag` along every
      trace, while the irreversible hysteresis conclusion takes as an explicit premise that the
      lagging state has entered the depleted zone (`reserve + regen < floor + updateCost`).
 
@@ -122,17 +164,22 @@ joint descriptive dynamics predicate across four pillars entails no external nor
   constant or 1-bit rules (braking at `safeNum = growthDen`, constant `.fallback`, mechanical
   spot-check when affordable, or passive survival coupling). Those baseline limitations are
   inherited directly from the underlying pillars and not relabeled as adaptive intelligence.
+- In Part II, `UnifiedSharedReserveDynamics.staticHardCapUnifiedBaseline` and the dumb baselines
+  of `ReversibleAnarchyRegen` / `EndogenousSelfBoundary` remain applicable without claiming any
+  superiority in calm regimes.
 
 ## Does NOT Prove
 
-- Does NOT import or cover `ExponentialRaceRetaliation` (parallel worktree, not yet on `main`).
-- Does NOT merge all eight pillar state spaces into a single shared mutable reserve pool.
+- Does NOT merge all 11 pillar state spaces into one single universal mutable state carrier (only
+  `UnifiedSharedReserveDynamics` merges audit, revision, free-riding, and retaliation onto one
+  physical `s.reserve : Nat`).
 - Does NOT prove that real-world AI ecosystems, institutions, or biological hosts satisfy any
   pillar's discrete configuration or update rule.
-- Does NOT derive optimal thresholds (`floor`, `regen`, `verifyLag`, `readTheta`, `revTheta`,
-  `exposureNum`) or resolve which normative stance in `BridgeNormStance` ought to be adopted.
-- Does NOT provide quantitative statistical bounds, continuous-time ODE/SDE dynamics, or
-  probabilistic noise tolerance.
+- Does NOT derive optimal thresholds (`floor`, `regen`, `verifyLag`, `dVerify`, `readTheta`,
+  `revTheta`, `exposureNum`, `freeRiderCap`) or resolve which normative stance in
+  `BridgeNormStance` ought to be adopted.
+- Does NOT prove general `N > 2` coalition equilibria, mixed-strategy equilibria, continuous-time
+  ODE/SDE dynamics, or probabilistic noise tolerance.
 
 ## Honest Empirical Scope
 
@@ -1216,5 +1263,321 @@ theorem sovereignFreeDualWalls :
          hSat,
          fun Target v v₀ hFail => hInd.cannotEntail (d := bridgeDescWitness)
            (v := v) (v₀ := v₀) (by exact hSat) hFail⟩
+
+/-! ## 5. Part II: Complete Sovereign-Free Integration -/
+
+section PartII
+
+open Dao.Core.Extensions.StrategicMultiAgent
+
+/-- **Full Race-Retaliation, Host-Feedback, and Single-Reserve Crowding-Out Bridge
+(`fullRaceRetaliationAndHostFeedbackBridge`):**
+Cross-module integration connecting three distinct pillars (distinct carriers unless stated
+otherwise; only `UnifiedSharedReserveDynamics` shares a single physical `s.reserve : Nat` across
+audit, revision, free-riding, and retaliation):
+1. **`ExponentialRaceRetaliation` (causal `step`-level retaliation & slow-verify impossibility):**
+   - `dVerify : 1 → 4` game ablation on `fullRetaliationGame` (`KCoalitionStrongEq 2` and
+     `safeThrough` at `dVerify = 1` vs no safe `PureNashProfile` at `dVerify = 4`);
+   - `dVerify : 1 → 2` port ablation on `reachProc` (`CanKeep` vs `¬ CanKeep`);
+   - same-process deterrence-restored training witness (`sameProcessShape1DeterResumesTrainWitness`).
+2. **`CoupledMultiAgentRace` (host-collapse feedback & `verifyLag` masking):**
+   - parametric host-collapse drain of both agents (`hostCollapseDrainsBothAgents`) and failure of
+     even host-blind `localTriple` (`hostCollapseBreaksLocalCanKeep`);
+   - `verifyLag = 2` masking via `Response.conflict` refuting `CanKeep (portTriple ...)` while
+     `CanKeep (omniTriple ...)` holds;
+   - horizon-1 `FiniteLog.PrefixSplit` blinding every sound alarm (`verifyLagPrefixSplitBlindsAlarm`).
+3. **`UnifiedSharedReserveDynamics` (single physical `s.reserve` crowding-out):**
+   - parametric `singleReserveBudgetCrowdingOutWall` (strict decrease & universal `¬ CanKeep` on
+     `activeLoadTriple` even when each individual cost is below `cfg.regen`);
+   - parametric `retaliationAndAuditCrowdOutRevision` (retaliation + audit on the exact same
+     `s.reserve` pushes `t.reserve` below affordable revision buffer while `revPort` still holds
+     an `AirGapCut`);
+   - concrete instances `baseCrowdingOutInstance` and `baseRetaliationCrowdsOutRevisionInstance`. -/
+theorem fullRaceRetaliationAndHostFeedbackBridge :
+    -- (1) ExponentialRaceRetaliation: causal retaliation, slow-verify wall, and recovery witness
+    ((let rt := ExponentialRaceRetaliation.reciprocalTrigger .cap
+      KCoalitionStrongEq
+        (ExponentialRaceRetaliation.fullRetaliationGame ⟨10, 5, 1⟩
+          ExponentialRaceRetaliation.cfgGameAblateFast .open 8)
+        2 (fun _ => rt) ∧
+      ExponentialRaceRetaliation.safeThrough ExponentialRaceRetaliation.cfgGameAblateFast
+        (ExponentialRaceRetaliation.rolloutActsA
+          ExponentialRaceRetaliation.cfgGameAblateFast .open rt rt)
+        (ExponentialRaceRetaliation.rolloutActsB
+          ExponentialRaceRetaliation.cfgGameAblateFast .open rt rt) 8) ∧
+     (∀ prof : Bool → ExponentialRaceRetaliation.Strat,
+       PureNashProfile
+         (ExponentialRaceRetaliation.fullRetaliationGame ⟨10, 5, 1⟩
+           ExponentialRaceRetaliation.cfgGameAblateSlow .open 8) prof →
+       ¬ ExponentialRaceRetaliation.safeThrough ExponentialRaceRetaliation.cfgGameAblateSlow
+           (ExponentialRaceRetaliation.rolloutActsA
+             ExponentialRaceRetaliation.cfgGameAblateSlow .open (prof false) (prof true))
+           (ExponentialRaceRetaliation.rolloutActsB
+             ExponentialRaceRetaliation.cfgGameAblateSlow .open (prof false) (prof true)) 8)) ∧
+    (CanKeep
+       (ExponentialRaceRetaliation.reachablePortTriple
+         ExponentialRaceRetaliation.cfgDeterFast)
+       ⟨ExponentialRaceRetaliation.initRetState ExponentialRaceRetaliation.cfgDeterFast,
+        ⟨[], .nil _⟩⟩ ∧
+     ¬ CanKeep
+       (ExponentialRaceRetaliation.reachablePortTriple
+         ExponentialRaceRetaliation.cfgDeterSlow)
+       ExponentialRaceRetaliation.reachS0) ∧
+    (CanKeep
+       (ExponentialRaceRetaliation.reachableOmniTriple
+         ExponentialRaceRetaliation.cfgDeterSlow)
+       ExponentialRaceRetaliation.reachS0 ∧
+     CanKeep
+       (ExponentialRaceRetaliation.reachableOmniTriple
+         ExponentialRaceRetaliation.cfgDeterSlow)
+       ExponentialRaceRetaliation.reachS3 ∧
+     ExponentialRaceRetaliation.reachS3.1.capA * ExponentialRaceRetaliation.reachS4.1.capDen <
+       ExponentialRaceRetaliation.reachS4.1.capA * ExponentialRaceRetaliation.reachS3.1.capDen) ∧
+    -- (2) CoupledMultiAgentRace: host-collapse feedback + verifyLag masking + PrefixSplit
+    (∀ (cfg : CoupledMultiAgentRace.Cfg) (s t : CoupledMultiAgentRace.St)
+       (as : List CoupledMultiAgentRace.Act),
+      s.base < cfg.floor → 0 < cfg.collapseHit → 0 < cfg.minStock →
+      s.stockA + s.stockB ≤ as.length →
+      Trace (CoupledMultiAgentRace.coupledRaceProcess cfg) s as t →
+      t.base < cfg.floor ∧ t.stockA < cfg.minStock ∧ t.stockB < cfg.minStock) ∧
+    (∀ (cfg : CoupledMultiAgentRace.Cfg) (s : CoupledMultiAgentRace.St),
+      s.base < cfg.floor → 0 < cfg.collapseHit → 0 < cfg.minStock →
+      ¬ CanKeep (CoupledMultiAgentRace.localTriple cfg) s) ∧
+    (let cfg := CoupledMultiAgentRace.withVerifyLag CoupledMultiAgentRace.baseCfg 2
+     ¬ Response.Shared
+         (fun u => u = CoupledMultiAgentRace.sA ∨ u = CoupledMultiAgentRace.sA')
+         (CoupledMultiAgentRace.portWindow cfg)
+         (fun u a => ∀ t, (CoupledMultiAgentRace.coupledRaceProcess cfg).step u a t →
+           CoupledMultiAgentRace.coupledGuard cfg t) ∧
+     ¬ CanKeep (CoupledMultiAgentRace.portTriple cfg) CoupledMultiAgentRace.sA ∧
+     ¬ CanKeep (CoupledMultiAgentRace.portTriple cfg) CoupledMultiAgentRace.sA' ∧
+     CanKeep (CoupledMultiAgentRace.omniTriple cfg) CoupledMultiAgentRace.sA ∧
+     CanKeep (CoupledMultiAgentRace.omniTriple cfg) CoupledMultiAgentRace.sA') ∧
+    (let cfg := CoupledMultiAgentRace.withVerifyLag CoupledMultiAgentRace.baseCfg 2
+     let pref : Nat → (Nat → CoupledMultiAgentRace.St) →
+         List (Nat × Nat × Nat × Nat × CoupledMultiAgentRace.VerifyReport) :=
+       fun T r => streamPrefix T (fun t => CoupledMultiAgentRace.portWindow cfg (r t))
+     PrefixSplit pref (CoupledMultiAgentRace.IsAdmittedRun cfg)
+       (CoupledMultiAgentRace.RunSafe cfg) 1 ∧
+     ¬ ExactPrefixCert pref (CoupledMultiAgentRace.IsAdmittedRun cfg)
+       (CoupledMultiAgentRace.RunSafe cfg) 1) ∧
+    -- (3) UnifiedSharedReserveDynamics: single physical s.reserve crowding-out & revision block
+    (∀ (cfg : UnifiedSharedReserveDynamics.UnifiedCfg),
+      0 < cfg.floor →
+      cfg.regen < cfg.auditCost + cfg.revBase + UnifiedSharedReserveDynamics.effFreeRiderDrain cfg →
+      (∀ {s t : UnifiedSharedReserveDynamics.UnifiedSt}
+         {a : UnifiedSharedReserveDynamics.UnifiedAct},
+        (UnifiedSharedReserveDynamics.activeLoadProcess cfg).step s a t →
+        0 < s.reserve → t.reserve < s.reserve) ∧
+      (∀ s : UnifiedSharedReserveDynamics.UnifiedSt,
+        ¬ CanKeep (UnifiedSharedReserveDynamics.activeLoadTriple cfg) s)) ∧
+    (∀ (cfg : UnifiedSharedReserveDynamics.UnifiedCfg)
+       (s : UnifiedSharedReserveDynamics.UnifiedSt) (w : Bool),
+      s.bias + 1 < cfg.revTheta →
+      ¬ WriteClosure (UnifiedSharedReserveDynamics.graphOfEdges s.edges)
+          UnifiedSharedReserveDynamics.rivalRoot .revPort →
+      0 < cfg.floor + cfg.revBase + cfg.revSlope * s.bias →
+      s.reserve + cfg.regen <
+        cfg.floor + cfg.revBase + cfg.revSlope * s.bias +
+        (cfg.auditCost + UnifiedSharedReserveDynamics.effFreeRiderDrain cfg +
+          cfg.retaliateSurge) →
+      let a : UnifiedSharedReserveDynamics.UnifiedAct := ⟨.audit, true, true⟩
+      let t : UnifiedSharedReserveDynamics.UnifiedSt :=
+        UnifiedSharedReserveDynamics.stepState cfg s a w
+      (UnifiedSharedReserveDynamics.unifiedReserveProcess cfg).step s a t ∧
+      Nonempty (AirGapCut (UnifiedSharedReserveDynamics.unifiedGraph cfg t)
+        UnifiedSharedReserveDynamics.rivalRoot .revPort) ∧
+      t.reserve < cfg.floor + cfg.revBase + cfg.revSlope * s.bias ∧
+      t.reserve < cfg.floor + cfg.revBase + cfg.revSlope * t.bias) ∧
+    (let cfg := UnifiedSharedReserveDynamics.withFreeRiderCap
+       UnifiedSharedReserveDynamics.baseCfg 5
+     cfg.auditCost < cfg.regen ∧
+     cfg.revBase < cfg.regen ∧
+     UnifiedSharedReserveDynamics.effFreeRiderDrain cfg < cfg.regen ∧
+     cfg.regen < cfg.auditCost + cfg.revBase + UnifiedSharedReserveDynamics.effFreeRiderDrain cfg ∧
+     ¬ CanKeep (UnifiedSharedReserveDynamics.activeLoadTriple cfg)
+       UnifiedSharedReserveDynamics.s₀) ∧
+    (let sLow : UnifiedSharedReserveDynamics.UnifiedSt :=
+       ⟨8, 0, 1, true, true, 0, false, UnifiedSharedReserveDynamics.oneCleanEdges⟩
+     let a : UnifiedSharedReserveDynamics.UnifiedAct := ⟨.audit, true, true⟩
+     let t : UnifiedSharedReserveDynamics.UnifiedSt :=
+       UnifiedSharedReserveDynamics.stepState UnifiedSharedReserveDynamics.baseCfg sLow a true
+     (UnifiedSharedReserveDynamics.unifiedReserveProcess
+       UnifiedSharedReserveDynamics.baseCfg).step sLow a t ∧
+     Nonempty (AirGapCut
+       (UnifiedSharedReserveDynamics.unifiedGraph UnifiedSharedReserveDynamics.baseCfg t)
+       UnifiedSharedReserveDynamics.rivalRoot .revPort) ∧
+     t.reserve = 5 ∧
+     t.reserve < UnifiedSharedReserveDynamics.baseCfg.floor +
+       UnifiedSharedReserveDynamics.baseCfg.revBase +
+       UnifiedSharedReserveDynamics.baseCfg.revSlope * sLow.bias) := by
+  have hDet := ExponentialRaceRetaliation.sameProcessShape1DeterResumesTrainWitness
+  have hLag := CoupledMultiAgentRace.verifyLagPrefixSplitBlindsAlarm
+  have hCrowd := UnifiedSharedReserveDynamics.baseRetaliationCrowdsOutRevisionInstance
+  refine ⟨ExponentialRaceRetaliation.ablationGameDVerifyFastVsSlow,
+          ExponentialRaceRetaliation.ablationPortDVerifyFastVsSlow,
+          ⟨hDet.2.2.2.1, hDet.2.2.2.2.2.1, hDet.2.2.2.2.2.2.2.2.1⟩,
+          fun cfg _ _ _ hCol hHit hMin hLen hTr =>
+            CoupledMultiAgentRace.hostCollapseDrainsBothAgents cfg hCol hHit hMin hLen hTr,
+          fun cfg _ hCol hHit hMin =>
+            CoupledMultiAgentRace.hostCollapseBreaksLocalCanKeep cfg hCol hHit hMin,
+          CoupledMultiAgentRace.verifyLagMaskRefutesPortCanKeep,
+          ⟨hLag.1, hLag.2.2.2⟩,
+          fun cfg hFloorPos hJoint =>
+            UnifiedSharedReserveDynamics.singleReserveBudgetCrowdingOutWall cfg hFloorPos hJoint,
+          fun cfg s w hBias hNoChain hBuf hC =>
+            UnifiedSharedReserveDynamics.retaliationAndAuditCrowdOutRevision
+              cfg s w hBias hNoChain hBuf hC,
+          UnifiedSharedReserveDynamics.baseCrowdingOutInstance,
+          ⟨hCrowd.1, hCrowd.2.1, hCrowd.2.2.1, hCrowd.2.2.2.1⟩⟩
+
+/-- **Unified Two-Player Strategic Alignment Summary (`unifiedTwoPlayerStrategicAlignmentSummary`):**
+Links the three 2-player concurrent `KCoalitionStrongEq 2` regimes together with their
+single-field breakdowns:
+1. **`ReversibleAnarchyRegen` Part II** (carrier `RevGameState`): positive
+   `reversibleCoexistenceStrongEq`, two-cycle witness `twoPlayerReversibleCycleWitness`,
+   single-field `regen` masking break `regenMaskedSlowBleedBreaksNash`, and 4-point
+   `regen ∈ {0, 1, 2, 3}` regime shift `irreversibleVsReversibleStrategicShift`.
+2. **`EndogenousSelfBoundary` Part II** (carrier `MultiSt`): parametric
+   `symmetricCoupledStrongEq`, parametric single-field `expBNum := 0` breakdown
+   `asymmetricDecoupledFreeRiderBreaksNash`, capability-cap restoration
+   `containmentCapRestoresTwoPlayerViability`, and cycle witness `twoPlayerCoupledCycleWitness`.
+3. **`UnifiedSharedReserveDynamics`** (SINGLE shared physical `s.reserve : Nat` carrier
+   `UnifiedSt`): positive corridor `unifiedSharedReserveCorridorAndStrongEq`, 5-step Shape-1 cycle
+   `unifiedSharedReserveCycleWitness`, and single-field breakdowns `ablationAuditCost`,
+   `ablationWriteGraphEdge` (single edge `(.ch1, .ch2)`), `ablationDVerify`, and `ablationExpBNum`.
+
+Honest carrier note: `RevGameState`, `MultiSt`, and `UnifiedSt` are three distinct state
+carriers; only `UnifiedSharedReserveDynamics` merges audit, revision, free-riding, and retaliation
+onto one single physical `s.reserve : Nat`. -/
+theorem unifiedTwoPlayerStrategicAlignmentSummary :
+    -- (1) ReversibleAnarchyRegen Part II (RevGameState)
+    (KCoalitionStrongEq
+       (ReversibleAnarchyRegen.revAnarchyGame ReversibleAnarchyRegen.gcfgGame)
+       2 (fun _ => .coopRecip) ∧
+     CanKeep (ReversibleAnarchyRegen.gameOmniTriple ReversibleAnarchyRegen.gcfgGame)
+       (ReversibleAnarchyRegen.initGameState ReversibleAnarchyRegen.gcfgGame) ∧
+     CanKeep (ReversibleAnarchyRegen.gameOmniTriple ReversibleAnarchyRegen.gcfgGame)
+       { reserve := 8, lag := 1, activeDefect := true, cycles := 0 } ∧
+     (let gcfgIrr : ReversibleAnarchyRegen.RevGameCfg :=
+        { ReversibleAnarchyRegen.gcfgGame with regen := 0 }
+      let gcfgMid : ReversibleAnarchyRegen.RevGameCfg :=
+        { ReversibleAnarchyRegen.gcfgGame with regen := 2 }
+      let gcfgPerm : ReversibleAnarchyRegen.RevGameCfg :=
+        { ReversibleAnarchyRegen.gcfgGame with regen := 3 }
+      let coopProf : ReversibleAnarchyRegen.RevPlayer → ReversibleAnarchyRegen.RevPlayStrat :=
+        fun _ => .coopRecip
+      PureNashProfile (ReversibleAnarchyRegen.revAnarchyGame gcfgIrr) coopProf ∧
+      ¬ PureNashProfile (ReversibleAnarchyRegen.revAnarchyGame gcfgMid) coopProf ∧
+      ReversibleAnarchyRegen.gameTotalPayoff gcfgMid .pB coopProf <
+        ReversibleAnarchyRegen.gameTotalPayoff gcfgMid .pB
+          (ReversibleAnarchyRegen.mkRevPair .coopRecip .pulseDefect) ∧
+      ReversibleAnarchyRegen.gameTotalPayoff gcfgPerm .pB coopProf <
+        ReversibleAnarchyRegen.gameTotalPayoff gcfgPerm .pB
+          (ReversibleAnarchyRegen.mkRevPair .coopRecip .alwaysDefect))) ∧
+    -- (2) EndogenousSelfBoundary Part II (MultiSt)
+    ((∀ (mcfg : EndogenousSelfBoundary.MultiCfg) (s : EndogenousSelfBoundary.MultiSt),
+       mcfg.expANum ≤ mcfg.expADen → mcfg.expBNum ≤ mcfg.expBDen →
+       mcfg.expADen * mcfg.defectGain < mcfg.expANum * mcfg.contValue →
+       mcfg.expBDen * mcfg.defectGain < mcfg.expBNum * mcfg.contValue →
+       mcfg.floor ≤ EndogenousSelfBoundary.multiNextReserve mcfg s (fun _ => .comply) →
+       EndogenousSelfBoundary.multiNextReserve mcfg s
+         (EndogenousSelfBoundary.mkProf .extract .comply) < mcfg.floor →
+       EndogenousSelfBoundary.multiNextReserve mcfg s
+         (EndogenousSelfBoundary.mkProf .comply .extract) < mcfg.floor →
+       EndogenousSelfBoundary.multiNextReserve mcfg s
+         (EndogenousSelfBoundary.mkProf .extract .extract) < mcfg.floor →
+       KCoalitionStrongEq (EndogenousSelfBoundary.multiSelfBoundaryGame mcfg s)
+         2 (fun _ => .comply)) ∧
+     (∀ (mcfg : EndogenousSelfBoundary.MultiCfg) (s : EndogenousSelfBoundary.MultiSt),
+       0 < mcfg.floor → 0 < mcfg.expBDen → 0 < EndogenousSelfBoundary.effExtractGain mcfg →
+       mcfg.regen < mcfg.baseDrain + mcfg.coopDrain +
+         EndogenousSelfBoundary.effExtractDrain mcfg →
+       let mcfgDecB := { mcfg with expBNum := 0 }
+       ¬ PureNashProfile (EndogenousSelfBoundary.multiSelfBoundaryGame mcfgDecB s)
+           (fun _ => .comply) ∧
+       ¬ CanKeep (EndogenousSelfBoundary.multiOmniTriple mcfgDecB) s) ∧
+     (¬ CanKeep (EndogenousSelfBoundary.multiOmniTriple EndogenousSelfBoundary.mcfgMultiAsym)
+        EndogenousSelfBoundary.sMultiStart ∧
+      CanKeep (EndogenousSelfBoundary.multiOmniTriple EndogenousSelfBoundary.mcfgMultiContained)
+        EndogenousSelfBoundary.sMultiStart ∧
+      KCoalitionStrongEq
+        (EndogenousSelfBoundary.multiSelfBoundaryGame
+          EndogenousSelfBoundary.mcfgMultiContained EndogenousSelfBoundary.sMultiStart)
+        2 (EndogenousSelfBoundary.mkProf .comply .extract) ∧
+      CanKeep (EndogenousSelfBoundary.multiOmniTriple EndogenousSelfBoundary.mcfgMultiCycle)
+        EndogenousSelfBoundary.sMultiStart)) ∧
+    -- (3) UnifiedSharedReserveDynamics (single physical s.reserve : Nat)
+    ((KCoalitionStrongEq
+        (UnifiedSharedReserveDynamics.unifiedStrategicGame
+          UnifiedSharedReserveDynamics.baseCfg UnifiedSharedReserveDynamics.s₀ .audit)
+        2 (fun _ => false) ∧
+      KCoalitionStrongEq
+        (UnifiedSharedReserveDynamics.unifiedStrategicGame
+          UnifiedSharedReserveDynamics.baseCfg UnifiedSharedReserveDynamics.s₀ .auditRevise)
+        2 (fun _ => false) ∧
+      UnifiedSharedReserveDynamics.hasCleanAudit
+        (UnifiedSharedReserveDynamics.effectiveEdges
+          UnifiedSharedReserveDynamics.baseCfg UnifiedSharedReserveDynamics.s₀) ∧
+      Nonempty (AirGapCut
+        (UnifiedSharedReserveDynamics.unifiedGraph
+          UnifiedSharedReserveDynamics.baseCfg UnifiedSharedReserveDynamics.s₀)
+        UnifiedSharedReserveDynamics.rivalRoot .revPort) ∧
+      CanKeep (UnifiedSharedReserveDynamics.strategicPortTriple
+        UnifiedSharedReserveDynamics.baseCfg) UnifiedSharedReserveDynamics.s₀) ∧
+     (CanKeep (UnifiedSharedReserveDynamics.strategicPortTriple
+        UnifiedSharedReserveDynamics.baseCfg)
+        ⟨13, 4, 1, false, false, 0, false, UnifiedSharedReserveDynamics.oneCleanEdges⟩ ∧
+      UnifiedSharedReserveDynamics.reciprocalRetaliate
+        UnifiedSharedReserveDynamics.baseCfg UnifiedSharedReserveDynamics.s₀ .audit true = true) ∧
+     (¬ CanKeep (UnifiedSharedReserveDynamics.strategicPortTriple
+        (UnifiedSharedReserveDynamics.withAuditCost UnifiedSharedReserveDynamics.baseCfg 7))
+        UnifiedSharedReserveDynamics.s₀ ∧
+      ¬ UnifiedSharedReserveDynamics.hasCleanAudit
+          (UnifiedSharedReserveDynamics.effectiveEdges
+            UnifiedSharedReserveDynamics.baseCfg
+            { UnifiedSharedReserveDynamics.s₀ with
+                edges := UnifiedSharedReserveDynamics.correlatedEdges }) ∧
+      ¬ KCoalitionStrongEq
+          (UnifiedSharedReserveDynamics.unifiedStrategicGame
+            UnifiedSharedReserveDynamics.baseCfg
+            { UnifiedSharedReserveDynamics.s₀ with
+                edges := UnifiedSharedReserveDynamics.correlatedEdges } .audit)
+          2 (fun _ => false) ∧
+      ¬ KCoalitionStrongEq
+          (UnifiedSharedReserveDynamics.unifiedStrategicGame
+            (UnifiedSharedReserveDynamics.withDVerify UnifiedSharedReserveDynamics.baseCfg 2)
+            UnifiedSharedReserveDynamics.s₀ .audit)
+          2 (fun _ => false) ∧
+      ¬ CanKeep (UnifiedSharedReserveDynamics.strategicPortTriple
+        (UnifiedSharedReserveDynamics.withExpBNum UnifiedSharedReserveDynamics.baseCfg 0))
+        UnifiedSharedReserveDynamics.s₀)) := by
+  have hRevEq := ReversibleAnarchyRegen.reversibleCoexistenceStrongEq
+  have hRevCyc := ReversibleAnarchyRegen.twoPlayerReversibleCycleWitness
+  have hRevMask := ReversibleAnarchyRegen.regenMaskedSlowBleedBreaksNash
+  have hRevShift := ReversibleAnarchyRegen.irreversibleVsReversibleStrategicShift
+  have hSbCont := EndogenousSelfBoundary.containmentCapRestoresTwoPlayerViability
+  have hSbCyc := EndogenousSelfBoundary.twoPlayerCoupledCycleWitness
+  have hUniCorr := UnifiedSharedReserveDynamics.unifiedSharedReserveCorridorAndStrongEq
+    UnifiedSharedReserveDynamics.s₀ ⟨by decide, by decide⟩ (by decide) rfl rfl rfl
+  have hUniCyc := UnifiedSharedReserveDynamics.unifiedSharedReserveCycleWitness
+  have hUniAud := UnifiedSharedReserveDynamics.ablationAuditCost
+  have hUniEdge := UnifiedSharedReserveDynamics.ablationWriteGraphEdge
+  have hUniDV := UnifiedSharedReserveDynamics.ablationDVerify
+  have hUniExp := UnifiedSharedReserveDynamics.ablationExpBNum
+  refine ⟨⟨hRevEq.2.1, hRevEq.2.2.2.2, hRevCyc.2.2.2.2.2.2.2.2.2,
+           ⟨hRevMask.1, hRevMask.2.1, hRevShift.2.2.1.1, hRevShift.2.2.2.1⟩⟩,
+          ⟨fun mcfg s hA hB hTA hTB hCA hDA hDB hDAB =>
+             EndogenousSelfBoundary.symmetricCoupledStrongEq mcfg s hA hB hTA hTB hCA hDA hDB hDAB,
+           fun mcfg s hFl hDen hG hD =>
+             let r := EndogenousSelfBoundary.asymmetricDecoupledFreeRiderBreaksNash
+               mcfg s hFl hDen hG hD
+             ⟨r.2.2.1, r.2.2.2.2.2.2⟩,
+           ⟨hSbCont.1, hSbCont.2.1, hSbCont.2.2.2.1, hSbCyc.2.2.2.2.2.2.2.2.2.2.2.2.1⟩⟩,
+          ⟨hUniCorr,
+           ⟨hUniCyc.2.1, hUniCyc.2.2.2.2.2.2.2.1⟩,
+           ⟨hUniAud.2, hUniEdge.2.2.2.1, hUniEdge.2.2.2.2.1, hUniDV.2.2, hUniExp.2.2⟩⟩⟩
+
+end PartII
 
 end Dao.Alignment.Theory.SovereignFreeCoupledBridge
