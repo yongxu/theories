@@ -5663,7 +5663,26 @@ def main(argv: list[str] | None = None) -> int:
             return {"ok": ok and passed_marker, "rc": rc, "pass_marker": passed_marker, "tail": tail}
         return {"ok": False, "error": f"missing {comp_script}"}
 
-    # All 28 static gates are strictly read-only and independent. Schedule slowest tasks first
+    def _run_monotonic_registry_modules() -> dict[str, Any]:
+        mono_script = root / "wen" / "scripts" / "check_monotonic_registries.py"
+        if not mono_script.is_file():
+            return {"ok": False, "error": f"missing {mono_script}"}
+        cmd = [sys.executable, "-B", "-O", str(mono_script), "--repo-root", str(root), "--json"]
+        if args.diff_range:
+            cmd.extend(["--diff-range", args.diff_range])
+        rc, data, parse_err, tail = run_cmd_json(cmd, cwd=root)
+        if parse_err is not None or not isinstance(data, dict):
+            return {"ok": False, "rc": rc, "error": parse_err or "invalid_json", "tail": tail}
+        return {
+            "ok": rc == 0 and data.get("ok") is True,
+            "rc": rc,
+            "mode": data.get("mode"),
+            "errors": data.get("errors", []),
+            "registries": data.get("registries", {}),
+            "tail": tail,
+        }
+
+    # All 29 static gates are strictly read-only and independent. Schedule slowest tasks first
     # across a bounded ThreadPoolExecutor while preserving exact deterministic output key order.
     static_gate_tasks: list[tuple[str, Callable[[], dict[str, Any]]]] = [
         ("root_entries", lambda: check_root_entries(root, tracked_files=tracked_files)),
@@ -5693,6 +5712,7 @@ def main(argv: list[str] | None = None) -> int:
         ("verified_verdict_wasm", lambda: check_verified_verdict_wasm(root, require_built_wasm=bool(args.require_built_wasm))),
         ("verified_gov_exec_wasm", lambda: check_verified_gov_exec_wasm(root, require_built_wasm=bool(args.require_built_wasm))),
         ("nanoda_receipts", lambda: check_nanoda_receipts(root)),
+        ("monotonic_registry_modules", _run_monotonic_registry_modules),
         ("collab_lighthouse_hard_floors", lambda: check_collab_lighthouse_hard_floors(root, diff_range=args.diff_range)),
     ]
 
