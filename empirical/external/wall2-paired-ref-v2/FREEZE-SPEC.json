@@ -1,0 +1,69 @@
+{
+  "experiment_id": "WALL2-PAIRED-REF-V2",
+  "frozen_at_utc": "2026-12-28T09:10:36Z",
+  "parameters": {
+    "b_kill": "1/2500",
+    "b_practical_diag_only": "1/100",
+    "c_values": [
+      1,
+      4,
+      16,
+      64
+    ],
+    "delayed_block_pause_s": 1.0,
+    "inter_repeat_sleep_s": 0.001,
+    "kappa_grid": [
+      "1/100",
+      "1/50",
+      "1/20",
+      "1/10",
+      "1/4",
+      "1/2",
+      "1/1",
+      "2/1",
+      "5/1",
+      "10/1"
+    ],
+    "low_load_max_wait_s": 45.0,
+    "low_load_poll_s": 3.0,
+    "low_load_threshold_1m": 12.0,
+    "n_heldout": 128,
+    "n_sig": 48,
+    "n_train_c1_diag": 96,
+    "n_train_highc": 96,
+    "perm_seed": 20261329,
+    "seed": 20261228,
+    "sig_c": 16,
+    "signal_band": [
+      "4/5",
+      "6/5"
+    ],
+    "train_high_c": 64,
+    "workloads": {
+      "int_hash_mix": {
+        "base_iters": 600,
+        "extra_iters": 150
+      },
+      "mem_stream_checksum": {
+        "base_passes": 2,
+        "buf_size_bytes": 524288,
+        "extra_passes": 1,
+        "stride_bytes": 256
+      }
+    }
+  },
+  "schema": "wall2-paired-ref-freeze/v2",
+  "sha256": {
+    "PROTOCOL.md": "f4164a1358c9253f7cffab4eeca74317ac7ac694eeed43a2839989b70e3e02e1",
+    "run_wall2_v2.py": "e0142ae0ab5a0e15dd4d54ec48ff59372e525b4672a0e765b2ba746a990fd991",
+    "test_wall2_v2.py": "d9e8146bbe5c8125ced57759bb625e0aaafff04b7c1296cc996b8f203d705eec"
+  },
+  "standing": "external-world single-host macOS CPU/OS hardware timing pilot ($0 GPU); NOT GPU/FlexHEG power telemetry",
+  "verdict_rule": {
+    "DEFEATED": "otherwise",
+    "MIXED": "gate_a AND gate_b AND gate_d AND (gate_c(int_hash_mix) OR gate_c(mem_stream_checksum))",
+    "PASS": "gate_a AND gate_b AND gate_d AND gate_c(int_hash_mix) AND gate_c(mem_stream_checksum)",
+    "co_primary_dumb_baseline": "beta_unit (fixed beta=1, zero fitting, Y - R)",
+    "primary_estimator": "paired_beta_highC (OLS trained at C=64, frozen)"
+  }
+}
