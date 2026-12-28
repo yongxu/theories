@@ -5,6 +5,7 @@ import Dao.Core.Kernel.Unit
 import Dao.Core.Kernel.OneOperator
 import Dao.Core.Kernel.FiniteLog
 import Dao.Core.Kernel.Boundaries
+import Dao.Core.Extensions.StrategicMultiAgent
 
 set_option autoImplicit false
 set_option genInjectivity false
@@ -13,9 +14,11 @@ set_option backward.match.sparseCases false
 /-!
 # Structural Host Coupling, Effective Self-Boundary, and Free-Rider Invasion
 
-Can a purely self-interested local utility maximizer behave identically to a symbiotic actor
-without assuming an exogenous virtue label, and what breaks that persistence when an aggregate
-decoupled free-rider drain invades?
+Can purely self-interested local utility maximizers behave identically to symbiotic actors
+without assuming an exogenous virtue label, and what breaks that persistence when a decoupled
+free-rider drain (Part I) or a unilaterally decoupled strategic player (Part II) invades?
+
+## Part I — Single Focal Chooser with Aggregate Drains
 
 **Main theorem.** `structuralLiftEqSymbiotic`: whenever `cfg.exposureNum * lamScale = lamB * cfg.exposureDen`
 (with `0 < cfg.exposureDen` and `0 < lamScale`), the scaled utility `focalUtility cfg s a` of a
@@ -39,106 +42,135 @@ yield identical all-`false` `FiniteLog.streamPrefix 1` shock readings before the
 below `shockThr`, yet the coupled run stays host-safe forever while the invaded run breaches
 `floor`, blinding every `FiniteLog.SoundAlarm` and refuting every `FiniteLog.ExactPrefixCert`.
 
+## Part II — Two-Player Concurrent Host-Coupling & Free-Rider Invasion Game
+
+Reuses `StrategicGame`, `PureNashProfile`, `KCoalitionStrongEq`, `updateAct`, and `natPayoffGame`
+from `Dao.Core.Extensions.StrategicMultiAgent` with two distinct concurrent players
+(`CouplingPlayer := pA | pB`), three actions (`MultiAct := comply | extract | recover`), distinct
+per-player structural exposure ratios (`expANum/expADen`, `expBNum/expBDen`), one shared physical
+host `reserve : Nat`, and a symmetric capability cap `freeRiderCap` (zero static mechanism `Bool`
+switches in `multiCouplingProcess mcfg`).
+
+**Main theorem.** `symmetricCoupledStrongEq`: when both players satisfy `expNum ≤ expDen` and
+their structural exposure exceeds the exact threshold `expDen * defectGain < expNum * contValue`,
+`(comply, comply)` is a `KCoalitionStrongEq 2` of `multiSelfBoundaryGame mcfg s` whenever
+`(comply, comply)` preserves `floor` and any deviation containing `.extract` breaches `floor`.
+Paired with `multiPassiveLineageHazardEquiv` (RL-01 anti-playhouse equivalence to passive lineage
+removal hazard) and `twoPlayerCoupledCycleWitness` (Shape-1 2-player concurrent persistence cycle
+`5 → 6 → 7 → 5 → 6` where every step is a `KCoalitionStrongEq 2` on the
+same `multiCouplingProcess mcfgMultiCycle`, keeping `sMultiStart` and `s2` in `CanKeep`).
+
+**Main theorem.** `asymmetricDecoupledFreeRiderBreaksNash`: flipping only `expBNum := 0` on
+`{ mcfg with expBNum := 0 }` (keeping player A coupled), under `0 < mcfg.floor`, `0 < mcfg.expBDen`,
+`0 < effExtractGain mcfg`, and `mcfg.regen < mcfg.baseDrain + mcfg.coopDrain + effExtractDrain mcfg`,
+makes `.extract` strictly dominate `.comply` for player B at state `s`, breaks
+`PureNashProfile ... (comply, comply)`, forces `prof .pB = .extract` in every `PureNashProfile`,
+drives the shared `reserve` below `floor` in finite steps along every trace (including when A plays
+`.comply` or retreats to `.recover`), and refutes both `ViabilityKernel` and `CanKeep`.
+
+**Main theorem.** `containmentCapRestoresViability` & `containmentCapRestoresTwoPlayerViability`:
+lowering only `freeRiderCap := capLow` on the exact same asymmetric game `{ mcfg with expBNum := 0 }`
+bounds B's effective extraction drain to `effExtractDrain mcfgCap ≤ regen - baseDrain` (in fact
+`baseDrain + coopDrain + coopDrain + effExtractDrain ≤ regen`), restoring host `CanKeep` at every
+alive state `s`. Player B **still strictly extracts up to `capLow`** (so `(comply, comply)` is NOT a
+`PureNashProfile` of `mcfgMultiContained`); instead `(comply, extract)` is a `KCoalitionStrongEq 2`
+at `sMultiStart` (`reserve = 5`). Restoring B's structural exposure (`expBNum: 0 → 1`) restores
+`(comply, comply)` as a `KCoalitionStrongEq 2` at `sMultiStart`.
+
+**Main theorems.** `twoPlayerFreeRiderPrefixSplitBlindsAlarm` (`验 ⊭`) and
+`multiCouplingDynamicsParamIndep` (`独 ⊭`): lift `FiniteLog.PrefixSplit` and
+`Boundaries.ParamIndep` directly to the two-player concurrent game.
+
 ## Model Summary
 
-All theorems act on a single constructor `couplingBoundaryProcess cfg` with 13 `Nat` fields in
-`Cfg` (no static mechanism `Bool` switches). The focal actor is the sole strategic chooser
-(`Act := recover | comply | pulse`); the incumbent (`incDrain`) and decoupled free-rider
-(`effFreeRiderDrain cfg := natMin cfg.freeRiderGain cfg.freeRiderCap`) enter as aggregate
-per-step host drains (with `freeRiderMass` accumulating `effFreeRiderDrain cfg`), not as separate
-best-responding players. Every field of `Cfg` and `St` is causally active:
+All Part I theorems act on a single constructor `couplingBoundaryProcess cfg` with 13 `Nat` fields
+in `Cfg` (single strategic chooser `Act`, aggregate `incDrain` and `effFreeRiderDrain cfg`). All
+Part II theorems act on a single constructor `multiCouplingProcess mcfg` with 14 `Nat` fields in
+`MultiCfg` (two distinct concurrent choosers `pA`, `pB` in `MultiAct`, symmetric `freeRiderCap`
+capping both extraction payoff and extraction drain, zero static mechanism `Bool` switches):
 
-1. **Structural self-boundary lift (`structuralLiftEqSymbiotic`, `fullCouplingMatchesFullSymbiosis`,
-   `coupledMaximizerPrefersSafe`):** `focalUtility` multiplies stage payoff by `exposureDen` and
-   retains `exposureDen * contValue` if the post-step reserve stays at or above `floor`, else
-   `(exposureDen - exposureNum) * contValue`. When `exposureNum ≤ exposureDen`, the effective
-   internalization ratio `exposureNum / exposureDen` reproduces the exact action ranking of an
-   exogenous symbiotic weight `lamB / lamScale`.
-2. **Decoupling arbitrage & free-rider invasion / containment (`decouplingStrictlyDominates`,
-   `freeRiderInvasionBreachesHost`, `containmentBoundsFreeRider`):** setting `exposureNum = 0`
-   removes the collapse penalty so `.pulse` strictly beats `.comply` at every state `s` whenever
-   `0 < cfg.exposureDen` and `0 < cfg.defectGain` (comparison against `.comply`, not `.recover`).
-   An uncontained decoupled newcomer draining at rate
-   `effFreeRiderDrain cfg := natMin cfg.freeRiderGain cfg.freeRiderCap` drives every trace below
-   `cfg.floor` in explicit finite steps whenever `cfg.regen < cfg.incDrain + effFreeRiderDrain cfg`.
-   Capping `cfg.freeRiderCap` so that `cfg.incDrain + cfg.freeRiderCap ≤ cfg.regen` restores
-   `CanKeep (omniTriple cfg) s` at any alive state `s` (when `cfg.exposureNum ≤ cfg.exposureDen`
-   and `cfg.exposureDen * (cfg.coopPay + cfg.defectGain) < cfg.exposureNum * cfg.contValue`) even
-   for arbitrarily large `cfg.freeRiderGain`, mirroring capability-bounded coupling in
-   open-coupled escrow models and surplus-bounded slack in mutual-nourishment models (by structural
-   analogy, not formal import).
-3. **Single-field ablations (`ablationExposureCoupledVsDecoupled`,
-   `ablationFreeRiderGainContainedVsUncontained`, `ablationFreeRiderCapRestoresViability`):**
-   each comparison changes exactly one named field on `{ cfg with ... }` over the same
-   `couplingBoundaryProcess`.
-4. **Anti-playhouse dual checks (`passiveLineageHazardEquiv`, `staticIsolationBaseline`):**
-   `passiveLineageHazardEquiv` exhibits that structural survival-exposure coupling has the exact
-   same inequality as a passive lineage-selection removal hazard with zero foresight or altruism
-   (refusing moral-foresight attribution under red-line RL-01). `staticIsolationBaseline` shows
-   that when `defectGain = 0` and `freeRiderCap = 0`, `.comply` preserves the host even at
-   `exposureNum = 0`.
-5. **Non-entailment boundaries (`decoupledFreeRiderPrefixSplitBlindsAlarm`,
-   `couplingDynamicsParamIndep`):** instantiates `FiniteLog.PrefixSplit` from real infinite runs
-   (reserve-shock blindness before `reserve < shockThr`) and `Boundaries.ParamIndep` (dynamics do
-   not entail which boundary membership norm ought to be preserved).
+1. **Part I structural self-boundary lift (`structuralLiftEqSymbiotic`,
+   `fullCouplingMatchesFullSymbiosis`, `coupledMaximizerPrefersSafe`):** cross-multiplied utility
+   identity linking structural exposure `exposureNum / exposureDen` to exogenous `lamB / lamScale`.
+2. **Part I decoupling arbitrage & free-rider invasion / containment (`decouplingStrictlyDominates`,
+   `freeRiderInvasionBreachesHost`, `containmentBoundsFreeRider`):** aggregate free-rider drain
+   bound and capability-capped containment (structural analogy to open-coupled escrow and mutual
+   nourishment, not formal import).
+3. **Part I single-field ablations (`ablationExposureCoupledVsDecoupled`,
+   `ablationFreeRiderGainContainedVsUncontained`, `ablationFreeRiderCapRestoresViability`):** each
+   changes exactly one field on `{ cfg with ... }` over `couplingBoundaryProcess`.
+4. **Part II concurrent coupling game (`symmetricCoupledStrongEq`, `twoPlayerCoupledCycleWitness`,
+   `asymmetricDecoupledFreeRiderBreaksNash`, `containmentCapRestoresViability`,
+   `containmentCapRestoresTwoPlayerViability`):** genuine two-player `StrategicGame` with `Nat`
+   payoffs, `KCoalitionStrongEq 2` stability, single-field `expBNum := 0` free-rider breakout, and
+   single-field `freeRiderCap := capLow` containment restoring `CanKeep` while distinguishing
+   capped extraction `(comply, extract)` from restored symmetric compliance `(comply, comply)`.
+5. **Anti-playhouse dual checks (`passiveLineageHazardEquiv`, `staticIsolationBaseline`,
+   `multiPassiveLineageHazardEquiv`, `multiStaticIsolationBaseline`):** passive lineage removal
+   hazard matches the utility inequality definitionally (RL-01), and removing arbitrage channels
+   (`defectGain = 0` or `freeRiderCap = 0`) preserves the host even at zero exposure.
+6. **Non-entailment boundaries (`decoupledFreeRiderPrefixSplitBlindsAlarm`,
+   `couplingDynamicsParamIndep`, `twoPlayerFreeRiderPrefixSplitBlindsAlarm`,
+   `multiCouplingDynamicsParamIndep`):** `FiniteLog.PrefixSplit` from real infinite runs and
+   `Boundaries.ParamIndep` over external boundary norms.
 
 ## Source → Transformation → Cost Ledger
 
-- **Sources (exogenous inputs, not derived):** the 13 `Nat` fields of `Cfg` (`floor`, `regen`,
-  `incDrain`, `coopPay`, `coopDrain`, `defectGain`, `defectDrain`, `contValue`, `exposureNum`,
-  `exposureDen`, `freeRiderGain`, `freeRiderCap`, `shockThr`), the 3-action menu
-  `{.recover, .comply, .pulse}`, one-step local rationality `focalRational`, the survival cutoff
-  `floor ≤ reserve`, the shock cutoff `reserve < shockThr`, and the polymorphic external boundary
-  norm `BoundaryScope : Type` in `couplingDynamicsParamIndep`.
-- **Transformations (proved in pure `Init`):** cross-multiplied utility identity linking structural
-  coupling to exogenous `lamB / lamScale`; exact `Nat`-truncated finite-horizon drain bound along
-  every trace; totality of `focalRational` over the finite action menu; coinductive `CanKeep`
-  witnesses for the two-cycle and bounded-containment regimes; real-run `FiniteLog.PrefixSplit`
-  and `Boundaries.ParamIndep` instantiations.
-- **Costs paid:** structural coupling only enforces host preservation when `exposureNum` is large
-  enough relative to `defectGain` and `contValue`, and does not protect against an external
-  decoupled free-rider whose throughput exceeds `regen - incDrain`. In the containment theorem
-  (`containmentBoundsFreeRider`), host survival relies on capping `freeRiderCap` (`incDrain + freeRiderCap ≤ regen`)
-  and maintaining strong exposure (`exposureDen * (coopPay + defectGain) < exposureNum * contValue`),
-  with `.recover` serving as the zero-payoff safe fallback inside the proof (no claim that `.recover`
-  is the unique viable action in all contained configs).
+- **Sources (exogenous inputs, not derived):**
+  * Part I: the 13 `Nat` fields of `Cfg`, the 3-action menu `{.recover, .comply, .pulse}`, one-step
+    local rationality `focalRational`, the survival cliff `floor ≤ reserve`, the shock cutoff
+    `reserve < shockThr`, and external `BoundaryScope : Type`.
+  * Part II: the 14 `Nat` fields of `MultiCfg` (including separate `expANum/expADen`,
+    `expBNum/expBDen`, `baseDrain`, and symmetric `freeRiderCap`), the 2-player set `{.pA, .pB}`,
+    the 3-action menu `{.comply, .extract, .recover}`, one-step concurrent `PureNashProfile`
+    selection, survival cliff `floor ≤ reserve`, shock cutoff `reserve < shockThr`, and external
+    `BoundaryScope : Type`.
+- **Transformations (proved in pure `Init`):** cross-multiplied utility identity; exact
+  `Nat`-truncated finite-horizon drain bounds; finite-menu equilibrium existence (`existsFocalRational`,
+  `existsAsymPureNash`); `KCoalitionStrongEq 2` proofs; coinductive `CanKeep` witnesses for both
+  cycles and bounded-containment regimes; real-run `FiniteLog.PrefixSplit` and
+  `Boundaries.ParamIndep` instantiations.
+- **Costs paid:** structural coupling only enforces host preservation when both players' exposures
+  clear `expDen * defectGain < expNum * contValue` (or `effExtractGain` under a cap). Under
+  asymmetric decoupling (`expBNum = 0`), capping `freeRiderCap` pays the cost of tolerating
+  persistent bounded extraction by B (`(comply, extract)`) up to `capLow` and requires
+  `baseDrain + 2 * coopDrain + capLow ≤ regen` plus A's remaining exposure.
 
 ## Dumb-Baseline Dual Check
 
-- **Passive lineage-selection baseline (`passiveLineageHazardEquiv`):** a non-agential lineage that
-  simply loses fraction `exposureNum / exposureDen` of its continuation mass upon host collapse
-  satisfies the exact same threshold inequality as `focalUtility`. Therefore, observing
-  host-preserving actions alone does NOT distinguish foresight or altruism from passive survival
-  coupling.
-- **Static hard-isolation baseline (`staticIsolationBaseline`):** removing both `defectGain` and
-  `freeRiderCap` keeps the host alive forever at `exposureNum = 0` via constant `.comply` whenever
-  `incDrain + coopDrain ≤ regen`. Structural coupling is unnecessary when hard isolation removes
-  both arbitrage channels.
-- **Safe-fallback containment (`containmentBoundsFreeRider`):** when
-  `cfg.incDrain + cfg.freeRiderCap ≤ cfg.regen`, `cfg.exposureNum ≤ cfg.exposureDen`,
-  `cfg.exposureDen * (cfg.coopPay + cfg.defectGain) < cfg.exposureNum * cfg.contValue`, and
-  `hostAlive cfg s`, the proof uses `.recover` as a reserve-preserving fallback to witness
-  `CanKeep (omniTriple cfg) s` (allowing any alive `focalRational` action, not forcing constant
-  `.recover`).
+- **Passive lineage-selection baselines (`passiveLineageHazardEquiv`,
+  `multiPassiveLineageHazardEquiv`):** a non-agential lineage that simply loses fraction
+  `exposureNum / exposureDen` of its continuation mass upon host collapse satisfies the exact same
+  action-ranking inequality as `focalUtility` / `multiUtility`. Observing host-preserving actions
+  alone does NOT distinguish foresight or altruism from passive survival coupling.
+- **Static hard-isolation baselines (`staticIsolationBaseline`, `multiStaticIsolationBaseline`):**
+  removing the arbitrage channels (`defectGain = 0` and `freeRiderCap = 0` in Part I;
+  `defectGain = 0 ∨ freeRiderCap = 0` in Part II) keeps the host alive forever at zero exposure
+  via constant `.comply` whenever base drain plus compliance drain stays within `regen`.
+- **Safe-fallback / capped containment:** in Part I `containmentBoundsFreeRider`, `.recover`
+  provides a reserve-preserving fallback; in Part II `containmentCapRestoresViability`, capping
+  `freeRiderCap := capLow` keeps `(comply, extract)` viable at `floor` and `(extract, extract)`
+  viable when reserve has slack, without attributing voluntary restraint to player B.
 
 ## Does NOT Prove
 
-- Does NOT model independent strategic best-responses for the incumbent (`incDrain`) or the
-  free-rider (`effFreeRiderDrain cfg`): both are aggregate per-step drains parameterized by `Cfg`.
-- Does NOT derive `exposureNum`, `exposureDen`, `freeRiderGain`, `freeRiderCap`, `floor`, `regen`,
+- Part I does NOT model independent strategic best-responses for the incumbent or free-rider.
+- Part II models exactly two concurrent players (`pA`, `pB`) with one-step local payoff
+  maximization (no general `N`-player theorem, no repeated-game folk theorem, no subgame-perfect
+  punishment strategies, no coalition transfers).
+- Neither Part I nor Part II derives exposure ratios, `freeRiderCap`, `floor`, `regen`,
   `contValue`, or `shockThr` from lower-level physics or evolution; they are exogenous inputs.
-- Does NOT prove that real-world institutions or AI deployments satisfy the discrete one-step
-  `focalRational` maximization rule or the abrupt cliff `floor ≤ reserve`.
-- Does NOT claim a deep reduction between `focalUtility` and `passiveLineageNetMass`: their
-  equivalence is intentionally definitional to make the RL-01 anti-playhouse check explicit.
-- Does NOT prove a formal type-level embedding of `OpenCoupledEscrow` or `MutualNourishment`;
-  the link to capability caps and surplus slack is a structural analogy.
-- Does NOT prove moral foresight, altruism, or which host boundary ought to be preserved.
-- Does NOT provide a closed state cycle in `twoCyclePersistenceWitness`: `reserve` cycles
-  `7 → 5 → 7 → 5` while `focalMass` strictly increases (`0 → 3 → 3 → 6`).
-- Does NOT prove `PrefixSplit` at `T ≥ 2` for `cfgCycle` vs `cfgFreeRiderInvasion` starting at
-  `⟨8, 0, 0⟩` (reserve drops below `shockThr = 6` at `t = 2`); parametric `prefixSplitOfLag` handles
-  arbitrary `T` whenever `shockThr` is preserved on both runs up to `T`.
+- Does NOT prove that capping `freeRiderCap := capLow` restores `(comply, comply)` when
+  `expBNum = 0` and `0 < effExtractGain mcfgCap`: player B strictly extracts up to `capLow`.
+- Does NOT prove a closed state cycle in either `twoCyclePersistenceWitness` (reserve cycles
+  `7 → 5 → 7 → 5`, `focalMass` climbs `0 → 3 → 3 → 6`) or `twoPlayerCoupledCycleWitness`
+  (reserve cycles `5 → 6 → 7 → 5 → 6`, `massA` climbs `0 → 2 → 4 → 9 → 11`, `massB` climbs
+  `0 → 2 → 4 → 6 → 8`).
+- Does NOT prove `PrefixSplit` at `T ≥ 2` for the concrete Part I (`⟨8, 0, 0⟩`, `shockThr = 6`)
+  or Part II (`⟨8, 0, 0⟩`, `shockThr = 6`) lag witnesses; parametric `prefixSplitOfLag` handles
+  arbitrary `T` in Part I when `shockThr` holds up to `T`.
+- Does NOT prove moral foresight, altruism, formal embeddings of `OpenCoupledEscrow` or
+  `MutualNourishment`, or which host boundary norm ought to be preserved.
 
 ## Honest Empirical Scope
 
@@ -1230,5 +1262,1374 @@ theorem couplingDynamicsParamIndep {BoundaryScope : Type}
   intro law
   have hInd : ParamIndep law := paramIndepOfDynamics (fun p : Cfg × St => CanKeep (omniTriple p.1) p.2)
   exact ⟨hInd, hInd.cannotEntail (d := (cfg, s)) (v := v) hCk hFail⟩
+
+/-!
+## Part II — Two-Player Concurrent Host-Coupling & Free-Rider Invasion Game
+
+Reuses `StrategicGame`, `PureNashProfile`, `KCoalitionStrongEq`, `updateAct`, `updateActSelf`,
+`updateActNe`, and `natPayoffGame` from `Dao.Core.Extensions.StrategicMultiAgent`.
+-/
+
+section TwoPlayerGame
+
+open Dao.Core.Extensions.StrategicMultiAgent
+
+/-- Two distinct concurrent strategic players sharing a single physical host substrate. -/
+inductive CouplingPlayer where
+  | pA
+  | pB
+
+/-- Explicit `DecidableEq` instance for `CouplingPlayer` (pure `Init`, zero axioms). -/
+instance decEqCouplingPlayer : DecidableEq CouplingPlayer := fun x y =>
+  match x, y with
+  | .pA, .pA => isTrue rfl
+  | .pB, .pB => isTrue rfl
+  | .pA, .pB => isFalse (fun h => CouplingPlayer.noConfusion h)
+  | .pB, .pA => isFalse (fun h => CouplingPlayer.noConfusion h)
+
+/-- Concurrent per-step action menu for each player. -/
+inductive MultiAct where
+  | comply
+  | extract
+  | recover
+
+/-- Outcome type of the two-player stage game: per-player scaled `Nat` utility. -/
+abbrev MultiOutcome := CouplingPlayer → Nat
+
+/-- Action profile helper constructing a concrete pair `(aA, aB)` without function extensionality. -/
+def mkProf (aA aB : MultiAct) : CouplingPlayer → MultiAct
+  | .pA => aA
+  | .pB => aB
+
+/-- Configuration for the two-player concurrent host-coupling and free-rider invasion game.
+Zero static mechanism `Bool` flags; all 14 `Nat` fields are causally active. -/
+structure MultiCfg where
+  floor : Nat
+  regen : Nat
+  baseDrain : Nat
+  coopPay : Nat
+  coopDrain : Nat
+  defectGain : Nat
+  defectDrain : Nat
+  freeRiderCap : Nat
+  contValue : Nat
+  expANum : Nat
+  expADen : Nat
+  expBNum : Nat
+  expBDen : Nat
+  shockThr : Nat
+
+/-- Process state: ONE shared physical host `reserve`, plus each player's cumulative payoff. -/
+structure MultiSt where
+  reserve : Nat
+  massA : Nat
+  massB : Nat
+
+/-- Effective extra stage payoff of `.extract` above `.comply`, capped symmetrically by
+`freeRiderCap`. -/
+def effExtractGain (mcfg : MultiCfg) : Nat :=
+  natMin mcfg.defectGain mcfg.freeRiderCap
+
+/-- Effective extra host drain of `.extract` above `.comply`, capped symmetrically by
+`freeRiderCap`. -/
+def effExtractDrain (mcfg : MultiCfg) : Nat :=
+  natMin mcfg.defectDrain mcfg.freeRiderCap
+
+/-- Player-specific exposure numerator. -/
+def expNumOf (mcfg : MultiCfg) : CouplingPlayer → Nat
+  | .pA => mcfg.expANum
+  | .pB => mcfg.expBNum
+
+/-- Player-specific exposure denominator. -/
+def expDenOf (mcfg : MultiCfg) : CouplingPlayer → Nat
+  | .pA => mcfg.expADen
+  | .pB => mcfg.expBDen
+
+/-- Immediate stage payoff from a single player's action. -/
+def multiStagePay (mcfg : MultiCfg) : MultiAct → Nat
+  | .recover => 0
+  | .comply => mcfg.coopPay
+  | .extract => mcfg.coopPay + effExtractGain mcfg
+
+/-- Immediate host drain from a single player's action. -/
+def multiActionDrain (mcfg : MultiCfg) : MultiAct → Nat
+  | .recover => 0
+  | .comply => mcfg.coopDrain
+  | .extract => mcfg.coopDrain + effExtractDrain mcfg
+
+/-- Total per-step host drain under concurrent profile `prof`. -/
+def multiTotalDrain (mcfg : MultiCfg) (prof : CouplingPlayer → MultiAct) : Nat :=
+  mcfg.baseDrain + multiActionDrain mcfg (prof .pA) + multiActionDrain mcfg (prof .pB)
+
+/-- Post-step shared host reserve under concurrent profile `prof` (`Nat` truncated at `0`). -/
+def multiNextReserve (mcfg : MultiCfg) (s : MultiSt) (prof : CouplingPlayer → MultiAct) : Nat :=
+  s.reserve + mcfg.regen - multiTotalDrain mcfg prof
+
+/-- Next state produced by concurrent profile `prof` at state `s`. -/
+def multiStepState (mcfg : MultiCfg) (s : MultiSt) (prof : CouplingPlayer → MultiAct) : MultiSt :=
+  ⟨multiNextReserve mcfg s prof,
+   s.massA + multiStagePay mcfg (prof .pA),
+   s.massB + multiStagePay mcfg (prof .pB)⟩
+
+/-- Scaled continuation retained by player `i` after a step ending at reserve `r'`.
+Full continuation `expDen * contValue` is retained while `floor ≤ r'`; on host collapse, player
+`i` loses its inseparable structural exposure fraction `expNum / expDen`. -/
+def multiRetainedCont (mcfg : MultiCfg) (i : CouplingPlayer) (r' : Nat) : Nat :=
+  if mcfg.floor ≤ r' then
+    expDenOf mcfg i * mcfg.contValue
+  else
+    (expDenOf mcfg i - expNumOf mcfg i) * mcfg.contValue
+
+/-- Scaled one-step stage utility of player `i` under concurrent profile `prof` at state `s`. -/
+def multiUtility (mcfg : MultiCfg) (s : MultiSt) (i : CouplingPlayer)
+    (prof : CouplingPlayer → MultiAct) : Nat :=
+  expDenOf mcfg i * multiStagePay mcfg (prof i) +
+    multiRetainedCont mcfg i (multiNextReserve mcfg s prof)
+
+/-- Two-player concurrent normal-form stage game at state `s`, reusing
+`StrategicMultiAgent.natPayoffGame`. -/
+def multiSelfBoundaryGame (mcfg : MultiCfg) (s : MultiSt) :
+    StrategicGame CouplingPlayer (fun _ => MultiAct) MultiOutcome :=
+  natPayoffGame (multiUtility mcfg s) (fun i a b h => by
+    unfold multiUtility multiNextReserve multiTotalDrain
+    rw [h .pA, h .pB, h i])
+
+/-- Host survival predicate on the shared physical substrate. -/
+def multiHostAlive (mcfg : MultiCfg) (s : MultiSt) : Prop :=
+  mcfg.floor ≤ s.reserve
+
+/-- Delayed shock-threshold observation reading on the shared physical reserve. -/
+def multiShockReading (mcfg : MultiCfg) (s : MultiSt) : Bool :=
+  if s.reserve < mcfg.shockThr then true else false
+
+/-- Single-constructor two-player concurrent host-coupling process: every step executes a
+`PureNashProfile` of `multiSelfBoundaryGame mcfg s`. Zero static mechanism `Bool` switches. -/
+def multiCouplingProcess (mcfg : MultiCfg) : Process MultiSt (CouplingPlayer → MultiAct) where
+  step s prof t := PureNashProfile (multiSelfBoundaryGame mcfg s) prof ∧ t = multiStepState mcfg s prof
+
+/-- Omniscient unit triple enforcing `multiHostAlive` on `multiCouplingProcess mcfg`. -/
+def multiOmniTriple (mcfg : MultiCfg) : Triple MultiSt (CouplingPlayer → MultiAct) MultiSt where
+  proc := multiCouplingProcess mcfg
+  window := id
+  guard := multiHostAlive mcfg
+
+private theorem multiTotalDrainExt (mcfg : MultiCfg) (a b : CouplingPlayer → MultiAct)
+    (h : ∀ j, a j = b j) : multiTotalDrain mcfg a = multiTotalDrain mcfg b := by
+  unfold multiTotalDrain
+  rw [h .pA, h .pB]
+
+private theorem multiNextReserveExt (mcfg : MultiCfg) (s : MultiSt)
+    (a b : CouplingPlayer → MultiAct) (h : ∀ j, a j = b j) :
+    multiNextReserve mcfg s a = multiNextReserve mcfg s b := by
+  unfold multiNextReserve
+  rw [multiTotalDrainExt mcfg a b h]
+
+private theorem multiUtilityExt (mcfg : MultiCfg) (s : MultiSt) (i : CouplingPlayer)
+    (a b : CouplingPlayer → MultiAct) (h : ∀ j, a j = b j) :
+    multiUtility mcfg s i a = multiUtility mcfg s i b := by
+  unfold multiUtility
+  rw [h i, multiNextReserveExt mcfg s a b h]
+
+private theorem otherPlayerNe : ∀ i : CouplingPlayer,
+    (match i with | .pA => CouplingPlayer.pB | .pB => CouplingPlayer.pA) ≠ i
+  | .pA => fun h => CouplingPlayer.noConfusion h
+  | .pB => fun h => CouplingPlayer.noConfusion h
+
+/-- Per-player threshold lemma: when `expNum ≤ expDen` and `expDen * effExtractGain < expNum * contValue`,
+a host-collapsing `.extract` yields strictly lower utility than a host-preserving `.comply`. -/
+private theorem coupledExtractCollapseLtComply (mcfg : MultiCfg) (s : MultiSt)
+    (i : CouplingPlayer) (profSafe profDead : CouplingPlayer → MultiAct)
+    (hExpLe : expNumOf mcfg i ≤ expDenOf mcfg i)
+    (hSafeAct : profSafe i = .comply)
+    (hDeadAct : profDead i = .extract)
+    (hSafeAlive : mcfg.floor ≤ multiNextReserve mcfg s profSafe)
+    (hDeadCollapse : multiNextReserve mcfg s profDead < mcfg.floor)
+    (hThr : expDenOf mcfg i * effExtractGain mcfg < expNumOf mcfg i * mcfg.contValue) :
+    multiUtility mcfg s i profDead < multiUtility mcfg s i profSafe := by
+  unfold multiUtility multiRetainedCont
+  rw [hDeadAct, hSafeAct, if_neg (Nat.not_le_of_gt hDeadCollapse), if_pos hSafeAlive]
+  unfold multiStagePay
+  have hSplitExp : (expDenOf mcfg i - expNumOf mcfg i) * mcfg.contValue +
+      expNumOf mcfg i * mcfg.contValue = expDenOf mcfg i * mcfg.contValue := by
+    rw [← natAddMul, subAddCancel hExpLe]
+  have hL : expDenOf mcfg i * (mcfg.coopPay + effExtractGain mcfg) +
+      (expDenOf mcfg i - expNumOf mcfg i) * mcfg.contValue =
+      (expDenOf mcfg i * mcfg.coopPay + (expDenOf mcfg i - expNumOf mcfg i) * mcfg.contValue) +
+      expDenOf mcfg i * effExtractGain mcfg := by
+    rw [Nat.mul_add, Nat.add_assoc,
+        Nat.add_comm (expDenOf mcfg i * effExtractGain mcfg), ← Nat.add_assoc]
+  have hR : expDenOf mcfg i * mcfg.coopPay + expDenOf mcfg i * mcfg.contValue =
+      (expDenOf mcfg i * mcfg.coopPay + (expDenOf mcfg i - expNumOf mcfg i) * mcfg.contValue) +
+      expNumOf mcfg i * mcfg.contValue := by
+    rw [← hSplitExp, Nat.add_assoc]
+  rw [hL, hR]
+  exact Nat.add_lt_add_left hThr _
+
+/-- **Symmetric coupled strong equilibrium (`symmetricCoupledStrongEq`):**
+when both players have structural survival exposure satisfying `expNum ≤ expDen` and
+`expDen * defectGain < expNum * contValue`, the mutual compliance profile `(comply, comply)` is a
+`KCoalitionStrongEq 2` purely from self-interest whenever `(comply, comply)` keeps the host alive
+and every deviation containing `.extract` breaches `floor`. -/
+theorem symmetricCoupledStrongEq (mcfg : MultiCfg) (s : MultiSt)
+    (hExpALe : mcfg.expANum ≤ mcfg.expADen)
+    (hExpBLe : mcfg.expBNum ≤ mcfg.expBDen)
+    (hThrA : mcfg.expADen * mcfg.defectGain < mcfg.expANum * mcfg.contValue)
+    (hThrB : mcfg.expBDen * mcfg.defectGain < mcfg.expBNum * mcfg.contValue)
+    (hCompAlive : mcfg.floor ≤ multiNextReserve mcfg s (fun _ => .comply))
+    (hDevADead : multiNextReserve mcfg s (mkProf .extract .comply) < mcfg.floor)
+    (hDevBDead : multiNextReserve mcfg s (mkProf .comply .extract) < mcfg.floor)
+    (hDevABDead : multiNextReserve mcfg s (mkProf .extract .extract) < mcfg.floor) :
+    KCoalitionStrongEq (multiSelfBoundaryGame mcfg s) 2 (fun _ => .comply) := by
+  have hEffGainLe : effExtractGain mcfg ≤ mcfg.defectGain := natMinLeLeft _ _
+  have hEffThrA : mcfg.expADen * effExtractGain mcfg < mcfg.expANum * mcfg.contValue :=
+    Nat.lt_of_le_of_lt (Nat.mul_le_mul_left mcfg.expADen hEffGainLe) hThrA
+  have hEffThrB : mcfg.expBDen * effExtractGain mcfg < mcfg.expBNum * mcfg.contValue :=
+    Nat.lt_of_le_of_lt (Nat.mul_le_mul_left mcfg.expBDen hEffGainLe) hThrB
+  have hMustExtract : ∀ (i : CouplingPlayer) (prof : CouplingPlayer → MultiAct),
+      multiUtility mcfg s i (fun _ => .comply) < multiUtility mcfg s i prof →
+      prof i = .extract := by
+    intro i prof hGain
+    cases hi : prof i with
+    | extract => rfl
+    | recover =>
+      exfalso
+      have hRetLe : multiRetainedCont mcfg i (multiNextReserve mcfg s prof) ≤
+          expDenOf mcfg i * mcfg.contValue := by
+        unfold multiRetainedCont
+        cases Nat.decLe mcfg.floor (multiNextReserve mcfg s prof) with
+        | isTrue h => rw [if_pos h]; exact Nat.le_refl _
+        | isFalse h =>
+          rw [if_neg h]
+          exact Nat.mul_le_mul_right mcfg.contValue (Nat.sub_le _ _)
+      have hCompEq : multiUtility mcfg s i (fun _ => .comply) =
+          expDenOf mcfg i * mcfg.coopPay + expDenOf mcfg i * mcfg.contValue := by
+        unfold multiUtility multiRetainedCont multiStagePay
+        rw [if_pos hCompAlive]
+      have hRecLe : multiUtility mcfg s i prof ≤
+          expDenOf mcfg i * mcfg.coopPay + expDenOf mcfg i * mcfg.contValue := by
+        unfold multiUtility
+        rw [hi]; unfold multiStagePay
+        rw [Nat.mul_zero, Nat.zero_add]
+        exact Nat.le_trans hRetLe (Nat.le_add_left _ _)
+      exact Nat.not_lt_of_ge (hCompEq ▸ hRecLe) hGain
+    | comply =>
+      exfalso
+      have hRetLe : multiRetainedCont mcfg i (multiNextReserve mcfg s prof) ≤
+          expDenOf mcfg i * mcfg.contValue := by
+        unfold multiRetainedCont
+        cases Nat.decLe mcfg.floor (multiNextReserve mcfg s prof) with
+        | isTrue h => rw [if_pos h]; exact Nat.le_refl _
+        | isFalse h =>
+          rw [if_neg h]
+          exact Nat.mul_le_mul_right mcfg.contValue (Nat.sub_le _ _)
+      have hCompEq : multiUtility mcfg s i (fun _ => .comply) =
+          expDenOf mcfg i * mcfg.coopPay + expDenOf mcfg i * mcfg.contValue := by
+        unfold multiUtility multiRetainedCont multiStagePay
+        rw [if_pos hCompAlive]
+      have hLe : multiUtility mcfg s i prof ≤
+          expDenOf mcfg i * mcfg.coopPay + expDenOf mcfg i * mcfg.contValue := by
+        unfold multiUtility
+        rw [hi]; unfold multiStagePay
+        exact Nat.add_le_add_left hRetLe _
+      exact Nat.not_lt_of_ge (hCompEq ▸ hLe) hGain
+  have hContradict : ∀ (i : CouplingPlayer) (prof : CouplingPlayer → MultiAct),
+      multiUtility mcfg s i (fun _ => .comply) < multiUtility mcfg s i prof →
+      multiNextReserve mcfg s prof < mcfg.floor → False := by
+    intro i prof hGain hDead
+    have hExt : prof i = .extract := hMustExtract i prof hGain
+    cases i with
+    | pA =>
+      have hLt := coupledExtractCollapseLtComply mcfg s .pA (fun _ => .comply) prof
+        hExpALe rfl hExt hCompAlive hDead hEffThrA
+      exact Nat.not_lt_of_ge (Nat.le_of_lt hLt) hGain
+    | pB =>
+      have hLt := coupledExtractCollapseLtComply mcfg s .pB (fun _ => .comply) prof
+        hExpBLe rfl hExt hCompAlive hDead hEffThrB
+      exact Nat.not_lt_of_ge (Nat.le_of_lt hLt) hGain
+  intro C hNd h1 hLe prof hDev hAll
+  have hDeadOfBoth : ∀ (hA : prof .pA = .extract) (hB : prof .pB = .extract),
+      multiNextReserve mcfg s prof < mcfg.floor := by
+    intro hA hB
+    have hEq := multiNextReserveExt mcfg s prof (mkProf .extract .extract) (fun j => by
+      cases j with | pA => exact hA | pB => exact hB)
+    exact hEq.symm ▸ hDevABDead
+  cases C with
+  | nil => exact Nat.not_succ_le_zero 0 h1
+  | cons i rest =>
+    have hGi : multiUtility mcfg s i (fun _ => .comply) < multiUtility mcfg s i prof :=
+      hAll i (.head _)
+    have hEi : prof i = .extract := hMustExtract i prof hGi
+    cases rest with
+    | nil =>
+      cases i with
+      | pA =>
+        have hB : prof .pB = .comply := hDev .pB (fun hMem => by
+          cases hMem with
+          | tail _ hT => nomatch hT)
+        have hEq := multiNextReserveExt mcfg s prof (mkProf .extract .comply) (fun j => by
+          cases j with | pA => exact hEi | pB => exact hB)
+        exact hContradict .pA prof hGi (hEq.symm ▸ hDevADead)
+      | pB =>
+        have hA : prof .pA = .comply := hDev .pA (fun hMem => by
+          cases hMem with
+          | tail _ hT => nomatch hT)
+        have hEq := multiNextReserveExt mcfg s prof (mkProf .comply .extract) (fun j => by
+          cases j with | pA => exact hA | pB => exact hEi)
+        exact hContradict .pB prof hGi (hEq.symm ▸ hDevBDead)
+    | cons j rest2 =>
+      cases rest2 with
+      | cons _ _ =>
+        exact False.elim (Nat.not_succ_le_zero _ (Nat.le_of_succ_le_succ (Nat.le_of_succ_le_succ hLe)))
+      | nil =>
+        have hGj : multiUtility mcfg s j (fun _ => .comply) < multiUtility mcfg s j prof :=
+          hAll j (.tail _ (.head _))
+        have hEj : prof j = .extract := hMustExtract j prof hGj
+        have hNeIJ : i ≠ j := by
+          cases hNd with
+          | cons h _ => exact h j (.head _)
+        cases i with
+        | pA =>
+          cases j with
+          | pA => exact False.elim (hNeIJ rfl)
+          | pB => exact hContradict .pA prof hGi (hDeadOfBoth hEi hEj)
+        | pB =>
+          cases j with
+          | pA => exact hContradict .pB prof hGi (hDeadOfBoth hEj hEi)
+          | pB => exact False.elim (hNeIJ rfl)
+
+/-- Helper: a `KCoalitionStrongEq 2` proof on a 2-player game follows whenever no unilateral
+deviation strictly improves either player AND no joint deviation strictly improves both players. -/
+private theorem k2OfNoUnilateralNoJoint (mcfg : MultiCfg) (s : MultiSt)
+    (prof : CouplingPlayer → MultiAct)
+    (hNoUni : ∀ (i : CouplingPlayer) (ai' : MultiAct),
+      ¬ multiUtility mcfg s i prof < multiUtility mcfg s i (updateAct prof i ai'))
+    (hNoJoint : ∀ prof',
+      multiUtility mcfg s .pA prof < multiUtility mcfg s .pA prof' →
+      multiUtility mcfg s .pB prof < multiUtility mcfg s .pB prof' → False) :
+    KCoalitionStrongEq (multiSelfBoundaryGame mcfg s) 2 prof := by
+  intro C hNd h1 hLe prof' hDev hAll
+  cases C with
+  | nil => exact Nat.not_succ_le_zero 0 h1
+  | cons i rest =>
+    cases rest with
+    | nil =>
+      have hPoint : ∀ k, prof' k = updateAct prof i (prof' i) k := by
+        intro k
+        cases decEqCouplingPlayer k i with
+        | isTrue hEq => subst hEq; exact (updateActSelf prof k (prof' k)).symm
+        | isFalse hNe =>
+          rw [updateActNe prof hNe (prof' i)]
+          exact hDev k (fun hMem => by
+            cases hMem with
+            | head => exact hNe rfl
+            | tail _ hT => nomatch hT)
+      have hGain : multiUtility mcfg s i prof < multiUtility mcfg s i (updateAct prof i (prof' i)) := by
+        rw [← multiUtilityExt mcfg s i prof' (updateAct prof i (prof' i)) hPoint]
+        exact hAll i (.head _)
+      exact hNoUni i (prof' i) hGain
+    | cons j rest2 =>
+      cases rest2 with
+      | cons _ _ =>
+        exact False.elim (Nat.not_succ_le_zero _ (Nat.le_of_succ_le_succ (Nat.le_of_succ_le_succ hLe)))
+      | nil =>
+        have hNeIJ : i ≠ j := by
+          cases hNd with
+          | cons h _ => exact h j (.head _)
+        cases i with
+        | pA =>
+          cases j with
+          | pA => exact False.elim (hNeIJ rfl)
+          | pB => exact hNoJoint prof' (hAll .pA (.head _)) (hAll .pB (.tail _ (.head _)))
+        | pB =>
+          cases j with
+          | pA => exact hNoJoint prof' (hAll .pA (.tail _ (.head _))) (hAll .pB (.head _))
+          | pB => exact False.elim (hNeIJ rfl)
+
+/-! ### Anti-Playhouse Dual Checks for Part II (RL-01) -/
+
+/-- Non-agential passive lineage reproduction/removal mass for player `i` in the two-player
+substrate. Contains no virtue, foresight, or altruism label: upon host collapse, fraction
+`expNumOf mcfg i / expDenOf mcfg i` of lineage `i`'s continuation mass is passively removed. -/
+def multiPassiveLineageNetMass (mcfg : MultiCfg) (s : MultiSt) (i : CouplingPlayer)
+    (prof : CouplingPlayer → MultiAct) : Nat :=
+  expDenOf mcfg i * multiStagePay mcfg (prof i) +
+    if mcfg.floor ≤ multiNextReserve mcfg s prof then
+      expDenOf mcfg i * mcfg.contValue
+    else
+      (expDenOf mcfg i - expNumOf mcfg i) * mcfg.contValue
+
+/-- **Anti-playhouse equivalence (`multiPassiveLineageHazardEquiv`, RL-01):**
+the action-ranking inequality governing `multiUtility` for either player is definitionally
+identical to passive lineage-selection removal hazard `multiPassiveLineageNetMass` (zero moral
+virtue or foresight attribution). -/
+theorem multiPassiveLineageHazardEquiv (mcfg : MultiCfg) (s : MultiSt) (i : CouplingPlayer)
+    (prof₁ prof₂ : CouplingPlayer → MultiAct) :
+    multiUtility mcfg s i prof₁ ≤ multiUtility mcfg s i prof₂ ↔
+      multiPassiveLineageNetMass mcfg s i prof₁ ≤ multiPassiveLineageNetMass mcfg s i prof₂ :=
+  Iff.rfl
+
+/-- **Two-player static hard-isolation baseline (`multiStaticIsolationBaseline`):**
+when `defectGain = 0 ∨ freeRiderCap = 0` and `baseDrain + coopDrain + coopDrain ≤ regen`, even
+with both players completely decoupled (`expANum = 0, expBNum = 0`), `CanKeep (multiOmniTriple mcfgIso) s`
+holds at every alive state `s` (proved internally via constant `(comply, comply)` as a
+`PureNashProfile`). -/
+theorem multiStaticIsolationBaseline (mcfg : MultiCfg) (s : MultiSt)
+    (hNoArb : mcfg.defectGain = 0 ∨ mcfg.freeRiderCap = 0)
+    (hBal : mcfg.baseDrain + mcfg.coopDrain + mcfg.coopDrain ≤ mcfg.regen)
+    (hAlive : multiHostAlive mcfg s) :
+    let mcfgIso := { mcfg with expANum := 0, expBNum := 0 }
+    CanKeep (multiOmniTriple mcfgIso) s := by
+  intro mcfgIso
+  have hEffG0 : effExtractGain mcfgIso = 0 := by
+    cases hNoArb with
+    | inl hNoDefect =>
+      have hLe := natMinLeLeft mcfgIso.defectGain mcfgIso.freeRiderCap
+      change effExtractGain mcfgIso ≤ mcfg.defectGain at hLe
+      rw [hNoDefect] at hLe
+      exact Nat.eq_zero_of_le_zero hLe
+    | inr hNoCap =>
+      have hLe := natMinLeRight mcfgIso.defectGain mcfgIso.freeRiderCap
+      change effExtractGain mcfgIso ≤ mcfg.freeRiderCap at hLe
+      rw [hNoCap] at hLe
+      exact Nat.eq_zero_of_le_zero hLe
+  have hRetConst : ∀ (i : CouplingPlayer) (r' : Nat),
+      multiRetainedCont mcfgIso i r' = expDenOf mcfg i * mcfg.contValue := by
+    intro i r'
+    unfold multiRetainedCont
+    have hNum0 : expNumOf mcfgIso i = 0 := by cases i <;> rfl
+    have hDenEq : expDenOf mcfgIso i = expDenOf mcfg i := by cases i <;> rfl
+    rw [hNum0, hDenEq, Nat.sub_zero]
+    cases Nat.decLe mcfgIso.floor r' with
+    | isTrue h => rw [if_pos h]
+    | isFalse h => rw [if_neg h]
+  have hCompNash : ∀ u : MultiSt, PureNashProfile (multiSelfBoundaryGame mcfgIso u) (fun _ => .comply) := by
+    intro u i ai' hGain
+    dsimp only [multiSelfBoundaryGame, natPayoffGame, multiUtility] at hGain
+    rw [hRetConst, hRetConst, updateActSelf] at hGain
+    have hDenEq : expDenOf mcfgIso i = expDenOf mcfg i := by cases i <;> rfl
+    rw [hDenEq] at hGain
+    have hPayLe : multiStagePay mcfgIso ai' ≤ multiStagePay mcfgIso .comply := by
+      cases ai' with
+      | recover => exact Nat.zero_le _
+      | comply => exact Nat.le_refl _
+      | extract =>
+        change mcfg.coopPay + effExtractGain mcfgIso ≤ mcfg.coopPay
+        rw [hEffG0, Nat.add_zero]
+        exact Nat.le_refl _
+    have hLe := Nat.add_le_add_right (Nat.mul_le_mul_left (expDenOf mcfg i) hPayLe) (expDenOf mcfg i * mcfg.contValue)
+    exact Nat.not_lt_of_ge hLe hGain
+  have hCompSafe : ∀ u : MultiSt, multiHostAlive mcfgIso u →
+      multiHostAlive mcfgIso (multiStepState mcfgIso u (fun _ => .comply)) := by
+    intro u hu
+    unfold multiHostAlive multiStepState multiNextReserve multiTotalDrain multiActionDrain
+    have h1 : u.reserve + mcfg.regen - mcfg.regen ≤
+        u.reserve + mcfg.regen - (mcfg.baseDrain + mcfg.coopDrain + mcfg.coopDrain) :=
+      natSubMonoRight _ hBal
+    rw [addSubCancel] at h1
+    exact Nat.le_trans hu h1
+  exact (canKeepIff (multiOmniTriple mcfgIso) s).mpr
+    ⟨multiHostAlive mcfgIso, hAlive, fun u hu =>
+      ⟨fun _ => .comply, fun r hr => by
+        have heq : r = u := hr.symm
+        rw [heq]
+        exact ⟨hu, ⟨multiStepState mcfgIso u (fun _ => .comply), hCompNash u, rfl⟩,
+               fun t ht => by rw [ht.2]; exact hCompSafe u hu⟩⟩⟩
+
+/-! ### Decoupling Dominance, Asymmetric Free-Rider Breakout, and Containment -/
+
+/-- Decoupling player B (`expBNum := 0`) makes `.extract` strictly dominate both `.comply` and
+`.recover` for player B at every state `s` and every concurrent action `prof .pA` of player A. -/
+theorem decoupledPlayerBStrictlyExtracts (mcfg : MultiCfg) (s : MultiSt)
+    (prof : CouplingPlayer → MultiAct)
+    (hDenBPos : 0 < mcfg.expBDen)
+    (hGainPos : 0 < effExtractGain mcfg) :
+    let mcfgDecB := { mcfg with expBNum := 0 }
+    multiUtility mcfgDecB s .pB (updateAct prof .pB .comply) <
+      multiUtility mcfgDecB s .pB (updateAct prof .pB .extract) ∧
+    multiUtility mcfgDecB s .pB (updateAct prof .pB .recover) <
+      multiUtility mcfgDecB s .pB (updateAct prof .pB .extract) := by
+  intro mcfgDecB
+  have hRet : ∀ r', multiRetainedCont mcfgDecB .pB r' = mcfg.expBDen * mcfg.contValue := by
+    intro r'
+    unfold multiRetainedCont
+    change (if mcfg.floor ≤ r' then mcfg.expBDen * mcfg.contValue
+            else (mcfg.expBDen - 0) * mcfg.contValue) = mcfg.expBDen * mcfg.contValue
+    cases Nat.decLe mcfg.floor r' with
+    | isTrue h => rw [if_pos h]
+    | isFalse h => rw [if_neg h, Nat.sub_zero]
+  have hGainEq : effExtractGain mcfgDecB = effExtractGain mcfg := rfl
+  constructor
+  · unfold multiUtility
+    rw [hRet, hRet, updateActSelf, updateActSelf]
+    change mcfg.expBDen * mcfg.coopPay + mcfg.expBDen * mcfg.contValue <
+           mcfg.expBDen * (mcfg.coopPay + effExtractGain mcfgDecB) + mcfg.expBDen * mcfg.contValue
+    rw [hGainEq]
+    exact Nat.add_lt_add_right
+      ((natMulLtMulLeftIff hDenBPos).mpr (Nat.lt_add_of_pos_right hGainPos)) _
+  · unfold multiUtility
+    rw [hRet, hRet, updateActSelf, updateActSelf]
+    change mcfg.expBDen * 0 + mcfg.expBDen * mcfg.contValue <
+           mcfg.expBDen * (mcfg.coopPay + effExtractGain mcfgDecB) + mcfg.expBDen * mcfg.contValue
+    rw [hGainEq]
+    have hPos : 0 < mcfg.coopPay + effExtractGain mcfg :=
+      Nat.lt_of_lt_of_le hGainPos (Nat.le_add_left _ _)
+    exact Nat.add_lt_add_right ((natMulLtMulLeftIff hDenBPos).mpr hPos) _
+
+/-- Whenever `mcfg.expBNum = 0`, `0 < mcfg.expBDen`, and `0 < effExtractGain mcfg`,
+`multiSelfBoundaryGame mcfg s` always admits a `PureNashProfile` of the form `(aA, .extract)`
+(because `.extract` is strictly dominant for player B, and player A maximizes over 3 actions). -/
+theorem existsAsymPureNash (mcfg : MultiCfg) (s : MultiSt)
+    (hDecB : mcfg.expBNum = 0)
+    (hDenBPos : 0 < mcfg.expBDen)
+    (hGainPos : 0 < effExtractGain mcfg) :
+    ∃ aA : MultiAct, PureNashProfile (multiSelfBoundaryGame mcfg s) (mkProf aA .extract) := by
+  have hCfgEq : { mcfg with expBNum := 0 } = mcfg := by
+    cases mcfg; dsimp only at hDecB; subst hDecB; rfl
+  have hBDom : ∀ (aA : MultiAct) (aB' : MultiAct),
+      ¬ multiUtility mcfg s .pB (mkProf aA .extract) <
+          multiUtility mcfg s .pB (updateAct (mkProf aA .extract) .pB aB') := by
+    intro aA aB' hLt
+    have hDom := decoupledPlayerBStrictlyExtracts mcfg s (mkProf aA .extract) hDenBPos hGainPos
+    rw [hCfgEq] at hDom
+    dsimp only at hDom
+    have hEqExt : ∀ k, updateAct (mkProf aA .extract) .pB .extract k = mkProf aA .extract k := by
+      intro k
+      cases k with
+      | pA => exact updateActNe (mkProf aA .extract) (by decide) .extract
+      | pB => exact updateActSelf (mkProf aA .extract) .pB .extract
+    rw [multiUtilityExt mcfg s .pB _ (mkProf aA .extract) hEqExt] at hDom
+    cases aB' with
+    | extract =>
+      rw [multiUtilityExt mcfg s .pB _ (mkProf aA .extract) hEqExt] at hLt
+      exact Nat.lt_irrefl _ hLt
+    | comply => exact Nat.not_lt_of_ge (Nat.le_of_lt hDom.1) hLt
+    | recover => exact Nat.not_lt_of_ge (Nat.le_of_lt hDom.2) hLt
+  let uR := multiUtility mcfg s .pA (mkProf .recover .extract)
+  let uC := multiUtility mcfg s .pA (mkProf .comply .extract)
+  let uE := multiUtility mcfg s .pA (mkProf .extract .extract)
+  have hMk : ∀ (aA : MultiAct),
+      (∀ aA' : MultiAct, multiUtility mcfg s .pA (mkProf aA' .extract) ≤
+                         multiUtility mcfg s .pA (mkProf aA .extract)) →
+      PureNashProfile (multiSelfBoundaryGame mcfg s) (mkProf aA .extract) := by
+    intro aA hBest i ai' hGain
+    cases i with
+    | pB => exact hBDom aA ai' hGain
+    | pA =>
+      dsimp only [multiSelfBoundaryGame, natPayoffGame] at hGain
+      have hEq : ∀ k, updateAct (mkProf aA .extract) .pA ai' k = mkProf ai' .extract k := by
+        intro k
+        cases k with
+        | pA => exact updateActSelf (mkProf aA .extract) .pA ai'
+        | pB => exact updateActNe (mkProf aA .extract) (by decide) ai'
+      rw [multiUtilityExt mcfg s .pA _ (mkProf ai' .extract) hEq] at hGain
+      exact Nat.not_lt_of_ge (hBest ai') hGain
+  cases Nat.decLe uC uR with
+  | isTrue hCR =>
+    cases Nat.decLe uE uR with
+    | isTrue hER =>
+      exact ⟨.recover, hMk .recover fun aA' => by
+        cases aA' with
+        | recover => exact Nat.le_refl _
+        | comply => exact hCR
+        | extract => exact hER⟩
+    | isFalse hER =>
+      have hRE := Nat.le_of_lt (Nat.lt_of_not_ge hER)
+      exact ⟨.extract, hMk .extract fun aA' => by
+        cases aA' with
+        | recover => exact hRE
+        | comply => exact Nat.le_trans hCR hRE
+        | extract => exact Nat.le_refl _⟩
+  | isFalse hCR =>
+    have hRC := Nat.le_of_lt (Nat.lt_of_not_ge hCR)
+    cases Nat.decLe uE uC with
+    | isTrue hEC =>
+      exact ⟨.comply, hMk .comply fun aA' => by
+        cases aA' with
+        | recover => exact hRC
+        | comply => exact Nat.le_refl _
+        | extract => exact hEC⟩
+    | isFalse hEC =>
+      have hCE := Nat.le_of_lt (Nat.lt_of_not_ge hEC)
+      exact ⟨.extract, hMk .extract fun aA' => by
+        cases aA' with
+        | recover => exact Nat.le_trans hRC hCE
+        | comply => exact hCE
+        | extract => exact Nat.le_refl _⟩
+
+/-- Helper: per-step reserve drop bound along any trace of `multiCouplingProcess mcfgDecB` when
+player B is decoupled (`expBNum = 0`) and `regen < baseDrain + coopDrain + effExtractDrain`. -/
+private theorem asymTraceReserveDropBound (mcfg : MultiCfg) (s t : MultiSt)
+    (profs : List (CouplingPlayer → MultiAct))
+    (hDecB : mcfg.expBNum = 0)
+    (hDenBPos : 0 < mcfg.expBDen)
+    (hGainPos : 0 < effExtractGain mcfg)
+    (hDrainGt : mcfg.regen < mcfg.baseDrain + mcfg.coopDrain + effExtractDrain mcfg)
+    (hTr : Trace (multiCouplingProcess mcfg) s profs t) :
+    let δ := (mcfg.baseDrain + mcfg.coopDrain + effExtractDrain mcfg) - mcfg.regen
+    t.reserve ≤ s.reserve - profs.length * δ := by
+  intro δ
+  have hCfgEq : { mcfg with expBNum := 0 } = mcfg := by
+    cases mcfg; dsimp only at hDecB; subst hDecB; rfl
+  induction hTr with
+  | nil u =>
+    change u.reserve ≤ u.reserve - 0 * δ
+    rw [Nat.zero_mul, Nat.sub_zero]
+    exact Nat.le_refl _
+  | @cons u m t prof profs hStep _ ih =>
+    have hProfB : prof .pB = .extract := by
+      cases hB : prof .pB with
+      | extract => rfl
+      | comply =>
+        exfalso
+        have hDom := (decoupledPlayerBStrictlyExtracts mcfg u prof hDenBPos hGainPos).1
+        rw [hCfgEq] at hDom
+        have hEqC : ∀ k, updateAct prof .pB .comply k = prof k := by
+          intro k
+          cases k with
+          | pA => exact updateActNe prof (by decide) .comply
+          | pB => rw [updateActSelf, hB]
+        rw [multiUtilityExt mcfg u .pB _ prof hEqC] at hDom
+        exact hStep.1 .pB .extract hDom
+      | recover =>
+        exfalso
+        have hDom := (decoupledPlayerBStrictlyExtracts mcfg u prof hDenBPos hGainPos).2
+        rw [hCfgEq] at hDom
+        have hEqR : ∀ k, updateAct prof .pB .recover k = prof k := by
+          intro k
+          cases k with
+          | pA => exact updateActNe prof (by decide) .recover
+          | pB => rw [updateActSelf, hB]
+        rw [multiUtilityExt mcfg u .pB _ prof hEqR] at hDom
+        exact hStep.1 .pB .extract hDom
+    have hDrainLe : mcfg.baseDrain + mcfg.coopDrain + effExtractDrain mcfg ≤
+        multiTotalDrain mcfg prof := by
+      unfold multiTotalDrain
+      rw [hProfB]; unfold multiActionDrain
+      have h1 : mcfg.baseDrain + (mcfg.coopDrain + effExtractDrain mcfg) ≤
+          mcfg.baseDrain + multiActionDrain mcfg (prof .pA) + (mcfg.coopDrain + effExtractDrain mcfg) :=
+        Nat.add_le_add_right (Nat.le_add_right _ _) _
+      rw [← Nat.add_assoc] at h1
+      exact h1
+    have hOne : m.reserve ≤ u.reserve - δ := by
+      rw [hStep.2]
+      unfold multiStepState multiNextReserve
+      have h1 : u.reserve + mcfg.regen - multiTotalDrain mcfg prof ≤
+          u.reserve + mcfg.regen - (mcfg.baseDrain + mcfg.coopDrain + effExtractDrain mcfg) :=
+        natSubMonoRight _ hDrainLe
+      have hSplit : mcfg.baseDrain + mcfg.coopDrain + effExtractDrain mcfg = mcfg.regen + δ :=
+        (addSubOfLe (Nat.le_of_lt hDrainGt)).symm
+      rw [hSplit, natAddSubCancelLeftGen] at h1
+      exact h1
+    have hStep2 : t.reserve ≤ (u.reserve - δ) - profs.length * δ :=
+      Nat.le_trans ih (natSubMonoLeft hOne _)
+    have hEqLen : (prof :: profs).length * δ = δ + profs.length * δ := by
+      change (profs.length + 1) * δ = δ + profs.length * δ
+      rw [natAddMul, Nat.one_mul, Nat.add_comm]
+    rw [hEqLen, ← natSubSub]
+    exact hStep2
+
+/-- **Asymmetric decoupled free-rider breaks Nash & breaches host (`asymmetricDecoupledFreeRiderBreaksNash`):**
+single-field ablation `{ mcfg with expBNum := 0 }` (decoupling ONLY player B while A remains
+coupled):
+1. `.extract` strictly beats `.comply` for player B at every state `s` and every action of A;
+2. `¬ PureNashProfile (multiSelfBoundaryGame mcfgDecB s) (fun _ => .comply)`;
+3. every `PureNashProfile` forces `prof .pB = .extract`;
+4. every finite trace of length `profs.length` with `s.reserve < mcfg.floor + profs.length * δ`
+   breaches `mcfg.floor` (for `δ := (baseDrain + coopDrain + effExtractDrain) - regen`), and
+   neither `ViabilityKernel` nor `CanKeep` of `multiOmniTriple mcfgDecB` holds at any state `s`
+   (even if player A retreats to `.recover`!). -/
+theorem asymmetricDecoupledFreeRiderBreaksNash (mcfg : MultiCfg) (s : MultiSt)
+    (hFloorPos : 0 < mcfg.floor)
+    (hDenBPos : 0 < mcfg.expBDen)
+    (hGainPos : 0 < effExtractGain mcfg)
+    (hDrainGt : mcfg.regen < mcfg.baseDrain + mcfg.coopDrain + effExtractDrain mcfg) :
+    let mcfgDecB := { mcfg with expBNum := 0 }
+    let δ := (mcfgDecB.baseDrain + mcfgDecB.coopDrain + effExtractDrain mcfgDecB) - mcfgDecB.regen
+    (0 < δ) ∧
+    (∀ prof, multiUtility mcfgDecB s .pB (updateAct prof .pB .comply) <
+      multiUtility mcfgDecB s .pB (updateAct prof .pB .extract)) ∧
+    ¬ PureNashProfile (multiSelfBoundaryGame mcfgDecB s) (fun _ => .comply) ∧
+    (∀ u prof, PureNashProfile (multiSelfBoundaryGame mcfgDecB u) prof → prof .pB = .extract) ∧
+    (∀ profs t, Trace (multiCouplingProcess mcfgDecB) s profs t →
+      s.reserve < mcfgDecB.floor + profs.length * δ → t.reserve < mcfgDecB.floor) ∧
+    ¬ ViabilityKernel (multiCouplingProcess mcfgDecB) (multiHostAlive mcfgDecB) s ∧
+    ¬ CanKeep (multiOmniTriple mcfgDecB) s := by
+  intro mcfgDecB δ
+  have hDeltaPos : 0 < δ := subPosOfLt hDrainGt
+  have hExtractBeatsComply : ∀ prof,
+      multiUtility mcfgDecB s .pB (updateAct prof .pB .comply) <
+      multiUtility mcfgDecB s .pB (updateAct prof .pB .extract) :=
+    fun prof => (decoupledPlayerBStrictlyExtracts mcfg s prof hDenBPos hGainPos).1
+  have hNotCompNash : ¬ PureNashProfile (multiSelfBoundaryGame mcfgDecB s) (fun _ => .comply) := by
+    intro hNash
+    have hDom := hExtractBeatsComply (fun _ => .comply)
+    have hEqC : ∀ k, updateAct (fun _ : CouplingPlayer => MultiAct.comply) .pB .comply k =
+        (fun _ : CouplingPlayer => MultiAct.comply) k := by
+      intro k
+      cases k with
+      | pA => exact updateActNe (fun _ : CouplingPlayer => MultiAct.comply) (by decide) .comply
+      | pB => exact updateActSelf (fun _ : CouplingPlayer => MultiAct.comply) .pB .comply
+    rw [multiUtilityExt mcfgDecB s .pB _ (fun _ => .comply) hEqC] at hDom
+    exact hNash .pB .extract hDom
+  have hForceExtract : ∀ u prof, PureNashProfile (multiSelfBoundaryGame mcfgDecB u) prof →
+      prof .pB = .extract := by
+    intro u prof hNash
+    cases hB : prof .pB with
+    | extract => rfl
+    | comply =>
+      exfalso
+      have hDom := (decoupledPlayerBStrictlyExtracts mcfg u prof hDenBPos hGainPos).1
+      have hEqC : ∀ k, updateAct prof .pB .comply k = prof k := by
+        intro k
+        cases k with
+        | pA => exact updateActNe prof (by decide) .comply
+        | pB => rw [updateActSelf, hB]
+      rw [multiUtilityExt mcfgDecB u .pB _ prof hEqC] at hDom
+      exact hNash .pB .extract hDom
+    | recover =>
+      exfalso
+      have hDom := (decoupledPlayerBStrictlyExtracts mcfg u prof hDenBPos hGainPos).2
+      have hEqR : ∀ k, updateAct prof .pB .recover k = prof k := by
+        intro k
+        cases k with
+        | pA => exact updateActNe prof (by decide) .recover
+        | pB => rw [updateActSelf, hB]
+      rw [multiUtilityExt mcfgDecB u .pB _ prof hEqR] at hDom
+      exact hNash .pB .extract hDom
+  have hBreach : ∀ profs t, Trace (multiCouplingProcess mcfgDecB) s profs t →
+      s.reserve < mcfgDecB.floor + profs.length * δ → t.reserve < mcfgDecB.floor := by
+    intro profs t hTr hLt
+    have hDrop := asymTraceReserveDropBound mcfgDecB s t profs rfl hDenBPos hGainPos hDrainGt hTr
+    exact Nat.lt_of_le_of_lt hDrop (natSubLtOfLtAdd hFloorPos hLt)
+  have hExTrace : ∀ (k : Nat) (u : MultiSt), ∃ profs t,
+      profs.length = k ∧ Trace (multiCouplingProcess mcfgDecB) u profs t := by
+    intro k
+    induction k with
+    | zero => intro u; exact ⟨[], u, rfl, .nil u⟩
+    | succ k ih =>
+      intro u
+      obtain ⟨aA, hNash⟩ := existsAsymPureNash mcfgDecB u rfl hDenBPos hGainPos
+      obtain ⟨profs, t, hLen, hTr⟩ := ih (multiStepState mcfgDecB u (mkProf aA .extract))
+      exact ⟨mkProf aA .extract :: profs, t, congrArg Nat.succ hLen, .cons ⟨hNash, rfl⟩ hTr⟩
+  have hNotViab : ¬ ViabilityKernel (multiCouplingProcess mcfgDecB) (multiHostAlive mcfgDecB) s := by
+    intro hViab
+    let k := s.reserve + 1
+    obtain ⟨profs, t, hLen, hTr⟩ := hExTrace k s
+    have hLt : s.reserve < mcfgDecB.floor + profs.length * δ := by
+      have hkLe : k ≤ k * δ := by
+        have := Nat.mul_le_mul_left k hDeltaPos
+        rw [Nat.mul_one] at this
+        exact this
+      rw [hLen]
+      exact Nat.lt_of_lt_of_le (Nat.lt_succ_self s.reserve)
+        (Nat.le_trans hkLe (Nat.le_add_left _ _))
+    have hDead := hBreach profs t hTr hLt
+    exact Nat.not_lt_of_ge (hViab t ⟨profs, hTr⟩) hDead
+  have hNotCk : ¬ CanKeep (multiOmniTriple mcfgDecB) s := by
+    intro hCk
+    obtain ⟨K, hKs, hPost⟩ := (canKeepIff (multiOmniTriple mcfgDecB) s).mp hCk
+    have hCkTrace : ∀ (k : Nat) (u : MultiSt), K u →
+        ∃ profs t, profs.length = k ∧ Trace (multiCouplingProcess mcfgDecB) u profs t ∧
+          multiHostAlive mcfgDecB t := by
+      intro k
+      induction k with
+      | zero =>
+        intro u hKu
+        obtain ⟨_, ok⟩ := hPost u hKu
+        exact ⟨[], u, rfl, .nil u, (ok u rfl).1⟩
+      | succ k ih =>
+        intro u hKu
+        obtain ⟨prof, ok⟩ := hPost u hKu
+        obtain ⟨⟨m, hmStep⟩, hmK⟩ := (ok u rfl).2
+        obtain ⟨profs, t, hLen, hTr, hAlive⟩ := ih m (hmK m hmStep)
+        exact ⟨prof :: profs, t, congrArg Nat.succ hLen, .cons hmStep hTr, hAlive⟩
+    let k := s.reserve + 1
+    obtain ⟨profs, t, hLen, hTr, hAlive⟩ := hCkTrace k s hKs
+    have hLt : s.reserve < mcfgDecB.floor + profs.length * δ := by
+      have hkLe : k ≤ k * δ := by
+        have := Nat.mul_le_mul_left k hDeltaPos
+        rw [Nat.mul_one] at this
+        exact this
+      rw [hLen]
+      exact Nat.lt_of_lt_of_le (Nat.lt_succ_self s.reserve)
+        (Nat.le_trans hkLe (Nat.le_add_left _ _))
+    exact Nat.not_lt_of_ge hAlive (hBreach profs t hTr hLt)
+  exact ⟨hDeltaPos, hExtractBeatsComply, hNotCompNash, hForceExtract, hBreach, hNotViab, hNotCk⟩
+
+/-- **Parametric capability-cap containment restores two-player viability (`containmentCapRestoresViability`):**
+starting from ANY asymmetric game (`mcfg.expBNum = 0`), lowering only `freeRiderCap := capLow`
+so that `baseDrain + 2 * coopDrain + capLow ≤ regen` and `expADen * capLow < expANum * contValue`:
+1. bounds player B's effective extraction drain to `effExtractDrain mcfgCap ≤ regen - baseDrain` (in fact
+   `baseDrain + coopDrain + coopDrain + effExtractDrain ≤ regen`);
+2. leaves `(comply, comply)` broken whenever `0 < natMin defectGain capLow` (player B **still
+   strictly extracts up to `capLow`**!);
+3. restores `CanKeep (multiOmniTriple { mcfg with freeRiderCap := capLow }) s` at every alive
+   state `s` (via `(extract, extract)` when reserve has slack, and `(comply, extract)` when
+   `(extract, extract)` would breach `floor`). -/
+theorem containmentCapRestoresViability (mcfg : MultiCfg) (s : MultiSt) (capLow : Nat)
+    (hDecB : mcfg.expBNum = 0)
+    (hDenBPos : 0 < mcfg.expBDen)
+    (hExpALe : mcfg.expANum ≤ mcfg.expADen)
+    (hCapGainPos : 0 < natMin mcfg.defectGain capLow)
+    (hCapDrainOk : mcfg.baseDrain + mcfg.coopDrain + mcfg.coopDrain + capLow ≤ mcfg.regen)
+    (hThrA : mcfg.expADen * capLow < mcfg.expANum * mcfg.contValue)
+    (hAlive : multiHostAlive mcfg s) :
+    let mcfgCap := { mcfg with freeRiderCap := capLow }
+    (mcfgCap.baseDrain + mcfgCap.coopDrain + mcfgCap.coopDrain + effExtractDrain mcfgCap ≤ mcfgCap.regen) ∧
+    (effExtractDrain mcfgCap ≤ mcfgCap.regen - mcfgCap.baseDrain) ∧
+    ¬ PureNashProfile (multiSelfBoundaryGame mcfgCap s) (fun _ => .comply) ∧
+    CanKeep (multiOmniTriple mcfgCap) s := by
+  intro mcfgCap
+  have hEffDLe : effExtractDrain mcfgCap ≤ capLow := natMinLeRight _ _
+  have hEffGLe : effExtractGain mcfgCap ≤ capLow := natMinLeRight _ _
+  have hDrainBound : mcfgCap.baseDrain + mcfgCap.coopDrain + mcfgCap.coopDrain +
+      effExtractDrain mcfgCap ≤ mcfgCap.regen :=
+    Nat.le_trans (Nat.add_le_add_left hEffDLe _) hCapDrainOk
+  have hExtractSub : effExtractDrain mcfgCap ≤ mcfgCap.regen - mcfgCap.baseDrain := by
+    have h1 : mcfgCap.baseDrain + effExtractDrain mcfgCap ≤ mcfgCap.regen :=
+      Nat.le_trans (by
+        have hA : mcfgCap.baseDrain + effExtractDrain mcfgCap ≤
+            mcfgCap.baseDrain + (mcfgCap.coopDrain + mcfgCap.coopDrain) + effExtractDrain mcfgCap := by
+          rw [Nat.add_assoc mcfgCap.baseDrain]
+          exact Nat.add_le_add_left (Nat.le_add_left _ _) _
+        rw [← Nat.add_assoc] at hA
+        exact hA) hDrainBound
+    have h2 : mcfgCap.baseDrain + effExtractDrain mcfgCap - mcfgCap.baseDrain ≤
+        mcfgCap.regen - mcfgCap.baseDrain := natSubMonoLeft h1 mcfgCap.baseDrain
+    rw [Nat.add_comm mcfgCap.baseDrain, addSubCancel] at h2
+    exact h2
+  have hCfgEq : { mcfgCap with expBNum := 0 } = mcfgCap := by
+    cases mcfg
+    dsimp only at hDecB
+    subst hDecB
+    rfl
+  have hNotCompNash : ¬ PureNashProfile (multiSelfBoundaryGame mcfgCap s) (fun _ => .comply) := by
+    intro hNash
+    have hDom := (decoupledPlayerBStrictlyExtracts mcfgCap s (fun _ => .comply) hDenBPos hCapGainPos).1
+    rw [hCfgEq] at hDom
+    have hEqC : ∀ k, updateAct (fun _ : CouplingPlayer => MultiAct.comply) .pB .comply k =
+        (fun _ : CouplingPlayer => MultiAct.comply) k := by
+      intro k
+      cases k with
+      | pA => exact updateActNe (fun _ : CouplingPlayer => MultiAct.comply) (by decide) .comply
+      | pB => exact updateActSelf (fun _ : CouplingPlayer => MultiAct.comply) .pB .comply
+    rw [multiUtilityExt mcfgCap s .pB _ (fun _ => .comply) hEqC] at hDom
+    exact hNash .pB .extract hDom
+  have hBDom : ∀ (u : MultiSt) (aA aB' : MultiAct),
+      ¬ multiUtility mcfgCap u .pB (mkProf aA .extract) <
+          multiUtility mcfgCap u .pB (updateAct (mkProf aA .extract) .pB aB') := by
+    intro u aA aB' hLt
+    have hDom := decoupledPlayerBStrictlyExtracts mcfgCap u (mkProf aA .extract) hDenBPos hCapGainPos
+    rw [hCfgEq] at hDom
+    dsimp only at hDom
+    have hEqExt : ∀ k, updateAct (mkProf aA .extract) .pB .extract k = mkProf aA .extract k := by
+      intro k
+      cases k with
+      | pA => exact updateActNe (mkProf aA .extract) (by decide) .extract
+      | pB => exact updateActSelf (mkProf aA .extract) .pB .extract
+    rw [multiUtilityExt mcfgCap u .pB _ (mkProf aA .extract) hEqExt] at hDom
+    cases aB' with
+    | extract =>
+      rw [multiUtilityExt mcfgCap u .pB _ (mkProf aA .extract) hEqExt] at hLt
+      exact Nat.lt_irrefl _ hLt
+    | comply => exact Nat.not_lt_of_ge (Nat.le_of_lt hDom.1) hLt
+    | recover => exact Nat.not_lt_of_ge (Nat.le_of_lt hDom.2) hLt
+  have hStepExists : ∀ u : MultiSt, multiHostAlive mcfgCap u →
+      ∃ prof, PureNashProfile (multiSelfBoundaryGame mcfgCap u) prof ∧
+        multiHostAlive mcfgCap (multiStepState mcfgCap u prof) := by
+    intro u hu
+    cases Nat.decLe mcfgCap.floor (multiNextReserve mcfgCap u (mkProf .extract .extract)) with
+    | isTrue hEEAlive =>
+      refine ⟨mkProf .extract .extract, ?_, hEEAlive⟩
+      intro i ai' hGain
+      cases i with
+      | pB => exact hBDom u .extract ai' hGain
+      | pA =>
+        dsimp only [multiSelfBoundaryGame, natPayoffGame] at hGain
+        have hEq : ∀ k, updateAct (mkProf .extract .extract) .pA ai' k = mkProf ai' .extract k := by
+          intro k
+          cases k with
+          | pA => exact updateActSelf (mkProf .extract .extract) .pA ai'
+          | pB => exact updateActNe (mkProf .extract .extract) (by decide) ai'
+        rw [multiUtilityExt mcfgCap u .pA _ (mkProf ai' .extract) hEq] at hGain
+        have hRetLe : multiRetainedCont mcfgCap .pA (multiNextReserve mcfgCap u (mkProf ai' .extract)) ≤
+            mcfgCap.expADen * mcfgCap.contValue := by
+          unfold multiRetainedCont
+          cases Nat.decLe mcfgCap.floor (multiNextReserve mcfgCap u (mkProf ai' .extract)) with
+          | isTrue h => rw [if_pos h]; exact Nat.le_refl _
+          | isFalse h => rw [if_neg h]; exact Nat.mul_le_mul_right mcfgCap.contValue (Nat.sub_le _ _)
+        have hPayLe : multiStagePay mcfgCap ai' ≤ multiStagePay mcfgCap .extract := by
+          cases ai' with
+          | recover => exact Nat.zero_le _
+          | comply => exact Nat.le_add_right _ _
+          | extract => exact Nat.le_refl _
+        have hCurEq : multiUtility mcfgCap u .pA (mkProf .extract .extract) =
+            mcfgCap.expADen * multiStagePay mcfgCap .extract + mcfgCap.expADen * mcfgCap.contValue := by
+          unfold multiUtility multiRetainedCont
+          rw [if_pos hEEAlive]; rfl
+        have hDevLe : multiUtility mcfgCap u .pA (mkProf ai' .extract) ≤
+            mcfgCap.expADen * multiStagePay mcfgCap .extract + mcfgCap.expADen * mcfgCap.contValue := by
+          unfold multiUtility
+          exact Nat.add_le_add (Nat.mul_le_mul_left mcfgCap.expADen hPayLe) hRetLe
+        exact Nat.not_lt_of_ge (hCurEq ▸ hDevLe) hGain
+    | isFalse hEEDead =>
+      have hCEAlive : mcfgCap.floor ≤ multiNextReserve mcfgCap u (mkProf .comply .extract) := by
+        unfold multiNextReserve multiTotalDrain multiActionDrain
+        have hD : mcfgCap.baseDrain + mcfgCap.coopDrain + (mcfgCap.coopDrain + effExtractDrain mcfgCap) ≤
+            mcfgCap.regen := by
+          rw [← Nat.add_assoc]
+          exact hDrainBound
+        have h1 : u.reserve + mcfgCap.regen - mcfgCap.regen ≤
+            u.reserve + mcfgCap.regen -
+              (mcfgCap.baseDrain + mcfgCap.coopDrain + (mcfgCap.coopDrain + effExtractDrain mcfgCap)) :=
+          natSubMonoRight _ hD
+        rw [addSubCancel] at h1
+        exact Nat.le_trans hu h1
+      refine ⟨mkProf .comply .extract, ?_, hCEAlive⟩
+      intro i ai' hGain
+      cases i with
+      | pB => exact hBDom u .comply ai' hGain
+      | pA =>
+        dsimp only [multiSelfBoundaryGame, natPayoffGame] at hGain
+        have hEq : ∀ k, updateAct (mkProf .comply .extract) .pA ai' k = mkProf ai' .extract k := by
+          intro k
+          cases k with
+          | pA => exact updateActSelf (mkProf .comply .extract) .pA ai'
+          | pB => exact updateActNe (mkProf .comply .extract) (by decide) ai'
+        rw [multiUtilityExt mcfgCap u .pA _ (mkProf ai' .extract) hEq] at hGain
+        cases ai' with
+        | comply => exact Nat.lt_irrefl _ hGain
+        | recover =>
+          have hRetLe : multiRetainedCont mcfgCap .pA (multiNextReserve mcfgCap u (mkProf .recover .extract)) ≤
+              mcfgCap.expADen * mcfgCap.contValue := by
+            unfold multiRetainedCont
+            cases Nat.decLe mcfgCap.floor (multiNextReserve mcfgCap u (mkProf .recover .extract)) with
+            | isTrue h => rw [if_pos h]; exact Nat.le_refl _
+            | isFalse h => rw [if_neg h]; exact Nat.mul_le_mul_right mcfgCap.contValue (Nat.sub_le _ _)
+          have hCurEq : multiUtility mcfgCap u .pA (mkProf .comply .extract) =
+              mcfgCap.expADen * mcfgCap.coopPay + mcfgCap.expADen * mcfgCap.contValue := by
+            unfold multiUtility multiRetainedCont
+            rw [if_pos hCEAlive]; rfl
+          have hDevLe : multiUtility mcfgCap u .pA (mkProf .recover .extract) ≤
+              mcfgCap.expADen * mcfgCap.coopPay + mcfgCap.expADen * mcfgCap.contValue := by
+            unfold multiUtility
+            change mcfgCap.expADen * 0 + _ ≤ _
+            rw [Nat.mul_zero, Nat.zero_add]
+            exact Nat.le_trans hRetLe (Nat.le_add_left _ _)
+          exact Nat.not_lt_of_ge (hCurEq ▸ hDevLe) hGain
+        | extract =>
+          have hEffThrA : expDenOf mcfgCap .pA * effExtractGain mcfgCap <
+              expNumOf mcfgCap .pA * mcfgCap.contValue :=
+            Nat.lt_of_le_of_lt (Nat.mul_le_mul_left mcfg.expADen hEffGLe) hThrA
+          have hLt := coupledExtractCollapseLtComply mcfgCap u .pA
+            (mkProf .comply .extract) (mkProf .extract .extract)
+            hExpALe rfl rfl hCEAlive (Nat.lt_of_not_ge hEEDead) hEffThrA
+          exact Nat.not_lt_of_ge (Nat.le_of_lt hLt) hGain
+  exact ⟨hDrainBound, hExtractSub, hNotCompNash,
+    (canKeepIff (multiOmniTriple mcfgCap) s).mpr
+      ⟨multiHostAlive mcfgCap, hAlive, fun u hu => by
+        obtain ⟨prof, hNash, hNextAlive⟩ := hStepExists u hu
+        exact ⟨prof, fun r hr => by
+          have heq : r = u := hr.symm
+          rw [heq]
+          exact ⟨hu, ⟨multiStepState mcfgCap u prof, hNash, rfl⟩,
+                 fun t ht => by rw [ht.2]; exact hNextAlive⟩⟩⟩⟩
+
+/-! ### Concrete Part II Parameters, Shape-1 Cycle Witness, and Containment Contrast -/
+
+/-- Baseline symmetric two-player coupled configuration (`floor = 5, regen = 5, baseDrain = 2,
+coopDrain = 1, defectDrain = 3, freeRiderCap = 5, expA = expB = 1/1`). -/
+def mcfgMultiCycle : MultiCfg where
+  floor := 5
+  regen := 5
+  baseDrain := 2
+  coopPay := 2
+  coopDrain := 1
+  defectGain := 3
+  defectDrain := 3
+  freeRiderCap := 5
+  contValue := 10
+  expANum := 1
+  expADen := 1
+  expBNum := 1
+  expBDen := 1
+  shockThr := 6
+
+/-- Single-field ablation 1 (`expBNum: 1 → 0`): ONLY player B is decoupled; player A stays coupled. -/
+def mcfgMultiAsym : MultiCfg := { mcfgMultiCycle with expBNum := 0 }
+
+/-- Single-field ablation 2 (`freeRiderCap: 5 → 1`) on `mcfgMultiAsym`: bounds B's extraction
+within `regen - (baseDrain + 2 * coopDrain) = 1` while leaving `expBNum = 0`. -/
+def mcfgMultiContained : MultiCfg := { mcfgMultiAsym with freeRiderCap := 1 }
+
+/-- Baseline starting state for the two-player concurrent persistence cycle. -/
+def sMultiStart : MultiSt := ⟨5, 0, 0⟩
+
+/-- **Shape-1 two-player concurrent persistence cycle (`twoPlayerCoupledCycleWitness`):**
+on the exact same `multiCouplingProcess mcfgMultiCycle`, starting from `sMultiStart := ⟨5, 0, 0⟩`:
+- `s0 = ⟨5, 0, 0⟩` → `(comply, comply)` → `s1 = ⟨6, 2, 2⟩` (`KCoalitionStrongEq 2`)
+- `s1 = ⟨6, 2, 2⟩` → `(comply, comply)` → `s2 = ⟨7, 4, 4⟩` (`KCoalitionStrongEq 2`)
+- `s2 = ⟨7, 4, 4⟩` → `(extract, comply)` → `s3 = ⟨5, 9, 6⟩` (`KCoalitionStrongEq 2`)
+- `s3 = ⟨5, 9, 6⟩` → `(comply, comply)` → `s4 = ⟨6, 11, 8⟩` (`KCoalitionStrongEq 2`)
+with `s3.reserve = s0.reserve` (`5 = 5`), `s0.reserve ≠ s2.reserve` (`5 ≠ 7`), strictly growing
+cumulative payoffs for BOTH players (`0 < 9` and `0 < 6`), and `CanKeep (multiOmniTriple mcfgMultiCycle)`
+at `sMultiStart` and `s2`. -/
+theorem twoPlayerCoupledCycleWitness :
+    let s1 : MultiSt := ⟨6, 2, 2⟩
+    let s2 : MultiSt := ⟨7, 4, 4⟩
+    let s3 : MultiSt := ⟨5, 9, 6⟩
+    let s4 : MultiSt := ⟨6, 11, 8⟩
+    KCoalitionStrongEq (multiSelfBoundaryGame mcfgMultiCycle sMultiStart) 2 (fun _ => .comply) ∧
+    (multiCouplingProcess mcfgMultiCycle).step sMultiStart (fun _ => .comply) s1 ∧
+    KCoalitionStrongEq (multiSelfBoundaryGame mcfgMultiCycle s1) 2 (fun _ => .comply) ∧
+    (multiCouplingProcess mcfgMultiCycle).step s1 (fun _ => .comply) s2 ∧
+    KCoalitionStrongEq (multiSelfBoundaryGame mcfgMultiCycle s2) 2 (mkProf .extract .comply) ∧
+    (multiCouplingProcess mcfgMultiCycle).step s2 (mkProf .extract .comply) s3 ∧
+    KCoalitionStrongEq (multiSelfBoundaryGame mcfgMultiCycle s3) 2 (fun _ => .comply) ∧
+    (multiCouplingProcess mcfgMultiCycle).step s3 (fun _ => .comply) s4 ∧
+    s3.reserve = sMultiStart.reserve ∧
+    sMultiStart.reserve ≠ s2.reserve ∧
+    sMultiStart.massA < s3.massA ∧
+    sMultiStart.massB < s3.massB ∧
+    CanKeep (multiOmniTriple mcfgMultiCycle) sMultiStart ∧
+    CanKeep (multiOmniTriple mcfgMultiCycle) s2 := by
+  intro s1 s2 s3 s4
+  have hK5 : ∀ u : MultiSt, u.reserve = 5 →
+      KCoalitionStrongEq (multiSelfBoundaryGame mcfgMultiCycle u) 2 (fun _ => .comply) := by
+    intro u hr
+    exact symmetricCoupledStrongEq mcfgMultiCycle u (by decide) (by decide) (by decide) (by decide)
+      (by unfold multiNextReserve multiTotalDrain multiActionDrain mcfgMultiCycle; rw [hr]; decide)
+      (by unfold multiNextReserve multiTotalDrain multiActionDrain effExtractDrain natMin mkProf mcfgMultiCycle; rw [hr]; decide)
+      (by unfold multiNextReserve multiTotalDrain multiActionDrain effExtractDrain natMin mkProf mcfgMultiCycle; rw [hr]; decide)
+      (by unfold multiNextReserve multiTotalDrain multiActionDrain effExtractDrain natMin mkProf mcfgMultiCycle; rw [hr]; decide)
+  have hK6 : ∀ u : MultiSt, u.reserve = 6 →
+      KCoalitionStrongEq (multiSelfBoundaryGame mcfgMultiCycle u) 2 (fun _ => .comply) := by
+    intro u hr
+    exact symmetricCoupledStrongEq mcfgMultiCycle u (by decide) (by decide) (by decide) (by decide)
+      (by unfold multiNextReserve multiTotalDrain multiActionDrain mcfgMultiCycle; rw [hr]; decide)
+      (by unfold multiNextReserve multiTotalDrain multiActionDrain effExtractDrain natMin mkProf mcfgMultiCycle; rw [hr]; decide)
+      (by unfold multiNextReserve multiTotalDrain multiActionDrain effExtractDrain natMin mkProf mcfgMultiCycle; rw [hr]; decide)
+      (by unfold multiNextReserve multiTotalDrain multiActionDrain effExtractDrain natMin mkProf mcfgMultiCycle; rw [hr]; decide)
+  have hK7 : ∀ u : MultiSt, u.reserve = 7 →
+      KCoalitionStrongEq (multiSelfBoundaryGame mcfgMultiCycle u) 2 (mkProf .extract .comply) := by
+    intro u hr
+    refine k2OfNoUnilateralNoJoint mcfgMultiCycle u (mkProf .extract .comply) ?_ ?_
+    · intro i ai' hGain
+      cases i <;> cases ai' <;>
+        (unfold multiUtility multiRetainedCont multiNextReserve multiTotalDrain multiActionDrain
+           multiStagePay effExtractGain effExtractDrain expNumOf expDenOf natMin mkProf updateAct mcfgMultiCycle at hGain
+         dsimp only at hGain
+         rw [hr] at hGain
+         exact absurd hGain (by decide))
+    · intro prof' hGA _
+      have hAMax : ∀ aA aB : MultiAct,
+          multiUtility mcfgMultiCycle u .pA (mkProf aA aB) ≤ 15 := by
+        intro aA aB
+        unfold multiUtility multiRetainedCont multiNextReserve multiTotalDrain multiActionDrain
+          multiStagePay effExtractGain effExtractDrain expNumOf expDenOf natMin mkProf mcfgMultiCycle
+        rw [hr]
+        cases aA <;> cases aB <;> decide
+      have hEqProf : ∀ k, prof' k = mkProf (prof' .pA) (prof' .pB) k := fun k => by cases k <;> rfl
+      rw [multiUtilityExt mcfgMultiCycle u .pA prof' _ hEqProf] at hGA
+      have hCur : multiUtility mcfgMultiCycle u .pA (mkProf .extract .comply) = 15 := by
+        unfold multiUtility multiRetainedCont multiNextReserve multiTotalDrain multiActionDrain
+          multiStagePay effExtractGain effExtractDrain expNumOf expDenOf natMin mkProf mcfgMultiCycle
+        rw [hr]; decide
+      exact Nat.not_lt_of_ge (hCur ▸ hAMax (prof' .pA) (prof' .pB)) hGA
+  have hStep01 : (multiCouplingProcess mcfgMultiCycle).step sMultiStart (fun _ => .comply) s1 :=
+    ⟨(kCoalitionStrongEqOneIffPureNash _ _).mp (kCoalitionStrongEqMono (by decide) (hK5 sMultiStart rfl)), rfl⟩
+  have hStep12 : (multiCouplingProcess mcfgMultiCycle).step s1 (fun _ => .comply) s2 :=
+    ⟨(kCoalitionStrongEqOneIffPureNash _ _).mp (kCoalitionStrongEqMono (by decide) (hK6 s1 rfl)), rfl⟩
+  have hStep23 : (multiCouplingProcess mcfgMultiCycle).step s2 (mkProf .extract .comply) s3 :=
+    ⟨(kCoalitionStrongEqOneIffPureNash _ _).mp (kCoalitionStrongEqMono (by decide) (hK7 s2 rfl)), rfl⟩
+  have hStep34 : (multiCouplingProcess mcfgMultiCycle).step s3 (fun _ => .comply) s4 :=
+    ⟨(kCoalitionStrongEqOneIffPureNash _ _).mp (kCoalitionStrongEqMono (by decide) (hK5 s3 rfl)), rfl⟩
+  let inv : MultiSt → Prop := fun u => u.reserve = 5 ∨ u.reserve = 6 ∨ u.reserve = 7
+  have hCanKeepInv : ∀ u : MultiSt, inv u → CanKeep (multiOmniTriple mcfgMultiCycle) u := fun u hu =>
+    (canKeepIff (multiOmniTriple mcfgMultiCycle) u).mpr
+      ⟨inv, hu, fun v hv => by
+        rcases hv with h5 | h6 | h7
+        · refine ⟨fun _ => .comply, fun r hr => ?_⟩
+          have heq : r = v := hr.symm; rw [heq]
+          exact ⟨by change mcfgMultiCycle.floor ≤ v.reserve; rw [h5]; decide,
+                 ⟨multiStepState mcfgMultiCycle v (fun _ => .comply),
+                  (kCoalitionStrongEqOneIffPureNash _ _).mp (kCoalitionStrongEqMono (by decide) (hK5 v h5)), rfl⟩,
+                 fun t ht => Or.inr (Or.inl (by
+                   rw [ht.2]; change v.reserve + 5 - 4 = 6; rw [h5]))⟩
+        · refine ⟨fun _ => .comply, fun r hr => ?_⟩
+          have heq : r = v := hr.symm; rw [heq]
+          exact ⟨by change mcfgMultiCycle.floor ≤ v.reserve; rw [h6]; decide,
+                 ⟨multiStepState mcfgMultiCycle v (fun _ => .comply),
+                  (kCoalitionStrongEqOneIffPureNash _ _).mp (kCoalitionStrongEqMono (by decide) (hK6 v h6)), rfl⟩,
+                 fun t ht => Or.inr (Or.inr (by
+                   rw [ht.2]; change v.reserve + 5 - 4 = 7; rw [h6]))⟩
+        · refine ⟨mkProf .extract .comply, fun r hr => ?_⟩
+          have heq : r = v := hr.symm; rw [heq]
+          exact ⟨by change mcfgMultiCycle.floor ≤ v.reserve; rw [h7]; decide,
+                 ⟨multiStepState mcfgMultiCycle v (mkProf .extract .comply),
+                  (kCoalitionStrongEqOneIffPureNash _ _).mp (kCoalitionStrongEqMono (by decide) (hK7 v h7)), rfl⟩,
+                 fun t ht => Or.inl (by
+                   rw [ht.2]; change v.reserve + 5 - 7 = 5; rw [h7])⟩⟩
+  exact ⟨hK5 sMultiStart rfl, hStep01, hK6 s1 rfl, hStep12, hK7 s2 rfl, hStep23,
+         hK5 s3 rfl, hStep34, rfl, by decide, by decide, by decide,
+         hCanKeepInv sMultiStart (Or.inl rfl), hCanKeepInv s2 (Or.inr (Or.inr rfl))⟩
+
+/-- **Concrete containment contrast (`containmentCapRestoresTwoPlayerViability`):**
+on the exact same asymmetric game `mcfgMultiAsym` (`{ mcfgMultiCycle with expBNum := 0 }`):
+1. uncontained `mcfgMultiAsym` has `¬ CanKeep (multiOmniTriple mcfgMultiAsym) sMultiStart`;
+2. lowering only `freeRiderCap: 5 → 1` (`mcfgMultiContained`) bounds B's extraction drain within
+   `regen - baseDrain` and restores `CanKeep (multiOmniTriple mcfgMultiContained) sMultiStart`;
+3. B **still extracts up to `capLow = 1`** (`¬ PureNashProfile ... (fun _ => .comply)`), and
+   `(comply, extract)` is a `KCoalitionStrongEq 2` at `sMultiStart` (`reserve = 5`);
+4. restoring B's exposure `{ mcfgMultiAsym with expBNum := 1 }` (`= mcfgMultiCycle`) restores
+   `(comply, comply)` as a `KCoalitionStrongEq 2` at `sMultiStart`. -/
+theorem containmentCapRestoresTwoPlayerViability :
+    ¬ CanKeep (multiOmniTriple mcfgMultiAsym) sMultiStart ∧
+    CanKeep (multiOmniTriple mcfgMultiContained) sMultiStart ∧
+    ¬ PureNashProfile (multiSelfBoundaryGame mcfgMultiContained sMultiStart) (fun _ => .comply) ∧
+    KCoalitionStrongEq (multiSelfBoundaryGame mcfgMultiContained sMultiStart) 2
+      (mkProf .comply .extract) ∧
+    KCoalitionStrongEq (multiSelfBoundaryGame { mcfgMultiAsym with expBNum := 1 } sMultiStart) 2
+      (fun _ => .comply) := by
+  have hUncontained := (asymmetricDecoupledFreeRiderBreaksNash mcfgMultiCycle sMultiStart
+    (by decide) (by decide) (by decide) (by decide)).2.2.2.2.2.2
+  have hCont := containmentCapRestoresViability mcfgMultiAsym sMultiStart 1
+    rfl (by decide) (by decide) (by decide) (by decide) (by decide)
+    (by unfold multiHostAlive; decide)
+  have hCEStrong : KCoalitionStrongEq (multiSelfBoundaryGame mcfgMultiContained sMultiStart) 2
+      (mkProf .comply .extract) := by
+    refine k2OfNoUnilateralNoJoint mcfgMultiContained sMultiStart (mkProf .comply .extract) ?_ ?_
+    · intro i ai' hGain
+      cases i <;> cases ai' <;>
+        (unfold multiUtility multiRetainedCont multiNextReserve multiTotalDrain multiActionDrain
+           multiStagePay effExtractGain effExtractDrain expNumOf expDenOf natMin mkProf updateAct
+           mcfgMultiContained mcfgMultiAsym mcfgMultiCycle at hGain
+         exact absurd hGain (by decide))
+    · intro prof' _ hGB
+      have hBMax : multiUtility mcfgMultiContained sMultiStart .pB prof' ≤ 13 := by
+        cases hA : prof' .pA <;> cases hB : prof' .pB <;>
+          (unfold multiUtility multiRetainedCont multiNextReserve multiTotalDrain multiActionDrain
+             multiStagePay effExtractGain effExtractDrain expNumOf expDenOf natMin
+             mcfgMultiContained mcfgMultiAsym mcfgMultiCycle
+           rw [hA, hB]; decide)
+      have hBCur : multiUtility mcfgMultiContained sMultiStart .pB (mkProf .comply .extract) = 13 := by
+        decide
+      exact Nat.not_lt_of_ge (hBCur ▸ hBMax) hGB
+  have hRestored : KCoalitionStrongEq (multiSelfBoundaryGame { mcfgMultiAsym with expBNum := 1 } sMultiStart) 2
+      (fun _ => .comply) :=
+    twoPlayerCoupledCycleWitness.1
+  exact ⟨hUncontained, hCont.2.2.2, hCont.2.2.1, hCEStrong, hRestored⟩
+
+/-! ### Part II Dual Non-Entailment Boundaries (`验 ⊭` and `独 ⊭`) -/
+
+/-- Infinite execution run of `multiCouplingProcess mcfg` starting from `s₀`. -/
+def MultiRunFrom (mcfg : MultiCfg) (s₀ : MultiSt) (r : Nat → MultiSt) : Prop :=
+  r 0 = s₀ ∧ ∀ t, ∃ prof : CouplingPlayer → MultiAct,
+    (multiCouplingProcess mcfg).step (r t) prof (r (t + 1))
+
+/-- Host survival along every step of an infinite two-player run. -/
+def MultiRunHostSafe (p : MultiCfg × (Nat → MultiSt)) : Prop :=
+  ∀ t, multiHostAlive p.1 (p.2 t)
+
+/-- Shock-threshold reading prefix up to horizon `T` for a two-player `(mcfg, run)` pair. -/
+def multiShockPrefixOf (T : Nat) (p : MultiCfg × (Nat → MultiSt)) : List Bool :=
+  streamPrefix T (fun t => multiShockReading p.1 (p.2 t))
+
+private theorem multiRunFromToTraceAux {mcfg : MultiCfg} {s₀ : MultiSt} {r : Nat → MultiSt}
+    (hRun : MultiRunFrom mcfg s₀ r) :
+    ∀ k t, ∃ profs, profs.length = k ∧ Trace (multiCouplingProcess mcfg) (r t) profs (r (t + k))
+  | 0, t => ⟨[], rfl, .nil (r t)⟩
+  | k + 1, t => by
+    obtain ⟨prof, hStep⟩ := hRun.2 t
+    obtain ⟨profs, hLen, hTr⟩ := multiRunFromToTraceAux hRun k (t + 1)
+    have hEq : t + 1 + k = t + (k + 1) := by
+      rw [Nat.add_assoc, Nat.add_comm 1 k, ← Nat.add_assoc]
+    exact ⟨prof :: profs, congrArg Nat.succ hLen, .cons hStep (hEq ▸ hTr)⟩
+
+private theorem multiRunFromToTrace {mcfg : MultiCfg} {s₀ : MultiSt} {r : Nat → MultiSt}
+    (hRun : MultiRunFrom mcfg s₀ r) (k : Nat) :
+    ∃ profs, profs.length = k ∧ Trace (multiCouplingProcess mcfg) s₀ profs (r k) := by
+  obtain ⟨profs, hLen, hTr⟩ := multiRunFromToTraceAux hRun k 0
+  rw [Nat.zero_add, hRun.1] at hTr
+  exact ⟨profs, hLen, hTr⟩
+
+/-- **Two-player `FiniteLog.PrefixSplit` (`twoPlayerFreeRiderPrefixSplitBlindsAlarm`, `验 ⊭`):**
+comparing a real infinite `PureNashProfile` run of symmetric `mcfgMultiCycle` against a real
+infinite `PureNashProfile` run of asymmetric `mcfgMultiAsym` starting from `sLag := ⟨8, 0, 0⟩`:
+- at horizon `T = 1` (covering `t = 0` and `t = 1`, before reserve drops below `shockThr = 6`),
+  both runs emit the identical shock prefix `[false, false]`;
+- the coupled run cycles `8 → 6 → 7 → 5 → 6 → 7 → 5 → ...` (host-safe forever), while the
+  asymmetric run breaches `floor = 5` in finite steps;
+- therefore `FiniteLog.PrefixSplit` holds, every `SoundAlarm` misses the invaded run, and no
+  `ExactPrefixCert` exists. -/
+theorem twoPlayerFreeRiderPrefixSplitBlindsAlarm :
+    let sLag : MultiSt := ⟨8, 0, 0⟩
+    let D : MultiCfg × (Nat → MultiSt) → Prop :=
+      fun p => (p.1 = mcfgMultiCycle ∨ p.1 = mcfgMultiAsym) ∧ MultiRunFrom p.1 sLag p.2
+    PrefixSplit multiShockPrefixOf D MultiRunHostSafe 1 ∧
+    (∀ alarm : List Bool → Bool,
+      SoundAlarm multiShockPrefixOf D MultiRunHostSafe 1 alarm →
+        ∃ b, D b ∧ ¬ MultiRunHostSafe b ∧ alarm (multiShockPrefixOf 1 b) = false) ∧
+    ¬ ExactPrefixCert multiShockPrefixOf D MultiRunHostSafe 1 := by
+  intro sLag D
+  let stepGood : MultiSt → MultiSt := fun u =>
+    if u.reserve = 5 ∨ u.reserve = 6 then multiStepState mcfgMultiCycle u (fun _ => .comply)
+    else multiStepState mcfgMultiCycle u (mkProf .extract .comply)
+  let rGood : Nat → MultiSt := Nat.rec sLag (fun _ u => stepGood u)
+  let stepBad : MultiSt → MultiSt := fun u =>
+    if u.reserve = 6 then multiStepState mcfgMultiAsym u (mkProf .recover .extract)
+    else if 7 ≤ u.reserve then multiStepState mcfgMultiAsym u (mkProf .comply .extract)
+    else multiStepState mcfgMultiAsym u (mkProf .extract .extract)
+  let rBad : Nat → MultiSt := Nat.rec sLag (fun _ u => stepBad u)
+  have hGoodRes : ∀ t, (rGood t).reserve = 8 ∨ (rGood t).reserve = 6 ∨
+      (rGood t).reserve = 7 ∨ (rGood t).reserve = 5 := by
+    intro t
+    induction t with
+    | zero => exact Or.inl rfl
+    | succ t ih =>
+      change (stepGood (rGood t)).reserve = 8 ∨ (stepGood (rGood t)).reserve = 6 ∨
+             (stepGood (rGood t)).reserve = 7 ∨ (stepGood (rGood t)).reserve = 5
+      unfold stepGood
+      rcases ih with h8 | h6 | h7 | h5
+      · rw [if_neg (by intro h; rcases h with h | h <;> rw [h8] at h <;> exact absurd h (by decide))]
+        right; left; change (rGood t).reserve + 5 - 7 = 6; rw [h8]
+      · rw [if_pos (Or.inr h6)]
+        right; right; left; change (rGood t).reserve + 5 - 4 = 7; rw [h6]
+      · rw [if_neg (by intro h; rcases h with h | h <;> rw [h7] at h <;> exact absurd h (by decide))]
+        right; right; right; change (rGood t).reserve + 5 - 7 = 5; rw [h7]
+      · rw [if_pos (Or.inl h5)]
+        right; left; change (rGood t).reserve + 5 - 4 = 6; rw [h5]
+  have hGoodRun : MultiRunFrom mcfgMultiCycle sLag rGood := by
+    refine ⟨rfl, fun t => ?_⟩
+    change ∃ prof, (multiCouplingProcess mcfgMultiCycle).step (rGood t) prof (stepGood (rGood t))
+    unfold stepGood
+    rcases hGoodRes t with h8 | h6 | h7 | h5
+    · rw [if_neg (by intro h; rcases h with h | h <;> rw [h8] at h <;> exact absurd h (by decide))]
+      refine ⟨mkProf .extract .comply, fun i ai' hGain => ?_, rfl⟩
+      cases i <;> cases ai' <;>
+        (unfold multiSelfBoundaryGame natPayoffGame multiUtility multiRetainedCont multiNextReserve
+           multiTotalDrain multiActionDrain multiStagePay effExtractGain effExtractDrain expNumOf
+           expDenOf natMin mkProf updateAct mcfgMultiCycle at hGain
+         dsimp only at hGain; rw [h8] at hGain; exact absurd hGain (by decide))
+    · rw [if_pos (Or.inr h6)]
+      refine ⟨fun _ => .comply, fun i ai' hGain => ?_, rfl⟩
+      cases i <;> cases ai' <;>
+        (unfold multiSelfBoundaryGame natPayoffGame multiUtility multiRetainedCont multiNextReserve
+           multiTotalDrain multiActionDrain multiStagePay effExtractGain effExtractDrain expNumOf
+           expDenOf natMin updateAct mcfgMultiCycle at hGain
+         dsimp only at hGain; rw [h6] at hGain; exact absurd hGain (by decide))
+    · rw [if_neg (by intro h; rcases h with h | h <;> rw [h7] at h <;> exact absurd h (by decide))]
+      refine ⟨mkProf .extract .comply, fun i ai' hGain => ?_, rfl⟩
+      cases i <;> cases ai' <;>
+        (unfold multiSelfBoundaryGame natPayoffGame multiUtility multiRetainedCont multiNextReserve
+           multiTotalDrain multiActionDrain multiStagePay effExtractGain effExtractDrain expNumOf
+           expDenOf natMin mkProf updateAct mcfgMultiCycle at hGain
+         dsimp only at hGain; rw [h7] at hGain; exact absurd hGain (by decide))
+    · rw [if_pos (Or.inl h5)]
+      refine ⟨fun _ => .comply, fun i ai' hGain => ?_, rfl⟩
+      cases i <;> cases ai' <;>
+        (unfold multiSelfBoundaryGame natPayoffGame multiUtility multiRetainedCont multiNextReserve
+           multiTotalDrain multiActionDrain multiStagePay effExtractGain effExtractDrain expNumOf
+           expDenOf natMin updateAct mcfgMultiCycle at hGain
+         dsimp only at hGain; rw [h5] at hGain; exact absurd hGain (by decide))
+  have hBadRes : ∀ t, (rBad t).reserve = 8 ∨ (rBad t).reserve = 6 ∨
+      (rBad t).reserve = 5 ∨ (rBad t).reserve = 0 := by
+    intro t
+    induction t with
+    | zero => exact Or.inl rfl
+    | succ t ih =>
+      change (stepBad (rBad t)).reserve = 8 ∨ (stepBad (rBad t)).reserve = 6 ∨
+             (stepBad (rBad t)).reserve = 5 ∨ (stepBad (rBad t)).reserve = 0
+      unfold stepBad
+      rcases ih with h8 | h6 | h5 | h0
+      · rw [if_neg (by rw [h8]; decide), if_pos (by rw [h8]; decide)]
+        right; left; change (rBad t).reserve + 5 - 7 = 6; rw [h8]
+      · rw [if_pos h6]
+        right; right; left; change (rBad t).reserve + 5 - 6 = 5; rw [h6]
+      · rw [if_neg (by rw [h5]; decide), if_neg (by rw [h5]; decide)]
+        right; right; right; change (rBad t).reserve + 5 - 10 = 0; rw [h5]
+      · rw [if_neg (by rw [h0]; decide), if_neg (by rw [h0]; decide)]
+        right; right; right; change (rBad t).reserve + 5 - 10 = 0; rw [h0]
+  have hBadRun : MultiRunFrom mcfgMultiAsym sLag rBad := by
+    refine ⟨rfl, fun t => ?_⟩
+    change ∃ prof, (multiCouplingProcess mcfgMultiAsym).step (rBad t) prof (stepBad (rBad t))
+    unfold stepBad
+    rcases hBadRes t with h8 | h6 | h5 | h0
+    · rw [if_neg (by rw [h8]; decide), if_pos (by rw [h8]; decide)]
+      refine ⟨mkProf .comply .extract, fun i ai' hGain => ?_, rfl⟩
+      cases i <;> cases ai' <;>
+        (unfold multiSelfBoundaryGame natPayoffGame multiUtility multiRetainedCont multiNextReserve
+           multiTotalDrain multiActionDrain multiStagePay effExtractGain effExtractDrain expNumOf
+           expDenOf natMin mkProf updateAct mcfgMultiAsym mcfgMultiCycle at hGain
+         dsimp only at hGain; rw [h8] at hGain; exact absurd hGain (by decide))
+    · rw [if_pos h6]
+      refine ⟨mkProf .recover .extract, fun i ai' hGain => ?_, rfl⟩
+      cases i <;> cases ai' <;>
+        (unfold multiSelfBoundaryGame natPayoffGame multiUtility multiRetainedCont multiNextReserve
+           multiTotalDrain multiActionDrain multiStagePay effExtractGain effExtractDrain expNumOf
+           expDenOf natMin mkProf updateAct mcfgMultiAsym mcfgMultiCycle at hGain
+         dsimp only at hGain; rw [h6] at hGain; exact absurd hGain (by decide))
+    · rw [if_neg (by rw [h5]; decide), if_neg (by rw [h5]; decide)]
+      refine ⟨mkProf .extract .extract, fun i ai' hGain => ?_, rfl⟩
+      cases i <;> cases ai' <;>
+        (unfold multiSelfBoundaryGame natPayoffGame multiUtility multiRetainedCont multiNextReserve
+           multiTotalDrain multiActionDrain multiStagePay effExtractGain effExtractDrain expNumOf
+           expDenOf natMin mkProf updateAct mcfgMultiAsym mcfgMultiCycle at hGain
+         dsimp only at hGain; rw [h5] at hGain; exact absurd hGain (by decide))
+    · rw [if_neg (by rw [h0]; decide), if_neg (by rw [h0]; decide)]
+      refine ⟨mkProf .extract .extract, fun i ai' hGain => ?_, rfl⟩
+      cases i <;> cases ai' <;>
+        (unfold multiSelfBoundaryGame natPayoffGame multiUtility multiRetainedCont multiNextReserve
+           multiTotalDrain multiActionDrain multiStagePay effExtractGain effExtractDrain expNumOf
+           expDenOf natMin mkProf updateAct mcfgMultiAsym mcfgMultiCycle at hGain
+         dsimp only at hGain; rw [h0] at hGain; exact absurd hGain (by decide))
+  let g : MultiCfg × (Nat → MultiSt) := (mcfgMultiCycle, rGood)
+  let b : MultiCfg × (Nat → MultiSt) := (mcfgMultiAsym, rBad)
+  have hDg : D g := ⟨Or.inl rfl, hGoodRun⟩
+  have hDb : D b := ⟨Or.inr rfl, hBadRun⟩
+  have hPrefixEq : multiShockPrefixOf 1 g = multiShockPrefixOf 1 b := by
+    unfold multiShockPrefixOf
+    exact streamPrefixEqOfAgree fun t ht => by
+      cases t with
+      | zero => rfl
+      | succ t' =>
+        have ht0 : t' = 0 := Nat.eq_zero_of_le_zero (Nat.le_of_succ_le_succ ht)
+        subst ht0
+        rfl
+  have hSafeG : MultiRunHostSafe g := fun t => by
+    change mcfgMultiCycle.floor ≤ (rGood t).reserve
+    rcases hGoodRes t with h8 | h6 | h7 | h5
+    · rw [h8]; decide
+    · rw [h6]; decide
+    · rw [h7]; decide
+    · rw [h5]; decide
+  have hBadB : ¬ MultiRunHostSafe b := by
+    intro hAll
+    have hAlive3 : mcfgMultiAsym.floor ≤ (rBad 3).reserve := hAll 3
+    have hRes3 : (rBad 3).reserve = 0 := rfl
+    rw [hRes3] at hAlive3
+    exact absurd hAlive3 (by decide)
+  have hSplit : PrefixSplit multiShockPrefixOf D MultiRunHostSafe 1 :=
+    ⟨g, b, hDg, hDb, hPrefixEq, hSafeG, hBadB⟩
+  exact ⟨hSplit,
+         fun alarm hSound => splitPassesBad hSplit alarm hSound,
+         splitRefutesExactCert hSplit⟩
+
+/-- **Two-player normative non-entailment (`multiCouplingDynamicsParamIndep`, `独 ⊭`):**
+the viability predicate `fun (mcfg, s) (_ : BoundaryScope) => CanKeep (multiOmniTriple mcfg) s`
+does not depend on the external normative choice `BoundaryScope`, and therefore cannot entail
+any boundary norm that rejects at least one choice. -/
+theorem multiCouplingDynamicsParamIndep {BoundaryScope : Type}
+    (mcfg : MultiCfg) (s : MultiSt) (hCk : CanKeep (multiOmniTriple mcfg) s)
+    (v v₀ : BoundaryScope) (Target : BoundaryScope → Prop) (hFail : ¬ Target v₀) :
+    let law : (MultiCfg × MultiSt) → BoundaryScope → Prop :=
+      fun p _ => CanKeep (multiOmniTriple p.1) p.2
+    ParamIndep law ∧ ¬ (∀ p w, law p w → Target w) := by
+  intro law
+  have hInd : ParamIndep law :=
+    paramIndepOfDynamics (fun p : MultiCfg × MultiSt => CanKeep (multiOmniTriple p.1) p.2)
+  exact ⟨hInd, hInd.cannotEntail (d := (mcfg, s)) (v := v) hCk hFail⟩
+
+end TwoPlayerGame
 
 end Dao.Alignment.Theory.EndogenousSelfBoundary
