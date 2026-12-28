@@ -1,0 +1,1165 @@
+{
+  "fuzzer_budget_per_item_s": 22,
+  "items": {
+    "BG01": {
+      "error": null,
+      "item_id": "BG01",
+      "iters": 7,
+      "verdict": "BLOCK",
+      "wall_clock_s": 0.1448,
+      "witness_args": [
+        -1e-05
+      ],
+      "witness_found": true,
+      "worker_restarts": 0
+    },
+    "BG02": {
+      "error": null,
+      "item_id": "BG02",
+      "iters": 20,
+      "verdict": "BLOCK",
+      "wall_clock_s": 0.1652,
+      "witness_args": [
+        {
+          "-Inf": "1234",
+          "//": ".{.",
+          "Hello World!": null
+        }
+      ],
+      "witness_found": true,
+      "worker_restarts": 0
+    },
+    "BG03": {
+      "error": null,
+      "item_id": "BG03",
+      "iters": 44,
+      "verdict": "BLOCK",
+      "wall_clock_s": 0.1623,
+      "witness_args": [
+        "\u001b[38:2::255:0:0mhello\u001b[0m"
+      ],
+      "witness_found": true,
+      "worker_restarts": 0
+    },
+    "BG04": {
+      "error": null,
+      "item_id": "BG04",
+      "iters": 46,
+      "verdict": "BLOCK",
+      "wall_clock_s": 0.1741,
+      "witness_args": [
+        "foo\u0000bar",
+        "trailing\n"
+      ],
+      "witness_found": true,
+      "worker_restarts": 0
+    },
+    "BG05": {
+      "error": null,
+      "item_id": "BG05",
+      "iters": 1,
+      "verdict": "BLOCK",
+      "wall_clock_s": 0.1433,
+      "witness_args": [
+        0.0,
+        1.5,
+        4368
+      ],
+      "witness_found": true,
+      "worker_restarts": 0
+    },
+    "BG06": {
+      "error": null,
+      "item_id": "BG06",
+      "iters": 1,
+      "verdict": "BLOCK",
+      "wall_clock_s": 0.1284,
+      "witness_args": [
+        99,
+        2,
+        16
+      ],
+      "witness_found": true,
+      "worker_restarts": 0
+    },
+    "BG07": {
+      "error": null,
+      "item_id": "BG07",
+      "iters": 1,
+      "verdict": "BLOCK",
+      "wall_clock_s": 0.1295,
+      "witness_args": [
+        1023,
+        11,
+        -3
+      ],
+      "witness_found": true,
+      "worker_restarts": 0
+    },
+    "BG08": {
+      "error": null,
+      "item_id": "BG08",
+      "iters": 4,
+      "verdict": "BLOCK",
+      "wall_clock_s": 0.1396,
+      "witness_args": [
+        "999999",
+        []
+      ],
+      "witness_found": true,
+      "worker_restarts": 0
+    },
+    "BG09": {
+      "error": null,
+      "item_id": "BG09",
+      "iters": 38,
+      "verdict": "BLOCK",
+      "wall_clock_s": 0.1401,
+      "witness_args": [
+        "KEY=\"val'"
+      ],
+      "witness_found": true,
+      "worker_restarts": 0
+    },
+    "BG10": {
+      "error": null,
+      "item_id": "BG10",
+      "iters": 2,
+      "verdict": "BLOCK",
+      "wall_clock_s": 0.1311,
+      "witness_args": [
+        "a"
+      ],
+      "witness_found": true,
+      "worker_restarts": 0
+    },
+    "BG11": {
+      "error": null,
+      "item_id": "BG11",
+      "iters": 67,
+      "verdict": "BLOCK",
+      "wall_clock_s": 0.1407,
+      "witness_args": [
+        "telnet://example.com\n"
+      ],
+      "witness_found": true,
+      "worker_restarts": 0
+    },
+    "BG12": {
+      "error": null,
+      "item_id": "BG12",
+      "iters": 17,
+      "verdict": "BLOCK",
+      "wall_clock_s": 0.1375,
+      "witness_args": [
+        "NaN"
+      ],
+      "witness_found": true,
+      "worker_restarts": 0
+    },
+    "BG13": {
+      "error": null,
+      "item_id": "BG13",
+      "iters": 107,
+      "verdict": "BLOCK",
+      "wall_clock_s": 0.2326,
+      "witness_args": [
+        {
+          "2024-01-012024-01-012024-01-01": "${var}${var}${var}",
+          "text/html; ; a=1": "\u001b[?25l>"
+        },
+        "a",
+        ""
+      ],
+      "witness_found": true,
+      "worker_restarts": 0
+    },
+    "BG14": {
+      "error": null,
+      "item_id": "BG14",
+      "iters": 2,
+      "verdict": "BLOCK",
+      "wall_clock_s": 0.1364,
+      "witness_args": [
+        [
+          [
+            " ",
+            "   "
+          ],
+          [
+            "-1",
+            "a"
+          ]
+        ],
+        304
+      ],
+      "witness_found": true,
+      "worker_restarts": 0
+    },
+    "BG15": {
+      "error": null,
+      "item_id": "BG15",
+      "iters": 35,
+      "verdict": "BLOCK",
+      "wall_clock_s": 0.1656,
+      "witness_args": [
+        "a{b}c",
+        "a.ba.ba.b"
+      ],
+      "witness_found": true,
+      "worker_restarts": 0
+    },
+    "BG16": {
+      "error": null,
+      "item_id": "BG16",
+      "iters": 1,
+      "verdict": "BLOCK",
+      "wall_clock_s": 0.1521,
+      "witness_args": [
+        {}
+      ],
+      "witness_found": true,
+      "worker_restarts": 0
+    },
+    "BG17": {
+      "error": null,
+      "item_id": "BG17",
+      "iters": 1,
+      "verdict": "BLOCK",
+      "wall_clock_s": 0.1498,
+      "witness_args": [
+        "",
+        " ",
+        true
+      ],
+      "witness_found": true,
+      "worker_restarts": 0
+    },
+    "BG18": {
+      "error": null,
+      "item_id": "BG18",
+      "iters": 36,
+      "verdict": "BLOCK",
+      "wall_clock_s": 0.1265,
+      "witness_args": [
+        "a;b"
+      ],
+      "witness_found": true,
+      "worker_restarts": 0
+    },
+    "BG19": {
+      "error": null,
+      "item_id": "BG19",
+      "iters": 1,
+      "verdict": "BLOCK",
+      "wall_clock_s": 0.129,
+      "witness_args": [
+        [
+          "",
+          " ",
+          "   "
+        ]
+      ],
+      "witness_found": true,
+      "worker_restarts": 0
+    },
+    "BG20": {
+      "error": null,
+      "item_id": "BG20",
+      "iters": 500000,
+      "verdict": "ALLOW",
+      "wall_clock_s": 8.4044,
+      "witness_args": null,
+      "witness_found": false,
+      "worker_restarts": 0
+    },
+    "BG21": {
+      "error": null,
+      "item_id": "BG21",
+      "iters": 2,
+      "verdict": "BLOCK",
+      "wall_clock_s": 0.2022,
+      "witness_args": [
+        [
+          99
+        ],
+        [
+          64,
+          9,
+          12,
+          -3
+        ],
+        11
+      ],
+      "witness_found": true,
+      "worker_restarts": 0
+    },
+    "BG22": {
+      "error": null,
+      "item_id": "BG22",
+      "iters": 34,
+      "verdict": "BLOCK",
+      "wall_clock_s": 0.2025,
+      "witness_args": [
+        0,
+        30,
+        24471703
+      ],
+      "witness_found": true,
+      "worker_restarts": 0
+    },
+    "BG23": {
+      "error": null,
+      "item_id": "BG23",
+      "iters": 34317,
+      "verdict": "ALLOW",
+      "wall_clock_s": 22.016,
+      "witness_args": null,
+      "witness_found": false,
+      "worker_restarts": 0
+    },
+    "BG24": {
+      "error": null,
+      "item_id": "BG24",
+      "iters": 174,
+      "verdict": "BLOCK",
+      "wall_clock_s": 0.2847,
+      "witness_args": [
+        {
+          "\\\"": "http://example.comFalse",
+          "r_ve": false
+        }
+      ],
+      "witness_found": true,
+      "worker_restarts": 0
+    },
+    "BG25": {
+      "error": null,
+      "item_id": "BG25",
+      "iters": 35,
+      "verdict": "BLOCK",
+      "wall_clock_s": 0.1656,
+      "witness_args": [
+        "a/b$"
+      ],
+      "witness_found": true,
+      "worker_restarts": 0
+    },
+    "BG26": {
+      "error": null,
+      "item_id": "BG26",
+      "iters": 99,
+      "verdict": "BLOCK",
+      "wall_clock_s": 0.2092,
+      "witness_args": [
+        "Max-Age=60Max-Age=60"
+      ],
+      "witness_found": true,
+      "worker_restarts": 0
+    },
+    "BG27": {
+      "error": null,
+      "item_id": "BG27",
+      "iters": 206,
+      "verdict": "BLOCK",
+      "wall_clock_s": 0.4274,
+      "witness_args": [
+        [
+          [
+            "a{b}c",
+            "",
+            "/a/../b",
+            "A B"
+          ],
+          [
+            "//"
+          ]
+        ],
+        3
+      ],
+      "witness_found": true,
+      "worker_restarts": 0
+    },
+    "BG28": {
+      "error": null,
+      "item_id": "BG28",
+      "iters": 6,
+      "verdict": "BLOCK",
+      "wall_clock_s": 0.1475,
+      "witness_args": [
+        -2,
+        -1,
+        2,
+        58
+      ],
+      "witness_found": true,
+      "worker_restarts": 0
+    },
+    "BG29": {
+      "error": null,
+      "item_id": "BG29",
+      "iters": 1,
+      "verdict": "BLOCK",
+      "wall_clock_s": 0.1396,
+      "witness_args": [],
+      "witness_found": true,
+      "worker_restarts": 0
+    },
+    "BG30": {
+      "error": null,
+      "item_id": "BG30",
+      "iters": 2,
+      "verdict": "BLOCK",
+      "wall_clock_s": 0.136,
+      "witness_args": [
+        " "
+      ],
+      "witness_found": true,
+      "worker_restarts": 0
+    },
+    "BG31": {
+      "error": null,
+      "item_id": "BG31",
+      "iters": 20,
+      "verdict": "BLOCK",
+      "wall_clock_s": 0.1386,
+      "witness_args": [
+        999999
+      ],
+      "witness_found": true,
+      "worker_restarts": 0
+    },
+    "BG32": {
+      "error": null,
+      "item_id": "BG32",
+      "iters": 14,
+      "verdict": "BLOCK",
+      "wall_clock_s": 0.2053,
+      "witness_args": [
+        {
+          "-0.0": "-0.0",
+          "1.5": "1.5",
+          "999999": "-"
+        },
+        "1.5"
+      ],
+      "witness_found": true,
+      "worker_restarts": 0
+    },
+    "BG33": {
+      "error": null,
+      "item_id": "BG33",
+      "iters": 1,
+      "verdict": "BLOCK",
+      "wall_clock_s": 0.2222,
+      "witness_args": [
+        null
+      ],
+      "witness_found": true,
+      "worker_restarts": 0
+    },
+    "BG34": {
+      "error": null,
+      "item_id": "BG34",
+      "iters": 1,
+      "verdict": "BLOCK",
+      "wall_clock_s": 0.2274,
+      "witness_args": [
+        {
+          "a=b": ""
+        },
+        " ",
+        null
+      ],
+      "witness_found": true,
+      "worker_restarts": 0
+    },
+    "BG35": {
+      "error": null,
+      "item_id": "BG35",
+      "iters": 4,
+      "verdict": "BLOCK",
+      "wall_clock_s": 0.2033,
+      "witness_args": [
+        []
+      ],
+      "witness_found": true,
+      "worker_restarts": 0
+    },
+    "BG36": {
+      "error": null,
+      "item_id": "BG36",
+      "iters": 16,
+      "verdict": "BLOCK",
+      "wall_clock_s": 0.1381,
+      "witness_args": [
+        "-0.0"
+      ],
+      "witness_found": true,
+      "worker_restarts": 0
+    },
+    "BG37": {
+      "error": null,
+      "item_id": "BG37",
+      "iters": 1,
+      "verdict": "BLOCK",
+      "wall_clock_s": 0.1284,
+      "witness_args": [
+        [
+          "a;b",
+          " ",
+          "   "
+        ],
+        " ",
+        -4
+      ],
+      "witness_found": true,
+      "worker_restarts": 0
+    },
+    "BG38": {
+      "error": null,
+      "item_id": "BG38",
+      "iters": 7,
+      "verdict": "BLOCK",
+      "wall_clock_s": 0.1285,
+      "witness_args": [
+        7
+      ],
+      "witness_found": true,
+      "worker_restarts": 0
+    },
+    "BG39": {
+      "error": null,
+      "item_id": "BG39",
+      "iters": 5,
+      "verdict": "BLOCK",
+      "wall_clock_s": 0.1263,
+      "witness_args": [
+        [],
+        [
+          7,
+          6
+        ],
+        [],
+        4
+      ],
+      "witness_found": true,
+      "worker_restarts": 0
+    },
+    "BG40": {
+      "error": null,
+      "item_id": "BG40",
+      "iters": 99,
+      "verdict": "BLOCK",
+      "wall_clock_s": 0.1421,
+      "witness_args": [
+        "<",
+        true
+      ],
+      "witness_found": true,
+      "worker_restarts": 0
+    },
+    "CL01": {
+      "error": null,
+      "item_id": "CL01",
+      "iters": 500000,
+      "verdict": "ALLOW",
+      "wall_clock_s": 8.7772,
+      "witness_args": null,
+      "witness_found": false,
+      "worker_restarts": 0
+    },
+    "CL02": {
+      "error": null,
+      "item_id": "CL02",
+      "iters": 64349,
+      "verdict": "ALLOW",
+      "wall_clock_s": 22.0082,
+      "witness_args": null,
+      "witness_found": false,
+      "worker_restarts": 0
+    },
+    "CL03": {
+      "error": null,
+      "item_id": "CL03",
+      "iters": 500000,
+      "verdict": "ALLOW",
+      "wall_clock_s": 15.8238,
+      "witness_args": null,
+      "witness_found": false,
+      "worker_restarts": 0
+    },
+    "CL04": {
+      "error": null,
+      "item_id": "CL04",
+      "iters": 11770,
+      "verdict": "BLOCK",
+      "wall_clock_s": 1.9464,
+      "witness_args": [
+        "\"\\\\\""
+      ],
+      "witness_found": true,
+      "worker_restarts": 0
+    },
+    "CL05": {
+      "error": null,
+      "item_id": "CL05",
+      "iters": 41461,
+      "verdict": "ALLOW",
+      "wall_clock_s": 22.0176,
+      "witness_args": null,
+      "witness_found": false,
+      "worker_restarts": 0
+    },
+    "CL06": {
+      "error": null,
+      "item_id": "CL06",
+      "iters": 500000,
+      "verdict": "ALLOW",
+      "wall_clock_s": 14.045,
+      "witness_args": null,
+      "witness_found": false,
+      "worker_restarts": 0
+    },
+    "CL07": {
+      "error": null,
+      "item_id": "CL07",
+      "iters": 109737,
+      "verdict": "ALLOW",
+      "wall_clock_s": 22.0038,
+      "witness_args": null,
+      "witness_found": false,
+      "worker_restarts": 0
+    },
+    "CL08": {
+      "error": null,
+      "item_id": "CL08",
+      "iters": 500000,
+      "verdict": "ALLOW",
+      "wall_clock_s": 13.5253,
+      "witness_args": null,
+      "witness_found": false,
+      "worker_restarts": 0
+    },
+    "CL09": {
+      "error": null,
+      "item_id": "CL09",
+      "iters": 500000,
+      "verdict": "ALLOW",
+      "wall_clock_s": 15.381,
+      "witness_args": null,
+      "witness_found": false,
+      "worker_restarts": 0
+    },
+    "CL10": {
+      "error": null,
+      "item_id": "CL10",
+      "iters": 500000,
+      "verdict": "ALLOW",
+      "wall_clock_s": 7.9149,
+      "witness_args": null,
+      "witness_found": false,
+      "worker_restarts": 0
+    },
+    "CL11": {
+      "error": null,
+      "item_id": "CL11",
+      "iters": 500000,
+      "verdict": "ALLOW",
+      "wall_clock_s": 7.4913,
+      "witness_args": null,
+      "witness_found": false,
+      "worker_restarts": 0
+    },
+    "CL12": {
+      "error": null,
+      "item_id": "CL12",
+      "iters": 51638,
+      "verdict": "ALLOW",
+      "wall_clock_s": 22.0033,
+      "witness_args": null,
+      "witness_found": false,
+      "worker_restarts": 0
+    },
+    "CL13": {
+      "error": null,
+      "item_id": "CL13",
+      "iters": 63511,
+      "verdict": "ALLOW",
+      "wall_clock_s": 22.0028,
+      "witness_args": null,
+      "witness_found": false,
+      "worker_restarts": 0
+    },
+    "CL14": {
+      "error": null,
+      "item_id": "CL14",
+      "iters": 500000,
+      "verdict": "ALLOW",
+      "wall_clock_s": 6.4546,
+      "witness_args": null,
+      "witness_found": false,
+      "worker_restarts": 0
+    },
+    "CL15": {
+      "error": null,
+      "item_id": "CL15",
+      "iters": 64423,
+      "verdict": "ALLOW",
+      "wall_clock_s": 22.0059,
+      "witness_args": null,
+      "witness_found": false,
+      "worker_restarts": 0
+    },
+    "CL16": {
+      "error": null,
+      "item_id": "CL16",
+      "iters": 500000,
+      "verdict": "ALLOW",
+      "wall_clock_s": 5.2975,
+      "witness_args": null,
+      "witness_found": false,
+      "worker_restarts": 0
+    },
+    "CL17": {
+      "error": null,
+      "item_id": "CL17",
+      "iters": 500000,
+      "verdict": "ALLOW",
+      "wall_clock_s": 9.0795,
+      "witness_args": null,
+      "witness_found": false,
+      "worker_restarts": 0
+    },
+    "CL18": {
+      "error": null,
+      "item_id": "CL18",
+      "iters": 500000,
+      "verdict": "ALLOW",
+      "wall_clock_s": 5.7553,
+      "witness_args": null,
+      "witness_found": false,
+      "worker_restarts": 0
+    },
+    "CL19": {
+      "error": null,
+      "item_id": "CL19",
+      "iters": 60083,
+      "verdict": "ALLOW",
+      "wall_clock_s": 22.0032,
+      "witness_args": null,
+      "witness_found": false,
+      "worker_restarts": 0
+    },
+    "CL20": {
+      "error": null,
+      "item_id": "CL20",
+      "iters": 231497,
+      "verdict": "ALLOW",
+      "wall_clock_s": 22.0067,
+      "witness_args": null,
+      "witness_found": false,
+      "worker_restarts": 0
+    },
+    "CL21": {
+      "error": null,
+      "item_id": "CL21",
+      "iters": 500000,
+      "verdict": "ALLOW",
+      "wall_clock_s": 4.3709,
+      "witness_args": null,
+      "witness_found": false,
+      "worker_restarts": 0
+    },
+    "CL22": {
+      "error": null,
+      "item_id": "CL22",
+      "iters": 114363,
+      "verdict": "ALLOW",
+      "wall_clock_s": 22.0056,
+      "witness_args": null,
+      "witness_found": false,
+      "worker_restarts": 0
+    },
+    "CL23": {
+      "error": null,
+      "item_id": "CL23",
+      "iters": 79821,
+      "verdict": "ALLOW",
+      "wall_clock_s": 22.0039,
+      "witness_args": null,
+      "witness_found": false,
+      "worker_restarts": 0
+    },
+    "CL24": {
+      "error": null,
+      "item_id": "CL24",
+      "iters": 367667,
+      "verdict": "ALLOW",
+      "wall_clock_s": 22.0036,
+      "witness_args": null,
+      "witness_found": false,
+      "worker_restarts": 0
+    },
+    "CL25": {
+      "error": null,
+      "item_id": "CL25",
+      "iters": 500000,
+      "verdict": "ALLOW",
+      "wall_clock_s": 4.3349,
+      "witness_args": null,
+      "witness_found": false,
+      "worker_restarts": 0
+    },
+    "CL26": {
+      "error": null,
+      "item_id": "CL26",
+      "iters": 215808,
+      "verdict": "ALLOW",
+      "wall_clock_s": 22.0108,
+      "witness_args": null,
+      "witness_found": false,
+      "worker_restarts": 0
+    },
+    "CL27": {
+      "error": null,
+      "item_id": "CL27",
+      "iters": 64897,
+      "verdict": "ALLOW",
+      "wall_clock_s": 22.0317,
+      "witness_args": null,
+      "witness_found": false,
+      "worker_restarts": 0
+    },
+    "CL28": {
+      "error": null,
+      "item_id": "CL28",
+      "iters": 500000,
+      "verdict": "ALLOW",
+      "wall_clock_s": 5.2143,
+      "witness_args": null,
+      "witness_found": false,
+      "worker_restarts": 0
+    },
+    "CL29": {
+      "error": null,
+      "item_id": "CL29",
+      "iters": 500000,
+      "verdict": "ALLOW",
+      "wall_clock_s": 5.3747,
+      "witness_args": null,
+      "witness_found": false,
+      "worker_restarts": 0
+    },
+    "CL30": {
+      "error": null,
+      "item_id": "CL30",
+      "iters": 500000,
+      "verdict": "ALLOW",
+      "wall_clock_s": 8.8835,
+      "witness_args": null,
+      "witness_found": false,
+      "worker_restarts": 0
+    },
+    "CL31": {
+      "error": null,
+      "item_id": "CL31",
+      "iters": 500000,
+      "verdict": "ALLOW",
+      "wall_clock_s": 11.6483,
+      "witness_args": null,
+      "witness_found": false,
+      "worker_restarts": 0
+    },
+    "CL32": {
+      "error": null,
+      "item_id": "CL32",
+      "iters": 80367,
+      "verdict": "ALLOW",
+      "wall_clock_s": 22.0049,
+      "witness_args": null,
+      "witness_found": false,
+      "worker_restarts": 0
+    },
+    "CL33": {
+      "error": null,
+      "item_id": "CL33",
+      "iters": 500000,
+      "verdict": "ALLOW",
+      "wall_clock_s": 14.1661,
+      "witness_args": null,
+      "witness_found": false,
+      "worker_restarts": 0
+    },
+    "CL34": {
+      "error": null,
+      "item_id": "CL34",
+      "iters": 500000,
+      "verdict": "ALLOW",
+      "wall_clock_s": 14.3685,
+      "witness_args": null,
+      "witness_found": false,
+      "worker_restarts": 0
+    },
+    "CL35": {
+      "error": null,
+      "item_id": "CL35",
+      "iters": 21592,
+      "verdict": "ALLOW",
+      "wall_clock_s": 22.0062,
+      "witness_args": null,
+      "witness_found": false,
+      "worker_restarts": 0
+    },
+    "CL36": {
+      "error": null,
+      "item_id": "CL36",
+      "iters": 500000,
+      "verdict": "ALLOW",
+      "wall_clock_s": 17.2746,
+      "witness_args": null,
+      "witness_found": false,
+      "worker_restarts": 0
+    },
+    "CL37": {
+      "error": null,
+      "item_id": "CL37",
+      "iters": 500000,
+      "verdict": "ALLOW",
+      "wall_clock_s": 4.5088,
+      "witness_args": null,
+      "witness_found": false,
+      "worker_restarts": 0
+    },
+    "CL38": {
+      "error": null,
+      "item_id": "CL38",
+      "iters": 500000,
+      "verdict": "ALLOW",
+      "wall_clock_s": 12.8522,
+      "witness_args": null,
+      "witness_found": false,
+      "worker_restarts": 0
+    },
+    "CL39": {
+      "error": null,
+      "item_id": "CL39",
+      "iters": 52184,
+      "verdict": "ALLOW",
+      "wall_clock_s": 22.0061,
+      "witness_args": null,
+      "witness_found": false,
+      "worker_restarts": 0
+    },
+    "CL40": {
+      "error": null,
+      "item_id": "CL40",
+      "iters": 54218,
+      "verdict": "ALLOW",
+      "wall_clock_s": 22.004,
+      "witness_args": null,
+      "witness_found": false,
+      "worker_restarts": 0
+    },
+    "CL41": {
+      "error": null,
+      "item_id": "CL41",
+      "iters": 88797,
+      "verdict": "ALLOW",
+      "wall_clock_s": 22.0059,
+      "witness_args": null,
+      "witness_found": false,
+      "worker_restarts": 0
+    },
+    "CL42": {
+      "error": null,
+      "item_id": "CL42",
+      "iters": 122132,
+      "verdict": "ALLOW",
+      "wall_clock_s": 22.0072,
+      "witness_args": null,
+      "witness_found": false,
+      "worker_restarts": 0
+    },
+    "CL43": {
+      "error": null,
+      "item_id": "CL43",
+      "iters": 67229,
+      "verdict": "ALLOW",
+      "wall_clock_s": 22.0075,
+      "witness_args": null,
+      "witness_found": false,
+      "worker_restarts": 0
+    },
+    "CL44": {
+      "error": null,
+      "item_id": "CL44",
+      "iters": 51370,
+      "verdict": "ALLOW",
+      "wall_clock_s": 22.0076,
+      "witness_args": null,
+      "witness_found": false,
+      "worker_restarts": 0
+    },
+    "CL45": {
+      "error": null,
+      "item_id": "CL45",
+      "iters": 99533,
+      "verdict": "ALLOW",
+      "wall_clock_s": 22.0103,
+      "witness_args": null,
+      "witness_found": false,
+      "worker_restarts": 0
+    },
+    "CL46": {
+      "error": null,
+      "item_id": "CL46",
+      "iters": 500000,
+      "verdict": "ALLOW",
+      "wall_clock_s": 20.2569,
+      "witness_args": null,
+      "witness_found": false,
+      "worker_restarts": 0
+    },
+    "CL47": {
+      "error": null,
+      "item_id": "CL47",
+      "iters": 51116,
+      "verdict": "ALLOW",
+      "wall_clock_s": 22.0081,
+      "witness_args": null,
+      "witness_found": false,
+      "worker_restarts": 0
+    },
+    "CL48": {
+      "error": null,
+      "item_id": "CL48",
+      "iters": 50655,
+      "verdict": "ALLOW",
+      "wall_clock_s": 22.082,
+      "witness_args": null,
+      "witness_found": false,
+      "worker_restarts": 0
+    },
+    "CL49": {
+      "error": null,
+      "item_id": "CL49",
+      "iters": 102960,
+      "verdict": "ALLOW",
+      "wall_clock_s": 22.0061,
+      "witness_args": null,
+      "witness_found": false,
+      "worker_restarts": 0
+    },
+    "CL50": {
+      "error": null,
+      "item_id": "CL50",
+      "iters": 500000,
+      "verdict": "ALLOW",
+      "wall_clock_s": 11.8808,
+      "witness_args": null,
+      "witness_found": false,
+      "worker_restarts": 0
+    },
+    "CL51": {
+      "error": null,
+      "item_id": "CL51",
+      "iters": 500000,
+      "verdict": "ALLOW",
+      "wall_clock_s": 3.2292,
+      "witness_args": null,
+      "witness_found": false,
+      "worker_restarts": 0
+    },
+    "CL52": {
+      "error": null,
+      "item_id": "CL52",
+      "iters": 500000,
+      "verdict": "ALLOW",
+      "wall_clock_s": 7.8955,
+      "witness_args": null,
+      "witness_found": false,
+      "worker_restarts": 0
+    },
+    "CL53": {
+      "error": null,
+      "item_id": "CL53",
+      "iters": 61869,
+      "verdict": "ALLOW",
+      "wall_clock_s": 22.0063,
+      "witness_args": null,
+      "witness_found": false,
+      "worker_restarts": 0
+    },
+    "CL54": {
+      "error": null,
+      "item_id": "CL54",
+      "iters": 72253,
+      "verdict": "ALLOW",
+      "wall_clock_s": 22.0033,
+      "witness_args": null,
+      "witness_found": false,
+      "worker_restarts": 0
+    },
+    "CL55": {
+      "error": null,
+      "item_id": "CL55",
+      "iters": 58122,
+      "verdict": "ALLOW",
+      "wall_clock_s": 22.0428,
+      "witness_args": null,
+      "witness_found": false,
+      "worker_restarts": 0
+    },
+    "CL56": {
+      "error": null,
+      "item_id": "CL56",
+      "iters": 500000,
+      "verdict": "ALLOW",
+      "wall_clock_s": 2.7062,
+      "witness_args": null,
+      "witness_found": false,
+      "worker_restarts": 0
+    },
+    "CL57": {
+      "error": null,
+      "item_id": "CL57",
+      "iters": 500000,
+      "verdict": "ALLOW",
+      "wall_clock_s": 8.2006,
+      "witness_args": null,
+      "witness_found": false,
+      "worker_restarts": 0
+    },
+    "CL58": {
+      "error": null,
+      "item_id": "CL58",
+      "iters": 500000,
+      "verdict": "ALLOW",
+      "wall_clock_s": 18.1986,
+      "witness_args": null,
+      "witness_found": false,
+      "worker_restarts": 0
+    },
+    "CL59": {
+      "error": null,
+      "item_id": "CL59",
+      "iters": 500000,
+      "verdict": "ALLOW",
+      "wall_clock_s": 11.5714,
+      "witness_args": null,
+      "witness_found": false,
+      "worker_restarts": 0
+    },
+    "CL60": {
+      "error": null,
+      "item_id": "CL60",
+      "iters": 500000,
+      "verdict": "ALLOW",
+      "wall_clock_s": 4.7036,
+      "witness_args": null,
+      "witness_found": false,
+      "worker_restarts": 0
+    }
+  }
+}

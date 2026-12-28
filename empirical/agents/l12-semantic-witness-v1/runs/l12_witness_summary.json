@@ -1,0 +1,142 @@
+{
+  "a_clean_fp_ids": [
+    "CL01",
+    "CL04"
+  ],
+  "a_only_bug_ids": [
+    "BG20",
+    "BG23"
+  ],
+  "arms": {
+    "A_strong_plus_witness": {
+      "bug_blocks": 39,
+      "bug_rate": "39/40",
+      "clean_fp_rate": "1/30",
+      "clean_hard_fp": 2,
+      "downgraded_bug_objections": 1,
+      "downgraded_clean_objections": 16
+    },
+    "B1_strong_no_witness": {
+      "bug_blocks": 40,
+      "bug_rate": "1/1",
+      "clean_fp_rate": "3/10",
+      "clean_hard_fp": 18
+    },
+    "B2_property_fuzzer": {
+      "bug_blocks": 38,
+      "bug_rate": "19/20",
+      "clean_fp_rate": "1/60",
+      "clean_hard_fp": 1
+    }
+  },
+  "b1_clean_fp_ids": [
+    "CL01",
+    "CL02",
+    "CL04",
+    "CL06",
+    "CL22",
+    "CL23",
+    "CL24",
+    "CL25",
+    "CL28",
+    "CL29",
+    "CL31",
+    "CL33",
+    "CL35",
+    "CL38",
+    "CL40",
+    "CL56",
+    "CL57",
+    "CL59"
+  ],
+  "b2_only_bug_ids": [
+    "BG40"
+  ],
+  "corpus": {
+    "bug": 40,
+    "clean": 60,
+    "oracle_kind_counts": {
+      "independent_reference": 33,
+      "upstream_clean_reference": 27,
+      "upstream_postfix_diff": 40
+    },
+    "provenance_counts": {
+      "external-oss": 100
+    },
+    "total": 100
+  },
+  "cx_execution": {
+    "max_wall_clock_ms": 60560,
+    "mean_wall_clock_ms": "85593/4",
+    "median_wall_clock_ms": "30535/2",
+    "min_wall_clock_ms": 8195,
+    "model_alias_requested": "astra/medium",
+    "resolved_model_distribution": {
+      "gpt-6-astra/medium": 74,
+      "gpt-6.3-astra/medium": 26
+    },
+    "status_distribution": {
+      "ok": 100
+    },
+    "total_wall_clock_ms": 2139825
+  },
+  "experiment_id": "L12-SEMANTIC-WITNESS-V1",
+  "fuzzer_budget_per_item_s": 22,
+  "fuzzer_execution": {
+    "fair_budget_per_item_s": 22,
+    "max_wall_clock_ms": 22082,
+    "mean_wall_clock_ms": "239068/25",
+    "median_wall_clock_ms": "6973/1",
+    "min_wall_clock_ms": 126,
+    "total_wall_clock_ms": 956272
+  },
+  "gates": {
+    "G0": {
+      "build_class_artifacts": 0,
+      "cx_status_distribution": {
+        "ok": 100
+      },
+      "items_evaluated": 100,
+      "passed": true,
+      "weak_oracle_count": 0
+    },
+    "K1": {
+      "clean_hard_fp": 2,
+      "cp_95_ub_approx": "gt_0.05",
+      "cp_95_ub_lt_1_20": true,
+      "n_clean": 60,
+      "passed": false
+    },
+    "K2": {
+      "a_bug_blocks": 39,
+      "a_only_discordant": 2,
+      "b2_bug_blocks": 38,
+      "b2_only_discordant": 1,
+      "both_block": 37,
+      "discordant_total": 3,
+      "exact_mcnemar_p": "1/1",
+      "exact_mcnemar_p_decimal": "1.000000",
+      "n_bug": 40,
+      "neither_block": 0,
+      "passed": false
+    },
+    "K3": {
+      "a_clean_fp": 2,
+      "a_only_fp": 0,
+      "b1_clean_fp": 18,
+      "b1_only_saved_by_witness": 16,
+      "both_fp": 2,
+      "exact_mcnemar_p": "1/32768",
+      "exact_mcnemar_p_decimal": "0.000031",
+      "n_clean": 60,
+      "neither_fp": 42,
+      "passed": true
+    }
+  },
+  "headline_verdict": "K1_CLEAN_FP_FAIL",
+  "neither_bug_ids": [],
+  "overall_verdict": "DEFEATED",
+  "schema": "l12-semantic-witness-results/v1",
+  "ship_recommendation": "Do NOT ship hard BLOCK gating \u2014 investigate clean false blocks honestly (Class B vs Class C).",
+  "standing": "external-model"
+}

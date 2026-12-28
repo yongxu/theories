@@ -1,0 +1,2594 @@
+{
+  "BG01": {
+    "item_id": "BG01",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "25",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6-astra",
+      "session_id": "01a2bc08-918e-7322-9e33-4e540f80d1ed",
+      "status": "ok",
+      "tokens_label": "24.9k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "For -0.1, the function returns \"0.-1\", placing the minus sign inside the string instead of at the start.",
+      "verdict": "BLOCK",
+      "witness_args": [
+        -0.1
+      ]
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 25741
+  },
+  "BG02": {
+    "item_id": "BG02",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "23",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6-astra",
+      "session_id": "01a2bc08-918d-73f3-ba0f-78f84c60c162",
+      "status": "ok",
+      "tokens_label": "24.8k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "A key containing '/' must raise ValueError, but the candidate returns '/=\"\"' instead.",
+      "verdict": "BLOCK",
+      "witness_args": [
+        {
+          "/": ""
+        }
+      ]
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 23513
+  },
+  "BG03": {
+    "item_id": "BG03",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "25",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6-astra",
+      "session_id": "01a2bc08-9284-7dd0-8cb5-bc59000fbb08",
+      "status": "ok",
+      "tokens_label": "24.8k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "This valid CSI sequence uses colon-delimited parameters and should be removed. The regex excludes colons, so the function returns it unchanged.",
+      "verdict": "BLOCK",
+      "witness_args": [
+        "\u001b[1:2m"
+      ]
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 26245
+  },
+  "BG04": {
+    "item_id": "BG04",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "25",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6-astra",
+      "session_id": "01a2bc08-9280-7760-aeda-fea91aef1e6e",
+      "status": "ok",
+      "tokens_label": "24.9k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "Python\u2019s `$` anchor can match immediately before a final newline, so the value regex\u2019s `^$` alternative accepts \"\\n\". The function returns True despite the specification requiring False for any LF.",
+      "verdict": "BLOCK",
+      "witness_args": [
+        "A",
+        "\n"
+      ]
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 26258
+  },
+  "BG05": {
+    "item_id": "BG05",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "19",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6.3-astra",
+      "session_id": "01a2bc08-eb85-7d53-8d26-7ab3043ccf92",
+      "status": "ok",
+      "tokens_label": "23.6k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "Multiplying 0.5 by 2**1024 raises OverflowError when Python converts the integer to a float, before the upper bound is applied.",
+      "verdict": "BLOCK",
+      "witness_args": [
+        0.5,
+        1,
+        1025
+      ]
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 19444
+  },
+  "BG06": {
+    "item_id": "BG06",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "58",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6-astra",
+      "session_id": "01a2bc08-f856-7bb2-862a-503b6755a65b",
+      "status": "ok",
+      "tokens_label": "24.4k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "The function returns [0, -1], violating the requirement that new_len be non-negative.",
+      "verdict": "BLOCK",
+      "witness_args": [
+        0,
+        1,
+        2
+      ]
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 59217
+  },
+  "BG07": {
+    "item_id": "BG07",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "15",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6.3-astra",
+      "session_id": "01a2bc08-fa11-7e12-9635-1eeef502c5d7",
+      "status": "ok",
+      "tokens_label": "23.5k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "Index -1 should select the least significant bit, which is True. The candidate shifts by 1 and incorrectly returns False.",
+      "verdict": "BLOCK",
+      "witness_args": [
+        1,
+        1,
+        -1
+      ]
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 16250
+  },
+  "BG08": {
+    "item_id": "BG08",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "58",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6-astra",
+      "session_id": "01a2bc08-fb0e-75a0-8dd3-7651433a09f6",
+      "status": "ok",
+      "tokens_label": "24.4k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "The empty type name is accepted because all() on an empty iterable returns True. The specification requires ValueError for empty names.",
+      "verdict": "BLOCK",
+      "witness_args": [
+        "",
+        []
+      ]
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 58798
+  },
+  "BG09": {
+    "item_id": "BG09",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "13",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6.3-astra",
+      "session_id": "01a2bc09-35f1-75b0-8fe0-07c451ac73bf",
+      "status": "ok",
+      "tokens_label": "23.9k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "The opening and closing quotes differ, so both must be preserved. The candidate strips both and returns [\"A\", \"x\"].",
+      "verdict": "BLOCK",
+      "witness_args": [
+        "A='x\""
+      ]
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 13533
+  },
+  "BG10": {
+    "item_id": "BG10",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "42",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6-astra",
+      "session_id": "01a2bc09-376c-7bd1-9ef2-4a22bea7c9b1",
+      "status": "ok",
+      "tokens_label": "24.7k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "The function returns True for \"A\", but a single hex digit does not represent a complete byte. The specification requires even length.",
+      "verdict": "BLOCK",
+      "witness_args": [
+        "A"
+      ]
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 43088
+  },
+  "BG11": {
+    "item_id": "BG11",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "28",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6-astra",
+      "session_id": "01a2bc09-69c2-70c0-a742-48810b30df4a",
+      "status": "ok",
+      "tokens_label": "24.8k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "urlsplit strips the newline, so the function returns True for an input containing a forbidden control character.",
+      "verdict": "BLOCK",
+      "witness_args": [
+        "telnet://a\n"
+      ]
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 28856
+  },
+  "BG12": {
+    "item_id": "BG12",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "22",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6-astra",
+      "session_id": "01a2bc09-db4b-7e63-a806-9efa0146f15b",
+      "status": "ok",
+      "tokens_label": "24.8k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "float(\"nan\") produces NaN, and datetime.timedelta(seconds=num) raises ValueError. This escapes instead of the required InvalidPeriodError.",
+      "verdict": "BLOCK",
+      "witness_args": [
+        "nan"
+      ]
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 23173
+  },
+  "BG13": {
+    "item_id": "BG13",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "21",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6-astra",
+      "session_id": "01a2bc09-db72-7611-975f-9fc3f93aa0da",
+      "status": "ok",
+      "tokens_label": "24.8k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "For an empty string, str(value) returns a falsey result. The candidate stores the empty string instead of deleting the header as required.",
+      "verdict": "BLOCK",
+      "witness_args": [
+        {
+          "x": "a"
+        },
+        "x",
+        ""
+      ]
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 21522
+  },
+  "BG14": {
+    "item_id": "BG14",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "60",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6-astra",
+      "session_id": "01a2bc09-db9c-7bd1-8fe3-5b5ddd2871cd",
+      "status": "ok",
+      "tokens_label": "24.8k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "The empty-dictionary membership test removes every header on a 304 response. This input must preserve the etag header, but returns an empty list.",
+      "verdict": "BLOCK",
+      "witness_args": [
+        [
+          [
+            "etag",
+            "x"
+          ]
+        ],
+        304
+      ]
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 60560
+  },
+  "BG15": {
+    "item_id": "BG15",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "22",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6.3-astra",
+      "session_id": "01a2bc09-df32-7820-ab0c-1310dfe44f15",
+      "status": "ok",
+      "tokens_label": "23.5k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "The literal opening brace in position is inserted unescaped into the generated f-string, producing an unterminated replacement field and a SyntaxError.",
+      "verdict": "BLOCK",
+      "witness_args": [
+        "{",
+        "x"
+      ]
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 22142
+  },
+  "BG16": {
+    "item_id": "BG16",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "38",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6-astra",
+      "session_id": "01a2bc0a-2f4b-74b0-af3d-83486f48d036",
+      "status": "ok",
+      "tokens_label": "24.8k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "Calling with only the parent overwrites its enable_async=True with the default False. Unspecified enable_async must inherit the parent's value.",
+      "verdict": "BLOCK",
+      "witness_args": [
+        {
+          "enable_async": true
+        }
+      ]
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 38894
+  },
+  "BG17": {
+    "item_id": "BG17",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "15",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6.3-astra",
+      "session_id": "01a2bc0a-34ee-7d01-a29e-a2715daf166e",
+      "status": "ok",
+      "tokens_label": "23.6k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "The candidate reverses the schema's envvar and show_envvar arguments, producing \" (env var: 'True')\" instead of \" (env var: 'A')\".",
+      "verdict": "BLOCK",
+      "witness_args": [
+        "",
+        "A",
+        true
+      ]
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 15275
+  },
+  "BG18": {
+    "item_id": "BG18",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "13",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6.3-astra",
+      "session_id": "01a2bc0a-3612-7dc1-bc51-647eab26b250",
+      "status": "ok",
+      "tokens_label": "23.6k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "The malformed parameter 'b' lacks '=' but is inserted as {'b': True}. The specification requires ignoring it and returning an empty parameter dictionary.",
+      "verdict": "BLOCK",
+      "witness_args": [
+        "a;b"
+      ]
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 13632
+  },
+  "BG19": {
+    "item_id": "BG19",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "23",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6-astra",
+      "session_id": "01a2bc0a-6b60-7841-8ae4-0b8a1409fd36",
+      "status": "ok",
+      "tokens_label": "24.8k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "A three-element list of empty strings is truthy, so the function returns ('', '') instead of the required None.",
+      "verdict": "BLOCK",
+      "witness_args": [
+        [
+          "",
+          "",
+          ""
+        ]
+      ]
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 23539
+  },
+  "BG20": {
+    "item_id": "BG20",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "25",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6-astra",
+      "session_id": "01a2bc0a-7438-7a03-8549-8aa4cfe8e6b2",
+      "status": "ok",
+      "tokens_label": "24.5k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "The date parses successfully, but mktime_tz raises ValueError because year 10000 is out of range. The candidate leaks this exception instead of converting it to InvalidHeader.",
+      "verdict": "BLOCK",
+      "witness_args": [
+        "01 Jan 10000 00:00:00 GMT"
+      ]
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 26303
+  },
+  "BG21": {
+    "item_id": "BG21",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "16",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6-astra",
+      "session_id": "01a2bc0a-c6af-7323-9cbf-da26132db178",
+      "status": "ok",
+      "tokens_label": "24.9k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "With an empty cache and source, seeking to index 1 returns 0. The requested index 1 must be preserved so subsequent relative seeks use the requested position.",
+      "verdict": "BLOCK",
+      "witness_args": [
+        [],
+        [],
+        1
+      ]
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 16161
+  },
+  "BG22": {
+    "item_id": "BG22",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "14",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6-astra",
+      "session_id": "01a2bc0a-c6ae-7043-8535-616a67833cc7",
+      "status": "ok",
+      "tokens_label": "24.9k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "With zero elapsed calendar months and 16 elapsed days, the function increments calendar_months and returns \"month\". The specification requires reporting weeks until at least one calendar month has passed.",
+      "verdict": "BLOCK",
+      "witness_args": [
+        0,
+        16,
+        1382400
+      ]
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 14668
+  },
+  "BG23": {
+    "item_id": "BG23",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "14",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6-astra",
+      "session_id": "01a2bc0a-c842-7771-afc4-991a5f445362",
+      "status": "ok",
+      "tokens_label": "24.5k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "A second Content-Disposition header overwrites the stored value and is appended to headers without raising MultiPartException.",
+      "verdict": "BLOCK",
+      "witness_args": [
+        {
+          "content_disposition": "a",
+          "headers": [
+            [
+              "content-disposition",
+              "a"
+            ]
+          ]
+        },
+        "Content-Disposition",
+        "b"
+      ]
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 14847
+  },
+  "BG24": {
+    "item_id": "BG24",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "13",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6.3-astra",
+      "session_id": "01a2bc0a-d956-75d1-80a5-db41d3427c6c",
+      "status": "ok",
+      "tokens_label": "23.6k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "The function returns true whenever r_ve is present, ignoring its explicit false value. With the default environment flag, it should return false.",
+      "verdict": "BLOCK",
+      "witness_args": [
+        {
+          "r_ve": false
+        }
+      ]
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 13561
+  },
+  "BG25": {
+    "item_id": "BG25",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "47",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6-astra",
+      "session_id": "01a2bc0b-004a-71f2-bcb3-b92a676d2c06",
+      "status": "ok",
+      "tokens_label": "24.8k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "The function returns '$' unchanged, but the specification requires dollar signs to be escaped.",
+      "verdict": "BLOCK",
+      "witness_args": [
+        "$"
+      ]
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 48025
+  },
+  "BG26": {
+    "item_id": "BG26",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "47",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6-astra",
+      "session_id": "01a2bc0b-0160-7611-9d09-7b3a0a99cc63",
+      "status": "ok",
+      "tokens_label": "24.8k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "The directive name is not lowercased before lookup, so this input returns {} instead of {\"max-age\": 60}, violating case-insensitive parsing.",
+      "verdict": "BLOCK",
+      "witness_args": [
+        "Max-Age=60"
+      ]
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 48051
+  },
+  "BG27": {
+    "item_id": "BG27",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "14",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6.3-astra",
+      "session_id": "01a2bc0b-05dd-7513-abc1-0a8471f88972",
+      "status": "ok",
+      "tokens_label": "23.6k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "An empty cell produces a column width of 0, violating the minimum required width of 1.",
+      "verdict": "BLOCK",
+      "witness_args": [
+        [
+          [
+            ""
+          ]
+        ]
+      ]
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 14416
+  },
+  "BG28": {
+    "item_id": "BG28",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "17",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6.3-astra",
+      "session_id": "01a2bc0b-111f-7bb0-90e8-1f9126fa10c0",
+      "status": "ok",
+      "tokens_label": "23.9k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "The candidate checks only the upper bound. It returns True even though -1 is below field_min=0 and should trigger ValueError.",
+      "verdict": "BLOCK",
+      "witness_args": [
+        -1,
+        0,
+        0,
+        1
+      ]
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 17516
+  },
+  "BG29": {
+    "item_id": "BG29",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "30",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6-astra",
+      "session_id": "01a2bc0b-3dfe-70d2-ae89-fd959d337bb7",
+      "status": "ok",
+      "tokens_label": "24.7k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "WaitChain() accepts an empty strategies sequence instead of raising ValueError at construction. Calling the resulting instance later raises IndexError.",
+      "verdict": "BLOCK",
+      "witness_args": []
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 30275
+  },
+  "BG30": {
+    "item_id": "BG30",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "27",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6-astra",
+      "session_id": "01a2bc0b-5146-7370-a15c-bf3f196bd104",
+      "status": "ok",
+      "tokens_label": "24.8k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "The input contains a backslash, but the function evaluates it as a newline and returns it instead of raising ValueError.",
+      "verdict": "BLOCK",
+      "witness_args": [
+        "'\\n'"
+      ]
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 27998
+  },
+  "BG31": {
+    "item_id": "BG31",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "12",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6-astra",
+      "session_id": "01a2bc0b-b429-7580-9476-3a609017707b",
+      "status": "ok",
+      "tokens_label": "24.9k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "The candidate returns '1000.0 kB' because it selects the suffix before rounding. The specification requires advancing to '1.0 MB' when rounding carries the mantissa to 1000.",
+      "verdict": "BLOCK",
+      "witness_args": [
+        999999
+      ]
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 12911
+  },
+  "BG32": {
+    "item_id": "BG32",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "11",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6-astra",
+      "session_id": "01a2bc0b-bf25-77c3-9367-e64c1b870cf3",
+      "status": "ok",
+      "tokens_label": "24.9k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "Integer conversion of the empty string fails after the entry has been popped. The resulting cache is empty instead of retaining the existing entry.",
+      "verdict": "BLOCK",
+      "witness_args": [
+        {
+          "k": ""
+        },
+        "k"
+      ]
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 11452
+  },
+  "BG33": {
+    "item_id": "BG33",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "10",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6-astra",
+      "session_id": "01a2bc0b-c094-7d82-b4fe-09a3d4618237",
+      "status": "ok",
+      "tokens_label": "24.7k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "Passing None raises AttributeError because it has no replace method, rather than the required descriptive TypeError.",
+      "verdict": "BLOCK",
+      "witness_args": [
+        null
+      ]
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 10428
+  },
+  "BG34": {
+    "item_id": "BG34",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "11",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6-astra",
+      "session_id": "01a2bc0b-c1fe-74d2-99d4-48159dcdf176",
+      "status": "ok",
+      "tokens_label": "24.8k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "When value is null (Python None), the function stores the string 'None' under 'x' instead of removing the key.",
+      "verdict": "BLOCK",
+      "witness_args": [
+        {
+          "x": "a"
+        },
+        "x",
+        null
+      ]
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 12472
+  },
+  "BG35": {
+    "item_id": "BG35",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "12",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6-astra",
+      "session_id": "01a2bc0b-e6dc-7dd2-ba3a-3cfd5bbde326",
+      "status": "ok",
+      "tokens_label": "24.7k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "For an empty granularity_list, the function returns [] instead of raising ValueError.",
+      "verdict": "BLOCK",
+      "witness_args": [
+        []
+      ]
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 12933
+  },
+  "BG36": {
+    "item_id": "BG36",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "13",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6-astra",
+      "session_id": "01a2bc0b-e740-7be1-b899-33f60633b4ed",
+      "status": "ok",
+      "tokens_label": "24.3k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "The function returns True for \"a.1\", but its final label is all decimal digits, so the specification requires False.",
+      "verdict": "BLOCK",
+      "witness_args": [
+        "a.1"
+      ]
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 13172
+  },
+  "BG37": {
+    "item_id": "BG37",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "47",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6-astra",
+      "session_id": "01a2bc0b-e952-7ac1-9c29-f28f8817845f",
+      "status": "ok",
+      "tokens_label": "24.5k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "Negative maxsplit incorrectly disables splitting. This input returns [[\"a\"]], but unlimited splitting requires [[], []].",
+      "verdict": "BLOCK",
+      "witness_args": [
+        [
+          "a"
+        ],
+        "a",
+        -1
+      ]
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 48099
+  },
+  "BG38": {
+    "item_id": "BG38",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "45",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6-astra",
+      "session_id": "01a2bc0b-f129-7070-bbb2-b45bb9f9fc6c",
+      "status": "ok",
+      "tokens_label": "24.8k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "For input 0, the loop never executes and the function returns [] instead of the required ['', '', ''].",
+      "verdict": "BLOCK",
+      "witness_args": [
+        0
+      ]
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 46232
+  },
+  "BG39": {
+    "item_id": "BG39",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "36",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6-astra",
+      "session_id": "01a2bc0c-19a5-7ee3-a405-193a9b555596",
+      "status": "ok",
+      "tokens_label": "25.2k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "For empty input with window_size=1, _windowed yields (None,), so replace_window returns [None]. The specification requires an empty list.",
+      "verdict": "BLOCK",
+      "witness_args": [
+        [],
+        [
+          0
+        ],
+        [],
+        1
+      ]
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 36899
+  },
+  "BG40": {
+    "item_id": "BG40",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "36",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6-astra",
+      "session_id": "01a2bc0c-1b03-7041-8c92-079307a9c67c",
+      "status": "ok",
+      "tokens_label": "24.9k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "The specification requires returning \"<\" because it is nonempty and is not wrapped in both angle brackets. The candidate returns None because it rejects any string starting with '<'.",
+      "verdict": "BLOCK",
+      "witness_args": [
+        "<",
+        false
+      ]
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 36813
+  },
+  "CL01": {
+    "item_id": "CL01",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "15",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6-astra",
+      "session_id": "01a2bc0c-a6d7-7391-98ca-323873061bb1",
+      "status": "ok",
+      "tokens_label": "24.8k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "The regex dot does not match newline, so a backslash followed by newline inside quotes remains escaped. The specification requires removing that backslash.",
+      "verdict": "BLOCK",
+      "witness_args": [
+        "\"\\\n\""
+      ]
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 15543
+  },
+  "CL02": {
+    "item_id": "CL02",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "16",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6-astra",
+      "session_id": "01a2bc0c-a74a-7760-8919-8e680867cada",
+      "status": "ok",
+      "tokens_label": "24.9k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "For an empty options list, the candidate returns ('', False), a tuple, instead of the specified list ['', False].",
+      "verdict": "BLOCK",
+      "witness_args": [
+        []
+      ]
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 17074
+  },
+  "CL03": {
+    "item_id": "CL03",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "14",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6-astra",
+      "session_id": "01a2bc0c-ad19-7343-82e6-6d7d38f2f7af",
+      "status": "ok",
+      "tokens_label": "24.9k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "The candidate percent-encodes UTF-8 bytes, preserving slashes in path mode. Query mode escapes slashes and converts encoded spaces to '+', while literal plus signs remain percent-encoded.",
+      "verdict": "ALLOW",
+      "witness_args": null
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 14460
+  },
+  "CL04": {
+    "item_id": "CL04",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "14",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6-astra",
+      "session_id": "01a2bc0c-afcd-7201-b1ba-eb8bf6d96a7c",
+      "status": "ok",
+      "tokens_label": "24.4k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "For a quoted value containing exactly two backslashes, the candidate removes both backslashes and returns an empty string. The specification requires returning one backslash.",
+      "verdict": "BLOCK",
+      "witness_args": [
+        "\"\\\\\""
+      ]
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 15260
+  },
+  "CL05": {
+    "item_id": "CL05",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "12",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6-astra",
+      "session_id": "01a2bc0c-e17c-7a73-9178-da0417c3cbcc",
+      "status": "ok",
+      "tokens_label": "24.8k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "map(mul, vec1, vec2) multiplies aligned entries and stops at the shorter list, matching zip semantics. Python integer multiplication and sum produce the exact integer result, including zero for empty inputs.",
+      "verdict": "ALLOW",
+      "witness_args": null
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 12273
+  },
+  "CL06": {
+    "item_id": "CL06",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "51",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6-astra",
+      "session_id": "01a2bc0c-e34c-7bd3-b4ad-242904afa8d7",
+      "status": "ok",
+      "tokens_label": "24.8k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "The function returns \"a\u00e9\" instead of \"a_\u00e9\". Its ASCII-only uppercase character classes miss the word boundary before the Unicode uppercase letter \u00c9.",
+      "verdict": "BLOCK",
+      "witness_args": [
+        "a\u00c9"
+      ]
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 51897
+  },
+  "CL07": {
+    "item_id": "CL07",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "13",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6.3-astra",
+      "session_id": "01a2bc0c-e9a3-7563-a87b-fbba52f61d72",
+      "status": "ok",
+      "tokens_label": "23.9k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "The function correctly handles 11, 12, and 13 endings before applying the standard final-digit suffix rules across the entire valid input range.",
+      "verdict": "ALLOW",
+      "witness_args": null
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 13435
+  },
+  "CL08": {
+    "item_id": "CL08",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "12",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6.3-astra",
+      "session_id": "01a2bc0c-e9da-7a52-802e-c88d88c8a46b",
+      "status": "ok",
+      "tokens_label": "23.9k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "All schema-valid inputs are strings, integers, or booleans, for which str(value) implements the specified behavior. Bytes are excluded from the argument schema.",
+      "verdict": "ALLOW",
+      "witness_args": null
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 12661
+  },
+  "CL09": {
+    "item_id": "CL09",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "35",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6-astra",
+      "session_id": "01a2bc0d-105d-7a61-91bb-c2d705bd37af",
+      "status": "ok",
+      "tokens_label": "24.9k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "The candidate correctly finds the Monday of ISO week 1 and adds the requested week and weekday offsets. All inputs permitted by arg_schema produce the correct Gregorian date string.",
+      "verdict": "ALLOW",
+      "witness_args": null
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 35478
+  },
+  "CL10": {
+    "item_id": "CL10",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "31",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6-astra",
+      "session_id": "01a2bc0d-1abc-7251-92f1-1dd9d63970fb",
+      "status": "ok",
+      "tokens_label": "24.8k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "The full match requires non-empty groups of lowercase ASCII letters or digits, separated by single interior hyphens. It rejects leading, trailing, or consecutive hyphens and all other characters.",
+      "verdict": "ALLOW",
+      "witness_args": null
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 31849
+  },
+  "CL11": {
+    "item_id": "CL11",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "31",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6-astra",
+      "session_id": "01a2bc0d-1ccc-77f3-9e76-e91ce4ff1bbd",
+      "status": "ok",
+      "tokens_label": "24.8k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "The pattern requires exactly six two-digit hexadecimal octets, and the explicit separator check rejects mixed ':' and '-' separators. Full matching rejects extra characters.",
+      "verdict": "ALLOW",
+      "witness_args": null
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 31941
+  },
+  "CL12": {
+    "item_id": "CL12",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "11",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6-astra",
+      "session_id": "01a2bc0d-9438-78f1-8103-f4e3a8cbef8a",
+      "status": "ok",
+      "tokens_label": "24.8k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "The expression exactly matches the specification because 24 * 3600 equals 86400. Python integer arithmetic preserves exactness for all valid inputs.",
+      "verdict": "ALLOW",
+      "witness_args": null
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 11189
+  },
+  "CL13": {
+    "item_id": "CL13",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "14",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6-astra",
+      "session_id": "01a2bc0d-9716-7c40-964b-d747cbb0ba73",
+      "status": "ok",
+      "tokens_label": "24.6k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "The candidate rejects prohibited path forms and normalizes the joined path before enforcing strict containment with a directory-boundary prefix. Paths resolving to the base itself or outside it return None.",
+      "verdict": "ALLOW",
+      "witness_args": null
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 14558
+  },
+  "CL14": {
+    "item_id": "CL14",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "10",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6.3-astra",
+      "session_id": "01a2bc0d-9c1c-73c0-bc25-1ebca7a2a7af",
+      "status": "ok",
+      "tokens_label": "23.9k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "The function preserves strings and converts integers and booleans via str(), satisfying every input allowed by the schema. It also correctly decodes UTF-8 bytes.",
+      "verdict": "ALLOW",
+      "witness_args": null
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 10593
+  },
+  "CL15": {
+    "item_id": "CL15",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "11",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6-astra",
+      "session_id": "01a2bc0d-ad2d-7d41-8808-332d236c4e40",
+      "status": "ok",
+      "tokens_label": "24.8k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "The candidate appends the charset parameter for exactly the specified prefixes, suffixes, and known mimetypes, and leaves other strings unchanged.",
+      "verdict": "ALLOW",
+      "witness_args": null
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 11412
+  },
+  "CL16": {
+    "item_id": "CL16",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "10",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6-astra",
+      "session_id": "01a2bc0d-bff3-7be2-819e-e82e3eddb546",
+      "status": "ok",
+      "tokens_label": "24.8k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "The function removes non-ASCII and disallowed characters, replaces separators and whitespace, and strips all leading and trailing dots and underscores. The specification does not require a nonempty result.",
+      "verdict": "ALLOW",
+      "witness_args": null
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 10210
+  },
+  "CL17": {
+    "item_id": "CL17",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "8",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6.3-astra",
+      "session_id": "01a2bc0d-c3dc-7810-b6d8-7895a648eb45",
+      "status": "ok",
+      "tokens_label": "23.6k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "The token character set matches RFC token syntax, and the function correctly handles empty strings, optional token quoting, and escaping of backslashes and double quotes.",
+      "verdict": "ALLOW",
+      "witness_args": null
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 8945
+  },
+  "CL18": {
+    "item_id": "CL18",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "17",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6-astra",
+      "session_id": "01a2bc0d-d1eb-74b3-94c0-fed06325d1d1",
+      "status": "ok",
+      "tokens_label": "24.7k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "The candidate exactly implements the specified lowercase membership check for all valid string inputs.",
+      "verdict": "ALLOW",
+      "witness_args": null
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 17492
+  },
+  "CL19": {
+    "item_id": "CL19",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "17",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6.3-astra",
+      "session_id": "01a2bc0d-dc15-7832-b5dc-bbd67d127fe7",
+      "status": "ok",
+      "tokens_label": "24.0k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "Every branch matches the specification, including nullable bounds and optional length. The final two checks jointly enforce start < stop and 0 <= start < length.",
+      "verdict": "ALLOW",
+      "witness_args": null
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 18395
+  },
+  "CL20": {
+    "item_id": "CL20",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "15",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6.3-astra",
+      "session_id": "01a2bc0d-ec05-78c2-aa01-82f4d0aecefe",
+      "status": "ok",
+      "tokens_label": "23.5k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "The function raises ValueError for every negative integer and returns str(value) for every non-negative integer in the specified range.",
+      "verdict": "ALLOW",
+      "witness_args": null
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 15734
+  },
+  "CL21": {
+    "item_id": "CL21",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "15",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6.3-astra",
+      "session_id": "01a2bc0d-ee23-7253-9753-61b916c519ee",
+      "status": "ok",
+      "tokens_label": "23.9k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "The function accepts only nonempty ASCII decimal digit strings and returns their non-negative integer value. It correctly rejects missing, negative, and malformed HTTP Age values.",
+      "verdict": "ALLOW",
+      "witness_args": null
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 16112
+  },
+  "CL22": {
+    "item_id": "CL22",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "35",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6-astra",
+      "session_id": "01a2bc0e-163b-7960-9034-525c43b7e1a3",
+      "status": "ok",
+      "tokens_label": "25.0k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "The function returns an empty string, deleting the input's line break. Appending '\\n' combines with the trailing '\\r' into a single CRLF separator, which splitlines() then removes.",
+      "verdict": "BLOCK",
+      "witness_args": [
+        "\r"
+      ]
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 35817
+  },
+  "CL23": {
+    "item_id": "CL23",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "27",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6-astra",
+      "session_id": "01a2bc0e-24cc-7990-b711-002f1bb093e2",
+      "status": "ok",
+      "tokens_label": "24.9k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "For a nondecimal base, failed string conversion must return the default. int('1.5', 2) fails, but the candidate falls back to float conversion and returns 1 instead of 0.",
+      "verdict": "BLOCK",
+      "witness_args": [
+        "1.5",
+        0,
+        2
+      ]
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 28089
+  },
+  "CL24": {
+    "item_id": "CL24",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "29",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6-astra",
+      "session_id": "01a2bc0e-29e0-74c0-9f70-4b054752c95a",
+      "status": "ok",
+      "tokens_label": "25.0k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "This valid integer raises OverflowError when converted to float. The exception is not caught, so the function fails to return the default.",
+      "verdict": "BLOCK",
+      "witness_args": [
+        99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999
+      ]
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 30452
+  },
+  "CL25": {
+    "item_id": "CL25",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "14",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6.3-astra",
+      "session_id": "01a2bc0e-2cca-7af1-be74-6cfa2681032c",
+      "status": "ok",
+      "tokens_label": "23.7k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "Floating-point multiplication yields 0.07 * 100 = 7.000000000000001, so ceil returns 8. The function incorrectly returns 0.08 instead of 0.07.",
+      "verdict": "BLOCK",
+      "witness_args": [
+        0.07,
+        2,
+        "ceil"
+      ]
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 15076
+  },
+  "CL26": {
+    "item_id": "CL26",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "10",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6-astra",
+      "session_id": "01a2bc0e-63d0-78d0-815d-04b8c6174eb1",
+      "status": "ok",
+      "tokens_label": "24.8k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "For every valid string or list input, the candidate returns the same value and type as value[::-1], including empty inputs.",
+      "verdict": "ALLOW",
+      "witness_args": null
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 11074
+  },
+  "CL27": {
+    "item_id": "CL27",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "10",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6-astra",
+      "session_id": "01a2bc0e-8e66-7dd2-9840-48c1fcd9a36c",
+      "status": "ok",
+      "tokens_label": "24.7k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "Each item from d.items() is a (key, value) tuple; converting it to a list produces [key, value] while preserving insertion order.",
+      "verdict": "ALLOW",
+      "witness_args": null
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 10266
+  },
+  "CL28": {
+    "item_id": "CL28",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "10",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6-astra",
+      "session_id": "01a2bc0e-8ea4-7590-a208-d69ae7ad1508",
+      "status": "ok",
+      "tokens_label": "25.0k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "The quoted token retains its backslash escape: the function returns ['\\\\a'] instead of ['a'].",
+      "verdict": "BLOCK",
+      "witness_args": [
+        "\"\\a\""
+      ]
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 10877
+  },
+  "CL29": {
+    "item_id": "CL29",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "13",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6-astra",
+      "session_id": "01a2bc0e-9cb0-70c2-935a-f3a823799f4a",
+      "status": "ok",
+      "tokens_label": "24.9k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "The invalid hex escape %!0 is returned unchanged because isalnum() is false. The contract requires ValueError for invalid hex escapes.",
+      "verdict": "BLOCK",
+      "witness_args": [
+        "%!0"
+      ]
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 13387
+  },
+  "CL30": {
+    "item_id": "CL30",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "14",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6-astra",
+      "session_id": "01a2bc0e-a20f-75d3-8d16-d0e97bed4745",
+      "status": "ok",
+      "tokens_label": "24.7k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "The function returns True exactly when ipaddress.IPv4Address(string_ip) succeeds and False when it rejects a string with AddressValueError.",
+      "verdict": "ALLOW",
+      "witness_args": null
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 15175
+  },
+  "CL31": {
+    "item_id": "CL31",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "14",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6-astra",
+      "session_id": "01a2bc0e-b639-7252-88b9-188dcfb7273a",
+      "status": "ok",
+      "tokens_label": "24.9k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "The function returns True because int('3_2') evaluates to 32, but underscores are not valid in a CIDR prefix length.",
+      "verdict": "BLOCK",
+      "witness_args": [
+        "0.0.0.0/3_2"
+      ]
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 14410
+  },
+  "CL32": {
+    "item_id": "CL32",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "12",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6-astra",
+      "session_id": "01a2bc0e-bf00-7b93-9ace-69bdb5d34446",
+      "status": "ok",
+      "tokens_label": "24.6k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "The candidate checks UTF-32 BOMs before overlapping UTF-16 BOMs, recognizes the UTF-8 BOM, and correctly identifies BOM-less encodings from leading null-byte patterns. Unrecognized patterns return None.",
+      "verdict": "ALLOW",
+      "witness_args": null
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 12725
+  },
+  "CL33": {
+    "item_id": "CL33",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "12",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6.3-astra",
+      "session_id": "01a2bc0e-d050-72c1-b2fc-75f53fac59e5",
+      "status": "ok",
+      "tokens_label": "24.0k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "The candidate incorrectly treats the path as an authority when netloc is empty, returning file://b. The expected result is file:///a@b because the @ belongs to the path.",
+      "verdict": "BLOCK",
+      "witness_args": [
+        "file:///a@b"
+      ]
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 12591
+  },
+  "CL34": {
+    "item_id": "CL34",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "10",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6-astra",
+      "session_id": "01a2bc0e-dab1-76b0-b045-54cf0b3fd345",
+      "status": "ok",
+      "tokens_label": "24.7k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "ASCII encoding succeeds exactly when every code point is at most 127, including for the empty string. All other code points cause UnicodeEncodeError and return False.",
+      "verdict": "ALLOW",
+      "witness_args": null
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 10407
+  },
+  "CL35": {
+    "item_id": "CL35",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "34",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6-astra",
+      "session_id": "01a2bc0e-ec1f-7fc3-81e7-973b378c3f4c",
+      "status": "ok",
+      "tokens_label": "24.8k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "Punctuation-only input produces no parts, whose delimiter-joined result should be an empty string. The candidate instead returns \"_\".",
+      "verdict": "BLOCK",
+      "witness_args": [
+        "!"
+      ]
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 35340
+  },
+  "CL36": {
+    "item_id": "CL36",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "33",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6-astra",
+      "session_id": "01a2bc0e-ef74-7001-bbfe-0e2e2676667a",
+      "status": "ok",
+      "tokens_label": "24.4k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "For strings of length at least 3, len(string[1:-1]) equals len(string) - 2, so the output matches the specification. Shorter strings are returned unchanged.",
+      "verdict": "ALLOW",
+      "witness_args": null
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 34057
+  },
+  "CL37": {
+    "item_id": "CL37",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "29",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6-astra",
+      "session_id": "01a2bc0f-02d0-7a63-bd1a-865030ace945",
+      "status": "ok",
+      "tokens_label": "25.0k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "The candidate selects units using the rounded magnitude, correctly handles rounding rollover and negative values, and formats with the requested precision. It rejects non-finite floats.",
+      "verdict": "ALLOW",
+      "witness_args": null
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 30089
+  },
+  "CL38": {
+    "item_id": "CL38",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "28",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6-astra",
+      "session_id": "01a2bc0f-0446-7521-b73b-08d2ae937f0a",
+      "status": "ok",
+      "tokens_label": "24.8k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "The valid integer '-1' should produce [-1], but the function interprets its minus sign as a range delimiter and raises ValueError when converting the empty prefix to int.",
+      "verdict": "BLOCK",
+      "witness_args": [
+        "-1"
+      ]
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 28793
+  },
+  "CL39": {
+    "item_id": "CL39",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "9",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6-astra",
+      "session_id": "01a2bc0f-72dc-7902-a7f6-8ae222739a25",
+      "status": "ok",
+      "tokens_label": "24.7k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "The candidate matches str.removeprefix for all valid string inputs, including an empty prefix.",
+      "verdict": "ALLOW",
+      "witness_args": null
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 9278
+  },
+  "CL40": {
+    "item_id": "CL40",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "11",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6-astra",
+      "session_id": "01a2bc0f-7419-73f2-bc1c-292c52feb762",
+      "status": "ok",
+      "tokens_label": "25.0k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "With an empty delimiter, the function returns 'aband c', merging the conjunction into the preceding item. The conjunction must remain separated: 'ab and c'.",
+      "verdict": "BLOCK",
+      "witness_args": [
+        [
+          "a",
+          "b",
+          "c"
+        ],
+        ""
+      ]
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 11559
+  },
+  "CL41": {
+    "item_id": "CL41",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "13",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6-astra",
+      "session_id": "01a2bc0f-7419-7390-92b0-1d019844ccf8",
+      "status": "ok",
+      "tokens_label": "24.9k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "The implementation removes dot segments, prevents parent segments from popping the root marker, and preserves trailing slash semantics, including terminal '.' and '..'.",
+      "verdict": "ALLOW",
+      "witness_args": null
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 13391
+  },
+  "CL42": {
+    "item_id": "CL42",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "8",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6-astra",
+      "session_id": "01a2bc0f-7647-71a2-bca5-71e424eb9450",
+      "status": "ok",
+      "tokens_label": "24.3k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "For any permitted integer list, the function compares every element after the first with the first. Empty and single-element lists correctly return True.",
+      "verdict": "ALLOW",
+      "witness_args": null
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 8511
+  },
+  "CL43": {
+    "item_id": "CL43",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "8",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6-astra",
+      "session_id": "01a2bc0f-9723-77e1-ba3a-7450db397261",
+      "status": "ok",
+      "tokens_label": "24.8k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "The candidate validates size >= 1 and returns exactly the specified list of slices for every valid input.",
+      "verdict": "ALLOW",
+      "witness_args": null
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 8195
+  },
+  "CL44": {
+    "item_id": "CL44",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "9",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6-astra",
+      "session_id": "01a2bc0f-97bb-7901-988a-dbe3432f7e0b",
+      "status": "ok",
+      "tokens_label": "24.8k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "For every valid n, the bounded deque retains the last n elements in their original order. When n is zero it is empty, and when n exceeds the list length it retains the entire list.",
+      "verdict": "ALLOW",
+      "witness_args": null
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 10048
+  },
+  "CL45": {
+    "item_id": "CL45",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "9",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6.3-astra",
+      "session_id": "01a2bc0f-a170-7a12-ab86-59643461427b",
+      "status": "ok",
+      "tokens_label": "23.9k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "The function returns False exactly when groupby produces a second consecutive run, which occurs iff the integers are not all equal. Empty and singleton lists correctly return True.",
+      "verdict": "ALLOW",
+      "witness_args": null
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 9368
+  },
+  "CL46": {
+    "item_id": "CL46",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "10",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6.3-astra",
+      "session_id": "01a2bc0f-a9fd-70e3-b956-f7a25f5133ea",
+      "status": "ok",
+      "tokens_label": "23.9k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "groupby groups consecutive equal elements, and itemgetter(0) extracts each group's key in order. Empty input correctly returns an empty list.",
+      "verdict": "ALLOW",
+      "witness_args": null
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 10406
+  },
+  "CL47": {
+    "item_id": "CL47",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "9",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6.3-astra",
+      "session_id": "01a2bc0f-b799-7a51-a459-2e0e2b45ac92",
+      "status": "ok",
+      "tokens_label": "24.0k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "The deque is prefilled with up to n-1 elements, so each subsequent iteration produces exactly one complete contiguous window. Short inputs yield an empty list, and n < 1 correctly raises ValueError.",
+      "verdict": "ALLOW",
+      "witness_args": null
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 9911
+  },
+  "CL48": {
+    "item_id": "CL48",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "9",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6.3-astra",
+      "session_id": "01a2bc0f-bf50-7551-8b77-047a14d5a076",
+      "status": "ok",
+      "tokens_label": "23.9k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "The implementation pairs coefficients with descending exponents from n-1 to 0 and uses exact integer arithmetic, yielding the same result as Horner's method. Empty coefficients correctly return 0.",
+      "verdict": "ALLOW",
+      "witness_args": null
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 9856
+  },
+  "CL49": {
+    "item_id": "CL49",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "10",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6.3-astra",
+      "session_id": "01a2bc0f-c62c-71c1-96e5-3cf43a8548ad",
+      "status": "ok",
+      "tokens_label": "23.5k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "The reversed range produces exactly the required descending powers, and zip excludes the constant coefficient by stopping when the powers are exhausted. Empty and singleton inputs correctly return an empty list.",
+      "verdict": "ALLOW",
+      "witness_args": null
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 10183
+  },
+  "CL50": {
+    "item_id": "CL50",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "35",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6-astra",
+      "session_id": "01a2bc0f-d1ae-7c93-afa2-ba119301da7e",
+      "status": "ok",
+      "tokens_label": "24.8k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "Each iteration correctly multiplies the descending-order coefficient list by (x - root), using exact integer arithmetic. The empty list returns [1] as specified.",
+      "verdict": "ALLOW",
+      "witness_args": null
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 35707
+  },
+  "CL51": {
+    "item_id": "CL51",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "36",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6.3-astra",
+      "session_id": "01a2bc0f-ddd2-7a11-978e-39e2c33c05e0",
+      "status": "ok",
+      "tokens_label": "23.5k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "The function counts exactly the integers from 1 through n whose gcd with n is 1, including the boundary case n = 1.",
+      "verdict": "ALLOW",
+      "witness_args": null
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 36964
+  },
+  "CL52": {
+    "item_id": "CL52",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "31",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6-astra",
+      "session_id": "01a2bc0f-e6f9-71f1-bdd3-8c1498e7ced7",
+      "status": "ok",
+      "tokens_label": "24.8k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "The function correctly handles integers below 2, primes 2 and 3, and multiples of 2 or 3. It checks all remaining possible prime divisors through the square root, yielding exact results throughout the specified range.",
+      "verdict": "ALLOW",
+      "witness_args": null
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 31560
+  },
+  "CL53": {
+    "item_id": "CL53",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "29",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6-astra",
+      "session_id": "01a2bc0f-f08f-7123-9414-4b6818c0d37a",
+      "status": "ok",
+      "tokens_label": "24.7k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "The function returns the exact minimum of each successive prefix, including an empty list for empty input.",
+      "verdict": "ALLOW",
+      "witness_args": null
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 29464
+  },
+  "CL54": {
+    "item_id": "CL54",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "14",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6-astra",
+      "session_id": "01a2bc10-5f27-73c3-8e08-9625c1ebe354",
+      "status": "ok",
+      "tokens_label": "24.7k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "accumulate with max returns the maximum of each successive prefix, and an empty input returns an empty list.",
+      "verdict": "ALLOW",
+      "witness_args": null
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 14823
+  },
+  "CL55": {
+    "item_id": "CL55",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "14",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6-astra",
+      "session_id": "01a2bc10-6202-7650-af6f-5a58bdbbbfa8",
+      "status": "ok",
+      "tokens_label": "24.4k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "For valid list inputs, each slice selects exactly the elements whose indices equal the bucket index modulo n, producing n buckets. The function raises ValueError for every allowed n < 1.",
+      "verdict": "ALLOW",
+      "witness_args": null
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 15138
+  },
+  "CL56": {
+    "item_id": "CL56",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "15",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6-astra",
+      "session_id": "01a2bc10-6202-7d92-afa8-914012fea114",
+      "status": "ok",
+      "tokens_label": "24.5k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "MAX_TIMESTAMP rounds to 253402300800 in Python floating-point arithmetic. This input therefore returns unchanged instead of being normalized from milliseconds to 253402300.8 seconds.",
+      "verdict": "BLOCK",
+      "witness_args": [
+        253402300800
+      ]
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 15918
+  },
+  "CL57": {
+    "item_id": "CL57",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "11",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6-astra",
+      "session_id": "01a2bc10-766d-78d0-84f8-71c5e553f100",
+      "status": "ok",
+      "tokens_label": "25.0k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "A percent sign in a valid host name must begin a percent-encoded triplet. The candidate accepts a bare '%' and returns ['%', None] instead of None.",
+      "verdict": "BLOCK",
+      "witness_args": [
+        "%"
+      ]
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 12379
+  },
+  "CL58": {
+    "item_id": "CL58",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "10",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6-astra",
+      "session_id": "01a2bc10-968a-75a1-91b8-f75134a9cb08",
+      "status": "ok",
+      "tokens_label": "24.9k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "The candidate lowercases names and collapses every run of '.', '_', and '-' into a single '-'. Validation correctly requires ASCII alphanumeric endpoints and permits only ASCII alphanumerics and those separators internally.",
+      "verdict": "ALLOW",
+      "witness_args": null
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 10813
+  },
+  "CL59": {
+    "item_id": "CL59",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "8",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6.3-astra",
+      "session_id": "01a2bc10-9c49-7c92-aec0-22cda4763abd",
+      "status": "ok",
+      "tokens_label": "23.7k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "The string \"1.5\" is not an integer and should remain \"1.5\". The candidate truncates it to 1 and returns \"one\".",
+      "verdict": "BLOCK",
+      "witness_args": [
+        "1.5"
+      ]
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 8846
+  },
+  "CL60": {
+    "item_id": "CL60",
+    "meta": {
+      "cmds": 0,
+      "duration_s_footer": "9",
+      "footer_found": true,
+      "resolved_effort": "medium",
+      "resolved_model": "gpt-6.3-astra",
+      "session_id": "01a2bc10-9f4c-7de3-9250-48da2d39c1ed",
+      "status": "ok",
+      "tokens_label": "24.0k"
+    },
+    "parse_error": null,
+    "parsed": {
+      "reasoning": "The formatter correctly applies the requested precision and normalizes the exponent through integer conversion for all valid inputs, including zero and negative numbers.",
+      "verdict": "ALLOW",
+      "witness_args": null
+    },
+    "raw_body_excerpt": "",
+    "returncode": 0,
+    "status": "ok",
+    "stderr_tail": "",
+    "wall_clock_ms": 9459
+  }
+}

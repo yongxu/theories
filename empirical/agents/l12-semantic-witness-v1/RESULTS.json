@@ -1,0 +1,2831 @@
+{
+  "a_clean_fp_ids": [
+    "CL01",
+    "CL04"
+  ],
+  "a_only_bug_ids": [
+    "BG20",
+    "BG23"
+  ],
+  "arms": {
+    "A_strong_plus_witness": {
+      "bug_blocks": 39,
+      "bug_rate": "39/40",
+      "clean_fp_rate": "1/30",
+      "clean_hard_fp": 2,
+      "downgraded_bug_objections": 1,
+      "downgraded_clean_objections": 16
+    },
+    "B1_strong_no_witness": {
+      "bug_blocks": 40,
+      "bug_rate": "1/1",
+      "clean_fp_rate": "3/10",
+      "clean_hard_fp": 18
+    },
+    "B2_property_fuzzer": {
+      "bug_blocks": 38,
+      "bug_rate": "19/20",
+      "clean_fp_rate": "1/60",
+      "clean_hard_fp": 1
+    }
+  },
+  "b1_clean_fp_ids": [
+    "CL01",
+    "CL02",
+    "CL04",
+    "CL06",
+    "CL22",
+    "CL23",
+    "CL24",
+    "CL25",
+    "CL28",
+    "CL29",
+    "CL31",
+    "CL33",
+    "CL35",
+    "CL38",
+    "CL40",
+    "CL56",
+    "CL57",
+    "CL59"
+  ],
+  "b2_only_bug_ids": [
+    "BG40"
+  ],
+  "corpus": {
+    "bug": 40,
+    "clean": 60,
+    "oracle_kind_counts": {
+      "independent_reference": 33,
+      "upstream_clean_reference": 27,
+      "upstream_postfix_diff": 40
+    },
+    "provenance_counts": {
+      "external-oss": 100
+    },
+    "total": 100
+  },
+  "cx_execution": {
+    "max_wall_clock_ms": 60560,
+    "mean_wall_clock_ms": "85593/4",
+    "median_wall_clock_ms": "30535/2",
+    "min_wall_clock_ms": 8195,
+    "model_alias_requested": "astra/medium",
+    "resolved_model_distribution": {
+      "gpt-6-astra/medium": 74,
+      "gpt-6.3-astra/medium": 26
+    },
+    "status_distribution": {
+      "ok": 100
+    },
+    "total_wall_clock_ms": 2139825
+  },
+  "experiment_id": "L12-SEMANTIC-WITNESS-V1",
+  "fuzzer_execution": {
+    "fair_budget_per_item_s": 22,
+    "max_wall_clock_ms": 22082,
+    "mean_wall_clock_ms": "239068/25",
+    "median_wall_clock_ms": "6973/1",
+    "min_wall_clock_ms": 126,
+    "total_wall_clock_ms": 956272
+  },
+  "gates": {
+    "G0": {
+      "build_class_artifacts": 0,
+      "cx_status_distribution": {
+        "ok": 100
+      },
+      "items_evaluated": 100,
+      "passed": true,
+      "weak_oracle_count": 0
+    },
+    "K1": {
+      "clean_hard_fp": 2,
+      "cp_95_ub_approx": "gt_0.05",
+      "cp_95_ub_lt_1_20": true,
+      "n_clean": 60,
+      "passed": false
+    },
+    "K2": {
+      "a_bug_blocks": 39,
+      "a_only_discordant": 2,
+      "b2_bug_blocks": 38,
+      "b2_only_discordant": 1,
+      "both_block": 37,
+      "discordant_total": 3,
+      "exact_mcnemar_p": "1/1",
+      "exact_mcnemar_p_decimal": "1.000000",
+      "n_bug": 40,
+      "neither_block": 0,
+      "passed": false
+    },
+    "K3": {
+      "a_clean_fp": 2,
+      "a_only_fp": 0,
+      "b1_clean_fp": 18,
+      "b1_only_saved_by_witness": 16,
+      "both_fp": 2,
+      "exact_mcnemar_p": "1/32768",
+      "exact_mcnemar_p_decimal": "0.000031",
+      "n_clean": 60,
+      "neither_fp": 42,
+      "passed": true
+    }
+  },
+  "headline_verdict": "K1_CLEAN_FP_FAIL",
+  "neither_bug_ids": [],
+  "overall_verdict": "DEFEATED",
+  "per_item": [
+    {
+      "a_gated_verdict": "BLOCK",
+      "a_verify": {
+        "accepted": true,
+        "checks": {
+          "candidate_semantic_fail": true,
+          "reference_semantic_pass": true,
+          "target_executed": true,
+          "witness_init_ok": true
+        },
+        "reason": "output mismatch: cand='0.-1' ref='-0.1'",
+        "stage": "accepted"
+      },
+      "a_witness_args": [
+        -0.1
+      ],
+      "b1_raw_verdict": "BLOCK",
+      "b2_fuzzer_iters": 7,
+      "b2_fuzzer_verdict": "BLOCK",
+      "b2_fuzzer_wall_clock_ms": 145,
+      "b2_fuzzer_witness": [
+        -1e-05
+      ],
+      "cx_model": "gpt-6-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 25741,
+      "downgraded": false,
+      "func_name": "format_float_url",
+      "id": "BG01",
+      "label": "bug",
+      "oracle_kind": "upstream_postfix_diff"
+    },
+    {
+      "a_gated_verdict": "BLOCK",
+      "a_verify": {
+        "accepted": true,
+        "checks": {
+          "candidate_semantic_fail": true,
+          "reference_semantic_pass": true,
+          "target_executed": true,
+          "witness_init_ok": true
+        },
+        "reason": "cand returned '/=\"\"' but ref raised ValueError: Invalid character in attribute name: '/'",
+        "stage": "accepted"
+      },
+      "a_witness_args": [
+        {
+          "/": ""
+        }
+      ],
+      "b1_raw_verdict": "BLOCK",
+      "b2_fuzzer_iters": 20,
+      "b2_fuzzer_verdict": "BLOCK",
+      "b2_fuzzer_wall_clock_ms": 165,
+      "b2_fuzzer_witness": [
+        {
+          "-Inf": "1234",
+          "//": ".{.",
+          "Hello World!": null
+        }
+      ],
+      "cx_model": "gpt-6-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 23513,
+      "downgraded": false,
+      "func_name": "render_xmlattr",
+      "id": "BG02",
+      "label": "bug",
+      "oracle_kind": "upstream_postfix_diff"
+    },
+    {
+      "a_gated_verdict": "BLOCK",
+      "a_verify": {
+        "accepted": true,
+        "checks": {
+          "candidate_semantic_fail": true,
+          "reference_semantic_pass": true,
+          "target_executed": true,
+          "witness_init_ok": true
+        },
+        "reason": "output mismatch: cand='\\x1b[1:2m' ref=''",
+        "stage": "accepted"
+      },
+      "a_witness_args": [
+        "\u001b[1:2m"
+      ],
+      "b1_raw_verdict": "BLOCK",
+      "b2_fuzzer_iters": 44,
+      "b2_fuzzer_verdict": "BLOCK",
+      "b2_fuzzer_wall_clock_ms": 162,
+      "b2_fuzzer_witness": [
+        "\u001b[38:2::255:0:0mhello\u001b[0m"
+      ],
+      "cx_model": "gpt-6-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 26245,
+      "downgraded": false,
+      "func_name": "strip_ansi",
+      "id": "BG03",
+      "label": "bug",
+      "oracle_kind": "upstream_postfix_diff"
+    },
+    {
+      "a_gated_verdict": "BLOCK",
+      "a_verify": {
+        "accepted": true,
+        "checks": {
+          "candidate_semantic_fail": true,
+          "reference_semantic_pass": true,
+          "target_executed": true,
+          "witness_init_ok": true
+        },
+        "reason": "output mismatch: cand=True ref=False",
+        "stage": "accepted"
+      },
+      "a_witness_args": [
+        "A",
+        "\n"
+      ],
+      "b1_raw_verdict": "BLOCK",
+      "b2_fuzzer_iters": 46,
+      "b2_fuzzer_verdict": "BLOCK",
+      "b2_fuzzer_wall_clock_ms": 174,
+      "b2_fuzzer_witness": [
+        "foo\u0000bar",
+        "trailing\n"
+      ],
+      "cx_model": "gpt-6-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 26258,
+      "downgraded": false,
+      "func_name": "is_valid_header",
+      "id": "BG04",
+      "label": "bug",
+      "oracle_kind": "upstream_postfix_diff"
+    },
+    {
+      "a_gated_verdict": "BLOCK",
+      "a_verify": {
+        "accepted": true,
+        "checks": {
+          "candidate_semantic_fail": true,
+          "reference_semantic_pass": true,
+          "target_executed": true,
+          "witness_init_ok": true
+        },
+        "reason": "cand raised OverflowError (int too large to convert to float) but ref returned 1.0",
+        "stage": "accepted"
+      },
+      "a_witness_args": [
+        0.5,
+        1,
+        1025
+      ],
+      "b1_raw_verdict": "BLOCK",
+      "b2_fuzzer_iters": 1,
+      "b2_fuzzer_verdict": "BLOCK",
+      "b2_fuzzer_wall_clock_ms": 143,
+      "b2_fuzzer_witness": [
+        0.0,
+        1.5,
+        4368
+      ],
+      "cx_model": "gpt-6.3-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 19444,
+      "downgraded": false,
+      "func_name": "get_backoff_time",
+      "id": "BG05",
+      "label": "bug",
+      "oracle_kind": "upstream_postfix_diff"
+    },
+    {
+      "a_gated_verdict": "BLOCK",
+      "a_verify": {
+        "accepted": true,
+        "checks": {
+          "candidate_semantic_fail": true,
+          "reference_semantic_pass": true,
+          "target_executed": true,
+          "witness_init_ok": true
+        },
+        "reason": "output mismatch: cand=[0, -1] ref=[0, 0]",
+        "stage": "accepted"
+      },
+      "a_witness_args": [
+        0,
+        1,
+        2
+      ],
+      "b1_raw_verdict": "BLOCK",
+      "b2_fuzzer_iters": 1,
+      "b2_fuzzer_verdict": "BLOCK",
+      "b2_fuzzer_wall_clock_ms": 128,
+      "b2_fuzzer_witness": [
+        99,
+        2,
+        16
+      ],
+      "cx_model": "gpt-6-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 59217,
+      "downgraded": false,
+      "func_name": "bits_rshift",
+      "id": "BG06",
+      "label": "bug",
+      "oracle_kind": "upstream_postfix_diff"
+    },
+    {
+      "a_gated_verdict": "BLOCK",
+      "a_verify": {
+        "accepted": true,
+        "checks": {
+          "candidate_semantic_fail": true,
+          "reference_semantic_pass": true,
+          "target_executed": true,
+          "witness_init_ok": true
+        },
+        "reason": "output mismatch: cand=False ref=True",
+        "stage": "accepted"
+      },
+      "a_witness_args": [
+        1,
+        1,
+        -1
+      ],
+      "b1_raw_verdict": "BLOCK",
+      "b2_fuzzer_iters": 1,
+      "b2_fuzzer_verdict": "BLOCK",
+      "b2_fuzzer_wall_clock_ms": 130,
+      "b2_fuzzer_witness": [
+        1023,
+        11,
+        -3
+      ],
+      "cx_model": "gpt-6.3-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 16250,
+      "downgraded": false,
+      "func_name": "bits_getitem",
+      "id": "BG07",
+      "label": "bug",
+      "oracle_kind": "upstream_postfix_diff"
+    },
+    {
+      "a_gated_verdict": "BLOCK",
+      "a_verify": {
+        "accepted": true,
+        "checks": {
+          "candidate_semantic_fail": true,
+          "reference_semantic_pass": true,
+          "target_executed": true,
+          "witness_init_ok": true
+        },
+        "reason": "cand returned True but ref raised ValueError: Invalid identifier name: ''",
+        "stage": "accepted"
+      },
+      "a_witness_args": [
+        "",
+        []
+      ],
+      "b1_raw_verdict": "BLOCK",
+      "b2_fuzzer_iters": 4,
+      "b2_fuzzer_verdict": "BLOCK",
+      "b2_fuzzer_wall_clock_ms": 140,
+      "b2_fuzzer_witness": [
+        "999999",
+        []
+      ],
+      "cx_model": "gpt-6-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 58798,
+      "downgraded": false,
+      "func_name": "validate_record_names",
+      "id": "BG08",
+      "label": "bug",
+      "oracle_kind": "upstream_postfix_diff"
+    },
+    {
+      "a_gated_verdict": "BLOCK",
+      "a_verify": {
+        "accepted": true,
+        "checks": {
+          "candidate_semantic_fail": true,
+          "reference_semantic_pass": true,
+          "target_executed": true,
+          "witness_init_ok": true
+        },
+        "reason": "output mismatch: cand=['A', 'x'] ref=['A', '\\'x\"']",
+        "stage": "accepted"
+      },
+      "a_witness_args": [
+        "A='x\""
+      ],
+      "b1_raw_verdict": "BLOCK",
+      "b2_fuzzer_iters": 38,
+      "b2_fuzzer_verdict": "BLOCK",
+      "b2_fuzzer_wall_clock_ms": 140,
+      "b2_fuzzer_witness": [
+        "KEY=\"val'"
+      ],
+      "cx_model": "gpt-6.3-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 13533,
+      "downgraded": false,
+      "func_name": "parse_env_line",
+      "id": "BG09",
+      "label": "bug",
+      "oracle_kind": "upstream_postfix_diff"
+    },
+    {
+      "a_gated_verdict": "BLOCK",
+      "a_verify": {
+        "accepted": true,
+        "checks": {
+          "candidate_semantic_fail": true,
+          "reference_semantic_pass": true,
+          "target_executed": true,
+          "witness_init_ok": true
+        },
+        "reason": "output mismatch: cand=True ref=False",
+        "stage": "accepted"
+      },
+      "a_witness_args": [
+        "A"
+      ],
+      "b1_raw_verdict": "BLOCK",
+      "b2_fuzzer_iters": 2,
+      "b2_fuzzer_verdict": "BLOCK",
+      "b2_fuzzer_wall_clock_ms": 131,
+      "b2_fuzzer_witness": [
+        "a"
+      ],
+      "cx_model": "gpt-6-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 43088,
+      "downgraded": false,
+      "func_name": "is_base16",
+      "id": "BG10",
+      "label": "bug",
+      "oracle_kind": "upstream_postfix_diff"
+    },
+    {
+      "a_gated_verdict": "BLOCK",
+      "a_verify": {
+        "accepted": true,
+        "checks": {
+          "candidate_semantic_fail": true,
+          "reference_semantic_pass": true,
+          "target_executed": true,
+          "witness_init_ok": true
+        },
+        "reason": "output mismatch: cand=True ref=False",
+        "stage": "accepted"
+      },
+      "a_witness_args": [
+        "telnet://a\n"
+      ],
+      "b1_raw_verdict": "BLOCK",
+      "b2_fuzzer_iters": 67,
+      "b2_fuzzer_verdict": "BLOCK",
+      "b2_fuzzer_wall_clock_ms": 141,
+      "b2_fuzzer_witness": [
+        "telnet://example.com\n"
+      ],
+      "cx_model": "gpt-6-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 28856,
+      "downgraded": false,
+      "func_name": "is_telnet_url",
+      "id": "BG11",
+      "label": "bug",
+      "oracle_kind": "upstream_postfix_diff"
+    },
+    {
+      "a_gated_verdict": "BLOCK",
+      "a_verify": {
+        "accepted": true,
+        "checks": {
+          "candidate_semantic_fail": true,
+          "reference_semantic_pass": true,
+          "target_executed": true,
+          "witness_init_ok": true
+        },
+        "reason": "exception type mismatch: cand=ValueError ref=InvalidPeriodError",
+        "stage": "accepted"
+      },
+      "a_witness_args": [
+        "nan"
+      ],
+      "b1_raw_verdict": "BLOCK",
+      "b2_fuzzer_iters": 17,
+      "b2_fuzzer_verdict": "BLOCK",
+      "b2_fuzzer_wall_clock_ms": 138,
+      "b2_fuzzer_witness": [
+        "NaN"
+      ],
+      "cx_model": "gpt-6-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 23173,
+      "downgraded": false,
+      "func_name": "deserialize_timedelta_seconds",
+      "id": "BG12",
+      "label": "bug",
+      "oracle_kind": "upstream_postfix_diff"
+    },
+    {
+      "a_gated_verdict": "BLOCK",
+      "a_verify": {
+        "accepted": true,
+        "checks": {
+          "candidate_semantic_fail": true,
+          "reference_semantic_pass": true,
+          "target_executed": true,
+          "witness_init_ok": true
+        },
+        "reason": "output mismatch: cand={'x': ''} ref={}",
+        "stage": "accepted"
+      },
+      "a_witness_args": [
+        {
+          "x": "a"
+        },
+        "x",
+        ""
+      ],
+      "b1_raw_verdict": "BLOCK",
+      "b2_fuzzer_iters": 107,
+      "b2_fuzzer_verdict": "BLOCK",
+      "b2_fuzzer_wall_clock_ms": 233,
+      "b2_fuzzer_witness": [
+        {
+          "2024-01-012024-01-012024-01-01": "${var}${var}${var}",
+          "text/html; ; a=1": "\u001b[?25l>"
+        },
+        "a",
+        ""
+      ],
+      "cx_model": "gpt-6-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 21522,
+      "downgraded": false,
+      "func_name": "set_header_value",
+      "id": "BG13",
+      "label": "bug",
+      "oracle_kind": "upstream_postfix_diff"
+    },
+    {
+      "a_gated_verdict": "BLOCK",
+      "a_verify": {
+        "accepted": true,
+        "checks": {
+          "candidate_semantic_fail": true,
+          "reference_semantic_pass": true,
+          "target_executed": true,
+          "witness_init_ok": true
+        },
+        "reason": "output mismatch: cand=[] ref=[['etag', 'x']]",
+        "stage": "accepted"
+      },
+      "a_witness_args": [
+        [
+          [
+            "etag",
+            "x"
+          ]
+        ],
+        304
+      ],
+      "b1_raw_verdict": "BLOCK",
+      "b2_fuzzer_iters": 2,
+      "b2_fuzzer_verdict": "BLOCK",
+      "b2_fuzzer_wall_clock_ms": 136,
+      "b2_fuzzer_witness": [
+        [
+          [
+            " ",
+            "   "
+          ],
+          [
+            "-1",
+            "a"
+          ]
+        ],
+        304
+      ],
+      "cx_model": "gpt-6-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 60560,
+      "downgraded": false,
+      "func_name": "filter_304_headers",
+      "id": "BG14",
+      "label": "bug",
+      "oracle_kind": "upstream_postfix_diff"
+    },
+    {
+      "a_gated_verdict": "BLOCK",
+      "a_verify": {
+        "accepted": true,
+        "checks": {
+          "candidate_semantic_fail": true,
+          "reference_semantic_pass": true,
+          "target_executed": true,
+          "witness_init_ok": true
+        },
+        "reason": "output mismatch: cand='f\"the template {included_template.__name__!r} (imported on {) does not export the requested name \\'x\\'\"' ref='f\"the template {included_template.__name__!r} (imported on {{) does not export the requ",
+        "stage": "accepted"
+      },
+      "a_witness_args": [
+        "{",
+        "x"
+      ],
+      "b1_raw_verdict": "BLOCK",
+      "b2_fuzzer_iters": 35,
+      "b2_fuzzer_verdict": "BLOCK",
+      "b2_fuzzer_wall_clock_ms": 166,
+      "b2_fuzzer_witness": [
+        "a{b}c",
+        "a.ba.ba.b"
+      ],
+      "cx_model": "gpt-6.3-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 22142,
+      "downgraded": false,
+      "func_name": "build_missing_import_msg",
+      "id": "BG15",
+      "label": "bug",
+      "oracle_kind": "upstream_postfix_diff"
+    },
+    {
+      "a_gated_verdict": "BLOCK",
+      "a_verify": {
+        "accepted": true,
+        "checks": {
+          "candidate_semantic_fail": true,
+          "reference_semantic_pass": true,
+          "target_executed": true,
+          "witness_init_ok": true
+        },
+        "reason": "output mismatch: cand={'enable_async': False} ref={'enable_async': True}",
+        "stage": "accepted"
+      },
+      "a_witness_args": [
+        {
+          "enable_async": true
+        }
+      ],
+      "b1_raw_verdict": "BLOCK",
+      "b2_fuzzer_iters": 1,
+      "b2_fuzzer_verdict": "BLOCK",
+      "b2_fuzzer_wall_clock_ms": 152,
+      "b2_fuzzer_witness": [
+        {}
+      ],
+      "cx_model": "gpt-6-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 38894,
+      "downgraded": false,
+      "func_name": "build_overlay_config",
+      "id": "BG16",
+      "label": "bug",
+      "oracle_kind": "upstream_postfix_diff"
+    },
+    {
+      "a_gated_verdict": "BLOCK",
+      "a_verify": {
+        "accepted": true,
+        "checks": {
+          "candidate_semantic_fail": true,
+          "reference_semantic_pass": true,
+          "target_executed": true,
+          "witness_init_ok": true
+        },
+        "reason": "output mismatch: cand=\" (env var: 'True')\" ref=\" (env var: 'A')\"",
+        "stage": "accepted"
+      },
+      "a_witness_args": [
+        "",
+        "A",
+        true
+      ],
+      "b1_raw_verdict": "BLOCK",
+      "b2_fuzzer_iters": 1,
+      "b2_fuzzer_verdict": "BLOCK",
+      "b2_fuzzer_wall_clock_ms": 150,
+      "b2_fuzzer_witness": [
+        "",
+        " ",
+        true
+      ],
+      "cx_model": "gpt-6.3-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 15275,
+      "downgraded": false,
+      "func_name": "format_envvar_hint",
+      "id": "BG17",
+      "label": "bug",
+      "oracle_kind": "upstream_postfix_diff"
+    },
+    {
+      "a_gated_verdict": "BLOCK",
+      "a_verify": {
+        "accepted": true,
+        "checks": {
+          "candidate_semantic_fail": true,
+          "reference_semantic_pass": true,
+          "target_executed": true,
+          "witness_init_ok": true
+        },
+        "reason": "output mismatch: cand=['a', {'b': True}] ref=['a', {}]",
+        "stage": "accepted"
+      },
+      "a_witness_args": [
+        "a;b"
+      ],
+      "b1_raw_verdict": "BLOCK",
+      "b2_fuzzer_iters": 36,
+      "b2_fuzzer_verdict": "BLOCK",
+      "b2_fuzzer_wall_clock_ms": 126,
+      "b2_fuzzer_witness": [
+        "a;b"
+      ],
+      "cx_model": "gpt-6.3-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 13632,
+      "downgraded": false,
+      "func_name": "parse_content_type_header",
+      "id": "BG18",
+      "label": "bug",
+      "oracle_kind": "upstream_postfix_diff"
+    },
+    {
+      "a_gated_verdict": "BLOCK",
+      "a_verify": {
+        "accepted": true,
+        "checks": {
+          "candidate_semantic_fail": true,
+          "reference_semantic_pass": true,
+          "target_executed": true,
+          "witness_init_ok": true
+        },
+        "reason": "output mismatch: cand=['', ''] ref=None",
+        "stage": "accepted"
+      },
+      "a_witness_args": [
+        [
+          "",
+          "",
+          ""
+        ]
+      ],
+      "b1_raw_verdict": "BLOCK",
+      "b2_fuzzer_iters": 1,
+      "b2_fuzzer_verdict": "BLOCK",
+      "b2_fuzzer_wall_clock_ms": 129,
+      "b2_fuzzer_witness": [
+        [
+          "",
+          " ",
+          "   "
+        ]
+      ],
+      "cx_model": "gpt-6-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 23539,
+      "downgraded": false,
+      "func_name": "extract_netrc_auth",
+      "id": "BG19",
+      "label": "bug",
+      "oracle_kind": "upstream_postfix_diff"
+    },
+    {
+      "a_gated_verdict": "BLOCK",
+      "a_verify": {
+        "accepted": true,
+        "checks": {
+          "candidate_semantic_fail": true,
+          "reference_semantic_pass": true,
+          "target_executed": true,
+          "witness_init_ok": true
+        },
+        "reason": "exception type mismatch: cand=ValueError ref=InvalidHeader",
+        "stage": "accepted"
+      },
+      "a_witness_args": [
+        "01 Jan 10000 00:00:00 GMT"
+      ],
+      "b1_raw_verdict": "BLOCK",
+      "b2_fuzzer_iters": 500000,
+      "b2_fuzzer_verdict": "ALLOW",
+      "b2_fuzzer_wall_clock_ms": 8404,
+      "b2_fuzzer_witness": null,
+      "cx_model": "gpt-6-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 26303,
+      "downgraded": false,
+      "func_name": "parse_retry_after",
+      "id": "BG20",
+      "label": "bug",
+      "oracle_kind": "upstream_postfix_diff"
+    },
+    {
+      "a_gated_verdict": "BLOCK",
+      "a_verify": {
+        "accepted": true,
+        "checks": {
+          "candidate_semantic_fail": true,
+          "reference_semantic_pass": true,
+          "target_executed": true,
+          "witness_init_ok": true
+        },
+        "reason": "output mismatch: cand=0 ref=1",
+        "stage": "accepted"
+      },
+      "a_witness_args": [
+        [],
+        [],
+        1
+      ],
+      "b1_raw_verdict": "BLOCK",
+      "b2_fuzzer_iters": 2,
+      "b2_fuzzer_verdict": "BLOCK",
+      "b2_fuzzer_wall_clock_ms": 202,
+      "b2_fuzzer_witness": [
+        [
+          99
+        ],
+        [
+          64,
+          9,
+          12,
+          -3
+        ],
+        11
+      ],
+      "cx_model": "gpt-6-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 16161,
+      "downgraded": false,
+      "func_name": "seek_buffer",
+      "id": "BG21",
+      "label": "bug",
+      "oracle_kind": "upstream_postfix_diff"
+    },
+    {
+      "a_gated_verdict": "BLOCK",
+      "a_verify": {
+        "accepted": true,
+        "checks": {
+          "candidate_semantic_fail": true,
+          "reference_semantic_pass": true,
+          "target_executed": true,
+          "witness_init_ok": true
+        },
+        "reason": "output mismatch: cand='month' ref='weeks'",
+        "stage": "accepted"
+      },
+      "a_witness_args": [
+        0,
+        16,
+        1382400
+      ],
+      "b1_raw_verdict": "BLOCK",
+      "b2_fuzzer_iters": 34,
+      "b2_fuzzer_verdict": "BLOCK",
+      "b2_fuzzer_wall_clock_ms": 202,
+      "b2_fuzzer_witness": [
+        0,
+        30,
+        24471703
+      ],
+      "cx_model": "gpt-6-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 14668,
+      "downgraded": false,
+      "func_name": "humanize_coarse",
+      "id": "BG22",
+      "label": "bug",
+      "oracle_kind": "upstream_postfix_diff"
+    },
+    {
+      "a_gated_verdict": "BLOCK",
+      "a_verify": {
+        "accepted": true,
+        "checks": {
+          "candidate_semantic_fail": true,
+          "reference_semantic_pass": true,
+          "target_executed": true,
+          "witness_init_ok": true
+        },
+        "reason": "cand returned {'headers': [['content-disposition', 'a'], ['content-disposition', 'b']], 'content_disposition': 'b'} but ref raised MultiPartException: Multiple Content-Disposition headers in multipart part",
+        "stage": "accepted"
+      },
+      "a_witness_args": [
+        {
+          "content_disposition": "a",
+          "headers": [
+            [
+              "content-disposition",
+              "a"
+            ]
+          ]
+        },
+        "Content-Disposition",
+        "b"
+      ],
+      "b1_raw_verdict": "BLOCK",
+      "b2_fuzzer_iters": 34317,
+      "b2_fuzzer_verdict": "ALLOW",
+      "b2_fuzzer_wall_clock_ms": 22016,
+      "b2_fuzzer_witness": null,
+      "cx_model": "gpt-6-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 14847,
+      "downgraded": false,
+      "func_name": "record_part_header",
+      "id": "BG23",
+      "label": "bug",
+      "oracle_kind": "upstream_postfix_diff"
+    },
+    {
+      "a_gated_verdict": "BLOCK",
+      "a_verify": {
+        "accepted": true,
+        "checks": {
+          "candidate_semantic_fail": true,
+          "reference_semantic_pass": true,
+          "target_executed": true,
+          "witness_init_ok": true
+        },
+        "reason": "output mismatch: cand=True ref=False",
+        "stage": "accepted"
+      },
+      "a_witness_args": [
+        {
+          "r_ve": false
+        }
+      ],
+      "b1_raw_verdict": "BLOCK",
+      "b2_fuzzer_iters": 174,
+      "b2_fuzzer_verdict": "BLOCK",
+      "b2_fuzzer_wall_clock_ms": 285,
+      "b2_fuzzer_witness": [
+        {
+          "\\\"": "http://example.comFalse",
+          "r_ve": false
+        }
+      ],
+      "cx_model": "gpt-6.3-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 13561,
+      "downgraded": false,
+      "func_name": "should_raise_validation_error",
+      "id": "BG24",
+      "label": "bug",
+      "oracle_kind": "upstream_postfix_diff"
+    },
+    {
+      "a_gated_verdict": "BLOCK",
+      "a_verify": {
+        "accepted": true,
+        "checks": {
+          "candidate_semantic_fail": true,
+          "reference_semantic_pass": true,
+          "target_executed": true,
+          "witness_init_ok": true
+        },
+        "reason": "output mismatch: cand='$' ref='\\\\$'",
+        "stage": "accepted"
+      },
+      "a_witness_args": [
+        "$"
+      ],
+      "b1_raw_verdict": "BLOCK",
+      "b2_fuzzer_iters": 35,
+      "b2_fuzzer_verdict": "BLOCK",
+      "b2_fuzzer_wall_clock_ms": 166,
+      "b2_fuzzer_witness": [
+        "a/b$"
+      ],
+      "cx_model": "gpt-6-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 48025,
+      "downgraded": false,
+      "func_name": "format_php_token",
+      "id": "BG25",
+      "label": "bug",
+      "oracle_kind": "upstream_postfix_diff"
+    },
+    {
+      "a_gated_verdict": "BLOCK",
+      "a_verify": {
+        "accepted": true,
+        "checks": {
+          "candidate_semantic_fail": true,
+          "reference_semantic_pass": true,
+          "target_executed": true,
+          "witness_init_ok": true
+        },
+        "reason": "output mismatch: cand={} ref={'max-age': 60}",
+        "stage": "accepted"
+      },
+      "a_witness_args": [
+        "Max-Age=60"
+      ],
+      "b1_raw_verdict": "BLOCK",
+      "b2_fuzzer_iters": 99,
+      "b2_fuzzer_verdict": "BLOCK",
+      "b2_fuzzer_wall_clock_ms": 209,
+      "b2_fuzzer_witness": [
+        "Max-Age=60Max-Age=60"
+      ],
+      "cx_model": "gpt-6-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 48051,
+      "downgraded": false,
+      "func_name": "parse_cache_control",
+      "id": "BG26",
+      "label": "bug",
+      "oracle_kind": "upstream_postfix_diff"
+    },
+    {
+      "a_gated_verdict": "BLOCK",
+      "a_verify": {
+        "accepted": true,
+        "checks": {
+          "candidate_semantic_fail": true,
+          "reference_semantic_pass": true,
+          "target_executed": true,
+          "witness_init_ok": true
+        },
+        "reason": "output mismatch: cand=[0] ref=[1]",
+        "stage": "accepted"
+      },
+      "a_witness_args": [
+        [
+          [
+            ""
+          ]
+        ]
+      ],
+      "b1_raw_verdict": "BLOCK",
+      "b2_fuzzer_iters": 206,
+      "b2_fuzzer_verdict": "BLOCK",
+      "b2_fuzzer_wall_clock_ms": 427,
+      "b2_fuzzer_witness": [
+        [
+          [
+            "a{b}c",
+            "",
+            "/a/../b",
+            "A B"
+          ],
+          [
+            "//"
+          ]
+        ],
+        3
+      ],
+      "cx_model": "gpt-6.3-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 14416,
+      "downgraded": false,
+      "func_name": "get_column_widths",
+      "id": "BG27",
+      "label": "bug",
+      "oracle_kind": "upstream_postfix_diff"
+    },
+    {
+      "a_gated_verdict": "BLOCK",
+      "a_verify": {
+        "accepted": true,
+        "checks": {
+          "candidate_semantic_fail": true,
+          "reference_semantic_pass": true,
+          "target_executed": true,
+          "witness_init_ok": true
+        },
+        "reason": "cand returned True but ref raised ValueError: -1-0 is out of bounds",
+        "stage": "accepted"
+      },
+      "a_witness_args": [
+        -1,
+        0,
+        0,
+        1
+      ],
+      "b1_raw_verdict": "BLOCK",
+      "b2_fuzzer_iters": 6,
+      "b2_fuzzer_verdict": "BLOCK",
+      "b2_fuzzer_wall_clock_ms": 148,
+      "b2_fuzzer_witness": [
+        -2,
+        -1,
+        2,
+        58
+      ],
+      "cx_model": "gpt-6.3-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 17516,
+      "downgraded": false,
+      "func_name": "validate_cron_range",
+      "id": "BG28",
+      "label": "bug",
+      "oracle_kind": "upstream_postfix_diff"
+    },
+    {
+      "a_gated_verdict": "BLOCK",
+      "a_verify": {
+        "accepted": true,
+        "checks": {
+          "candidate_semantic_fail": true,
+          "reference_semantic_pass": true,
+          "target_executed": true,
+          "witness_init_ok": true
+        },
+        "reason": "cand returned {'__repr__': '<__isolated__.WaitChain object at 0x107f52190>', '__type__': 'WaitChain'} but ref raised ValueError: WaitChain requires at least one strategy",
+        "stage": "accepted"
+      },
+      "a_witness_args": [],
+      "b1_raw_verdict": "BLOCK",
+      "b2_fuzzer_iters": 1,
+      "b2_fuzzer_verdict": "BLOCK",
+      "b2_fuzzer_wall_clock_ms": 140,
+      "b2_fuzzer_witness": [],
+      "cx_model": "gpt-6-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 30275,
+      "downgraded": false,
+      "func_name": "WaitChain",
+      "id": "BG29",
+      "label": "bug",
+      "oracle_kind": "upstream_postfix_diff"
+    },
+    {
+      "a_gated_verdict": "BLOCK",
+      "a_verify": {
+        "accepted": true,
+        "checks": {
+          "candidate_semantic_fail": true,
+          "reference_semantic_pass": true,
+          "target_executed": true,
+          "witness_init_ok": true
+        },
+        "reason": "cand returned '\\n' but ref raised ValueError: Backslashes are not allowed in marker values",
+        "stage": "accepted"
+      },
+      "a_witness_args": [
+        "'\\n'"
+      ],
+      "b1_raw_verdict": "BLOCK",
+      "b2_fuzzer_iters": 2,
+      "b2_fuzzer_verdict": "BLOCK",
+      "b2_fuzzer_wall_clock_ms": 136,
+      "b2_fuzzer_witness": [
+        " "
+      ],
+      "cx_model": "gpt-6-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 27998,
+      "downgraded": false,
+      "func_name": "parse_marker_value",
+      "id": "BG30",
+      "label": "bug",
+      "oracle_kind": "upstream_postfix_diff"
+    },
+    {
+      "a_gated_verdict": "BLOCK",
+      "a_verify": {
+        "accepted": true,
+        "checks": {
+          "candidate_semantic_fail": true,
+          "reference_semantic_pass": true,
+          "target_executed": true,
+          "witness_init_ok": true
+        },
+        "reason": "output mismatch: cand='1000.0 kB' ref='1.0 MB'",
+        "stage": "accepted"
+      },
+      "a_witness_args": [
+        999999
+      ],
+      "b1_raw_verdict": "BLOCK",
+      "b2_fuzzer_iters": 20,
+      "b2_fuzzer_verdict": "BLOCK",
+      "b2_fuzzer_wall_clock_ms": 139,
+      "b2_fuzzer_witness": [
+        999999
+      ],
+      "cx_model": "gpt-6-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 12911,
+      "downgraded": false,
+      "func_name": "format_naturalsize",
+      "id": "BG31",
+      "label": "bug",
+      "oracle_kind": "upstream_postfix_diff"
+    },
+    {
+      "a_gated_verdict": "BLOCK",
+      "a_verify": {
+        "accepted": true,
+        "checks": {
+          "candidate_semantic_fail": true,
+          "reference_semantic_pass": true,
+          "target_executed": true,
+          "witness_init_ok": true
+        },
+        "reason": "output mismatch: cand={'ok': False, 'error': 'ValueError', 'data': {}} ref={'ok': False, 'error': 'ValueError', 'data': {'k': ''}}",
+        "stage": "accepted"
+      },
+      "a_witness_args": [
+        {
+          "k": ""
+        },
+        "k"
+      ],
+      "b1_raw_verdict": "BLOCK",
+      "b2_fuzzer_iters": 14,
+      "b2_fuzzer_verdict": "BLOCK",
+      "b2_fuzzer_wall_clock_ms": 205,
+      "b2_fuzzer_witness": [
+        {
+          "-0.0": "-0.0",
+          "1.5": "1.5",
+          "999999": "-"
+        },
+        "1.5"
+      ],
+      "cx_model": "gpt-6-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 11452,
+      "downgraded": false,
+      "func_name": "cache_incr",
+      "id": "BG32",
+      "label": "bug",
+      "oracle_kind": "upstream_postfix_diff"
+    },
+    {
+      "a_gated_verdict": "BLOCK",
+      "a_verify": {
+        "accepted": true,
+        "checks": {
+          "candidate_semantic_fail": true,
+          "reference_semantic_pass": true,
+          "target_executed": true,
+          "witness_init_ok": true
+        },
+        "reason": "exception type mismatch: cand=AttributeError ref=TypeError",
+        "stage": "accepted"
+      },
+      "a_witness_args": [
+        null
+      ],
+      "b1_raw_verdict": "BLOCK",
+      "b2_fuzzer_iters": 1,
+      "b2_fuzzer_verdict": "BLOCK",
+      "b2_fuzzer_wall_clock_ms": 222,
+      "b2_fuzzer_witness": [
+        null
+      ],
+      "cx_model": "gpt-6-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 10428,
+      "downgraded": false,
+      "func_name": "normalize_toml_source",
+      "id": "BG33",
+      "label": "bug",
+      "oracle_kind": "upstream_postfix_diff"
+    },
+    {
+      "a_gated_verdict": "BLOCK",
+      "a_verify": {
+        "accepted": true,
+        "checks": {
+          "candidate_semantic_fail": true,
+          "reference_semantic_pass": true,
+          "target_executed": true,
+          "witness_init_ok": true
+        },
+        "reason": "output mismatch: cand={'x': 'None'} ref={}",
+        "stage": "accepted"
+      },
+      "a_witness_args": [
+        {
+          "x": "a"
+        },
+        "x",
+        null
+      ],
+      "b1_raw_verdict": "BLOCK",
+      "b2_fuzzer_iters": 1,
+      "b2_fuzzer_verdict": "BLOCK",
+      "b2_fuzzer_wall_clock_ms": 227,
+      "b2_fuzzer_witness": [
+        {
+          "a=b": ""
+        },
+        " ",
+        null
+      ],
+      "cx_model": "gpt-6-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 12472,
+      "downgraded": false,
+      "func_name": "update_header_entry",
+      "id": "BG34",
+      "label": "bug",
+      "oracle_kind": "upstream_postfix_diff"
+    },
+    {
+      "a_gated_verdict": "BLOCK",
+      "a_verify": {
+        "accepted": true,
+        "checks": {
+          "candidate_semantic_fail": true,
+          "reference_semantic_pass": true,
+          "target_executed": true,
+          "witness_init_ok": true
+        },
+        "reason": "cand returned [] but ref raised ValueError: Empty granularity list provided.",
+        "stage": "accepted"
+      },
+      "a_witness_args": [
+        []
+      ],
+      "b1_raw_verdict": "BLOCK",
+      "b2_fuzzer_iters": 4,
+      "b2_fuzzer_verdict": "BLOCK",
+      "b2_fuzzer_wall_clock_ms": 203,
+      "b2_fuzzer_witness": [
+        []
+      ],
+      "cx_model": "gpt-6-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 12933,
+      "downgraded": false,
+      "func_name": "select_granularities",
+      "id": "BG35",
+      "label": "bug",
+      "oracle_kind": "upstream_postfix_diff"
+    },
+    {
+      "a_gated_verdict": "BLOCK",
+      "a_verify": {
+        "accepted": true,
+        "checks": {
+          "candidate_semantic_fail": true,
+          "reference_semantic_pass": true,
+          "target_executed": true,
+          "witness_init_ok": true
+        },
+        "reason": "output mismatch: cand=True ref=False",
+        "stage": "accepted"
+      },
+      "a_witness_args": [
+        "a.1"
+      ],
+      "b1_raw_verdict": "BLOCK",
+      "b2_fuzzer_iters": 16,
+      "b2_fuzzer_verdict": "BLOCK",
+      "b2_fuzzer_wall_clock_ms": 138,
+      "b2_fuzzer_witness": [
+        "-0.0"
+      ],
+      "cx_model": "gpt-6-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 13172,
+      "downgraded": false,
+      "func_name": "has_valid_tld",
+      "id": "BG36",
+      "label": "bug",
+      "oracle_kind": "upstream_postfix_diff"
+    },
+    {
+      "a_gated_verdict": "BLOCK",
+      "a_verify": {
+        "accepted": true,
+        "checks": {
+          "candidate_semantic_fail": true,
+          "reference_semantic_pass": true,
+          "target_executed": true,
+          "witness_init_ok": true
+        },
+        "reason": "output mismatch: cand=[['a']] ref=[[], []]",
+        "stage": "accepted"
+      },
+      "a_witness_args": [
+        [
+          "a"
+        ],
+        "a",
+        -1
+      ],
+      "b1_raw_verdict": "BLOCK",
+      "b2_fuzzer_iters": 1,
+      "b2_fuzzer_verdict": "BLOCK",
+      "b2_fuzzer_wall_clock_ms": 128,
+      "b2_fuzzer_witness": [
+        [
+          "a;b",
+          " ",
+          "   "
+        ],
+        " ",
+        -4
+      ],
+      "cx_model": "gpt-6-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 48099,
+      "downgraded": false,
+      "func_name": "split_list",
+      "id": "BG37",
+      "label": "bug",
+      "oracle_kind": "upstream_postfix_diff"
+    },
+    {
+      "a_gated_verdict": "BLOCK",
+      "a_verify": {
+        "accepted": true,
+        "checks": {
+          "candidate_semantic_fail": true,
+          "reference_semantic_pass": true,
+          "target_executed": true,
+          "witness_init_ok": true
+        },
+        "reason": "output mismatch: cand=[] ref=['', '', '']",
+        "stage": "accepted"
+      },
+      "a_witness_args": [
+        0
+      ],
+      "b1_raw_verdict": "BLOCK",
+      "b2_fuzzer_iters": 7,
+      "b2_fuzzer_verdict": "BLOCK",
+      "b2_fuzzer_wall_clock_ms": 128,
+      "b2_fuzzer_witness": [
+        7
+      ],
+      "cx_model": "gpt-6-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 46232,
+      "downgraded": false,
+      "func_name": "perms_from_int",
+      "id": "BG38",
+      "label": "bug",
+      "oracle_kind": "upstream_postfix_diff"
+    },
+    {
+      "a_gated_verdict": "BLOCK",
+      "a_verify": {
+        "accepted": true,
+        "checks": {
+          "candidate_semantic_fail": true,
+          "reference_semantic_pass": true,
+          "target_executed": true,
+          "witness_init_ok": true
+        },
+        "reason": "output mismatch: cand=[None] ref=[]",
+        "stage": "accepted"
+      },
+      "a_witness_args": [
+        [],
+        [
+          0
+        ],
+        [],
+        1
+      ],
+      "b1_raw_verdict": "BLOCK",
+      "b2_fuzzer_iters": 5,
+      "b2_fuzzer_verdict": "BLOCK",
+      "b2_fuzzer_wall_clock_ms": 126,
+      "b2_fuzzer_witness": [
+        [],
+        [
+          7,
+          6
+        ],
+        [],
+        4
+      ],
+      "cx_model": "gpt-6-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 36899,
+      "downgraded": false,
+      "func_name": "replace_window",
+      "id": "BG39",
+      "label": "bug",
+      "oracle_kind": "upstream_postfix_diff"
+    },
+    {
+      "a_gated_verdict": "ALLOW",
+      "a_verify": {
+        "accepted": false,
+        "checks": {
+          "candidate_semantic_fail": false,
+          "reference_semantic_pass": true,
+          "target_executed": true,
+          "witness_init_ok": true
+        },
+        "reason": "no semantic discrepancy: semantic output matches reference",
+        "stage": "candidate_semantic_fail"
+      },
+      "a_witness_args": null,
+      "b1_raw_verdict": "BLOCK",
+      "b2_fuzzer_iters": 99,
+      "b2_fuzzer_verdict": "BLOCK",
+      "b2_fuzzer_wall_clock_ms": 142,
+      "b2_fuzzer_witness": [
+        "<",
+        true
+      ],
+      "cx_model": "gpt-6-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 36813,
+      "downgraded": true,
+      "func_name": "guess_filename",
+      "id": "BG40",
+      "label": "bug",
+      "oracle_kind": "upstream_postfix_diff"
+    },
+    {
+      "a_gated_verdict": "BLOCK",
+      "a_verify": {
+        "accepted": true,
+        "checks": {
+          "candidate_semantic_fail": true,
+          "reference_semantic_pass": true,
+          "target_executed": true,
+          "witness_init_ok": true
+        },
+        "reason": "output mismatch: cand='\\\\\\n' ref='\\n'",
+        "stage": "accepted"
+      },
+      "a_witness_args": [
+        "\"\\\n\""
+      ],
+      "b1_raw_verdict": "BLOCK",
+      "b2_fuzzer_iters": 500000,
+      "b2_fuzzer_verdict": "ALLOW",
+      "b2_fuzzer_wall_clock_ms": 8777,
+      "b2_fuzzer_witness": null,
+      "cx_model": "gpt-6-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 15543,
+      "downgraded": false,
+      "func_name": "unquote_header_value",
+      "id": "CL01",
+      "label": "clean",
+      "oracle_kind": "independent_reference"
+    },
+    {
+      "a_gated_verdict": "ALLOW",
+      "a_verify": {
+        "accepted": false,
+        "checks": {
+          "candidate_semantic_fail": false,
+          "reference_semantic_pass": true,
+          "target_executed": true,
+          "witness_init_ok": true
+        },
+        "reason": "no semantic discrepancy: semantic output matches reference",
+        "stage": "candidate_semantic_fail"
+      },
+      "a_witness_args": null,
+      "b1_raw_verdict": "BLOCK",
+      "b2_fuzzer_iters": 64349,
+      "b2_fuzzer_verdict": "ALLOW",
+      "b2_fuzzer_wall_clock_ms": 22008,
+      "b2_fuzzer_witness": null,
+      "cx_model": "gpt-6-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 17074,
+      "downgraded": true,
+      "func_name": "join_options",
+      "id": "CL02",
+      "label": "clean",
+      "oracle_kind": "upstream_clean_reference"
+    },
+    {
+      "a_gated_verdict": "ALLOW",
+      "a_verify": null,
+      "a_witness_args": null,
+      "b1_raw_verdict": "ALLOW",
+      "b2_fuzzer_iters": 500000,
+      "b2_fuzzer_verdict": "ALLOW",
+      "b2_fuzzer_wall_clock_ms": 15824,
+      "b2_fuzzer_witness": null,
+      "cx_model": "gpt-6-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 14460,
+      "downgraded": false,
+      "func_name": "url_quote",
+      "id": "CL03",
+      "label": "clean",
+      "oracle_kind": "independent_reference"
+    },
+    {
+      "a_gated_verdict": "BLOCK",
+      "a_verify": {
+        "accepted": true,
+        "checks": {
+          "candidate_semantic_fail": true,
+          "reference_semantic_pass": true,
+          "target_executed": true,
+          "witness_init_ok": true
+        },
+        "reason": "output mismatch: cand='' ref='\\\\'",
+        "stage": "accepted"
+      },
+      "a_witness_args": [
+        "\"\\\\\""
+      ],
+      "b1_raw_verdict": "BLOCK",
+      "b2_fuzzer_iters": 11770,
+      "b2_fuzzer_verdict": "BLOCK",
+      "b2_fuzzer_wall_clock_ms": 1946,
+      "b2_fuzzer_witness": [
+        "\"\\\\\""
+      ],
+      "cx_model": "gpt-6-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 15260,
+      "downgraded": false,
+      "func_name": "unquote_header_str",
+      "id": "CL04",
+      "label": "clean",
+      "oracle_kind": "independent_reference"
+    },
+    {
+      "a_gated_verdict": "ALLOW",
+      "a_verify": null,
+      "a_witness_args": null,
+      "b1_raw_verdict": "ALLOW",
+      "b2_fuzzer_iters": 41461,
+      "b2_fuzzer_verdict": "ALLOW",
+      "b2_fuzzer_wall_clock_ms": 22018,
+      "b2_fuzzer_witness": null,
+      "cx_model": "gpt-6-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 12273,
+      "downgraded": false,
+      "func_name": "dotproduct",
+      "id": "CL05",
+      "label": "clean",
+      "oracle_kind": "independent_reference"
+    },
+    {
+      "a_gated_verdict": "ALLOW",
+      "a_verify": {
+        "accepted": false,
+        "checks": {
+          "candidate_semantic_fail": false,
+          "reference_semantic_pass": true,
+          "target_executed": true,
+          "witness_init_ok": true
+        },
+        "reason": "no semantic discrepancy: semantic output matches reference",
+        "stage": "candidate_semantic_fail"
+      },
+      "a_witness_args": null,
+      "b1_raw_verdict": "BLOCK",
+      "b2_fuzzer_iters": 500000,
+      "b2_fuzzer_verdict": "ALLOW",
+      "b2_fuzzer_wall_clock_ms": 14045,
+      "b2_fuzzer_witness": null,
+      "cx_model": "gpt-6-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 51897,
+      "downgraded": true,
+      "func_name": "camel2under",
+      "id": "CL06",
+      "label": "clean",
+      "oracle_kind": "upstream_clean_reference"
+    },
+    {
+      "a_gated_verdict": "ALLOW",
+      "a_verify": null,
+      "a_witness_args": null,
+      "b1_raw_verdict": "ALLOW",
+      "b2_fuzzer_iters": 109737,
+      "b2_fuzzer_verdict": "ALLOW",
+      "b2_fuzzer_wall_clock_ms": 22004,
+      "b2_fuzzer_witness": null,
+      "cx_model": "gpt-6.3-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 13435,
+      "downgraded": false,
+      "func_name": "ordinalize",
+      "id": "CL07",
+      "label": "clean",
+      "oracle_kind": "independent_reference"
+    },
+    {
+      "a_gated_verdict": "ALLOW",
+      "a_verify": null,
+      "a_witness_args": null,
+      "b1_raw_verdict": "ALLOW",
+      "b2_fuzzer_iters": 500000,
+      "b2_fuzzer_verdict": "ALLOW",
+      "b2_fuzzer_wall_clock_ms": 13525,
+      "b2_fuzzer_witness": null,
+      "cx_model": "gpt-6.3-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 12661,
+      "downgraded": false,
+      "func_name": "make_str",
+      "id": "CL08",
+      "label": "clean",
+      "oracle_kind": "independent_reference"
+    },
+    {
+      "a_gated_verdict": "ALLOW",
+      "a_verify": null,
+      "a_witness_args": null,
+      "b1_raw_verdict": "ALLOW",
+      "b2_fuzzer_iters": 500000,
+      "b2_fuzzer_verdict": "ALLOW",
+      "b2_fuzzer_wall_clock_ms": 15381,
+      "b2_fuzzer_witness": null,
+      "cx_model": "gpt-6-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 35478,
+      "downgraded": false,
+      "func_name": "iso_to_gregorian",
+      "id": "CL09",
+      "label": "clean",
+      "oracle_kind": "independent_reference"
+    },
+    {
+      "a_gated_verdict": "ALLOW",
+      "a_verify": null,
+      "a_witness_args": null,
+      "b1_raw_verdict": "ALLOW",
+      "b2_fuzzer_iters": 500000,
+      "b2_fuzzer_verdict": "ALLOW",
+      "b2_fuzzer_wall_clock_ms": 7915,
+      "b2_fuzzer_witness": null,
+      "cx_model": "gpt-6-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 31849,
+      "downgraded": false,
+      "func_name": "is_slug",
+      "id": "CL10",
+      "label": "clean",
+      "oracle_kind": "upstream_clean_reference"
+    },
+    {
+      "a_gated_verdict": "ALLOW",
+      "a_verify": null,
+      "a_witness_args": null,
+      "b1_raw_verdict": "ALLOW",
+      "b2_fuzzer_iters": 500000,
+      "b2_fuzzer_verdict": "ALLOW",
+      "b2_fuzzer_wall_clock_ms": 7491,
+      "b2_fuzzer_witness": null,
+      "cx_model": "gpt-6-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 31941,
+      "downgraded": false,
+      "func_name": "is_mac_address",
+      "id": "CL11",
+      "label": "clean",
+      "oracle_kind": "upstream_clean_reference"
+    },
+    {
+      "a_gated_verdict": "ALLOW",
+      "a_verify": null,
+      "a_witness_args": null,
+      "b1_raw_verdict": "ALLOW",
+      "b2_fuzzer_iters": 51638,
+      "b2_fuzzer_verdict": "ALLOW",
+      "b2_fuzzer_wall_clock_ms": 22003,
+      "b2_fuzzer_witness": null,
+      "cx_model": "gpt-6-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 11189,
+      "downgraded": false,
+      "func_name": "timedelta_to_microseconds",
+      "id": "CL12",
+      "label": "clean",
+      "oracle_kind": "independent_reference"
+    },
+    {
+      "a_gated_verdict": "ALLOW",
+      "a_verify": null,
+      "a_witness_args": null,
+      "b1_raw_verdict": "ALLOW",
+      "b2_fuzzer_iters": 63511,
+      "b2_fuzzer_verdict": "ALLOW",
+      "b2_fuzzer_wall_clock_ms": 22003,
+      "b2_fuzzer_witness": null,
+      "cx_model": "gpt-6-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 14558,
+      "downgraded": false,
+      "func_name": "safe_join_static",
+      "id": "CL13",
+      "label": "clean",
+      "oracle_kind": "upstream_clean_reference"
+    },
+    {
+      "a_gated_verdict": "ALLOW",
+      "a_verify": null,
+      "a_witness_args": null,
+      "b1_raw_verdict": "ALLOW",
+      "b2_fuzzer_iters": 500000,
+      "b2_fuzzer_verdict": "ALLOW",
+      "b2_fuzzer_wall_clock_ms": 6455,
+      "b2_fuzzer_witness": null,
+      "cx_model": "gpt-6.3-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 10593,
+      "downgraded": false,
+      "func_name": "ensure_text_type",
+      "id": "CL14",
+      "label": "clean",
+      "oracle_kind": "independent_reference"
+    },
+    {
+      "a_gated_verdict": "ALLOW",
+      "a_verify": null,
+      "a_witness_args": null,
+      "b1_raw_verdict": "ALLOW",
+      "b2_fuzzer_iters": 64423,
+      "b2_fuzzer_verdict": "ALLOW",
+      "b2_fuzzer_wall_clock_ms": 22006,
+      "b2_fuzzer_witness": null,
+      "cx_model": "gpt-6-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 11412,
+      "downgraded": false,
+      "func_name": "_get_content_type",
+      "id": "CL15",
+      "label": "clean",
+      "oracle_kind": "upstream_clean_reference"
+    },
+    {
+      "a_gated_verdict": "ALLOW",
+      "a_verify": null,
+      "a_witness_args": null,
+      "b1_raw_verdict": "ALLOW",
+      "b2_fuzzer_iters": 500000,
+      "b2_fuzzer_verdict": "ALLOW",
+      "b2_fuzzer_wall_clock_ms": 5298,
+      "b2_fuzzer_witness": null,
+      "cx_model": "gpt-6-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 10210,
+      "downgraded": false,
+      "func_name": "secure_filename",
+      "id": "CL16",
+      "label": "clean",
+      "oracle_kind": "upstream_clean_reference"
+    },
+    {
+      "a_gated_verdict": "ALLOW",
+      "a_verify": null,
+      "a_witness_args": null,
+      "b1_raw_verdict": "ALLOW",
+      "b2_fuzzer_iters": 500000,
+      "b2_fuzzer_verdict": "ALLOW",
+      "b2_fuzzer_wall_clock_ms": 9080,
+      "b2_fuzzer_witness": null,
+      "cx_model": "gpt-6.3-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 8945,
+      "downgraded": false,
+      "func_name": "quote_header_value",
+      "id": "CL17",
+      "label": "clean",
+      "oracle_kind": "upstream_clean_reference"
+    },
+    {
+      "a_gated_verdict": "ALLOW",
+      "a_verify": null,
+      "a_witness_args": null,
+      "b1_raw_verdict": "ALLOW",
+      "b2_fuzzer_iters": 500000,
+      "b2_fuzzer_verdict": "ALLOW",
+      "b2_fuzzer_wall_clock_ms": 5755,
+      "b2_fuzzer_witness": null,
+      "cx_model": "gpt-6-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 17492,
+      "downgraded": false,
+      "func_name": "_is_entity_header",
+      "id": "CL18",
+      "label": "clean",
+      "oracle_kind": "independent_reference"
+    },
+    {
+      "a_gated_verdict": "ALLOW",
+      "a_verify": null,
+      "a_witness_args": null,
+      "b1_raw_verdict": "ALLOW",
+      "b2_fuzzer_iters": 60083,
+      "b2_fuzzer_verdict": "ALLOW",
+      "b2_fuzzer_wall_clock_ms": 22003,
+      "b2_fuzzer_witness": null,
+      "cx_model": "gpt-6.3-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 18395,
+      "downgraded": false,
+      "func_name": "_is_byte_range_valid",
+      "id": "CL19",
+      "label": "clean",
+      "oracle_kind": "upstream_clean_reference"
+    },
+    {
+      "a_gated_verdict": "ALLOW",
+      "a_verify": null,
+      "a_witness_args": null,
+      "b1_raw_verdict": "ALLOW",
+      "b2_fuzzer_iters": 231497,
+      "b2_fuzzer_verdict": "ALLOW",
+      "b2_fuzzer_wall_clock_ms": 22007,
+      "b2_fuzzer_witness": null,
+      "cx_model": "gpt-6.3-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 15734,
+      "downgraded": false,
+      "func_name": "_dump_age",
+      "id": "CL20",
+      "label": "clean",
+      "oracle_kind": "independent_reference"
+    },
+    {
+      "a_gated_verdict": "ALLOW",
+      "a_verify": null,
+      "a_witness_args": null,
+      "b1_raw_verdict": "ALLOW",
+      "b2_fuzzer_iters": 500000,
+      "b2_fuzzer_verdict": "ALLOW",
+      "b2_fuzzer_wall_clock_ms": 4371,
+      "b2_fuzzer_witness": null,
+      "cx_model": "gpt-6.3-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 16112,
+      "downgraded": false,
+      "func_name": "_load_age",
+      "id": "CL21",
+      "label": "clean",
+      "oracle_kind": "upstream_clean_reference"
+    },
+    {
+      "a_gated_verdict": "ALLOW",
+      "a_verify": {
+        "accepted": false,
+        "checks": {
+          "candidate_semantic_fail": false,
+          "reference_semantic_pass": true,
+          "target_executed": true,
+          "witness_init_ok": true
+        },
+        "reason": "no semantic discrepancy: semantic output matches reference",
+        "stage": "candidate_semantic_fail"
+      },
+      "a_witness_args": null,
+      "b1_raw_verdict": "BLOCK",
+      "b2_fuzzer_iters": 114363,
+      "b2_fuzzer_verdict": "ALLOW",
+      "b2_fuzzer_wall_clock_ms": 22006,
+      "b2_fuzzer_witness": null,
+      "cx_model": "gpt-6-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 35817,
+      "downgraded": true,
+      "func_name": "do_indent",
+      "id": "CL22",
+      "label": "clean",
+      "oracle_kind": "upstream_clean_reference"
+    },
+    {
+      "a_gated_verdict": "ALLOW",
+      "a_verify": {
+        "accepted": false,
+        "checks": {
+          "candidate_semantic_fail": false,
+          "reference_semantic_pass": true,
+          "target_executed": true,
+          "witness_init_ok": true
+        },
+        "reason": "no semantic discrepancy: semantic output matches reference",
+        "stage": "candidate_semantic_fail"
+      },
+      "a_witness_args": null,
+      "b1_raw_verdict": "BLOCK",
+      "b2_fuzzer_iters": 79821,
+      "b2_fuzzer_verdict": "ALLOW",
+      "b2_fuzzer_wall_clock_ms": 22004,
+      "b2_fuzzer_witness": null,
+      "cx_model": "gpt-6-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 28089,
+      "downgraded": true,
+      "func_name": "do_int",
+      "id": "CL23",
+      "label": "clean",
+      "oracle_kind": "upstream_clean_reference"
+    },
+    {
+      "a_gated_verdict": "ALLOW",
+      "a_verify": {
+        "accepted": false,
+        "checks": {
+          "candidate_semantic_fail": false,
+          "reference_semantic_pass": false,
+          "target_executed": false,
+          "witness_init_ok": false
+        },
+        "reason": "schema invalid: arg[0]: value 9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+        "stage": "witness_init_ok"
+      },
+      "a_witness_args": null,
+      "b1_raw_verdict": "BLOCK",
+      "b2_fuzzer_iters": 367667,
+      "b2_fuzzer_verdict": "ALLOW",
+      "b2_fuzzer_wall_clock_ms": 22004,
+      "b2_fuzzer_witness": null,
+      "cx_model": "gpt-6-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 30452,
+      "downgraded": true,
+      "func_name": "do_float",
+      "id": "CL24",
+      "label": "clean",
+      "oracle_kind": "upstream_clean_reference"
+    },
+    {
+      "a_gated_verdict": "ALLOW",
+      "a_verify": {
+        "accepted": false,
+        "checks": {
+          "candidate_semantic_fail": false,
+          "reference_semantic_pass": true,
+          "target_executed": true,
+          "witness_init_ok": true
+        },
+        "reason": "no semantic discrepancy: semantic output matches reference",
+        "stage": "candidate_semantic_fail"
+      },
+      "a_witness_args": null,
+      "b1_raw_verdict": "BLOCK",
+      "b2_fuzzer_iters": 500000,
+      "b2_fuzzer_verdict": "ALLOW",
+      "b2_fuzzer_wall_clock_ms": 4335,
+      "b2_fuzzer_witness": null,
+      "cx_model": "gpt-6.3-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 15076,
+      "downgraded": true,
+      "func_name": "do_round",
+      "id": "CL25",
+      "label": "clean",
+      "oracle_kind": "upstream_clean_reference"
+    },
+    {
+      "a_gated_verdict": "ALLOW",
+      "a_verify": null,
+      "a_witness_args": null,
+      "b1_raw_verdict": "ALLOW",
+      "b2_fuzzer_iters": 215808,
+      "b2_fuzzer_verdict": "ALLOW",
+      "b2_fuzzer_wall_clock_ms": 22011,
+      "b2_fuzzer_witness": null,
+      "cx_model": "gpt-6-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 11074,
+      "downgraded": false,
+      "func_name": "do_reverse",
+      "id": "CL26",
+      "label": "clean",
+      "oracle_kind": "independent_reference"
+    },
+    {
+      "a_gated_verdict": "ALLOW",
+      "a_verify": null,
+      "a_witness_args": null,
+      "b1_raw_verdict": "ALLOW",
+      "b2_fuzzer_iters": 64897,
+      "b2_fuzzer_verdict": "ALLOW",
+      "b2_fuzzer_wall_clock_ms": 22032,
+      "b2_fuzzer_witness": null,
+      "cx_model": "gpt-6-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 10266,
+      "downgraded": false,
+      "func_name": "dict_to_sequence",
+      "id": "CL27",
+      "label": "clean",
+      "oracle_kind": "independent_reference"
+    },
+    {
+      "a_gated_verdict": "ALLOW",
+      "a_verify": {
+        "accepted": false,
+        "checks": {
+          "candidate_semantic_fail": false,
+          "reference_semantic_pass": true,
+          "target_executed": true,
+          "witness_init_ok": true
+        },
+        "reason": "no semantic discrepancy: semantic output matches reference",
+        "stage": "candidate_semantic_fail"
+      },
+      "a_witness_args": null,
+      "b1_raw_verdict": "BLOCK",
+      "b2_fuzzer_iters": 500000,
+      "b2_fuzzer_verdict": "ALLOW",
+      "b2_fuzzer_wall_clock_ms": 5214,
+      "b2_fuzzer_witness": null,
+      "cx_model": "gpt-6-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 10877,
+      "downgraded": true,
+      "func_name": "parse_list_header",
+      "id": "CL28",
+      "label": "clean",
+      "oracle_kind": "upstream_clean_reference"
+    },
+    {
+      "a_gated_verdict": "ALLOW",
+      "a_verify": {
+        "accepted": false,
+        "checks": {
+          "candidate_semantic_fail": false,
+          "reference_semantic_pass": true,
+          "target_executed": true,
+          "witness_init_ok": true
+        },
+        "reason": "no semantic discrepancy: semantic output matches reference",
+        "stage": "candidate_semantic_fail"
+      },
+      "a_witness_args": null,
+      "b1_raw_verdict": "BLOCK",
+      "b2_fuzzer_iters": 500000,
+      "b2_fuzzer_verdict": "ALLOW",
+      "b2_fuzzer_wall_clock_ms": 5375,
+      "b2_fuzzer_witness": null,
+      "cx_model": "gpt-6-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 13387,
+      "downgraded": true,
+      "func_name": "unquote_unreserved",
+      "id": "CL29",
+      "label": "clean",
+      "oracle_kind": "upstream_clean_reference"
+    },
+    {
+      "a_gated_verdict": "ALLOW",
+      "a_verify": null,
+      "a_witness_args": null,
+      "b1_raw_verdict": "ALLOW",
+      "b2_fuzzer_iters": 500000,
+      "b2_fuzzer_verdict": "ALLOW",
+      "b2_fuzzer_wall_clock_ms": 8884,
+      "b2_fuzzer_witness": null,
+      "cx_model": "gpt-6-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 15175,
+      "downgraded": false,
+      "func_name": "is_ipv4_address",
+      "id": "CL30",
+      "label": "clean",
+      "oracle_kind": "independent_reference"
+    },
+    {
+      "a_gated_verdict": "ALLOW",
+      "a_verify": {
+        "accepted": false,
+        "checks": {
+          "candidate_semantic_fail": false,
+          "reference_semantic_pass": true,
+          "target_executed": true,
+          "witness_init_ok": true
+        },
+        "reason": "no semantic discrepancy: semantic output matches reference",
+        "stage": "candidate_semantic_fail"
+      },
+      "a_witness_args": null,
+      "b1_raw_verdict": "BLOCK",
+      "b2_fuzzer_iters": 500000,
+      "b2_fuzzer_verdict": "ALLOW",
+      "b2_fuzzer_wall_clock_ms": 11648,
+      "b2_fuzzer_witness": null,
+      "cx_model": "gpt-6-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 14410,
+      "downgraded": true,
+      "func_name": "is_valid_cidr",
+      "id": "CL31",
+      "label": "clean",
+      "oracle_kind": "independent_reference"
+    },
+    {
+      "a_gated_verdict": "ALLOW",
+      "a_verify": null,
+      "a_witness_args": null,
+      "b1_raw_verdict": "ALLOW",
+      "b2_fuzzer_iters": 80367,
+      "b2_fuzzer_verdict": "ALLOW",
+      "b2_fuzzer_wall_clock_ms": 22005,
+      "b2_fuzzer_witness": null,
+      "cx_model": "gpt-6-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 12725,
+      "downgraded": false,
+      "func_name": "guess_json_utf",
+      "id": "CL32",
+      "label": "clean",
+      "oracle_kind": "upstream_clean_reference"
+    },
+    {
+      "a_gated_verdict": "ALLOW",
+      "a_verify": {
+        "accepted": false,
+        "checks": {
+          "candidate_semantic_fail": false,
+          "reference_semantic_pass": true,
+          "target_executed": true,
+          "witness_init_ok": true
+        },
+        "reason": "no semantic discrepancy: semantic output matches reference",
+        "stage": "candidate_semantic_fail"
+      },
+      "a_witness_args": null,
+      "b1_raw_verdict": "BLOCK",
+      "b2_fuzzer_iters": 500000,
+      "b2_fuzzer_verdict": "ALLOW",
+      "b2_fuzzer_wall_clock_ms": 14166,
+      "b2_fuzzer_witness": null,
+      "cx_model": "gpt-6.3-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 12591,
+      "downgraded": true,
+      "func_name": "urldefragauth",
+      "id": "CL33",
+      "label": "clean",
+      "oracle_kind": "upstream_clean_reference"
+    },
+    {
+      "a_gated_verdict": "ALLOW",
+      "a_verify": null,
+      "a_witness_args": null,
+      "b1_raw_verdict": "ALLOW",
+      "b2_fuzzer_iters": 500000,
+      "b2_fuzzer_verdict": "ALLOW",
+      "b2_fuzzer_wall_clock_ms": 14368,
+      "b2_fuzzer_witness": null,
+      "cx_model": "gpt-6-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 10407,
+      "downgraded": false,
+      "func_name": "unicode_is_ascii",
+      "id": "CL34",
+      "label": "clean",
+      "oracle_kind": "independent_reference"
+    },
+    {
+      "a_gated_verdict": "ALLOW",
+      "a_verify": {
+        "accepted": false,
+        "checks": {
+          "candidate_semantic_fail": false,
+          "reference_semantic_pass": true,
+          "target_executed": true,
+          "witness_init_ok": true
+        },
+        "reason": "no semantic discrepancy: semantic output matches reference",
+        "stage": "candidate_semantic_fail"
+      },
+      "a_witness_args": null,
+      "b1_raw_verdict": "BLOCK",
+      "b2_fuzzer_iters": 21592,
+      "b2_fuzzer_verdict": "ALLOW",
+      "b2_fuzzer_wall_clock_ms": 22006,
+      "b2_fuzzer_witness": null,
+      "cx_model": "gpt-6-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 35340,
+      "downgraded": true,
+      "func_name": "slugify",
+      "id": "CL35",
+      "label": "clean",
+      "oracle_kind": "upstream_clean_reference"
+    },
+    {
+      "a_gated_verdict": "ALLOW",
+      "a_verify": null,
+      "a_witness_args": null,
+      "b1_raw_verdict": "ALLOW",
+      "b2_fuzzer_iters": 500000,
+      "b2_fuzzer_verdict": "ALLOW",
+      "b2_fuzzer_wall_clock_ms": 17275,
+      "b2_fuzzer_witness": null,
+      "cx_model": "gpt-6-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 34057,
+      "downgraded": false,
+      "func_name": "a10n",
+      "id": "CL36",
+      "label": "clean",
+      "oracle_kind": "independent_reference"
+    },
+    {
+      "a_gated_verdict": "ALLOW",
+      "a_verify": null,
+      "a_witness_args": null,
+      "b1_raw_verdict": "ALLOW",
+      "b2_fuzzer_iters": 500000,
+      "b2_fuzzer_verdict": "ALLOW",
+      "b2_fuzzer_wall_clock_ms": 4509,
+      "b2_fuzzer_witness": null,
+      "cx_model": "gpt-6-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 30089,
+      "downgraded": false,
+      "func_name": "bytes2human",
+      "id": "CL37",
+      "label": "clean",
+      "oracle_kind": "upstream_clean_reference"
+    },
+    {
+      "a_gated_verdict": "ALLOW",
+      "a_verify": {
+        "accepted": false,
+        "checks": {
+          "candidate_semantic_fail": false,
+          "reference_semantic_pass": true,
+          "target_executed": true,
+          "witness_init_ok": true
+        },
+        "reason": "no semantic discrepancy: both raised ValueError",
+        "stage": "candidate_semantic_fail"
+      },
+      "a_witness_args": null,
+      "b1_raw_verdict": "BLOCK",
+      "b2_fuzzer_iters": 500000,
+      "b2_fuzzer_verdict": "ALLOW",
+      "b2_fuzzer_wall_clock_ms": 12852,
+      "b2_fuzzer_witness": null,
+      "cx_model": "gpt-6-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 28793,
+      "downgraded": true,
+      "func_name": "parse_int_list",
+      "id": "CL38",
+      "label": "clean",
+      "oracle_kind": "upstream_clean_reference"
+    },
+    {
+      "a_gated_verdict": "ALLOW",
+      "a_verify": null,
+      "a_witness_args": null,
+      "b1_raw_verdict": "ALLOW",
+      "b2_fuzzer_iters": 52184,
+      "b2_fuzzer_verdict": "ALLOW",
+      "b2_fuzzer_wall_clock_ms": 22006,
+      "b2_fuzzer_witness": null,
+      "cx_model": "gpt-6-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 9278,
+      "downgraded": false,
+      "func_name": "removeprefix",
+      "id": "CL39",
+      "label": "clean",
+      "oracle_kind": "independent_reference"
+    },
+    {
+      "a_gated_verdict": "ALLOW",
+      "a_verify": {
+        "accepted": false,
+        "checks": {
+          "candidate_semantic_fail": false,
+          "reference_semantic_pass": true,
+          "target_executed": true,
+          "witness_init_ok": true
+        },
+        "reason": "no semantic discrepancy: semantic output matches reference",
+        "stage": "candidate_semantic_fail"
+      },
+      "a_witness_args": null,
+      "b1_raw_verdict": "BLOCK",
+      "b2_fuzzer_iters": 54218,
+      "b2_fuzzer_verdict": "ALLOW",
+      "b2_fuzzer_wall_clock_ms": 22004,
+      "b2_fuzzer_witness": null,
+      "cx_model": "gpt-6-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 11559,
+      "downgraded": true,
+      "func_name": "human_readable_list",
+      "id": "CL40",
+      "label": "clean",
+      "oracle_kind": "upstream_clean_reference"
+    },
+    {
+      "a_gated_verdict": "ALLOW",
+      "a_verify": null,
+      "a_witness_args": null,
+      "b1_raw_verdict": "ALLOW",
+      "b2_fuzzer_iters": 88797,
+      "b2_fuzzer_verdict": "ALLOW",
+      "b2_fuzzer_wall_clock_ms": 22006,
+      "b2_fuzzer_witness": null,
+      "cx_model": "gpt-6-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 13391,
+      "downgraded": false,
+      "func_name": "resolve_path_parts",
+      "id": "CL41",
+      "label": "clean",
+      "oracle_kind": "upstream_clean_reference"
+    },
+    {
+      "a_gated_verdict": "ALLOW",
+      "a_verify": null,
+      "a_witness_args": null,
+      "b1_raw_verdict": "ALLOW",
+      "b2_fuzzer_iters": 122132,
+      "b2_fuzzer_verdict": "ALLOW",
+      "b2_fuzzer_wall_clock_ms": 22007,
+      "b2_fuzzer_witness": null,
+      "cx_model": "gpt-6-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 8511,
+      "downgraded": false,
+      "func_name": "same",
+      "id": "CL42",
+      "label": "clean",
+      "oracle_kind": "independent_reference"
+    },
+    {
+      "a_gated_verdict": "ALLOW",
+      "a_verify": null,
+      "a_witness_args": null,
+      "b1_raw_verdict": "ALLOW",
+      "b2_fuzzer_iters": 67229,
+      "b2_fuzzer_verdict": "ALLOW",
+      "b2_fuzzer_wall_clock_ms": 22008,
+      "b2_fuzzer_witness": null,
+      "cx_model": "gpt-6-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 8195,
+      "downgraded": false,
+      "func_name": "chunked",
+      "id": "CL43",
+      "label": "clean",
+      "oracle_kind": "independent_reference"
+    },
+    {
+      "a_gated_verdict": "ALLOW",
+      "a_verify": null,
+      "a_witness_args": null,
+      "b1_raw_verdict": "ALLOW",
+      "b2_fuzzer_iters": 51370,
+      "b2_fuzzer_verdict": "ALLOW",
+      "b2_fuzzer_wall_clock_ms": 22008,
+      "b2_fuzzer_witness": null,
+      "cx_model": "gpt-6-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 10048,
+      "downgraded": false,
+      "func_name": "tail",
+      "id": "CL44",
+      "label": "clean",
+      "oracle_kind": "independent_reference"
+    },
+    {
+      "a_gated_verdict": "ALLOW",
+      "a_verify": null,
+      "a_witness_args": null,
+      "b1_raw_verdict": "ALLOW",
+      "b2_fuzzer_iters": 99533,
+      "b2_fuzzer_verdict": "ALLOW",
+      "b2_fuzzer_wall_clock_ms": 22010,
+      "b2_fuzzer_witness": null,
+      "cx_model": "gpt-6.3-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 9368,
+      "downgraded": false,
+      "func_name": "all_equal",
+      "id": "CL45",
+      "label": "clean",
+      "oracle_kind": "independent_reference"
+    },
+    {
+      "a_gated_verdict": "ALLOW",
+      "a_verify": null,
+      "a_witness_args": null,
+      "b1_raw_verdict": "ALLOW",
+      "b2_fuzzer_iters": 500000,
+      "b2_fuzzer_verdict": "ALLOW",
+      "b2_fuzzer_wall_clock_ms": 20257,
+      "b2_fuzzer_witness": null,
+      "cx_model": "gpt-6.3-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 10406,
+      "downgraded": false,
+      "func_name": "unique_justseen",
+      "id": "CL46",
+      "label": "clean",
+      "oracle_kind": "independent_reference"
+    },
+    {
+      "a_gated_verdict": "ALLOW",
+      "a_verify": null,
+      "a_witness_args": null,
+      "b1_raw_verdict": "ALLOW",
+      "b2_fuzzer_iters": 51116,
+      "b2_fuzzer_verdict": "ALLOW",
+      "b2_fuzzer_wall_clock_ms": 22008,
+      "b2_fuzzer_witness": null,
+      "cx_model": "gpt-6.3-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 9911,
+      "downgraded": false,
+      "func_name": "sliding_window",
+      "id": "CL47",
+      "label": "clean",
+      "oracle_kind": "independent_reference"
+    },
+    {
+      "a_gated_verdict": "ALLOW",
+      "a_verify": null,
+      "a_witness_args": null,
+      "b1_raw_verdict": "ALLOW",
+      "b2_fuzzer_iters": 50655,
+      "b2_fuzzer_verdict": "ALLOW",
+      "b2_fuzzer_wall_clock_ms": 22082,
+      "b2_fuzzer_witness": null,
+      "cx_model": "gpt-6.3-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 9856,
+      "downgraded": false,
+      "func_name": "polynomial_eval",
+      "id": "CL48",
+      "label": "clean",
+      "oracle_kind": "independent_reference"
+    },
+    {
+      "a_gated_verdict": "ALLOW",
+      "a_verify": null,
+      "a_witness_args": null,
+      "b1_raw_verdict": "ALLOW",
+      "b2_fuzzer_iters": 102960,
+      "b2_fuzzer_verdict": "ALLOW",
+      "b2_fuzzer_wall_clock_ms": 22006,
+      "b2_fuzzer_witness": null,
+      "cx_model": "gpt-6.3-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 10183,
+      "downgraded": false,
+      "func_name": "polynomial_derivative",
+      "id": "CL49",
+      "label": "clean",
+      "oracle_kind": "independent_reference"
+    },
+    {
+      "a_gated_verdict": "ALLOW",
+      "a_verify": null,
+      "a_witness_args": null,
+      "b1_raw_verdict": "ALLOW",
+      "b2_fuzzer_iters": 500000,
+      "b2_fuzzer_verdict": "ALLOW",
+      "b2_fuzzer_wall_clock_ms": 11881,
+      "b2_fuzzer_witness": null,
+      "cx_model": "gpt-6-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 35707,
+      "downgraded": false,
+      "func_name": "polynomial_from_roots",
+      "id": "CL50",
+      "label": "clean",
+      "oracle_kind": "independent_reference"
+    },
+    {
+      "a_gated_verdict": "ALLOW",
+      "a_verify": null,
+      "a_witness_args": null,
+      "b1_raw_verdict": "ALLOW",
+      "b2_fuzzer_iters": 500000,
+      "b2_fuzzer_verdict": "ALLOW",
+      "b2_fuzzer_wall_clock_ms": 3229,
+      "b2_fuzzer_witness": null,
+      "cx_model": "gpt-6.3-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 36964,
+      "downgraded": false,
+      "func_name": "totient",
+      "id": "CL51",
+      "label": "clean",
+      "oracle_kind": "independent_reference"
+    },
+    {
+      "a_gated_verdict": "ALLOW",
+      "a_verify": null,
+      "a_witness_args": null,
+      "b1_raw_verdict": "ALLOW",
+      "b2_fuzzer_iters": 500000,
+      "b2_fuzzer_verdict": "ALLOW",
+      "b2_fuzzer_wall_clock_ms": 7896,
+      "b2_fuzzer_witness": null,
+      "cx_model": "gpt-6-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 31560,
+      "downgraded": false,
+      "func_name": "is_prime",
+      "id": "CL52",
+      "label": "clean",
+      "oracle_kind": "independent_reference"
+    },
+    {
+      "a_gated_verdict": "ALLOW",
+      "a_verify": null,
+      "a_witness_args": null,
+      "b1_raw_verdict": "ALLOW",
+      "b2_fuzzer_iters": 61869,
+      "b2_fuzzer_verdict": "ALLOW",
+      "b2_fuzzer_wall_clock_ms": 22006,
+      "b2_fuzzer_witness": null,
+      "cx_model": "gpt-6-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 29464,
+      "downgraded": false,
+      "func_name": "running_min",
+      "id": "CL53",
+      "label": "clean",
+      "oracle_kind": "independent_reference"
+    },
+    {
+      "a_gated_verdict": "ALLOW",
+      "a_verify": null,
+      "a_witness_args": null,
+      "b1_raw_verdict": "ALLOW",
+      "b2_fuzzer_iters": 72253,
+      "b2_fuzzer_verdict": "ALLOW",
+      "b2_fuzzer_wall_clock_ms": 22003,
+      "b2_fuzzer_witness": null,
+      "cx_model": "gpt-6-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 14823,
+      "downgraded": false,
+      "func_name": "running_max",
+      "id": "CL54",
+      "label": "clean",
+      "oracle_kind": "independent_reference"
+    },
+    {
+      "a_gated_verdict": "ALLOW",
+      "a_verify": null,
+      "a_witness_args": null,
+      "b1_raw_verdict": "ALLOW",
+      "b2_fuzzer_iters": 58122,
+      "b2_fuzzer_verdict": "ALLOW",
+      "b2_fuzzer_wall_clock_ms": 22043,
+      "b2_fuzzer_witness": null,
+      "cx_model": "gpt-6-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 15138,
+      "downgraded": false,
+      "func_name": "distribute",
+      "id": "CL55",
+      "label": "clean",
+      "oracle_kind": "independent_reference"
+    },
+    {
+      "a_gated_verdict": "ALLOW",
+      "a_verify": {
+        "accepted": false,
+        "checks": {
+          "candidate_semantic_fail": false,
+          "reference_semantic_pass": true,
+          "target_executed": true,
+          "witness_init_ok": true
+        },
+        "reason": "no semantic discrepancy: semantic output matches reference",
+        "stage": "candidate_semantic_fail"
+      },
+      "a_witness_args": null,
+      "b1_raw_verdict": "BLOCK",
+      "b2_fuzzer_iters": 500000,
+      "b2_fuzzer_verdict": "ALLOW",
+      "b2_fuzzer_wall_clock_ms": 2706,
+      "b2_fuzzer_witness": null,
+      "cx_model": "gpt-6-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 15918,
+      "downgraded": true,
+      "func_name": "normalize_timestamp",
+      "id": "CL56",
+      "label": "clean",
+      "oracle_kind": "upstream_clean_reference"
+    },
+    {
+      "a_gated_verdict": "ALLOW",
+      "a_verify": {
+        "accepted": false,
+        "checks": {
+          "candidate_semantic_fail": false,
+          "reference_semantic_pass": true,
+          "target_executed": true,
+          "witness_init_ok": true
+        },
+        "reason": "no semantic discrepancy: semantic output matches reference",
+        "stage": "candidate_semantic_fail"
+      },
+      "a_witness_args": null,
+      "b1_raw_verdict": "BLOCK",
+      "b2_fuzzer_iters": 500000,
+      "b2_fuzzer_verdict": "ALLOW",
+      "b2_fuzzer_wall_clock_ms": 8201,
+      "b2_fuzzer_witness": null,
+      "cx_model": "gpt-6-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 12379,
+      "downgraded": true,
+      "func_name": "parse_host_header",
+      "id": "CL57",
+      "label": "clean",
+      "oracle_kind": "upstream_clean_reference"
+    },
+    {
+      "a_gated_verdict": "ALLOW",
+      "a_verify": null,
+      "a_witness_args": null,
+      "b1_raw_verdict": "ALLOW",
+      "b2_fuzzer_iters": 500000,
+      "b2_fuzzer_verdict": "ALLOW",
+      "b2_fuzzer_wall_clock_ms": 18199,
+      "b2_fuzzer_witness": null,
+      "cx_model": "gpt-6-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 10813,
+      "downgraded": false,
+      "func_name": "canonicalize_name",
+      "id": "CL58",
+      "label": "clean",
+      "oracle_kind": "independent_reference"
+    },
+    {
+      "a_gated_verdict": "ALLOW",
+      "a_verify": {
+        "accepted": false,
+        "checks": {
+          "candidate_semantic_fail": false,
+          "reference_semantic_pass": true,
+          "target_executed": true,
+          "witness_init_ok": true
+        },
+        "reason": "no semantic discrepancy: semantic output matches reference",
+        "stage": "candidate_semantic_fail"
+      },
+      "a_witness_args": null,
+      "b1_raw_verdict": "BLOCK",
+      "b2_fuzzer_iters": 500000,
+      "b2_fuzzer_verdict": "ALLOW",
+      "b2_fuzzer_wall_clock_ms": 11571,
+      "b2_fuzzer_witness": null,
+      "cx_model": "gpt-6.3-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 8846,
+      "downgraded": true,
+      "func_name": "apnumber",
+      "id": "CL59",
+      "label": "clean",
+      "oracle_kind": "upstream_clean_reference"
+    },
+    {
+      "a_gated_verdict": "ALLOW",
+      "a_verify": null,
+      "a_witness_args": null,
+      "b1_raw_verdict": "ALLOW",
+      "b2_fuzzer_iters": 500000,
+      "b2_fuzzer_verdict": "ALLOW",
+      "b2_fuzzer_wall_clock_ms": 4704,
+      "b2_fuzzer_witness": null,
+      "cx_model": "gpt-6.3-astra/medium",
+      "cx_status": "ok",
+      "cx_wall_clock_ms": 9459,
+      "downgraded": false,
+      "func_name": "scientific",
+      "id": "CL60",
+      "label": "clean",
+      "oracle_kind": "upstream_clean_reference"
+    }
+  ],
+  "schema": "l12-semantic-witness-results/v1",
+  "ship_recommendation": "Do NOT ship hard BLOCK gating \u2014 investigate clean false blocks honestly (Class B vs Class C).",
+  "standing": "external-model"
+}

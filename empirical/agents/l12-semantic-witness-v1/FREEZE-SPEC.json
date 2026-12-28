@@ -1,0 +1,58 @@
+{
+  "experiment_id": "L12-SEMANTIC-WITNESS-V1",
+  "frozen_at_utc": "2026-12-28T09:43:12Z",
+  "hard_cap_usd": "0.00",
+  "locked_sha256": {
+    "empirical/agents/l12-semantic-witness-v1/PROTOCOL.md": "aa15d90c66756354a9c5dc4d0203120a3e0968542f1512f80329be3b2475ecb5",
+    "empirical/agents/l12-semantic-witness-v1/corpus.json": "ab1c4f4aa2762c19be0898b838a86220aa9cf2265ace74cacaa023f89cbf4abe",
+    "empirical/agents/l12-semantic-witness-v1/fuzzer.py": "7988542ad938593fe9c4d1db4291a9bc2eecc1490e17f39eef840b39f544f7c7",
+    "empirical/agents/l12-semantic-witness-v1/run_l12_witness.py": "3860bb69089edab0638adeea960e7565dc5c1bf27fe58f0e00697c1d1a8b5d89",
+    "empirical/agents/l12-semantic-witness-v1/test_l12_witness.py": "194c10fdab0c64c71112f951ab11eba301db616794749fb04a1d2c091cf2f8e8",
+    "empirical/agents/l12-semantic-witness-v1/verifier.py": "155c7871c82c03e494b576dfd32b48f903ec5d93d892b892e02cbfda5773c8d6"
+  },
+  "models": {
+    "A_strong_plus_witness": "cx -m astra -e medium --fresh (4-check witness gated)",
+    "B1_strong_no_witness": "cx -m astra -e medium --fresh (raw ungated)",
+    "B2_property_fuzzer": "deterministic seeded type-directed fuzzer (same 4-check oracle)"
+  },
+  "no_live_code_reason": "Standalone Python empirical study evaluating external OSS code snippets with isolated python3 -I -S witness verification and local cx CLI reviewer; imports zero mirror/formal/wen live code.",
+  "pinned_gates": {
+    "G0_max_build_class_artifacts": 0,
+    "G0_max_weak_oracle": 0,
+    "G0_n_bug": 40,
+    "G0_n_clean": 60,
+    "G0_n_items": 100,
+    "K1_cp_ub_95_lt": "1/20",
+    "K1_max_clean_hard_fp": 0,
+    "K2_max_mcnemar_p": "1/20",
+    "K2_min_discordant_pairs": 6,
+    "K3_require_strict_fp_reduction": true,
+    "alpha": "1/20",
+    "fuzzer_budget_rule": "max(1, ceil(max(median_cx_wall_clock_s, mean_cx_wall_clock_s)))",
+    "max_retries": 0,
+    "max_runs": 1,
+    "max_workers": 4
+  },
+  "preflight_offline": {
+    "bugs_4check_verified": 40,
+    "build_class_artifacts": 0,
+    "clean_preflight_fp": 0,
+    "counts": {
+      "bug": 40,
+      "clean": 60,
+      "total": 100
+    },
+    "oracle_kind_counts": {
+      "independent_reference": 33,
+      "upstream_clean_reference": 27,
+      "upstream_postfix_diff": 40
+    },
+    "provenance_counts": {
+      "external-oss": 100
+    },
+    "weak_oracle_count": 0
+  },
+  "schema": "l12-semantic-witness-freeze-spec/v1",
+  "standing": "external-model",
+  "standing_detail": "external-oss-python-bugs-and-clean-functions-with-local-cx-reviewer"
+}
