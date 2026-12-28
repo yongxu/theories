@@ -32,12 +32,14 @@ opaque and firing ι on `recTm` applied to `ctor`.
 - **Unconditional typed δ soundness (`DEqTm` / `DHasType`):** `nbeWhnfDeltaFuelSound` proves
   that pure δ weak-head normalization preserves `DEqTm` and `DHasType` with no extra hypotheses.
 - **Typed NbE soundness (`DHasType` / `DEqTm`):** `nbeEvalFuelSound`, `nbeApplyFuelSound`,
-  `nbeEvalQuoteSound`, `nbeWhnfFuelSound`, `nbeConvFuelSound`, `nbeInferFuelSound`, and
-  `nbeCheckFuelSound` are parameterized by `NbeTypingMeta` (bundling four standard MLTT
-  properties not yet derived as standalone typed theorems in `XingDescTyping`: typed Π
-  injectivity upgrading `dEqTmPiInjErased`, ι subject reduction matching the `hR` premise of
-  `dSubjectReductionTypedIota`, type uniqueness up to `DTypeChain`, and sort uniqueness under
-  `ErConv`). In addition,
+  `nbeEvalQuoteSound`, `nbeWhnfFuelSound`, `nbeConvFuelSound`, `nbeConvFuelSortUniq`,
+  `nbeInferFuelSound`, and `nbeCheckFuelSound` are parameterized by `NbeTypingMeta` (only two
+  remaining fields: typed Π injectivity `piInj` upgrading `dEqTmPiInjErased`, and ι subject
+  reduction `iotaSR` matching the `hR` premise of `dSubjectReductionTypedIota`). The former
+  `typeUniq` field is now derived from `piInj` via `XingDescTyping.dTypeUniqOfPiInj` (using
+  unconditional `dEqTmValid`, `dTypeChainSymm`, and `DTypeChain` closure lemmas), and the former
+  `sortUniq` field is eliminated directly by `nbeConvFuelSortUniq` and
+  `XingDescTyping.dSortUniqSameOfPiInj`. In addition,
   `nbeConvFuelSound` requires both operands to be well-typed at a common type `T`, making
   explicit the Π-type precondition relied on by the η branch in `daoli-wen-li/src/nbe.rs`
   (lines 499–508).
@@ -3327,14 +3329,20 @@ theorem nbeConvFuelSoundErased {env : DescIndEnv} {sig : DSig} {w : WallMask}
 /-! ## 6. Typed Soundness into `DHasType` and `DEqTm` -/
 
 /-- Exact, explicit metatheory interface used for the typed (`DHasType` / `DEqTm`) NbE soundness
-    theorems. None of these four properties are needed for `ErConv` soundness or for
-    `nbeWhnfDeltaFuelSound`:
+    theorems. Neither field is needed for `ErConv` soundness or for `nbeWhnfDeltaFuelSound`:
     1. `piInj`: typed Π-injectivity (stronger than `XingDescTyping.dEqTmPiInjErased`, which
-       proves erased `ErConv` injectivity).
-    2. `iotaSR`: ι subject reduction on canonical redexes (matching the `hR` premise required
-       by `XingDescTyping.dSubjectReductionTypedIota`).
-    3. `typeUniq`: uniqueness of types up to `DTypeChain`.
-    4. `sortUniq`: uniqueness of inferred sort levels under `ErConv` conversion. -/
+       proves erased `ErConv` injectivity). `DEqTm` contains no Π-injectivity constructor, so
+       proving `piInj` directly runs into the standard MLTT circularity between `β`-subject
+       reduction and Π-injectivity.
+    2. `iotaSR`: ι subject reduction on possibly non-canonical redexes (matching the `hR`
+       premise required by `XingDescTyping.dSubjectReductionTypedIota`, and additionally needing
+       `piInj` and typed `Ind`-injectivity to equate convertible `clvls`/`cparams`/`indices` to
+       the canonical `DEqTm.iota` form).
+
+    Previously bundled `typeUniq` and `sortUniq` fields have been eliminated: `typeUniq` is
+    derived from `piInj` in `XingDescTyping.dTypeUniqOfPiInj` (using unconditional `dEqTmValid`),
+    and `sortUniq` is replaced by `nbeConvFuelSortUniq` and
+    `XingDescTyping.dSortUniqSameOfPiInj`. -/
 structure NbeTypingMeta (env : DescIndEnv) (sig : DSig) (w : WallMask) : Prop where
   piInj : ∀ {Γ : List DCtxEntry} {A₁ A₂ B₁ B₂ : DTm} {l₁ l₂ l₁' l₂' : XingLevel},
     DHasType env sig w Γ A₁ (.sort l₁) →
@@ -3365,15 +3373,6 @@ structure NbeTypingMeta (env : DescIndEnv) (sig : DSig) (w : WallMask) : Prop wh
         (params ++ [motive] ++ minors ++ indices ++
           [appList (.ctor tag ci clvls) (cparams ++ fields)]))
       (iotaRhs tag ci d c recLvls params motive minors fields) T
-  typeUniq : ∀ {Γ : List DCtxEntry} {t T₁ T₂ : DTm},
-    DHasType env sig w Γ t T₁ →
-    DHasType env sig w Γ t T₂ →
-    DTypeChain env sig w Γ T₁ T₂
-  sortUniq : ∀ {Γ : List DCtxEntry} {a b : DTm} {l₁ l₂ : XingLevel},
-    DHasType env sig w Γ a (.sort l₁) →
-    DHasType env sig w Γ b (.sort l₂) →
-    ErConv env sig (eraseCtx Γ) (erase a) (erase b) →
-    LevelEq l₁ l₂
 
 private theorem dIndInvAux {env : DescIndEnv} {sig : DSig} {w : WallMask}
     {Γ : List DCtxEntry} {tm T : DTm} (h : DHasType env sig w Γ tm T) :
@@ -3859,7 +3858,7 @@ private theorem typedSoundAtStep {env : DescIndEnv} {sig : DSig} {w : WallMask}
               induction xs using listRevInd with
               | nil =>
                 intro U hht ⟨V, h1, h2, heq⟩
-                have hchVU := hmeta.typeUniq h1 hht
+                have hchVU := dTypeUniqOfPiInj he heT hs hsD hmeta.piInj hΓ h1 hht
                 exact ⟨dTypeChainApply h2 hchVU, dTypeChainApplyEq heq hchVU⟩
               | snoc xs x ihxs =>
                 intro U hht hex
@@ -4847,17 +4846,24 @@ private theorem nbeHeadConvFuelSound {env : DescIndEnv} {sig : DSig} {w : WallMa
           DHasType env sig w Γ da T → DHasType env sig w Γ db T →
           nbeConvFuel env sig w f Γ.length a b = true →
           DEqTm env sig w Γ da db T)
+      (_ : ∀ {f : Nat}, f < fuel →
+        ∀ {Γ : List DCtxEntry} {a b : NVal} {da db : DTm} {l₁ l₂ : XingLevel},
+          DCtxWf env sig w Γ →
+          denoteVal Γ.length a = some da → denoteVal Γ.length b = some db →
+          DHasType env sig w Γ da (.sort l₁) → DHasType env sig w Γ db (.sort l₂) →
+          nbeConvFuel env sig w f Γ.length a b = true →
+          LevelEq l₁ l₂)
       {Γ : List DCtxEntry} {h₁ h₂ : NHead} {dh₁ dh₂ T : DTm},
       DCtxWf env sig w Γ →
       denoteHead Γ.length h₁ = some dh₁ → denoteHead Γ.length h₂ = some dh₂ →
       DHasType env sig w Γ dh₁ T → DHasType env sig w Γ dh₂ T →
       nbeHeadConvFuel env sig w fuel Γ.length h₁ h₂ = true →
       DEqTm env sig w Γ dh₁ dh₂ T
-  | 0, _, _, _, _, _, _, _, _, _, _, _, _, h => Bool.noConfusion h
-  | _ + 1, _, Γ, .var l₁, .var l₂, dh₁, dh₂, T, _, hh1, hh2, ht1, _, h => by
+  | 0, _, _, _, _, _, _, _, _, _, _, _, _, _, h => Bool.noConfusion h
+  | _ + 1, _, _, Γ, .var l₁, .var l₂, dh₁, dh₂, T, _, hh1, hh2, ht1, _, h => by
     have hl := natEqBoolTrue h; subst hl
     rw [hh1] at hh2; cases Option.some.inj hh2; exact .refl ht1
-  | _ + 1, _, Γ, .const id₁ ls₁, .const id₂ ls₂, _, _, T, _, hh1, hh2, ht1, _, h => by
+  | _ + 1, _, _, Γ, .const id₁ ls₁, .const id₂ ls₂, _, _, T, _, hh1, hh2, ht1, _, h => by
     have ⟨h123, hll⟩ := boolAndTrue h
     have ⟨h12, hlen⟩ := boolAndTrue h123
     have ⟨hid, hw⟩ := boolAndTrue h12
@@ -4866,13 +4872,13 @@ private theorem nbeHeadConvFuelSound {env : DescIndEnv} {sig : DSig} {w : WallMa
     have ⟨ty, hty, _, _, hch⟩ := dConstInv ht1
     exact dTypeChainApplyEq
       (.constLvl id₁ ty hty (natEqBoolTrue hlen) (levelListEqDecSound hll) (wallLeBoolSound hw)) hch
-  | _ + 1, _, Γ, .ind t₁ ls₁, .ind t₂ ls₂, _, _, T, _, hh1, hh2, ht1, _, h => by
+  | _ + 1, _, _, Γ, .ind t₁ ls₁, .ind t₂ ls₂, _, _, T, _, hh1, hh2, ht1, _, h => by
     have ⟨ht, hll⟩ := boolAndTrue h
     have htEq := natEqBoolTrue ht; subst htEq
     cases Option.some.inj hh1; cases Option.some.inj hh2
     have ⟨d, hd, hlen, hch⟩ := dIndInvAux ht1 rfl
     exact dTypeChainApplyEq (.indLvl t₁ d hd hlen (levelListEqDecSound hll)) hch
-  | _ + 1, _, Γ, .ctor t₁ c₁ ls₁, .ctor t₂ c₂ ls₂, _, _, T, _, hh1, hh2, ht1, _, h => by
+  | _ + 1, _, _, Γ, .ctor t₁ c₁ ls₁, .ctor t₂ c₂ ls₂, _, _, T, _, hh1, hh2, ht1, _, h => by
     have ⟨h12, hll⟩ := boolAndTrue h
     have ⟨ht, hc1⟩ := boolAndTrue h12
     have htEq := natEqBoolTrue ht; subst htEq
@@ -4880,13 +4886,13 @@ private theorem nbeHeadConvFuelSound {env : DescIndEnv} {sig : DSig} {w : WallMa
     cases Option.some.inj hh1; cases Option.some.inj hh2
     have ⟨d, c, hd, hc, hlen, hch⟩ := dCtorInvAux ht1 rfl
     exact dTypeChainApplyEq (.ctorLvl t₁ c₁ d c hd hc hlen (levelListEqDecSound hll)) hch
-  | _ + 1, _, Γ, .recTm t₁ ls₁, .recTm t₂ ls₂, _, _, T, _, hh1, hh2, ht1, _, h => by
+  | _ + 1, _, _, Γ, .recTm t₁ ls₁, .recTm t₂ ls₂, _, _, T, _, hh1, hh2, ht1, _, h => by
     have ⟨ht, hll⟩ := boolAndTrue h
     have htEq := natEqBoolTrue ht; subst htEq
     cases Option.some.inj hh1; cases Option.some.inj hh2
     have ⟨d, hd, hlen, hch⟩ := dRecInvAux ht1 rfl
     exact dTypeChainApplyEq (.recLvl t₁ d hd hlen (levelListEqDecSound hll)) hch
-  | fuel + 1, hConvRec, Γ, .fix ty₁ b₁, .fix ty₂ b₂, _, _, T, hΓ, hh1, hh2, ht1, ht2, h => by
+  | fuel + 1, hConvRec, hSortRec, Γ, .fix ty₁ b₁, .fix ty₂ b₂, _, _, T, hΓ, hh1, hh2, ht1, ht2, h => by
     unfold nbeHeadConvFuel at h
     cases hyun : w.yun with
     | false => rw [hyun] at h; exact Bool.noConfusion h
@@ -4920,8 +4926,7 @@ private theorem nbeHeadConvFuelSound {env : DescIndEnv} {sig : DSig} {w : WallMa
                     cases Option.some.inj hh1; cases Option.some.inj hh2
                     have ⟨l1, _, hdt1, hdb1, hch1⟩ := dFixInv ht1
                     have ⟨l2, _, hdt2, hdb2, _⟩ := dFixInv ht2
-                    have hErT := nbeConvFuelSoundErased (descSigWfToUnfoldClosed hs) he ht1v ht2v hty
-                    have hLv := hmeta.sortUniq hdt1 hdt2 hErT
+                    have hLv := hSortRec (Nat.lt_succ_self fuel) hΓ ht1v ht2v hdt1 hdt2 hty
                     have hdt2' : DHasType env sig w Γ dt2 (.sort l1) :=
                       .conv hdt2 (.sort l1) (.symm (.sortLvl hLv))
                     have hEqT := hConvRec (Nat.lt_succ_self fuel) hΓ ht1v ht2v hdt1 hdt2' hty
@@ -4949,38 +4954,39 @@ private theorem nbeHeadConvFuelSound {env : DescIndEnv} {sig : DSig} {w : WallMa
                     rw [hs1] at hEqP; rw [hs2] at hEqQ
                     have hEqPQ := hConvRec (Nat.lt_succ_self fuel) (.bind hΓ hdt1) hdp hdq hdpT hdqT h
                     exact dTypeChainApplyEq (.fixCong hyun hdt1 hEqT (.trans hEqP (.trans hEqPQ (.symm hEqQ)))) hch1
-  | _ + 1, _, _, .var _, .const _ _, _, _, _, _, _, _, _, _, h => Bool.noConfusion h
-  | _ + 1, _, _, .var _, .ind _ _, _, _, _, _, _, _, _, _, h => Bool.noConfusion h
-  | _ + 1, _, _, .var _, .ctor _ _ _, _, _, _, _, _, _, _, _, h => Bool.noConfusion h
-  | _ + 1, _, _, .var _, .recTm _ _, _, _, _, _, _, _, _, _, h => Bool.noConfusion h
-  | _ + 1, _, _, .var _, .fix _ _, _, _, _, _, _, _, _, _, h => Bool.noConfusion h
-  | _ + 1, _, _, .const _ _, .var _, _, _, _, _, _, _, _, _, h => Bool.noConfusion h
-  | _ + 1, _, _, .const _ _, .ind _ _, _, _, _, _, _, _, _, _, h => Bool.noConfusion h
-  | _ + 1, _, _, .const _ _, .ctor _ _ _, _, _, _, _, _, _, _, _, h => Bool.noConfusion h
-  | _ + 1, _, _, .const _ _, .recTm _ _, _, _, _, _, _, _, _, _, h => Bool.noConfusion h
-  | _ + 1, _, _, .const _ _, .fix _ _, _, _, _, _, _, _, _, _, h => Bool.noConfusion h
-  | _ + 1, _, _, .ind _ _, .var _, _, _, _, _, _, _, _, _, h => Bool.noConfusion h
-  | _ + 1, _, _, .ind _ _, .const _ _, _, _, _, _, _, _, _, _, h => Bool.noConfusion h
-  | _ + 1, _, _, .ind _ _, .ctor _ _ _, _, _, _, _, _, _, _, _, h => Bool.noConfusion h
-  | _ + 1, _, _, .ind _ _, .recTm _ _, _, _, _, _, _, _, _, _, h => Bool.noConfusion h
-  | _ + 1, _, _, .ind _ _, .fix _ _, _, _, _, _, _, _, _, _, h => Bool.noConfusion h
-  | _ + 1, _, _, .ctor _ _ _, .var _, _, _, _, _, _, _, _, _, h => Bool.noConfusion h
-  | _ + 1, _, _, .ctor _ _ _, .const _ _, _, _, _, _, _, _, _, _, h => Bool.noConfusion h
-  | _ + 1, _, _, .ctor _ _ _, .ind _ _, _, _, _, _, _, _, _, _, h => Bool.noConfusion h
-  | _ + 1, _, _, .ctor _ _ _, .recTm _ _, _, _, _, _, _, _, _, _, h => Bool.noConfusion h
-  | _ + 1, _, _, .ctor _ _ _, .fix _ _, _, _, _, _, _, _, _, _, h => Bool.noConfusion h
-  | _ + 1, _, _, .recTm _ _, .var _, _, _, _, _, _, _, _, _, h => Bool.noConfusion h
-  | _ + 1, _, _, .recTm _ _, .const _ _, _, _, _, _, _, _, _, _, h => Bool.noConfusion h
-  | _ + 1, _, _, .recTm _ _, .ind _ _, _, _, _, _, _, _, _, _, h => Bool.noConfusion h
-  | _ + 1, _, _, .recTm _ _, .ctor _ _ _, _, _, _, _, _, _, _, _, h => Bool.noConfusion h
-  | _ + 1, _, _, .recTm _ _, .fix _ _, _, _, _, _, _, _, _, _, h => Bool.noConfusion h
-  | _ + 1, _, _, .fix _ _, .var _, _, _, _, _, _, _, _, _, h => Bool.noConfusion h
-  | _ + 1, _, _, .fix _ _, .const _ _, _, _, _, _, _, _, _, _, h => Bool.noConfusion h
-  | _ + 1, _, _, .fix _ _, .ind _ _, _, _, _, _, _, _, _, _, h => Bool.noConfusion h
-  | _ + 1, _, _, .fix _ _, .ctor _ _ _, _, _, _, _, _, _, _, _, h => Bool.noConfusion h
-  | _ + 1, _, _, .fix _ _, .recTm _ _, _, _, _, _, _, _, _, _, h => Bool.noConfusion h
+  | _ + 1, _, _, _, .var _, .const _ _, _, _, _, _, _, _, _, _, h => Bool.noConfusion h
+  | _ + 1, _, _, _, .var _, .ind _ _, _, _, _, _, _, _, _, _, h => Bool.noConfusion h
+  | _ + 1, _, _, _, .var _, .ctor _ _ _, _, _, _, _, _, _, _, _, h => Bool.noConfusion h
+  | _ + 1, _, _, _, .var _, .recTm _ _, _, _, _, _, _, _, _, _, h => Bool.noConfusion h
+  | _ + 1, _, _, _, .var _, .fix _ _, _, _, _, _, _, _, _, _, h => Bool.noConfusion h
+  | _ + 1, _, _, _, .const _ _, .var _, _, _, _, _, _, _, _, _, h => Bool.noConfusion h
+  | _ + 1, _, _, _, .const _ _, .ind _ _, _, _, _, _, _, _, _, _, h => Bool.noConfusion h
+  | _ + 1, _, _, _, .const _ _, .ctor _ _ _, _, _, _, _, _, _, _, _, h => Bool.noConfusion h
+  | _ + 1, _, _, _, .const _ _, .recTm _ _, _, _, _, _, _, _, _, _, h => Bool.noConfusion h
+  | _ + 1, _, _, _, .const _ _, .fix _ _, _, _, _, _, _, _, _, _, h => Bool.noConfusion h
+  | _ + 1, _, _, _, .ind _ _, .var _, _, _, _, _, _, _, _, _, h => Bool.noConfusion h
+  | _ + 1, _, _, _, .ind _ _, .const _ _, _, _, _, _, _, _, _, _, h => Bool.noConfusion h
+  | _ + 1, _, _, _, .ind _ _, .ctor _ _ _, _, _, _, _, _, _, _, _, h => Bool.noConfusion h
+  | _ + 1, _, _, _, .ind _ _, .recTm _ _, _, _, _, _, _, _, _, _, h => Bool.noConfusion h
+  | _ + 1, _, _, _, .ind _ _, .fix _ _, _, _, _, _, _, _, _, _, h => Bool.noConfusion h
+  | _ + 1, _, _, _, .ctor _ _ _, .var _, _, _, _, _, _, _, _, _, h => Bool.noConfusion h
+  | _ + 1, _, _, _, .ctor _ _ _, .const _ _, _, _, _, _, _, _, _, _, h => Bool.noConfusion h
+  | _ + 1, _, _, _, .ctor _ _ _, .ind _ _, _, _, _, _, _, _, _, _, h => Bool.noConfusion h
+  | _ + 1, _, _, _, .ctor _ _ _, .recTm _ _, _, _, _, _, _, _, _, _, h => Bool.noConfusion h
+  | _ + 1, _, _, _, .ctor _ _ _, .fix _ _, _, _, _, _, _, _, _, _, h => Bool.noConfusion h
+  | _ + 1, _, _, _, .recTm _ _, .var _, _, _, _, _, _, _, _, _, h => Bool.noConfusion h
+  | _ + 1, _, _, _, .recTm _ _, .const _ _, _, _, _, _, _, _, _, _, h => Bool.noConfusion h
+  | _ + 1, _, _, _, .recTm _ _, .ind _ _, _, _, _, _, _, _, _, _, h => Bool.noConfusion h
+  | _ + 1, _, _, _, .recTm _ _, .ctor _ _ _, _, _, _, _, _, _, _, _, h => Bool.noConfusion h
+  | _ + 1, _, _, _, .recTm _ _, .fix _ _, _, _, _, _, _, _, _, _, h => Bool.noConfusion h
+  | _ + 1, _, _, _, .fix _ _, .var _, _, _, _, _, _, _, _, _, h => Bool.noConfusion h
+  | _ + 1, _, _, _, .fix _ _, .const _ _, _, _, _, _, _, _, _, _, h => Bool.noConfusion h
+  | _ + 1, _, _, _, .fix _ _, .ind _ _, _, _, _, _, _, _, _, _, h => Bool.noConfusion h
+  | _ + 1, _, _, _, .fix _ _, .ctor _ _ _, _, _, _, _, _, _, _, _, h => Bool.noConfusion h
+  | _ + 1, _, _, _, .fix _ _, .recTm _ _, _, _, _, _, _, _, _, _, h => Bool.noConfusion h
 
-/-- Helper: convert two equal-length well-typed spines applied to equal heads. -/
+/-- Helper: convert two equal-length well-typed spines applied to equal heads, also returning
+    the `DTypeChain` linking the two inferred result types. -/
 private theorem nbeSpinesConvFuelSound {env : DescIndEnv} {sig : DSig} {w : WallMask}
     (he : DescEnvWf env) (heT : DescEnvTypesWf env sig)
     (hs : DescSigWf env sig) (hsD : DescSigDefsWf env sig)
@@ -4994,24 +5000,26 @@ private theorem nbeSpinesConvFuelSound {env : DescIndEnv} {sig : DSig} {w : Wall
           nbeConvFuel env sig w f Γ.length a b = true →
           DEqTm env sig w Γ da db T)
       {Γ : List DCtxEntry} {f₁ f₂ : DTm} {fTy : DTm}
-      {s₁ s₂ : List NVal} {ds₁ ds₂ : List DTm} {T : DTm},
+      {s₁ s₂ : List NVal} {ds₁ ds₂ : List DTm} {T₁ T₂ : DTm},
       DCtxWf env sig w Γ →
       DHasType env sig w Γ f₁ fTy → DHasType env sig w Γ f₂ fTy →
       DEqTm env sig w Γ f₁ f₂ fTy →
       denoteSpine Γ.length s₁ = some ds₁ → denoteSpine Γ.length s₂ = some ds₂ →
-      DHasType env sig w Γ (appList f₁ ds₁) T →
-      DHasType env sig w Γ (appList f₂ ds₂) T →
+      DHasType env sig w Γ (appList f₁ ds₁) T₁ →
+      DHasType env sig w Γ (appList f₂ ds₂) T₂ →
       nbeSpinesConvFuel env sig w fuel Γ.length s₁ s₂ = true →
-      DEqTm env sig w Γ (appList f₁ ds₁) (appList f₂ ds₂) T
-  | _, _, _, _, _, _, [], [], ds₁, ds₂, T, _, hf1, _, hEqF, h1, h2, ht1, _, _ => by
+      DTypeChain env sig w Γ T₁ T₂ ∧ DEqTm env sig w Γ (appList f₁ ds₁) (appList f₂ ds₂) T₁
+  | _, _, _, _, _, _, [], [], ds₁, ds₂, T₁, T₂, hΓ, hf1, hf2, hEqF, h1, h2, ht1, ht2, _ => by
     cases Option.some.inj h1; cases Option.some.inj h2
-    exact dTypeChainApplyEq hEqF (hmeta.typeUniq hf1 ht1)
-  | 0, _, _, _, _, _, _ :: _, _ :: _, _, _, _, _, _, _, _, _, _, _, _, h => Bool.noConfusion h
-  | 0, _, _, _, _, _, [], _ :: _, _, _, _, _, _, _, _, _, _, _, _, h => Bool.noConfusion h
-  | 0, _, _, _, _, _, _ :: _, [], _, _, _, _, _, _, _, _, _, _, _, h => Bool.noConfusion h
-  | _ + 1, _, _, _, _, _, [], _ :: _, _, _, _, _, _, _, _, _, _, _, _, h => Bool.noConfusion h
-  | _ + 1, _, _, _, _, _, _ :: _, [], _, _, _, _, _, _, _, _, _, _, _, h => Bool.noConfusion h
-  | fuel + 1, hConvRec, Γ, f₁, f₂, fTy, a₁ :: r₁, a₂ :: r₂, _, _, T, hΓ, hf1, hf2, hEqF, h1, h2, ht1, ht2, h => by
+    have hch1 := dTypeUniqOfPiInj he heT hs hsD hmeta.piInj hΓ hf1 ht1
+    have hch2 := dTypeUniqOfPiInj he heT hs hsD hmeta.piInj hΓ hf2 ht2
+    exact ⟨dTypeChainTrans (dTypeChainSymm he heT hs hsD hΓ hch1) hch2, dTypeChainApplyEq hEqF hch1⟩
+  | 0, _, _, _, _, _, _ :: _, _ :: _, _, _, _, _, _, _, _, _, _, _, _, _, h => Bool.noConfusion h
+  | 0, _, _, _, _, _, [], _ :: _, _, _, _, _, _, _, _, _, _, _, _, _, h => Bool.noConfusion h
+  | 0, _, _, _, _, _, _ :: _, [], _, _, _, _, _, _, _, _, _, _, _, _, h => Bool.noConfusion h
+  | _ + 1, _, _, _, _, _, [], _ :: _, _, _, _, _, _, _, _, _, _, _, _, _, h => Bool.noConfusion h
+  | _ + 1, _, _, _, _, _, _ :: _, [], _, _, _, _, _, _, _, _, _, _, _, _, h => Bool.noConfusion h
+  | fuel + 1, hConvRec, Γ, f₁, f₂, fTy, a₁ :: r₁, a₂ :: r₂, _, _, T₁, T₂, hΓ, hf1, hf2, hEqF, h1, h2, ht1, ht2, h => by
     have ⟨ha, hrest⟩ := boolAndTrue h
     unfold denoteSpine at h1 h2
     cases ha1 : denoteVal Γ.length a₁ with | none => rw [ha1] at h1; cases h1 | some da1 =>
@@ -5030,10 +5038,9 @@ private theorem nbeSpinesConvFuelSound {env : DescIndEnv} {sig : DSig} {w : Wall
     have ⟨W₂, hW2⟩ := hPeel1 (fn := .app f₂ da2) (xs := dr2) ht2
     have ⟨A₁, B₁, hf1Pi, hda1T, _⟩ := dAppInv hW1
     have ⟨A₂, B₂, hf2Pi, hda2T, _⟩ := dAppInv hW2
-    have hch1 := hmeta.typeUniq hf1 hf1Pi
-    have hch2 := hmeta.typeUniq hf2 hf2Pi
+    have hch1 := dTypeUniqOfPiInj he heT hs hsD hmeta.piInj hΓ hf1 hf1Pi
     have hf2Pi1 : DHasType env sig w Γ f₂ (.pi A₁ B₁) := dTypeChainApply hf2 hch1
-    have hchPi := hmeta.typeUniq hf2Pi1 hf2Pi
+    have hchPi := dTypeUniqOfPiInj he heT hs hsD hmeta.piInj hΓ hf2Pi1 hf2Pi
     have ⟨_, hPi1V⟩ := dHasTypeValidType he heT hs hsD hΓ hf1Pi
     have ⟨_, hPi2V⟩ := dHasTypeValidType he heT hs hsD hΓ hf2Pi
     have ⟨_, _, hA1S, hB1S, _⟩ := dPiInv hPi1V
@@ -5130,23 +5137,25 @@ private theorem dRecTypeLevelEq {env : DescIndEnv} {sig : DSig} {w : WallMask}
   rw [instUnivRecType, hlen1, ← hlen2, mapInstLevelIdParam] at hEq
   exact ⟨instLevel (levelAt ls1) l0, dWallMono (wallLeLi w) h1, dWallMonoEq (wallLeLi w) hEq⟩
 
-private theorem nbeConvFuelSoundLe {env : DescIndEnv} {sig : DSig} {w : WallMask}
+private theorem nbeConvFuelSoundBothLe {env : DescIndEnv} {sig : DSig} {w : WallMask}
     (he : DescEnvWf env) (heT : DescEnvTypesWf env sig)
     (hs : DescSigWf env sig) (hsD : DescSigDefsWf env sig)
     (hmeta : NbeTypingMeta env sig w) :
     ∀ (bound : Nat) {fuel : Nat}, fuel ≤ bound →
-      ∀ {Γ : List DCtxEntry} {a b : NVal} {da db T : DTm},
+      ∀ {Γ : List DCtxEntry} {a b : NVal} {da db : DTm},
         DCtxWf env sig w Γ →
         denoteVal Γ.length a = some da → denoteVal Γ.length b = some db →
-        DHasType env sig w Γ da T → DHasType env sig w Γ db T →
         nbeConvFuel env sig w fuel Γ.length a b = true →
-        DEqTm env sig w Γ da db T
-  | 0, 0, _, _, _, _, _, _, _, _, _, _, _, _, h => Bool.noConfusion h
-  | 0, _ + 1, hle, _, _, _, _, _, _, _, _, _, _, _, _ => absurd hle (Nat.not_succ_le_zero _)
-  | _ + 1, 0, _, _, _, _, _, _, _, _, _, _, _, _, h => Bool.noConfusion h
-  | bound + 1, fuel + 1, hle, Γ, a, b, da, db, T, hΓ, ha, hb, hdaT, hdbT, h => by
+        (∀ {T : DTm}, DHasType env sig w Γ da T → DHasType env sig w Γ db T →
+          DEqTm env sig w Γ da db T) ∧
+        (∀ {l₁ l₂ : XingLevel}, DHasType env sig w Γ da (.sort l₁) → DHasType env sig w Γ db (.sort l₂) →
+          LevelEq l₁ l₂)
+  | 0, 0, _, _, _, _, _, _, _, _, _, h => Bool.noConfusion h
+  | 0, _ + 1, hle, _, _, _, _, _, _, _, _, _ => absurd hle (Nat.not_succ_le_zero _)
+  | _ + 1, 0, _, _, _, _, _, _, _, _, _, h => Bool.noConfusion h
+  | bound + 1, fuel + 1, hle, Γ, a, b, da, db, hΓ, ha, hb, h => by
     have hfl : fuel ≤ bound := Nat.le_of_succ_le_succ hle
-    have hRec : ∀ {f : Nat}, f < fuel →
+    have hConvRec : ∀ {f : Nat}, f < fuel →
         ∀ {Γ' : List DCtxEntry} {x y : NVal} {dx dy U : DTm},
           DCtxWf env sig w Γ' →
           denoteVal Γ'.length x = some dx → denoteVal Γ'.length y = some dy →
@@ -5154,7 +5163,32 @@ private theorem nbeConvFuelSoundLe {env : DescIndEnv} {sig : DSig} {w : WallMask
           nbeConvFuel env sig w f Γ'.length x y = true →
           DEqTm env sig w Γ' dx dy U :=
       fun {f} hf {Γ'} {x} {y} {dx} {dy} {U} hΓ' hx hy hdx hdy hcv =>
-        nbeConvFuelSoundLe he heT hs hsD hmeta bound (Nat.le_trans (Nat.le_of_lt hf) hfl) hΓ' hx hy hdx hdy hcv
+        (nbeConvFuelSoundBothLe he heT hs hsD hmeta bound (Nat.le_trans (Nat.le_of_lt hf) hfl) hΓ' hx hy hcv).1 hdx hdy
+    have hSortRec : ∀ {f : Nat}, f < fuel →
+        ∀ {Γ' : List DCtxEntry} {x y : NVal} {dx dy : DTm} {l₁ l₂ : XingLevel},
+          DCtxWf env sig w Γ' →
+          denoteVal Γ'.length x = some dx → denoteVal Γ'.length y = some dy →
+          DHasType env sig w Γ' dx (.sort l₁) → DHasType env sig w Γ' dy (.sort l₂) →
+          nbeConvFuel env sig w f Γ'.length x y = true →
+          LevelEq l₁ l₂ :=
+      fun {f} hf {Γ'} {x} {y} {dx} {dy} {l₁} {l₂} hΓ' hx hy hdx hdy hcv =>
+        (nbeConvFuelSoundBothLe he heT hs hsD hmeta bound (Nat.le_trans (Nat.le_of_lt hf) hfl) hΓ' hx hy hcv).2 hdx hdy
+    have hConvEq : ∀ {Γ' : List DCtxEntry} {x y : NVal} {dx dy U : DTm},
+        DCtxWf env sig w Γ' →
+        denoteVal Γ'.length x = some dx → denoteVal Γ'.length y = some dy →
+        DHasType env sig w Γ' dx U → DHasType env sig w Γ' dy U →
+        nbeConvFuel env sig w fuel Γ'.length x y = true →
+        DEqTm env sig w Γ' dx dy U :=
+      fun {Γ'} {x} {y} {dx} {dy} {U} hΓ' hx hy hdx hdy hcv =>
+        (nbeConvFuelSoundBothLe he heT hs hsD hmeta bound hfl hΓ' hx hy hcv).1 hdx hdy
+    have hSortEq : ∀ {Γ' : List DCtxEntry} {x y : NVal} {dx dy : DTm} {l₁ l₂ : XingLevel},
+        DCtxWf env sig w Γ' →
+        denoteVal Γ'.length x = some dx → denoteVal Γ'.length y = some dy →
+        DHasType env sig w Γ' dx (.sort l₁) → DHasType env sig w Γ' dy (.sort l₂) →
+        nbeConvFuel env sig w fuel Γ'.length x y = true →
+        LevelEq l₁ l₂ :=
+      fun {Γ'} {x} {y} {dx} {dy} {l₁} {l₂} hΓ' hx hy hdx hdy hcv =>
+        (nbeConvFuelSoundBothLe he heT hs hsD hmeta bound hfl hΓ' hx hy hcv).2 hdx hdy
     unfold nbeConvFuel at h
     cases hlazy : (match a, b with
         | .neu (.const id₁ ls₁) s₁, .neu (.const id₂ ls₂) s₂ =>
@@ -5169,83 +5203,88 @@ private theorem nbeConvFuelSoundLe {env : DescIndEnv} {sig : DSig} {w : WallMask
           | false => false
         | _, _ => false) with
     | true =>
-      cases a with
-      | neu h1 s1 =>
-        cases h1 with
-        | const id1 ls1 =>
-          cases b with
-          | neu h2 s2 =>
-            cases h2 with
-            | const id2 ls2 =>
-              dsimp only at hlazy
-              cases hchk : natEqBool id1 id2 && natEqBool s1.length s2.length &&
-                  wallLeBool (sig.wallOf id1) w &&
-                  natEqBool ls1.length (sig.arity id1) &&
-                  levelListEqDec ls1 ls2 with
-              | false => rw [hchk] at hlazy; exact Bool.noConfusion hlazy
-              | true =>
-                rw [hchk] at hlazy; dsimp only at hlazy
-                cases hu : sig.unfoldOf id1 with
-                | none => rw [hu] at hlazy; exact Bool.noConfusion hlazy
-                | some _ =>
-                  rw [hu] at hlazy; dsimp only at hlazy
-                  have ⟨h1234, hll⟩ := boolAndTrue hchk
-                  have ⟨h123, hlen⟩ := boolAndTrue h1234
-                  have ⟨h12, hw⟩ := boolAndTrue h123
-                  have ⟨hid, _⟩ := boolAndTrue h12
-                  have hidEq := natEqBoolTrue hid; subst hidEq
-                  unfold denoteVal at ha hb
-                  cases hs1 : denoteSpine Γ.length s1 with
-                  | none =>
-                    change (match some (DTm.const id1 ls1), denoteSpine Γ.length s1 with
-                      | some h', some sp' => some (appList h' sp') | _, _ => none) = some da at ha
-                    rw [hs1] at ha; cases ha
-                  | some ds1 =>
-                    cases hs2 : denoteSpine Γ.length s2 with
+      have hLazyBoth : ∀ {T₁ T₂ : DTm}, DHasType env sig w Γ da T₁ → DHasType env sig w Γ db T₂ →
+          DTypeChain env sig w Γ T₁ T₂ ∧ DEqTm env sig w Γ da db T₁ := by
+        intro T₁ T₂ hdaT hdbT
+        cases a with
+        | neu h1 s1 =>
+          cases h1 with
+          | const id1 ls1 =>
+            cases b with
+            | neu h2 s2 =>
+              cases h2 with
+              | const id2 ls2 =>
+                dsimp only at hlazy
+                cases hchk : natEqBool id1 id2 && natEqBool s1.length s2.length &&
+                    wallLeBool (sig.wallOf id1) w &&
+                    natEqBool ls1.length (sig.arity id1) &&
+                    levelListEqDec ls1 ls2 with
+                | false => rw [hchk] at hlazy; exact Bool.noConfusion hlazy
+                | true =>
+                  rw [hchk] at hlazy; dsimp only at hlazy
+                  cases hu : sig.unfoldOf id1 with
+                  | none => rw [hu] at hlazy; exact Bool.noConfusion hlazy
+                  | some _ =>
+                    rw [hu] at hlazy; dsimp only at hlazy
+                    have ⟨h1234, hll⟩ := boolAndTrue hchk
+                    have ⟨h123, hlen⟩ := boolAndTrue h1234
+                    have ⟨h12, hw⟩ := boolAndTrue h123
+                    have ⟨hid, _⟩ := boolAndTrue h12
+                    have hidEq := natEqBoolTrue hid; subst hidEq
+                    unfold denoteVal at ha hb
+                    cases hs1 : denoteSpine Γ.length s1 with
                     | none =>
-                      change (match some (DTm.const id1 ls2), denoteSpine Γ.length s2 with
-                        | some h', some sp' => some (appList h' sp') | _, _ => none) = some db at hb
-                      rw [hs2] at hb; cases hb
-                    | some ds2 =>
                       change (match some (DTm.const id1 ls1), denoteSpine Γ.length s1 with
                         | some h', some sp' => some (appList h' sp') | _, _ => none) = some da at ha
-                      change (match some (DTm.const id1 ls2), denoteSpine Γ.length s2 with
-                        | some h', some sp' => some (appList h' sp') | _, _ => none) = some db at hb
-                      rw [hs1] at ha; rw [hs2] at hb
-                      cases Option.some.inj ha; cases Option.some.inj hb
-                      have hGetC : ∀ {hd : DTm} {sp : List DTm} {U : DTm},
-                          DHasType env sig w Γ (appList hd sp) U → ∃ W, DHasType env sig w Γ hd W := by
-                        intro hd sp; induction sp using listRevInd with
-                        | nil => intro U h0; exact ⟨U, h0⟩
-                        | snoc sp x ih =>
-                          intro U h0; rw [appListAppend] at h0; have ⟨_, _, h1', _, _⟩ := dAppInv h0; exact ih h1'
-                      have ⟨W, hW⟩ := hGetC hdaT
-                      have ⟨ty, hty, _, _, _⟩ := dConstInv hW
-                      have hc1 : DHasType env sig w Γ (.const id1 ls1) (instUnivTm (levelAt ls1) ty) :=
-                        .const id1 ls1 ty hty (natEqBoolTrue hlen) (wallLeBoolSound hw)
-                      have hllEq := levelListEqDecSound hll
-                      have hEqC : DEqTm env sig w Γ (.const id1 ls1) (.const id1 ls2) (instUnivTm (levelAt ls1) ty) :=
-                        .constLvl id1 ty hty (natEqBoolTrue hlen) hllEq (wallLeBoolSound hw)
-                      have ⟨W2, hW2⟩ := hGetC hdbT
-                      have ⟨_, _, hlen2, _, _⟩ := dConstInv hW2
-                      have ⟨lTy0, hty0⟩ := hsD.tyTyped id1 ty hty
-                      have hty1 : DHasType env sig w Γ (instUnivTm (levelAt ls1) ty) (.sort (instLevel (levelAt ls1) lTy0)) :=
-                        dWeakeningClosed he hs (dWallMono (wallLeBoolSound hw) (dInstUnivPreservesTyping (levelAt ls1) hty0)) Γ
-                          (instUnivClosed (levelAt ls1) 0 ty (hs.closedTy id1 ty hty)) rfl
-                      have htyEq : DEqTm env sig w Γ (instUnivTm (levelAt ls1) ty) (instUnivTm (levelAt ls2) ty)
-                          (.sort (instLevel (levelAt ls1) lTy0)) :=
-                        dWeakeningClosedEq he hs
-                          (dWallMonoEq (wallLeBoolSound hw) (dInstUnivLevelEq (levelListEqAt hllEq) hty0)) Γ
-                          (instUnivClosed (levelAt ls1) 0 ty (hs.closedTy id1 ty hty))
-                          (instUnivClosed (levelAt ls2) 0 ty (hs.closedTy id1 ty hty)) rfl
-                      have hc2 : DHasType env sig w Γ (.const id1 ls2) (instUnivTm (levelAt ls1) ty) :=
-                        .conv (.const id1 ls2 ty hty hlen2 (wallLeBoolSound hw)) hty1 (.symm htyEq)
-                      exact nbeSpinesConvFuelSound he heT hs hsD hmeta fuel hRec
-                        hΓ hc1 hc2 hEqC hs1 hs2 hdaT hdbT hlazy
-            | var _ | ind _ _ | ctor _ _ _ | recTm _ _ | fix _ _ => exact Bool.noConfusion hlazy
-          | sort _ | pi _ _ | lam _ _ => exact Bool.noConfusion hlazy
-        | var _ | ind _ _ | ctor _ _ _ | recTm _ _ | fix _ _ => exact Bool.noConfusion hlazy
-      | sort _ | pi _ _ | lam _ _ => exact Bool.noConfusion hlazy
+                      rw [hs1] at ha; cases ha
+                    | some ds1 =>
+                      cases hs2 : denoteSpine Γ.length s2 with
+                      | none =>
+                        change (match some (DTm.const id1 ls2), denoteSpine Γ.length s2 with
+                          | some h', some sp' => some (appList h' sp') | _, _ => none) = some db at hb
+                        rw [hs2] at hb; cases hb
+                      | some ds2 =>
+                        change (match some (DTm.const id1 ls1), denoteSpine Γ.length s1 with
+                          | some h', some sp' => some (appList h' sp') | _, _ => none) = some da at ha
+                        change (match some (DTm.const id1 ls2), denoteSpine Γ.length s2 with
+                          | some h', some sp' => some (appList h' sp') | _, _ => none) = some db at hb
+                        rw [hs1] at ha; rw [hs2] at hb
+                        cases Option.some.inj ha; cases Option.some.inj hb
+                        have hGetC : ∀ {hd : DTm} {sp : List DTm} {U : DTm},
+                            DHasType env sig w Γ (appList hd sp) U → ∃ W, DHasType env sig w Γ hd W := by
+                          intro hd sp; induction sp using listRevInd with
+                          | nil => intro U h0; exact ⟨U, h0⟩
+                          | snoc sp x ih =>
+                            intro U h0; rw [appListAppend] at h0; have ⟨_, _, h1', _, _⟩ := dAppInv h0; exact ih h1'
+                        have ⟨W, hW⟩ := hGetC hdaT
+                        have ⟨ty, hty, _, _, _⟩ := dConstInv hW
+                        have hc1 : DHasType env sig w Γ (.const id1 ls1) (instUnivTm (levelAt ls1) ty) :=
+                          .const id1 ls1 ty hty (natEqBoolTrue hlen) (wallLeBoolSound hw)
+                        have hllEq := levelListEqDecSound hll
+                        have hEqC : DEqTm env sig w Γ (.const id1 ls1) (.const id1 ls2) (instUnivTm (levelAt ls1) ty) :=
+                          .constLvl id1 ty hty (natEqBoolTrue hlen) hllEq (wallLeBoolSound hw)
+                        have ⟨W2, hW2⟩ := hGetC hdbT
+                        have ⟨_, _, hlen2, _, _⟩ := dConstInv hW2
+                        have ⟨lTy0, hty0⟩ := hsD.tyTyped id1 ty hty
+                        have hty1 : DHasType env sig w Γ (instUnivTm (levelAt ls1) ty) (.sort (instLevel (levelAt ls1) lTy0)) :=
+                          dWeakeningClosed he hs (dWallMono (wallLeBoolSound hw) (dInstUnivPreservesTyping (levelAt ls1) hty0)) Γ
+                            (instUnivClosed (levelAt ls1) 0 ty (hs.closedTy id1 ty hty)) rfl
+                        have htyEq : DEqTm env sig w Γ (instUnivTm (levelAt ls1) ty) (instUnivTm (levelAt ls2) ty)
+                            (.sort (instLevel (levelAt ls1) lTy0)) :=
+                          dWeakeningClosedEq he hs
+                            (dWallMonoEq (wallLeBoolSound hw) (dInstUnivLevelEq (levelListEqAt hllEq) hty0)) Γ
+                            (instUnivClosed (levelAt ls1) 0 ty (hs.closedTy id1 ty hty))
+                            (instUnivClosed (levelAt ls2) 0 ty (hs.closedTy id1 ty hty)) rfl
+                        have hc2 : DHasType env sig w Γ (.const id1 ls2) (instUnivTm (levelAt ls1) ty) :=
+                          .conv (.const id1 ls2 ty hty hlen2 (wallLeBoolSound hw)) hty1 (.symm htyEq)
+                        exact nbeSpinesConvFuelSound he heT hs hsD hmeta fuel hConvRec
+                          hΓ hc1 hc2 hEqC hs1 hs2 hdaT hdbT hlazy
+              | var _ | ind _ _ | ctor _ _ _ | recTm _ _ | fix _ _ => exact Bool.noConfusion hlazy
+            | sort _ | pi _ _ | lam _ _ => exact Bool.noConfusion hlazy
+          | var _ | ind _ _ | ctor _ _ _ | recTm _ _ | fix _ _ => exact Bool.noConfusion hlazy
+        | sort _ | pi _ _ | lam _ _ => exact Bool.noConfusion hlazy
+      exact ⟨fun h1 h2 => (hLazyBoth h1 h2).2,
+             fun h1 h2 => dTypeChainSortInj (descSigWfToUnfoldClosed hs) he (hLazyBoth h1 h2).1⟩
     | false =>
       rw [hlazy] at h; dsimp only at h
       cases hwa : nbeWhnfFuel env sig fuel Γ.length a with
@@ -5255,15 +5294,406 @@ private theorem nbeConvFuelSoundLe {env : DescIndEnv} {sig : DSig} {w : WallMask
         | none => rw [hwa, hwb] at h; exact Bool.noConfusion h
         | some bW =>
           rw [hwa, hwb] at h; dsimp only at h
-          have ⟨daW, hdaW, hEqA, hdaWT⟩ := nbeWhnfFuelSound he heT hs hsD hmeta fuel hΓ ha hdaT hwa
-          have ⟨dbW, hdbW, hEqB, hdbWT⟩ := nbeWhnfFuelSound he heT hs hsD hmeta fuel hΓ hb hdbT hwb
-          have hMid : DEqTm env sig w Γ daW dbW T := by
+          have hNeuBoth : ∀ {h1 h2 : NHead} {s1 s2 : List NVal} {daW dbW T₁ T₂ : DTm},
+              aW = .neu h1 s1 → bW = .neu h2 s2 →
+              denoteVal Γ.length aW = some daW → denoteVal Γ.length bW = some dbW →
+              DHasType env sig w Γ daW T₁ → DHasType env sig w Γ dbW T₂ →
+              DTypeChain env sig w Γ T₁ T₂ ∧ DEqTm env sig w Γ daW dbW T₁ := by
+            intro h1 h2 s1 s2 daW dbW T₁ T₂ haW bWEq hdaW hdbW hdaWT hdbWT
+            subst haW; subst bWEq
+            dsimp only at h
+            have ⟨h12, hsp⟩ := boolAndTrue h
+            have ⟨_, hhd⟩ := boolAndTrue h12
+            unfold denoteVal at hdaW hdbW
+            cases hh1 : denoteHead Γ.length h1 with | none => rw [hh1] at hdaW; cases hdaW | some dh1 =>
+            cases hs1 : denoteSpine Γ.length s1 with | none => rw [hh1, hs1] at hdaW; cases hdaW | some ds1 =>
+            cases hh2 : denoteHead Γ.length h2 with | none => rw [hh2] at hdbW; cases hdbW | some dh2 =>
+            cases hs2 : denoteSpine Γ.length s2 with | none => rw [hh2, hs2] at hdbW; cases hdbW | some ds2 =>
+            rw [hh1, hs1] at hdaW; rw [hh2, hs2] at hdbW
+            cases Option.some.inj hdaW; cases Option.some.inj hdbW
+            have hGetH : ∀ {hd : DTm} {sp : List DTm} {U : DTm},
+                DHasType env sig w Γ (appList hd sp) U → ∃ W, DHasType env sig w Γ hd W := by
+              intro hd sp; induction sp using listRevInd with
+              | nil => intro U h0; exact ⟨U, h0⟩
+              | snoc sp x ih =>
+                intro U h0; rw [appListAppend] at h0; have ⟨_, _, h1', _, _⟩ := dAppInv h0; exact ih h1'
+            have ⟨W1, hW1⟩ := hGetH hdaWT
+            have ⟨W2, hW2⟩ := hGetH hdbWT
+            have hW2Eq : DHasType env sig w Γ dh2 W1 := by
+              cases h1 with
+              | var l1 =>
+                cases h2 with
+                | var l2 =>
+                  have hl := natEqBoolTrue (by cases fuel with | zero => exact Bool.noConfusion hhd | succ _ => exact hhd)
+                  subst hl; rw [hh1] at hh2; cases Option.some.inj hh2; exact hW1
+                | const _ _ | ind _ _ | ctor _ _ _ | recTm _ _ | fix _ _ =>
+                  cases fuel with | zero => exact Bool.noConfusion hhd | succ _ => exact Bool.noConfusion hhd
+              | const id1 ls1 =>
+                cases h2 with
+                | const id2 ls2 =>
+                  cases fuel with
+                  | zero => exact Bool.noConfusion hhd
+                  | succ _ =>
+                    have ⟨h123, hll⟩ := boolAndTrue hhd
+                    have ⟨h12', hlen⟩ := boolAndTrue h123
+                    have ⟨hid, hw'⟩ := boolAndTrue h12'
+                    have hidEq := natEqBoolTrue hid; subst hidEq
+                    cases Option.some.inj hh1; cases Option.some.inj hh2
+                    have ⟨ty, hty, _, _, hch1⟩ := dConstInv hW1
+                    have ⟨_, _, hlen2, _, _⟩ := dConstInv hW2
+                    have ⟨lTy0, hty0⟩ := hsD.tyTyped id1 ty hty
+                    have hllEq := levelListEqDecSound hll
+                    have hty1 : DHasType env sig w Γ (instUnivTm (levelAt ls1) ty) (.sort (instLevel (levelAt ls1) lTy0)) :=
+                      dWeakeningClosed he hs (dWallMono (wallLeBoolSound hw') (dInstUnivPreservesTyping (levelAt ls1) hty0)) Γ
+                        (instUnivClosed (levelAt ls1) 0 ty (hs.closedTy id1 ty hty)) rfl
+                    have htyEq : DEqTm env sig w Γ (instUnivTm (levelAt ls1) ty) (instUnivTm (levelAt ls2) ty)
+                        (.sort (instLevel (levelAt ls1) lTy0)) :=
+                      dWeakeningClosedEq he hs
+                        (dWallMonoEq (wallLeBoolSound hw') (dInstUnivLevelEq (levelListEqAt hllEq) hty0)) Γ
+                        (instUnivClosed (levelAt ls1) 0 ty (hs.closedTy id1 ty hty))
+                        (instUnivClosed (levelAt ls2) 0 ty (hs.closedTy id1 ty hty)) rfl
+                    exact dTypeChainApply (.conv (.const id1 ls2 ty hty hlen2 (wallLeBoolSound hw')) hty1 (.symm htyEq)) hch1
+                | var _ | ind _ _ | ctor _ _ _ | recTm _ _ | fix _ _ =>
+                  cases fuel with | zero => exact Bool.noConfusion hhd | succ _ => exact Bool.noConfusion hhd
+              | ind t1 ls1 =>
+                cases h2 with
+                | ind t2 ls2 =>
+                  cases fuel with
+                  | zero => exact Bool.noConfusion hhd
+                  | succ _ =>
+                    have ⟨ht', hll⟩ := boolAndTrue hhd
+                    have htEq := natEqBoolTrue ht'; subst htEq
+                    cases Option.some.inj hh1; cases Option.some.inj hh2
+                    have ⟨d, hd, hlen1, hch1⟩ := dIndInvAux hW1 rfl
+                    have ⟨d2, hd2, hlen2, _⟩ := dIndInvAux hW2 rfl
+                    rw [hd] at hd2; cases Option.some.inj hd2
+                    have hllEq := levelListEqDecSound hll
+                    have ⟨lAr, hArTy0, hEqTy0⟩ := dIndArityLevelEq (w := w) heT hd hlen1 hllEq
+                    have hArTy := dWeakeningClosed he hs hArTy0 Γ (indArityClosed (he t1 d hd) ls1) rfl
+                    have hEqTy := dWeakeningClosedEq he hs hEqTy0 Γ
+                      (indArityClosed (he t1 d hd) ls1) (indArityClosed (he t1 d hd) ls2) rfl
+                    exact dTypeChainApply (.conv (.ind t1 ls2 d hd hlen2) hArTy (.symm hEqTy)) hch1
+                | var _ | const _ _ | ctor _ _ _ | recTm _ _ | fix _ _ =>
+                  cases fuel with | zero => exact Bool.noConfusion hhd | succ _ => exact Bool.noConfusion hhd
+              | ctor t1 c1 ls1 =>
+                cases h2 with
+                | ctor t2 c2 ls2 =>
+                  cases fuel with
+                  | zero => exact Bool.noConfusion hhd
+                  | succ _ =>
+                    have ⟨h12', hll⟩ := boolAndTrue hhd
+                    have ⟨ht', hc'⟩ := boolAndTrue h12'
+                    have htEq := natEqBoolTrue ht'; subst htEq
+                    have hcEq := natEqBoolTrue hc'; subst hcEq
+                    cases Option.some.inj hh1; cases Option.some.inj hh2
+                    have ⟨d, c, hd, hc, hlen1, hch1⟩ := dCtorInvAux hW1 rfl
+                    have ⟨d2, _, hd2, _, hlen2, _⟩ := dCtorInvAux hW2 rfl
+                    rw [hd] at hd2; cases Option.some.inj hd2
+                    have hllEq := levelListEqDecSound hll
+                    have ⟨lCt, hCtTy0, hEqTy0⟩ := dCtorTypeLevelEq (w := w) heT hd hc hlen1 hllEq
+                    have hCtTy := dWeakeningClosed he hs hCtTy0 Γ (ctorTypeClosed (he t1 d hd) hc ls1) rfl
+                    have hEqTy := dWeakeningClosedEq he hs hEqTy0 Γ
+                      (ctorTypeClosed (he t1 d hd) hc ls1) (ctorTypeClosed (he t1 d hd) hc ls2) rfl
+                    exact dTypeChainApply (.conv (.ctor t1 c1 ls2 d c hd hc hlen2) hCtTy (.symm hEqTy)) hch1
+                | var _ | const _ _ | ind _ _ | recTm _ _ | fix _ _ =>
+                  cases fuel with | zero => exact Bool.noConfusion hhd | succ _ => exact Bool.noConfusion hhd
+              | recTm t1 ls1 =>
+                cases h2 with
+                | recTm t2 ls2 =>
+                  cases fuel with
+                  | zero => exact Bool.noConfusion hhd
+                  | succ _ =>
+                    have ⟨ht', hll⟩ := boolAndTrue hhd
+                    have htEq := natEqBoolTrue ht'; subst htEq
+                    cases Option.some.inj hh1; cases Option.some.inj hh2
+                    have ⟨d, hd, hlen1, hch1⟩ := dRecInvAux hW1 rfl
+                    have ⟨d2, hd2, hlen2, _⟩ := dRecInvAux hW2 rfl
+                    rw [hd] at hd2; cases Option.some.inj hd2
+                    have hllEq := levelListEqDecSound hll
+                    have ⟨lRc, hRcTy0, hEqTy0⟩ := dRecTypeLevelEq (w := w) heT hd hlen1 hllEq
+                    have hRcTy := dWeakeningClosed he hs hRcTy0 Γ (recTypeClosed (he t1 d hd) ls1) rfl
+                    have hEqTy := dWeakeningClosedEq he hs hEqTy0 Γ
+                      (recTypeClosed (he t1 d hd) ls1) (recTypeClosed (he t1 d hd) ls2) rfl
+                    exact dTypeChainApply (.conv (.recTm t1 ls2 d hd hlen2) hRcTy (.symm hEqTy)) hch1
+                | var _ | const _ _ | ind _ _ | ctor _ _ _ | fix _ _ =>
+                  cases fuel with | zero => exact Bool.noConfusion hhd | succ _ => exact Bool.noConfusion hhd
+              | fix ty1 b1 =>
+                cases h2 with
+                | fix ty2 b2 =>
+                  cases fuel with
+                  | zero => exact Bool.noConfusion hhd
+                  | succ f0 =>
+                    unfold nbeHeadConvFuel at hhd
+                    cases hyun : w.yun with
+                    | false => rw [hyun] at hhd; exact Bool.noConfusion hhd
+                    | true =>
+                      rw [hyun] at hhd; dsimp only at hhd
+                      cases hty : nbeConvFuel env sig w f0 Γ.length ty1 ty2 with
+                      | false => rw [hty] at hhd; exact Bool.noConfusion hhd
+                      | true =>
+                        unfold denoteHead at hh1 hh2
+                        cases ht1v : denoteVal Γ.length ty1 with | none => rw [ht1v] at hh1; cases hh1 | some dt1 =>
+                        cases hb1v : denoteClo Γ.length b1 with | none => rw [ht1v, hb1v] at hh1; cases hh1 | some db1 =>
+                        cases ht2v : denoteVal Γ.length ty2 with | none => rw [ht2v] at hh2; cases hh2 | some dt2 =>
+                        cases hb2v : denoteClo Γ.length b2 with | none => rw [ht2v, hb2v] at hh2; cases hh2 | some db2 =>
+                        rw [ht1v, hb1v] at hh1; rw [ht2v, hb2v] at hh2
+                        cases Option.some.inj hh1; cases Option.some.inj hh2
+                        have ⟨l1, _, hdt1, _, hch1⟩ := dFixInv hW1
+                        have ⟨l2, _, hdt2, hdb2, _⟩ := dFixInv hW2
+                        have hLv := hSortRec (Nat.lt_succ_self f0) hΓ ht1v ht2v hdt1 hdt2 hty
+                        have hdt2' : DHasType env sig w Γ dt2 (.sort l1) :=
+                          .conv hdt2 (.sort l1) (.symm (.sortLvl hLv))
+                        have hEqT := hConvRec (Nat.lt_succ_self f0) hΓ ht1v ht2v hdt1 hdt2' hty
+                        exact dTypeChainApply (.conv (.fix hyun hdt2 hdb2) hdt1 (.symm hEqT)) hch1
+                | var _ | const _ _ | ind _ _ | ctor _ _ _ | recTm _ _ =>
+                  cases fuel with | zero => exact Bool.noConfusion hhd | succ _ => exact Bool.noConfusion hhd
+            have hEqH := nbeHeadConvFuelSound he heT hs hsD hmeta fuel hConvRec hSortRec
+              hΓ hh1 hh2 hW1 hW2Eq hhd
+            exact nbeSpinesConvFuelSound he heT hs hsD hmeta fuel hConvRec
+              hΓ hW1 hW2Eq hEqH hs1 hs2 hdaWT hdbWT hsp
+          refine ⟨?_, ?_⟩
+          · intro T hdaT hdbT
+            have ⟨daW, hdaW, hEqA, hdaWT⟩ := nbeWhnfFuelSound he heT hs hsD hmeta fuel hΓ ha hdaT hwa
+            have ⟨dbW, hdbW, hEqB, hdbWT⟩ := nbeWhnfFuelSound he heT hs hsD hmeta fuel hΓ hb hdbT hwb
+            have hMid : DEqTm env sig w Γ daW dbW T := by
+              cases aW with
+              | sort x =>
+                cases bW with
+                | sort y =>
+                  cases Option.some.inj hdaW; cases Option.some.inj hdbW
+                  exact dTypeChainApplyEq (.sortLvl (levelEqDecSound h)) (dSortInv hdaWT)
+                | pi _ _ | lam _ _ | neu _ _ => exact Bool.noConfusion h
+              | pi d1 c1 =>
+                cases bW with
+                | pi d2 c2 =>
+                  dsimp only at h
+                  cases hdom : nbeConvFuel env sig w fuel Γ.length d1 d2 with
+                  | false => rw [hdom] at h; exact Bool.noConfusion h
+                  | true =>
+                    rw [hdom] at h; dsimp only at h
+                    cases hp : nbeInstFuel fuel c1 (nFresh Γ.length) with | none => rw [hp] at h; exact Bool.noConfusion h | some p =>
+                    cases hq : nbeInstFuel fuel c2 (nFresh Γ.length) with | none => rw [hp, hq] at h; exact Bool.noConfusion h | some q =>
+                    rw [hp, hq] at h; dsimp only at h
+                    unfold denoteVal at hdaW hdbW
+                    cases hd1 : denoteVal Γ.length d1 with | none => rw [hd1] at hdaW; cases hdaW | some dd1 =>
+                    cases hc1 : denoteClo Γ.length c1 with | none => rw [hd1, hc1] at hdaW; cases hdaW | some dc1 =>
+                    cases hd2 : denoteVal Γ.length d2 with | none => rw [hd2] at hdbW; cases hdbW | some dd2 =>
+                    cases hc2 : denoteClo Γ.length c2 with | none => rw [hd2, hc2] at hdbW; cases hdbW | some dc2 =>
+                    rw [hd1, hc1] at hdaW; rw [hd2, hc2] at hdbW
+                    cases Option.some.inj hdaW; cases Option.some.inj hdbW
+                    have ⟨l₁, l₂, hdd1, hdc1, hch⟩ := dPiInv hdaWT
+                    have ⟨l₁', l₂', hdd2, hdc2, _⟩ := dPiInv hdbWT
+                    have hLv1 := hSortEq hΓ hd1 hd2 hdd1 hdd2 hdom
+                    have hdd2' : DHasType env sig w Γ dd2 (.sort l₁) := .conv hdd2 (.sort l₁) (.symm (.sortLvl hLv1))
+                    have hEqD := hConvEq hΓ hd1 hd2 hdd1 hdd2' hdom
+                    cases c1 with | mk e1 b1 =>
+                    cases c2 with | mk e2 b2 =>
+                    unfold denoteClo at hc1 hc2
+                    cases he1 : denoteSpine Γ.length e1 with | none => rw [he1] at hc1; cases hc1 | some ss1 =>
+                    cases he2 : denoteSpine Γ.length e2 with | none => rw [he2] at hc2; cases hc2 | some ss2 =>
+                    rw [he1] at hc1; rw [he2] at hc2
+                    cases Option.some.inj hc1; cases Option.some.inj hc2
+                    have ⟨hr1, hs1⟩ := erConvDenoteEnvLift Γ.length e1 ss1 b1 he1
+                    have ⟨hr2, hs2⟩ := erConvDenoteEnvLift Γ.length e2 ss2 b2 he2
+                    have hdc1' : DHasType env sig w (.bind dd1 :: Γ)
+                        (pSubst (envSub (.var 0 :: ss1.map (shift 1 0))) b1) (.sort l₂) := by rw [hs1]; exact hdc1
+                    have hdc2Conv := dCtxConvBind he hs hdd2' (.symm hEqD) hdc2
+                    have hdc2' : DHasType env sig w (.bind dd1 :: Γ)
+                        (pSubst (envSub (.var 0 :: ss2.map (shift 1 0))) b2) (.sort l₂') := by rw [hs2]; exact hdc2Conv
+                    have ⟨dp, hdp, hEqP, hdpT⟩ := nbeEvalFuelSound he heT hs hsD hmeta (.bind hΓ hdd1) hr1 hdc1' hp
+                    have ⟨dq, hdq, hEqQ, hdqT⟩ := nbeEvalFuelSound he heT hs hsD hmeta (.bind hΓ hdd1) hr2 hdc2' hq
+                    rw [hs1] at hEqP; rw [hs2] at hEqQ
+                    have hLv2 := hSortEq (.bind hΓ hdd1) hdp hdq hdpT hdqT h
+                    have hdqT' : DHasType env sig w (.bind dd1 :: Γ) dq (.sort l₂) :=
+                      .conv hdqT (.sort l₂) (.symm (.sortLvl hLv2))
+                    have hEqPQ := hConvEq (.bind hΓ hdd1) hdp hdq hdpT hdqT' h
+                    have hEqQ' : DEqTm env sig w (.bind dd1 :: Γ)
+                        (pSubst (pLift (envSub ss2)) b2) dq (.sort l₂) :=
+                      .conv hEqQ (.sort l₂) (.symm (.sortLvl hLv2))
+                    exact dTypeChainApplyEq (.piCong hEqD (.trans hEqP (.trans hEqPQ (.symm hEqQ')))) hch
+                | sort _ | lam _ _ | neu _ _ => exact Bool.noConfusion h
+              | lam d1 c1 =>
+                cases bW with
+                | lam d2 c2 =>
+                  dsimp only at h
+                  cases hdom : nbeConvFuel env sig w fuel Γ.length d1 d2 with
+                  | false => rw [hdom] at h; exact Bool.noConfusion h
+                  | true =>
+                    rw [hdom] at h; dsimp only at h
+                    cases hp : nbeInstFuel fuel c1 (nFresh Γ.length) with | none => rw [hp] at h; exact Bool.noConfusion h | some p =>
+                    cases hq : nbeInstFuel fuel c2 (nFresh Γ.length) with | none => rw [hp, hq] at h; exact Bool.noConfusion h | some q =>
+                    rw [hp, hq] at h; dsimp only at h
+                    unfold denoteVal at hdaW hdbW
+                    cases hd1 : denoteVal Γ.length d1 with | none => rw [hd1] at hdaW; cases hdaW | some dd1 =>
+                    cases hc1 : denoteClo Γ.length c1 with | none => rw [hd1, hc1] at hdaW; cases hdaW | some dc1 =>
+                    cases hd2 : denoteVal Γ.length d2 with | none => rw [hd2] at hdbW; cases hdbW | some dd2 =>
+                    cases hc2 : denoteClo Γ.length c2 with | none => rw [hd2, hc2] at hdbW; cases hdbW | some dc2 =>
+                    rw [hd1, hc1] at hdaW; rw [hd2, hc2] at hdbW
+                    cases Option.some.inj hdaW; cases Option.some.inj hdbW
+                    have ⟨l₁, B₁, hdd1, hdc1, hch1⟩ := dLamInv hdaWT
+                    have ⟨l₂, B₂, hdd2, hdc2, hch2⟩ := dLamInv hdbWT
+                    have hLv1 := hSortEq hΓ hd1 hd2 hdd1 hdd2 hdom
+                    have hdd2' : DHasType env sig w Γ dd2 (.sort l₁) := .conv hdd2 (.sort l₁) (.symm (.sortLvl hLv1))
+                    have hEqD := hConvEq hΓ hd1 hd2 hdd1 hdd2' hdom
+                    have hdbW' : DHasType env sig w Γ (.lam dd2 dc2) (.pi dd1 B₁) :=
+                      dTypeChainApply hdbWT (dTypeUniqOfPiInj he heT hs hsD hmeta.piInj hΓ hdaWT (.lam hdd1 hdc1))
+                    have ⟨lB1, hB1S⟩ := dHasTypeValidType he heT hs hsD (.bind hΓ hdd1) hdc1
+                    have ⟨lB2, hB2S⟩ := dHasTypeValidType he heT hs hsD (.bind hΓ hdd2) hdc2
+                    have hB2S_d2 := hB2S
+                    have hPi21 : DTypeChain env sig w Γ (.pi dd2 B₂) (.pi dd1 B₁) :=
+                      dTypeChainTrans hch2 (dTypeUniqOfPiInj he heT hs hsD hmeta.piInj hΓ hdaWT (.lam hdd1 hdc1))
+                    have ⟨_, hLvB, _, hCodEq21⟩ := hmeta.piInj hdd2' hB2S_d2 hdd1 hB1S hPi21
+                    have hCodEq21_d1 : DEqTm env sig w (.bind dd1 :: Γ) B₂ B₁ (.sort lB2) :=
+                      dCtxConvBindEq he hs hdd2' (.symm hEqD) hCodEq21
+                    have hB1S' : DHasType env sig w (.bind dd1 :: Γ) B₁ (.sort lB2) :=
+                      .conv hB1S (.sort lB2) (.symm (.sortLvl hLvB))
+                    cases c1 with | mk e1 b1 =>
+                    cases c2 with | mk e2 b2 =>
+                    unfold denoteClo at hc1 hc2
+                    cases he1 : denoteSpine Γ.length e1 with | none => rw [he1] at hc1; cases hc1 | some ss1 =>
+                    cases he2 : denoteSpine Γ.length e2 with | none => rw [he2] at hc2; cases hc2 | some ss2 =>
+                    rw [he1] at hc1; rw [he2] at hc2
+                    cases Option.some.inj hc1; cases Option.some.inj hc2
+                    have ⟨hr1, hs1⟩ := erConvDenoteEnvLift Γ.length e1 ss1 b1 he1
+                    have ⟨hr2, hs2⟩ := erConvDenoteEnvLift Γ.length e2 ss2 b2 he2
+                    have hdc1' : DHasType env sig w (.bind dd1 :: Γ)
+                        (pSubst (envSub (.var 0 :: ss1.map (shift 1 0))) b1) B₁ := by rw [hs1]; exact hdc1
+                    have hdc2_d1 : DHasType env sig w (.bind dd1 :: Γ) (pSubst (pLift (envSub ss2)) b2) B₂ :=
+                      dCtxConvBind he hs hdd2' (.symm hEqD) hdc2
+                    have hdc2_d1B1 : DHasType env sig w (.bind dd1 :: Γ) (pSubst (pLift (envSub ss2)) b2) B₁ :=
+                      .conv hdc2_d1 hB1S' hCodEq21_d1
+                    have hdc2' : DHasType env sig w (.bind dd1 :: Γ)
+                        (pSubst (envSub (.var 0 :: ss2.map (shift 1 0))) b2) B₁ := by rw [hs2]; exact hdc2_d1B1
+                    have ⟨dp, hdp, hEqP, hdpT⟩ := nbeEvalFuelSound he heT hs hsD hmeta (.bind hΓ hdd1) hr1 hdc1' hp
+                    have ⟨dq, hdq, hEqQ, hdqT⟩ := nbeEvalFuelSound he heT hs hsD hmeta (.bind hΓ hdd1) hr2 hdc2' hq
+                    rw [hs1] at hEqP; rw [hs2] at hEqQ
+                    have hEqPQ := hConvEq (.bind hΓ hdd1) hdp hdq hdpT hdqT h
+                    have hBeta1 : DEqTm env sig w (.bind dd1 :: Γ)
+                        (.app (shift 1 0 (.lam dd1 (pSubst (pLift (envSub ss1)) b1))) (.var 0))
+                        (pSubst (pLift (envSub ss1)) b1) B₁ := by
+                      have h1 : DEqTm env sig w (.bind dd1 :: Γ)
+                          (.app (.lam (shift 1 0 dd1) (shift 1 1 (pSubst (pLift (envSub ss1)) b1))) (.var 0))
+                          (substTop (.var 0) (shift 1 1 (pSubst (pLift (envSub ss1)) b1)))
+                          (substTop (.var 0) (shift 1 1 B₁)) :=
+                        .beta (dWeakeningHead he hs hdd1)
+                          (dWeakeningAux he hs (e := .bind dd1) hdc1 [.bind dd1] rfl) (.var rfl)
+                      rwa [substTopShift11, substTopShift11] at h1
+                    have hBeta2 : DEqTm env sig w (.bind dd1 :: Γ)
+                        (.app (shift 1 0 (.lam dd2 (pSubst (pLift (envSub ss2)) b2))) (.var 0))
+                        (pSubst (pLift (envSub ss2)) b2) B₁ := by
+                      have hw2 : DHasType env sig w (.bind (shift 1 0 dd1) :: .bind dd1 :: Γ)
+                          (shift 1 1 (pSubst (pLift (envSub ss2)) b2)) (shift 1 1 B₁) :=
+                        dWeakeningAux he hs (e := .bind dd1) hdc2_d1B1 [.bind dd1] rfl
+                      have hw2' : DHasType env sig w (.bind (shift 1 0 dd2) :: .bind dd1 :: Γ)
+                          (shift 1 1 (pSubst (pLift (envSub ss2)) b2)) (shift 1 1 B₁) :=
+                        dCtxConvBind he hs (dWeakeningHead he hs hdd1) (dWeakeningHeadEq he hs hEqD) hw2
+                      have hβ : DEqTm env sig w (.bind dd1 :: Γ)
+                          (.app (.lam (shift 1 0 dd2) (shift 1 1 (pSubst (pLift (envSub ss2)) b2))) (.var 0))
+                          (substTop (.var 0) (shift 1 1 (pSubst (pLift (envSub ss2)) b2)))
+                          (substTop (.var 0) (shift 1 1 B₁)) :=
+                        .beta (dWeakeningHead he hs hdd2') hw2'
+                          (.conv (.var rfl) (dWeakeningHead he hs hdd2') (dWeakeningHeadEq he hs hEqD))
+                      rwa [substTopShift11, substTopShift11] at hβ
+                    exact dTypeChainApplyEq
+                      (dEqTmFunEta hdd1 (.lam hdd1 hdc1) hdbW' (.trans hBeta1 (.trans hEqP (.trans hEqPQ (.symm (.trans hBeta2 hEqQ))))))
+                      hch1
+                | neu h2 s2 =>
+                  dsimp only at h
+                  cases hp : nbeInstFuel fuel c1 (nFresh Γ.length) with | none => rw [hp] at h; exact Bool.noConfusion h | some p =>
+                  cases hq : nbeApplyFuel fuel (.neu h2 s2) (nFresh Γ.length) with | none => rw [hp, hq] at h; exact Bool.noConfusion h | some q =>
+                  rw [hp, hq] at h; dsimp only at h
+                  unfold denoteVal at hdaW
+                  cases hd1 : denoteVal Γ.length d1 with | none => rw [hd1] at hdaW; cases hdaW | some dd1 =>
+                  cases hc1 : denoteClo Γ.length c1 with | none => rw [hd1, hc1] at hdaW; cases hdaW | some dc1 =>
+                  rw [hd1, hc1] at hdaW; cases Option.some.inj hdaW
+                  have ⟨l₁, B₁, hdd1, hdc1, hch1⟩ := dLamInv hdaWT
+                  have hdbW' : DHasType env sig w Γ dbW (.pi dd1 B₁) :=
+                    dTypeChainApply hdbWT (dTypeUniqOfPiInj he heT hs hsD hmeta.piInj hΓ hdaWT (.lam hdd1 hdc1))
+                  cases c1 with | mk e1 b1 =>
+                  unfold denoteClo at hc1
+                  cases he1 : denoteSpine Γ.length e1 with | none => rw [he1] at hc1; cases hc1 | some ss1 =>
+                  rw [he1] at hc1; cases Option.some.inj hc1
+                  have ⟨hr1, hs1⟩ := erConvDenoteEnvLift Γ.length e1 ss1 b1 he1
+                  have hdc1' : DHasType env sig w (.bind dd1 :: Γ)
+                      (pSubst (envSub (.var 0 :: ss1.map (shift 1 0))) b1) B₁ := by rw [hs1]; exact hdc1
+                  have ⟨dp, hdp, hEqP, hdpT⟩ := nbeEvalFuelSound he heT hs hsD hmeta (.bind hΓ hdd1) hr1 hdc1' hp
+                  rw [hs1] at hEqP
+                  have hdbWSh : DHasType env sig w (.bind dd1 :: Γ) (shift 1 0 dbW) (.pi (shift 1 0 dd1) (shift 1 1 B₁)) :=
+                    dWeakeningHead he hs hdbW'
+                  have ⟨dq, hdq, hEqQ, hdqT⟩ := nbeApplyFuelSound he heT hs hsD hmeta (.bind hΓ hdd1)
+                    (denoteValShift Γ.length hdbW) (denoteValFresh Γ.length) hdbWSh (.var rfl) hq
+                  rw [substTopShift11] at hEqQ hdqT
+                  have hEqPQ := hConvEq (.bind hΓ hdd1) hdp hdq hdpT hdqT h
+                  have hBeta1 : DEqTm env sig w (.bind dd1 :: Γ)
+                      (.app (shift 1 0 (.lam dd1 (pSubst (pLift (envSub ss1)) b1))) (.var 0))
+                      (pSubst (pLift (envSub ss1)) b1) B₁ := by
+                    have h1 : DEqTm env sig w (.bind dd1 :: Γ)
+                        (.app (.lam (shift 1 0 dd1) (shift 1 1 (pSubst (pLift (envSub ss1)) b1))) (.var 0))
+                        (substTop (.var 0) (shift 1 1 (pSubst (pLift (envSub ss1)) b1)))
+                        (substTop (.var 0) (shift 1 1 B₁)) :=
+                      .beta (dWeakeningHead he hs hdd1)
+                        (dWeakeningAux he hs (e := .bind dd1) hdc1 [.bind dd1] rfl) (.var rfl)
+                    rwa [substTopShift11, substTopShift11] at h1
+                  exact dTypeChainApplyEq
+                    (dEqTmFunEta hdd1 (.lam hdd1 hdc1) hdbW' (.trans hBeta1 (.trans hEqP (.trans hEqPQ (.symm hEqQ)))))
+                    hch1
+                | sort _ | pi _ _ => exact Bool.noConfusion h
+              | neu h1 s1 =>
+                cases bW with
+                | lam d2 c2 =>
+                  dsimp only at h
+                  cases hp : nbeApplyFuel fuel (.neu h1 s1) (nFresh Γ.length) with | none => rw [hp] at h; exact Bool.noConfusion h | some p =>
+                  cases hq : nbeInstFuel fuel c2 (nFresh Γ.length) with | none => rw [hp, hq] at h; exact Bool.noConfusion h | some q =>
+                  rw [hp, hq] at h; dsimp only at h
+                  unfold denoteVal at hdbW
+                  cases hd2 : denoteVal Γ.length d2 with | none => rw [hd2] at hdbW; cases hdbW | some dd2 =>
+                  cases hc2 : denoteClo Γ.length c2 with | none => rw [hd2, hc2] at hdbW; cases hdbW | some dc2 =>
+                  rw [hd2, hc2] at hdbW; cases Option.some.inj hdbW
+                  have ⟨l₂, B₂, hdd2, hdc2, hch2⟩ := dLamInv hdbWT
+                  have hdaW' : DHasType env sig w Γ daW (.pi dd2 B₂) :=
+                    dTypeChainApply hdaWT (dTypeUniqOfPiInj he heT hs hsD hmeta.piInj hΓ hdbWT (.lam hdd2 hdc2))
+                  cases c2 with | mk e2 b2 =>
+                  unfold denoteClo at hc2
+                  cases he2 : denoteSpine Γ.length e2 with | none => rw [he2] at hc2; cases hc2 | some ss2 =>
+                  rw [he2] at hc2; cases Option.some.inj hc2
+                  have ⟨hr2, hs2⟩ := erConvDenoteEnvLift Γ.length e2 ss2 b2 he2
+                  have hdc2' : DHasType env sig w (.bind dd2 :: Γ)
+                      (pSubst (envSub (.var 0 :: ss2.map (shift 1 0))) b2) B₂ := by rw [hs2]; exact hdc2
+                  have ⟨dq, hdq, hEqQ, hdqT⟩ := nbeEvalFuelSound he heT hs hsD hmeta (.bind hΓ hdd2) hr2 hdc2' hq
+                  rw [hs2] at hEqQ
+                  have hdaWSh : DHasType env sig w (.bind dd2 :: Γ) (shift 1 0 daW) (.pi (shift 1 0 dd2) (shift 1 1 B₂)) :=
+                    dWeakeningHead he hs hdaW'
+                  have ⟨dp, hdp, hEqP, hdpT⟩ := nbeApplyFuelSound he heT hs hsD hmeta (.bind hΓ hdd2)
+                    (denoteValShift Γ.length hdaW) (denoteValFresh Γ.length) hdaWSh (.var rfl) hp
+                  rw [substTopShift11] at hEqP hdpT
+                  have hEqPQ := hConvEq (.bind hΓ hdd2) hdp hdq hdpT hdqT h
+                  have hBeta2 : DEqTm env sig w (.bind dd2 :: Γ)
+                      (.app (shift 1 0 (.lam dd2 (pSubst (pLift (envSub ss2)) b2))) (.var 0))
+                      (pSubst (pLift (envSub ss2)) b2) B₂ := by
+                    have h1 : DEqTm env sig w (.bind dd2 :: Γ)
+                        (.app (.lam (shift 1 0 dd2) (shift 1 1 (pSubst (pLift (envSub ss2)) b2))) (.var 0))
+                        (substTop (.var 0) (shift 1 1 (pSubst (pLift (envSub ss2)) b2)))
+                        (substTop (.var 0) (shift 1 1 B₂)) :=
+                      .beta (dWeakeningHead he hs hdd2)
+                        (dWeakeningAux he hs (e := .bind dd2) hdc2 [.bind dd2] rfl) (.var rfl)
+                    rwa [substTopShift11, substTopShift11] at h1
+                  exact dTypeChainApplyEq
+                    (dEqTmFunEta hdd2 hdaW' (.lam hdd2 hdc2) (.trans hEqP (.trans hEqPQ (.trans (.symm hEqQ) (.symm hBeta2)))))
+                    hch2
+                | neu h2 s2 => exact (hNeuBoth rfl rfl hdaW hdbW hdaWT hdbWT).2
+                | sort _ | pi _ _ => exact Bool.noConfusion h
+            exact .trans hEqA (.trans hMid (.symm hEqB))
+          · intro l₁ l₂ hdaT hdbT
+            have ⟨daW, hdaW, _, hdaWT⟩ := nbeWhnfFuelSound he heT hs hsD hmeta fuel hΓ ha hdaT hwa
+            have ⟨dbW, hdbW, _, hdbWT⟩ := nbeWhnfFuelSound he heT hs hsD hmeta fuel hΓ hb hdbT hwb
             cases aW with
             | sort x =>
               cases bW with
               | sort y =>
                 cases Option.some.inj hdaW; cases Option.some.inj hdbW
-                exact dTypeChainApplyEq (.sortLvl (levelEqDecSound h)) (dSortInv hdaWT)
+                have h1 := dTypeChainSortInj (descSigWfToUnfoldClosed hs) he (dSortInv hdaWT)
+                have h2 := dTypeChainSortInj (descSigWfToUnfoldClosed hs) he (dSortInv hdbWT)
+                exact levelEqTrans (levelEqSymm h1) (levelEqTrans (levelEqSucc (levelEqDecSound h)) h2)
               | pi _ _ | lam _ _ | neu _ _ => exact Bool.noConfusion h
             | pi d1 c1 =>
               cases bW with
@@ -5283,12 +5713,11 @@ private theorem nbeConvFuelSoundLe {env : DescIndEnv} {sig : DSig} {w : WallMask
                   cases hc2 : denoteClo Γ.length c2 with | none => rw [hd2, hc2] at hdbW; cases hdbW | some dc2 =>
                   rw [hd1, hc1] at hdaW; rw [hd2, hc2] at hdbW
                   cases Option.some.inj hdaW; cases Option.some.inj hdbW
-                  have ⟨l₁, l₂, hdd1, hdc1, hch⟩ := dPiInv hdaWT
-                  have ⟨l₁', l₂', hdd2, hdc2, _⟩ := dPiInv hdbWT
-                  have hErD := nbeConvFuelSoundErased (descSigWfToUnfoldClosed hs) he hd1 hd2 hdom
-                  have hLv1 := hmeta.sortUniq hdd1 hdd2 hErD
-                  have hdd2' : DHasType env sig w Γ dd2 (.sort l₁) := .conv hdd2 (.sort l₁) (.symm (.sortLvl hLv1))
-                  have hEqD := nbeConvFuelSoundLe he heT hs hsD hmeta bound hfl hΓ hd1 hd2 hdd1 hdd2' hdom
+                  have ⟨lA1, lB1, hdd1, hdc1, hch1⟩ := dPiInv hdaWT
+                  have ⟨lA2, lB2, hdd2, hdc2, hch2⟩ := dPiInv hdbWT
+                  have hLv1 := hSortEq hΓ hd1 hd2 hdd1 hdd2 hdom
+                  have hdd2' : DHasType env sig w Γ dd2 (.sort lA1) := .conv hdd2 (.sort lA1) (.symm (.sortLvl hLv1))
+                  have hEqD := hConvEq hΓ hd1 hd2 hdd1 hdd2' hdom
                   cases c1 with | mk e1 b1 =>
                   cases c2 with | mk e2 b2 =>
                   unfold denoteClo at hc1 hc2
@@ -5299,346 +5728,49 @@ private theorem nbeConvFuelSoundLe {env : DescIndEnv} {sig : DSig} {w : WallMask
                   have ⟨hr1, hs1⟩ := erConvDenoteEnvLift Γ.length e1 ss1 b1 he1
                   have ⟨hr2, hs2⟩ := erConvDenoteEnvLift Γ.length e2 ss2 b2 he2
                   have hdc1' : DHasType env sig w (.bind dd1 :: Γ)
-                      (pSubst (envSub (.var 0 :: ss1.map (shift 1 0))) b1) (.sort l₂) := by rw [hs1]; exact hdc1
+                      (pSubst (envSub (.var 0 :: ss1.map (shift 1 0))) b1) (.sort lB1) := by rw [hs1]; exact hdc1
                   have hdc2Conv := dCtxConvBind he hs hdd2' (.symm hEqD) hdc2
                   have hdc2' : DHasType env sig w (.bind dd1 :: Γ)
-                      (pSubst (envSub (.var 0 :: ss2.map (shift 1 0))) b2) (.sort l₂') := by rw [hs2]; exact hdc2Conv
-                  have ⟨dp, hdp, hEqP, hdpT⟩ := nbeEvalFuelSound he heT hs hsD hmeta (.bind hΓ hdd1) hr1 hdc1' hp
-                  have ⟨dq, hdq, hEqQ, hdqT⟩ := nbeEvalFuelSound he heT hs hsD hmeta (.bind hΓ hdd1) hr2 hdc2' hq
-                  rw [hs1] at hEqP; rw [hs2] at hEqQ
-                  have hErC := nbeConvFuelSoundErased (descSigWfToUnfoldClosed hs) he hdp hdq h
-                  have hLv2 := hmeta.sortUniq hdpT hdqT hErC
-                  have hdqT' : DHasType env sig w (.bind dd1 :: Γ) dq (.sort l₂) :=
-                    .conv hdqT (.sort l₂) (.symm (.sortLvl hLv2))
-                  have hEqPQ := nbeConvFuelSoundLe he heT hs hsD hmeta bound hfl (.bind hΓ hdd1) hdp hdq hdpT hdqT' h
-                  have hEqQ' : DEqTm env sig w (.bind dd1 :: Γ)
-                      (pSubst (pLift (envSub ss2)) b2) dq (.sort l₂) :=
-                    .conv hEqQ (.sort l₂) (.symm (.sortLvl hLv2))
-                  exact dTypeChainApplyEq (.piCong hEqD (.trans hEqP (.trans hEqPQ (.symm hEqQ')))) hch
+                      (pSubst (envSub (.var 0 :: ss2.map (shift 1 0))) b2) (.sort lB2) := by rw [hs2]; exact hdc2Conv
+                  have ⟨dp, hdp, _, hdpT⟩ := nbeEvalFuelSound he heT hs hsD hmeta (.bind hΓ hdd1) hr1 hdc1' hp
+                  have ⟨dq, hdq, _, hdqT⟩ := nbeEvalFuelSound he heT hs hsD hmeta (.bind hΓ hdd1) hr2 hdc2' hq
+                  have hLv2 := hSortEq (.bind hΓ hdd1) hdp hdq hdpT hdqT h
+                  have h1 := dTypeChainSortInj (descSigWfToUnfoldClosed hs) he hch1
+                  have h2 := dTypeChainSortInj (descSigWfToUnfoldClosed hs) he hch2
+                  exact levelEqTrans (levelEqSymm h1) (levelEqTrans (levelEqImax hLv1 hLv2) h2)
               | sort _ | lam _ _ | neu _ _ => exact Bool.noConfusion h
             | lam d1 c1 =>
-              cases bW with
-              | lam d2 c2 =>
-                dsimp only at h
-                cases hdom : nbeConvFuel env sig w fuel Γ.length d1 d2 with
-                | false => rw [hdom] at h; exact Bool.noConfusion h
-                | true =>
-                  rw [hdom] at h; dsimp only at h
-                  cases hp : nbeInstFuel fuel c1 (nFresh Γ.length) with | none => rw [hp] at h; exact Bool.noConfusion h | some p =>
-                  cases hq : nbeInstFuel fuel c2 (nFresh Γ.length) with | none => rw [hp, hq] at h; exact Bool.noConfusion h | some q =>
-                  rw [hp, hq] at h; dsimp only at h
-                  unfold denoteVal at hdaW hdbW
-                  cases hd1 : denoteVal Γ.length d1 with | none => rw [hd1] at hdaW; cases hdaW | some dd1 =>
-                  cases hc1 : denoteClo Γ.length c1 with | none => rw [hd1, hc1] at hdaW; cases hdaW | some dc1 =>
-                  cases hd2 : denoteVal Γ.length d2 with | none => rw [hd2] at hdbW; cases hdbW | some dd2 =>
-                  cases hc2 : denoteClo Γ.length c2 with | none => rw [hd2, hc2] at hdbW; cases hdbW | some dc2 =>
-                  rw [hd1, hc1] at hdaW; rw [hd2, hc2] at hdbW
-                  cases Option.some.inj hdaW; cases Option.some.inj hdbW
-                  have ⟨l₁, B₁, hdd1, hdc1, hch1⟩ := dLamInv hdaWT
-                  have ⟨l₂, B₂, hdd2, hdc2, hch2⟩ := dLamInv hdbWT
-                  have hErD := nbeConvFuelSoundErased (descSigWfToUnfoldClosed hs) he hd1 hd2 hdom
-                  have hLv1 := hmeta.sortUniq hdd1 hdd2 hErD
-                  have hdd2' : DHasType env sig w Γ dd2 (.sort l₁) := .conv hdd2 (.sort l₁) (.symm (.sortLvl hLv1))
-                  have hEqD := nbeConvFuelSoundLe he heT hs hsD hmeta bound hfl hΓ hd1 hd2 hdd1 hdd2' hdom
-                  have hdbW' : DHasType env sig w Γ (.lam dd2 dc2) (.pi dd1 B₁) :=
-                    dTypeChainApply hdbWT (hmeta.typeUniq hdaWT (.lam hdd1 hdc1))
-                  have ⟨lB1, hB1S⟩ := dHasTypeValidType he heT hs hsD (.bind hΓ hdd1) hdc1
-                  have ⟨lB2, hB2S⟩ := dHasTypeValidType he heT hs hsD (.bind hΓ hdd2) hdc2
-                  have hB2S_d2 := hB2S
-                  have hPi21 : DTypeChain env sig w Γ (.pi dd2 B₂) (.pi dd1 B₁) :=
-                    dTypeChainTrans hch2 (hmeta.typeUniq hdaWT (.lam hdd1 hdc1))
-                  have ⟨_, hLvB, _, hCodEq21⟩ := hmeta.piInj hdd2' hB2S_d2 hdd1 hB1S hPi21
-                  have hCodEq21_d1 : DEqTm env sig w (.bind dd1 :: Γ) B₂ B₁ (.sort lB2) :=
-                    dCtxConvBindEq he hs hdd2' (.symm hEqD) hCodEq21
-                  have hB1S' : DHasType env sig w (.bind dd1 :: Γ) B₁ (.sort lB2) :=
-                    .conv hB1S (.sort lB2) (.symm (.sortLvl hLvB))
-                  cases c1 with | mk e1 b1 =>
-                  cases c2 with | mk e2 b2 =>
-                  unfold denoteClo at hc1 hc2
-                  cases he1 : denoteSpine Γ.length e1 with | none => rw [he1] at hc1; cases hc1 | some ss1 =>
-                  cases he2 : denoteSpine Γ.length e2 with | none => rw [he2] at hc2; cases hc2 | some ss2 =>
-                  rw [he1] at hc1; rw [he2] at hc2
-                  cases Option.some.inj hc1; cases Option.some.inj hc2
-                  have ⟨hr1, hs1⟩ := erConvDenoteEnvLift Γ.length e1 ss1 b1 he1
-                  have ⟨hr2, hs2⟩ := erConvDenoteEnvLift Γ.length e2 ss2 b2 he2
-                  have hdc1' : DHasType env sig w (.bind dd1 :: Γ)
-                      (pSubst (envSub (.var 0 :: ss1.map (shift 1 0))) b1) B₁ := by rw [hs1]; exact hdc1
-                  have hdc2_d1 : DHasType env sig w (.bind dd1 :: Γ) (pSubst (pLift (envSub ss2)) b2) B₂ :=
-                    dCtxConvBind he hs hdd2' (.symm hEqD) hdc2
-                  have hdc2_d1B1 : DHasType env sig w (.bind dd1 :: Γ) (pSubst (pLift (envSub ss2)) b2) B₁ :=
-                    .conv hdc2_d1 hB1S' hCodEq21_d1
-                  have hdc2' : DHasType env sig w (.bind dd1 :: Γ)
-                      (pSubst (envSub (.var 0 :: ss2.map (shift 1 0))) b2) B₁ := by rw [hs2]; exact hdc2_d1B1
-                  have ⟨dp, hdp, hEqP, hdpT⟩ := nbeEvalFuelSound he heT hs hsD hmeta (.bind hΓ hdd1) hr1 hdc1' hp
-                  have ⟨dq, hdq, hEqQ, hdqT⟩ := nbeEvalFuelSound he heT hs hsD hmeta (.bind hΓ hdd1) hr2 hdc2' hq
-                  rw [hs1] at hEqP; rw [hs2] at hEqQ
-                  have hEqPQ := nbeConvFuelSoundLe he heT hs hsD hmeta bound hfl (.bind hΓ hdd1) hdp hdq hdpT hdqT h
-                  have hBeta1 : DEqTm env sig w (.bind dd1 :: Γ)
-                      (.app (shift 1 0 (.lam dd1 (pSubst (pLift (envSub ss1)) b1))) (.var 0))
-                      (pSubst (pLift (envSub ss1)) b1) B₁ := by
-                    have h1 : DEqTm env sig w (.bind dd1 :: Γ)
-                        (.app (.lam (shift 1 0 dd1) (shift 1 1 (pSubst (pLift (envSub ss1)) b1))) (.var 0))
-                        (substTop (.var 0) (shift 1 1 (pSubst (pLift (envSub ss1)) b1)))
-                        (substTop (.var 0) (shift 1 1 B₁)) :=
-                      .beta (dWeakeningHead he hs hdd1)
-                        (dWeakeningAux he hs (e := .bind dd1) hdc1 [.bind dd1] rfl) (.var rfl)
-                    rwa [substTopShift11, substTopShift11] at h1
-                  have hBeta2 : DEqTm env sig w (.bind dd1 :: Γ)
-                      (.app (shift 1 0 (.lam dd2 (pSubst (pLift (envSub ss2)) b2))) (.var 0))
-                      (pSubst (pLift (envSub ss2)) b2) B₁ := by
-                    have hw2 : DHasType env sig w (.bind (shift 1 0 dd1) :: .bind dd1 :: Γ)
-                        (shift 1 1 (pSubst (pLift (envSub ss2)) b2)) (shift 1 1 B₁) :=
-                      dWeakeningAux he hs (e := .bind dd1) hdc2_d1B1 [.bind dd1] rfl
-                    have hw2' : DHasType env sig w (.bind (shift 1 0 dd2) :: .bind dd1 :: Γ)
-                        (shift 1 1 (pSubst (pLift (envSub ss2)) b2)) (shift 1 1 B₁) :=
-                      dCtxConvBind he hs (dWeakeningHead he hs hdd1) (dWeakeningHeadEq he hs hEqD) hw2
-                    have hβ : DEqTm env sig w (.bind dd1 :: Γ)
-                        (.app (.lam (shift 1 0 dd2) (shift 1 1 (pSubst (pLift (envSub ss2)) b2))) (.var 0))
-                        (substTop (.var 0) (shift 1 1 (pSubst (pLift (envSub ss2)) b2)))
-                        (substTop (.var 0) (shift 1 1 B₁)) :=
-                      .beta (dWeakeningHead he hs hdd2') hw2'
-                        (.conv (.var rfl) (dWeakeningHead he hs hdd2') (dWeakeningHeadEq he hs hEqD))
-                    rwa [substTopShift11, substTopShift11] at hβ
-                  exact dTypeChainApplyEq
-                    (dEqTmFunEta hdd1 (.lam hdd1 hdc1) hdbW' (.trans hBeta1 (.trans hEqP (.trans hEqPQ (.symm (.trans hBeta2 hEqQ))))))
-                    hch1
-              | neu h2 s2 =>
-                dsimp only at h
-                cases hp : nbeInstFuel fuel c1 (nFresh Γ.length) with | none => rw [hp] at h; exact Bool.noConfusion h | some p =>
-                cases hq : nbeApplyFuel fuel (.neu h2 s2) (nFresh Γ.length) with | none => rw [hp, hq] at h; exact Bool.noConfusion h | some q =>
-                rw [hp, hq] at h; dsimp only at h
-                unfold denoteVal at hdaW
-                cases hd1 : denoteVal Γ.length d1 with | none => rw [hd1] at hdaW; cases hdaW | some dd1 =>
-                cases hc1 : denoteClo Γ.length c1 with | none => rw [hd1, hc1] at hdaW; cases hdaW | some dc1 =>
-                rw [hd1, hc1] at hdaW; cases Option.some.inj hdaW
-                have ⟨l₁, B₁, hdd1, hdc1, hch1⟩ := dLamInv hdaWT
-                have hdbW' : DHasType env sig w Γ dbW (.pi dd1 B₁) :=
-                  dTypeChainApply hdbWT (hmeta.typeUniq hdaWT (.lam hdd1 hdc1))
-                cases c1 with | mk e1 b1 =>
-                unfold denoteClo at hc1
-                cases he1 : denoteSpine Γ.length e1 with | none => rw [he1] at hc1; cases hc1 | some ss1 =>
-                rw [he1] at hc1; cases Option.some.inj hc1
-                have ⟨hr1, hs1⟩ := erConvDenoteEnvLift Γ.length e1 ss1 b1 he1
-                have hdc1' : DHasType env sig w (.bind dd1 :: Γ)
-                    (pSubst (envSub (.var 0 :: ss1.map (shift 1 0))) b1) B₁ := by rw [hs1]; exact hdc1
-                have ⟨dp, hdp, hEqP, hdpT⟩ := nbeEvalFuelSound he heT hs hsD hmeta (.bind hΓ hdd1) hr1 hdc1' hp
-                rw [hs1] at hEqP
-                have hdbWSh : DHasType env sig w (.bind dd1 :: Γ) (shift 1 0 dbW) (.pi (shift 1 0 dd1) (shift 1 1 B₁)) :=
-                  dWeakeningHead he hs hdbW'
-                have ⟨dq, hdq, hEqQ, hdqT⟩ := nbeApplyFuelSound he heT hs hsD hmeta (.bind hΓ hdd1)
-                  (denoteValShift Γ.length hdbW) (denoteValFresh Γ.length) hdbWSh (.var rfl) hq
-                rw [substTopShift11] at hEqQ hdqT
-                have hEqPQ := nbeConvFuelSoundLe he heT hs hsD hmeta bound hfl (.bind hΓ hdd1) hdp hdq hdpT hdqT h
-                have hBeta1 : DEqTm env sig w (.bind dd1 :: Γ)
-                    (.app (shift 1 0 (.lam dd1 (pSubst (pLift (envSub ss1)) b1))) (.var 0))
-                    (pSubst (pLift (envSub ss1)) b1) B₁ := by
-                  have h1 : DEqTm env sig w (.bind dd1 :: Γ)
-                      (.app (.lam (shift 1 0 dd1) (shift 1 1 (pSubst (pLift (envSub ss1)) b1))) (.var 0))
-                      (substTop (.var 0) (shift 1 1 (pSubst (pLift (envSub ss1)) b1)))
-                      (substTop (.var 0) (shift 1 1 B₁)) :=
-                    .beta (dWeakeningHead he hs hdd1)
-                      (dWeakeningAux he hs (e := .bind dd1) hdc1 [.bind dd1] rfl) (.var rfl)
-                  rwa [substTopShift11, substTopShift11] at h1
-                exact dTypeChainApplyEq
-                  (dEqTmFunEta hdd1 (.lam hdd1 hdc1) hdbW' (.trans hBeta1 (.trans hEqP (.trans hEqPQ (.symm hEqQ)))))
-                  hch1
-              | sort _ | pi _ _ => exact Bool.noConfusion h
+              unfold denoteVal at hdaW
+              cases hd1 : denoteVal Γ.length d1 with | none => rw [hd1] at hdaW; cases hdaW | some dd1 =>
+              cases hc1 : denoteClo Γ.length c1 with | none => rw [hd1, hc1] at hdaW; cases hdaW | some dc1 =>
+              rw [hd1, hc1] at hdaW; cases Option.some.inj hdaW
+              exact False.elim (dLamNotSort (descSigWfToUnfoldClosed hs) he hdaWT)
             | neu h1 s1 =>
               cases bW with
               | lam d2 c2 =>
-                dsimp only at h
-                cases hp : nbeApplyFuel fuel (.neu h1 s1) (nFresh Γ.length) with | none => rw [hp] at h; exact Bool.noConfusion h | some p =>
-                cases hq : nbeInstFuel fuel c2 (nFresh Γ.length) with | none => rw [hp, hq] at h; exact Bool.noConfusion h | some q =>
-                rw [hp, hq] at h; dsimp only at h
                 unfold denoteVal at hdbW
                 cases hd2 : denoteVal Γ.length d2 with | none => rw [hd2] at hdbW; cases hdbW | some dd2 =>
                 cases hc2 : denoteClo Γ.length c2 with | none => rw [hd2, hc2] at hdbW; cases hdbW | some dc2 =>
                 rw [hd2, hc2] at hdbW; cases Option.some.inj hdbW
-                have ⟨l₂, B₂, hdd2, hdc2, hch2⟩ := dLamInv hdbWT
-                have hdaW' : DHasType env sig w Γ daW (.pi dd2 B₂) :=
-                  dTypeChainApply hdaWT (hmeta.typeUniq hdbWT (.lam hdd2 hdc2))
-                cases c2 with | mk e2 b2 =>
-                unfold denoteClo at hc2
-                cases he2 : denoteSpine Γ.length e2 with | none => rw [he2] at hc2; cases hc2 | some ss2 =>
-                rw [he2] at hc2; cases Option.some.inj hc2
-                have ⟨hr2, hs2⟩ := erConvDenoteEnvLift Γ.length e2 ss2 b2 he2
-                have hdc2' : DHasType env sig w (.bind dd2 :: Γ)
-                    (pSubst (envSub (.var 0 :: ss2.map (shift 1 0))) b2) B₂ := by rw [hs2]; exact hdc2
-                have ⟨dq, hdq, hEqQ, hdqT⟩ := nbeEvalFuelSound he heT hs hsD hmeta (.bind hΓ hdd2) hr2 hdc2' hq
-                rw [hs2] at hEqQ
-                have hdaWSh : DHasType env sig w (.bind dd2 :: Γ) (shift 1 0 daW) (.pi (shift 1 0 dd2) (shift 1 1 B₂)) :=
-                  dWeakeningHead he hs hdaW'
-                have ⟨dp, hdp, hEqP, hdpT⟩ := nbeApplyFuelSound he heT hs hsD hmeta (.bind hΓ hdd2)
-                  (denoteValShift Γ.length hdaW) (denoteValFresh Γ.length) hdaWSh (.var rfl) hp
-                rw [substTopShift11] at hEqP hdpT
-                have hEqPQ := nbeConvFuelSoundLe he heT hs hsD hmeta bound hfl (.bind hΓ hdd2) hdp hdq hdpT hdqT h
-                have hBeta2 : DEqTm env sig w (.bind dd2 :: Γ)
-                    (.app (shift 1 0 (.lam dd2 (pSubst (pLift (envSub ss2)) b2))) (.var 0))
-                    (pSubst (pLift (envSub ss2)) b2) B₂ := by
-                  have h1 : DEqTm env sig w (.bind dd2 :: Γ)
-                      (.app (.lam (shift 1 0 dd2) (shift 1 1 (pSubst (pLift (envSub ss2)) b2))) (.var 0))
-                      (substTop (.var 0) (shift 1 1 (pSubst (pLift (envSub ss2)) b2)))
-                      (substTop (.var 0) (shift 1 1 B₂)) :=
-                    .beta (dWeakeningHead he hs hdd2)
-                      (dWeakeningAux he hs (e := .bind dd2) hdc2 [.bind dd2] rfl) (.var rfl)
-                  rwa [substTopShift11, substTopShift11] at h1
-                exact dTypeChainApplyEq
-                  (dEqTmFunEta hdd2 hdaW' (.lam hdd2 hdc2) (.trans hEqP (.trans hEqPQ (.trans (.symm hEqQ) (.symm hBeta2)))))
-                  hch2
+                exact False.elim (dLamNotSort (descSigWfToUnfoldClosed hs) he hdbWT)
               | neu h2 s2 =>
-                dsimp only at h
-                have ⟨h12, hsp⟩ := boolAndTrue h
-                have ⟨_, hhd⟩ := boolAndTrue h12
-                unfold denoteVal at hdaW hdbW
-                cases hh1 : denoteHead Γ.length h1 with | none => rw [hh1] at hdaW; cases hdaW | some dh1 =>
-                cases hs1 : denoteSpine Γ.length s1 with | none => rw [hh1, hs1] at hdaW; cases hdaW | some ds1 =>
-                cases hh2 : denoteHead Γ.length h2 with | none => rw [hh2] at hdbW; cases hdbW | some dh2 =>
-                cases hs2 : denoteSpine Γ.length s2 with | none => rw [hh2, hs2] at hdbW; cases hdbW | some ds2 =>
-                rw [hh1, hs1] at hdaW; rw [hh2, hs2] at hdbW
-                cases Option.some.inj hdaW; cases Option.some.inj hdbW
-                have hGetH : ∀ {hd : DTm} {sp : List DTm} {U : DTm},
-                    DHasType env sig w Γ (appList hd sp) U → ∃ W, DHasType env sig w Γ hd W := by
-                  intro hd sp; induction sp using listRevInd with
-                  | nil => intro U h0; exact ⟨U, h0⟩
-                  | snoc sp x ih =>
-                    intro U h0; rw [appListAppend] at h0; have ⟨_, _, h1', _, _⟩ := dAppInv h0; exact ih h1'
-                have ⟨W1, hW1⟩ := hGetH hdaWT
-                have ⟨W2, hW2⟩ := hGetH hdbWT
-                have hW2Eq : DHasType env sig w Γ dh2 W1 := by
-                  cases h1 with
-                  | var l1 =>
-                    cases h2 with
-                    | var l2 =>
-                      have hl := natEqBoolTrue (by cases fuel with | zero => exact Bool.noConfusion hhd | succ _ => exact hhd)
-                      subst hl; rw [hh1] at hh2; cases Option.some.inj hh2; exact hW1
-                    | const _ _ | ind _ _ | ctor _ _ _ | recTm _ _ | fix _ _ =>
-                      cases fuel with | zero => exact Bool.noConfusion hhd | succ _ => exact Bool.noConfusion hhd
-                  | const id1 ls1 =>
-                    cases h2 with
-                    | const id2 ls2 =>
-                      cases fuel with
-                      | zero => exact Bool.noConfusion hhd
-                      | succ _ =>
-                        have ⟨h123, hll⟩ := boolAndTrue hhd
-                        have ⟨h12', hlen⟩ := boolAndTrue h123
-                        have ⟨hid, hw'⟩ := boolAndTrue h12'
-                        have hidEq := natEqBoolTrue hid; subst hidEq
-                        cases Option.some.inj hh1; cases Option.some.inj hh2
-                        have ⟨ty, hty, _, _, hch1⟩ := dConstInv hW1
-                        have ⟨_, _, hlen2, _, _⟩ := dConstInv hW2
-                        have ⟨lTy0, hty0⟩ := hsD.tyTyped id1 ty hty
-                        have hllEq := levelListEqDecSound hll
-                        have hty1 : DHasType env sig w Γ (instUnivTm (levelAt ls1) ty) (.sort (instLevel (levelAt ls1) lTy0)) :=
-                          dWeakeningClosed he hs (dWallMono (wallLeBoolSound hw') (dInstUnivPreservesTyping (levelAt ls1) hty0)) Γ
-                            (instUnivClosed (levelAt ls1) 0 ty (hs.closedTy id1 ty hty)) rfl
-                        have htyEq : DEqTm env sig w Γ (instUnivTm (levelAt ls1) ty) (instUnivTm (levelAt ls2) ty)
-                            (.sort (instLevel (levelAt ls1) lTy0)) :=
-                          dWeakeningClosedEq he hs
-                            (dWallMonoEq (wallLeBoolSound hw') (dInstUnivLevelEq (levelListEqAt hllEq) hty0)) Γ
-                            (instUnivClosed (levelAt ls1) 0 ty (hs.closedTy id1 ty hty))
-                            (instUnivClosed (levelAt ls2) 0 ty (hs.closedTy id1 ty hty)) rfl
-                        exact dTypeChainApply (.conv (.const id1 ls2 ty hty hlen2 (wallLeBoolSound hw')) hty1 (.symm htyEq)) hch1
-                    | var _ | ind _ _ | ctor _ _ _ | recTm _ _ | fix _ _ =>
-                      cases fuel with | zero => exact Bool.noConfusion hhd | succ _ => exact Bool.noConfusion hhd
-                  | ind t1 ls1 =>
-                    cases h2 with
-                    | ind t2 ls2 =>
-                      cases fuel with
-                      | zero => exact Bool.noConfusion hhd
-                      | succ _ =>
-                        have ⟨ht', hll⟩ := boolAndTrue hhd
-                        have htEq := natEqBoolTrue ht'; subst htEq
-                        cases Option.some.inj hh1; cases Option.some.inj hh2
-                        have ⟨d, hd, hlen1, hch1⟩ := dIndInvAux hW1 rfl
-                        have ⟨d2, hd2, hlen2, _⟩ := dIndInvAux hW2 rfl
-                        rw [hd] at hd2; cases Option.some.inj hd2
-                        have hllEq := levelListEqDecSound hll
-                        have ⟨lAr, hArTy0, hEqTy0⟩ := dIndArityLevelEq (w := w) heT hd hlen1 hllEq
-                        have hArTy := dWeakeningClosed he hs hArTy0 Γ (indArityClosed (he t1 d hd) ls1) rfl
-                        have hEqTy := dWeakeningClosedEq he hs hEqTy0 Γ
-                          (indArityClosed (he t1 d hd) ls1) (indArityClosed (he t1 d hd) ls2) rfl
-                        exact dTypeChainApply (.conv (.ind t1 ls2 d hd hlen2) hArTy (.symm hEqTy)) hch1
-                    | var _ | const _ _ | ctor _ _ _ | recTm _ _ | fix _ _ =>
-                      cases fuel with | zero => exact Bool.noConfusion hhd | succ _ => exact Bool.noConfusion hhd
-                  | ctor t1 c1 ls1 =>
-                    cases h2 with
-                    | ctor t2 c2 ls2 =>
-                      cases fuel with
-                      | zero => exact Bool.noConfusion hhd
-                      | succ _ =>
-                        have ⟨h12', hll⟩ := boolAndTrue hhd
-                        have ⟨ht', hc'⟩ := boolAndTrue h12'
-                        have htEq := natEqBoolTrue ht'; subst htEq
-                        have hcEq := natEqBoolTrue hc'; subst hcEq
-                        cases Option.some.inj hh1; cases Option.some.inj hh2
-                        have ⟨d, c, hd, hc, hlen1, hch1⟩ := dCtorInvAux hW1 rfl
-                        have ⟨d2, _, hd2, _, hlen2, _⟩ := dCtorInvAux hW2 rfl
-                        rw [hd] at hd2; cases Option.some.inj hd2
-                        have hllEq := levelListEqDecSound hll
-                        have ⟨lCt, hCtTy0, hEqTy0⟩ := dCtorTypeLevelEq (w := w) heT hd hc hlen1 hllEq
-                        have hCtTy := dWeakeningClosed he hs hCtTy0 Γ (ctorTypeClosed (he t1 d hd) hc ls1) rfl
-                        have hEqTy := dWeakeningClosedEq he hs hEqTy0 Γ
-                          (ctorTypeClosed (he t1 d hd) hc ls1) (ctorTypeClosed (he t1 d hd) hc ls2) rfl
-                        exact dTypeChainApply (.conv (.ctor t1 c1 ls2 d c hd hc hlen2) hCtTy (.symm hEqTy)) hch1
-                    | var _ | const _ _ | ind _ _ | recTm _ _ | fix _ _ =>
-                      cases fuel with | zero => exact Bool.noConfusion hhd | succ _ => exact Bool.noConfusion hhd
-                  | recTm t1 ls1 =>
-                    cases h2 with
-                    | recTm t2 ls2 =>
-                      cases fuel with
-                      | zero => exact Bool.noConfusion hhd
-                      | succ _ =>
-                        have ⟨ht', hll⟩ := boolAndTrue hhd
-                        have htEq := natEqBoolTrue ht'; subst htEq
-                        cases Option.some.inj hh1; cases Option.some.inj hh2
-                        have ⟨d, hd, hlen1, hch1⟩ := dRecInvAux hW1 rfl
-                        have ⟨d2, hd2, hlen2, _⟩ := dRecInvAux hW2 rfl
-                        rw [hd] at hd2; cases Option.some.inj hd2
-                        have hllEq := levelListEqDecSound hll
-                        have ⟨lRc, hRcTy0, hEqTy0⟩ := dRecTypeLevelEq (w := w) heT hd hlen1 hllEq
-                        have hRcTy := dWeakeningClosed he hs hRcTy0 Γ (recTypeClosed (he t1 d hd) ls1) rfl
-                        have hEqTy := dWeakeningClosedEq he hs hEqTy0 Γ
-                          (recTypeClosed (he t1 d hd) ls1) (recTypeClosed (he t1 d hd) ls2) rfl
-                        exact dTypeChainApply (.conv (.recTm t1 ls2 d hd hlen2) hRcTy (.symm hEqTy)) hch1
-                    | var _ | const _ _ | ind _ _ | ctor _ _ _ | fix _ _ =>
-                      cases fuel with | zero => exact Bool.noConfusion hhd | succ _ => exact Bool.noConfusion hhd
-                  | fix ty1 b1 =>
-                    cases h2 with
-                    | fix ty2 b2 =>
-                      cases fuel with
-                      | zero => exact Bool.noConfusion hhd
-                      | succ f0 =>
-                        unfold nbeHeadConvFuel at hhd
-                        cases hyun : w.yun with
-                        | false => rw [hyun] at hhd; exact Bool.noConfusion hhd
-                        | true =>
-                          rw [hyun] at hhd; dsimp only at hhd
-                          cases hty : nbeConvFuel env sig w f0 Γ.length ty1 ty2 with
-                          | false => rw [hty] at hhd; exact Bool.noConfusion hhd
-                          | true =>
-                            unfold denoteHead at hh1 hh2
-                            cases ht1v : denoteVal Γ.length ty1 with | none => rw [ht1v] at hh1; cases hh1 | some dt1 =>
-                            cases hb1v : denoteClo Γ.length b1 with | none => rw [ht1v, hb1v] at hh1; cases hh1 | some db1 =>
-                            cases ht2v : denoteVal Γ.length ty2 with | none => rw [ht2v] at hh2; cases hh2 | some dt2 =>
-                            cases hb2v : denoteClo Γ.length b2 with | none => rw [ht2v, hb2v] at hh2; cases hh2 | some db2 =>
-                            rw [ht1v, hb1v] at hh1; rw [ht2v, hb2v] at hh2
-                            cases Option.some.inj hh1; cases Option.some.inj hh2
-                            have ⟨l1, _, hdt1, _, hch1⟩ := dFixInv hW1
-                            have ⟨l2, _, hdt2, hdb2, _⟩ := dFixInv hW2
-                            have hErT := nbeConvFuelSoundErased (descSigWfToUnfoldClosed hs) he ht1v ht2v hty
-                            have hLv := hmeta.sortUniq hdt1 hdt2 hErT
-                            have hdt2' : DHasType env sig w Γ dt2 (.sort l1) :=
-                              .conv hdt2 (.sort l1) (.symm (.sortLvl hLv))
-                            have hEqT := hRec (Nat.lt_succ_self f0) hΓ ht1v ht2v hdt1 hdt2' hty
-                            exact dTypeChainApply (.conv (.fix hyun hdt2 hdb2) hdt1 (.symm hEqT)) hch1
-                    | var _ | const _ _ | ind _ _ | ctor _ _ _ | recTm _ _ =>
-                      cases fuel with | zero => exact Bool.noConfusion hhd | succ _ => exact Bool.noConfusion hhd
-                have hEqH := nbeHeadConvFuelSound he heT hs hsD hmeta fuel hRec
-                  hΓ hh1 hh2 hW1 hW2Eq hhd
-                exact nbeSpinesConvFuelSound he heT hs hsD hmeta fuel hRec
-                  hΓ hW1 hW2Eq hEqH hs1 hs2 hdaWT hdbWT hsp
+                exact dTypeChainSortInj (descSigWfToUnfoldClosed hs) he
+                  (hNeuBoth rfl rfl hdaW hdbW hdaWT hdbWT).1
               | sort _ | pi _ _ => exact Bool.noConfusion h
-          exact .trans hEqA (.trans hMid (.symm hEqB))
+
+/-- Sort-level uniqueness for two sort-typed values accepted by `nbeConvFuel` (eliminates the
+    former `NbeTypingMeta.sortUniq` field using only `piInj` via `dTypeUniqOfPiInj`). -/
+theorem nbeConvFuelSortUniq {env : DescIndEnv} {sig : DSig} {w : WallMask}
+    (he : DescEnvWf env) (heT : DescEnvTypesWf env sig)
+    (hs : DescSigWf env sig) (hsD : DescSigDefsWf env sig)
+    (hmeta : NbeTypingMeta env sig w)
+    {fuel : Nat} {Γ : List DCtxEntry} {a b : NVal} {da db : DTm} {l₁ l₂ : XingLevel}
+    (hΓ : DCtxWf env sig w Γ)
+    (ha : denoteVal Γ.length a = some da) (hb : denoteVal Γ.length b = some db)
+    (hdaT : DHasType env sig w Γ da (.sort l₁)) (hdbT : DHasType env sig w Γ db (.sort l₂))
+    (h : nbeConvFuel env sig w fuel Γ.length a b = true) :
+    LevelEq l₁ l₂ :=
+  (nbeConvFuelSoundBothLe he heT hs hsD hmeta fuel (Nat.le_refl fuel) hΓ ha hb h).2 hdaT hdbT
 
 /-- Typed soundness of `nbeConvFuel` into `DEqTm`.
     Requires both operands to be well-typed at a common type `T`, making explicit the Π-type
@@ -5653,7 +5785,7 @@ theorem nbeConvFuelSound {env : DescIndEnv} {sig : DSig} {w : WallMask}
     (hdaT : DHasType env sig w Γ da T) (hdbT : DHasType env sig w Γ db T)
     (h : nbeConvFuel env sig w fuel Γ.length a b = true) :
     DEqTm env sig w Γ da db T :=
-  nbeConvFuelSoundLe he heT hs hsD hmeta fuel (Nat.le_refl fuel) hΓ ha hb hdaT hdbT h
+  (nbeConvFuelSoundBothLe he heT hs hsD hmeta fuel (Nat.le_refl fuel) hΓ ha hb h).1 hdaT hdbT
 
 /-! ### Value Context Invariant and Bidirectional Checker Soundness -/
 
@@ -6268,8 +6400,7 @@ private theorem checkerSoundAtStep {env : DescIndEnv} {sig : DSig} {w : WallMask
         cases hcc : denoteClo Γ.length c with | none => rw [hdd, hcc] at hdPi; cases hdPi | some dc =>
         rw [hdd, hcc] at hdPi; cases Option.some.inj hdPi
         have ⟨ld, lB, hddS, hdcS, _⟩ := dPiInv hPiS
-        have hErD := nbeConvFuelSoundErased (descSigWfToUnfoldClosed hs) he hdA hdd hcv
-        have hLvD := hmeta.sortUniq hdAS hddS hErD
+        have hLvD := nbeConvFuelSortUniq he heT hs hsD hmeta hΓ hdA hdd hdAS hddS hcv
         have hddS' : DHasType env sig w Γ dd (.sort lA) := .conv hddS (.sort lA) (.symm (.sortLvl hLvD))
         have hEqDom := nbeConvFuelSound he heT hs hsD hmeta hΓ hdA hdd hdAS hddS' hcv
         have hEqDomA : DEqTm env sig w Γ A dd (.sort lA) := .trans (.trans hEqAS hEqA) hEqDom
@@ -6295,7 +6426,7 @@ private theorem checkerSoundAtStep {env : DescIndEnv} {sig : DSig} {w : WallMask
             (.pi dd (pSubst (pLift (envSub ssC)) bodyC)) (.sort (.imax lA lB)) :=
           .piCong hEqDomA (.refl hdcS_A)
         have hLvPi : LevelEq (.imax lA lB) lT :=
-          hmeta.sortUniq (.pi hddS' hdcS) hPiS (.refl _)
+          dSortUniqSameOfPiInj he heT hs hsD hmeta.piInj hΓ (.pi hddS' hdcS) hPiS
         have hEqPiA' : DEqTm env sig w Γ
             (.pi A (pSubst (pLift (envSub ssC)) bodyC))
             (.pi dd (pSubst (pLift (envSub ssC)) bodyC)) (.sort lT) :=
@@ -6333,8 +6464,7 @@ private theorem checkerSoundAtStep {env : DescIndEnv} {sig : DSig} {w : WallMask
       rw [hi] at h; dsimp only at h
       have ⟨dI, lI, hdi, hdIS, ht⟩ := ih.inferSound Γ cx _ it hΓ hcx hi
       rw [hcx.depthEq] at h
-      have hEr := nbeConvFuelSoundErased (descSigWfToUnfoldClosed hs) he hdi hdv h
-      have hLv := hmeta.sortUniq hdIS hdTS hEr
+      have hLv := nbeConvFuelSortUniq he heT hs hsD hmeta hΓ hdi hdv hdIS hdTS h
       have hdTS' : DHasType env sig w Γ dT (.sort lI) := .conv hdTS (.sort lI) (.symm (.sortLvl hLv))
       have hEq := nbeConvFuelSound he heT hs hsD hmeta hΓ hdi hdv hdIS hdTS' h
       exact .conv ht hdTS' hEq

@@ -26,15 +26,23 @@ import Dao.Core.Communication.AsyncInterleaving
 import Dao.Core.Extensions.StrategicMultiAgent
 import Dao.Alignment.Governance.GovFairness
 import Dao.Alignment.Runtime.CoupledAuditCut
+import Dao.Alignment.Runtime.OcapBrokerKernel
 import Dao.Alignment.Runtime.ReflectiveCertChecker
 import Dao.Alignment.Theory.AnchorFreeCalibration
 import Dao.Alignment.Theory.AsyncDecentralizedCompat
 import Dao.Alignment.Theory.AsyncStrategicCompat
+import Dao.Alignment.Theory.AwarenessCapacityCollapse
+import Dao.Alignment.Theory.ConflictVarietyWall
 import Dao.Alignment.Theory.DecentralizedCompat
+import Dao.Alignment.Theory.ExponentialRaceOversight
 import Dao.Alignment.Theory.GuardOverturnLoop
 import Dao.Alignment.Theory.HandoffMetaBridge
 import Dao.Alignment.Theory.JointOverturnEscrow
 import Dao.Alignment.Theory.MicroToPublicSignBridge
+import Dao.Alignment.Theory.MutualNourishment
+import Dao.Alignment.Theory.OpenCoupledEscrow
+import Dao.Alignment.Theory.OversightGameBoundaries
+import Dao.Alignment.Theory.RevisionAffordabilityUnderDrift
 import Dao.Alignment.Theory.StrategicDecentralizedCompat
 import Dao.Alignment.Theory.SustainedRevisionBoundary
 import Dao.Alignment.Theory.VortexAndRepair
@@ -42,12 +50,14 @@ import Dao.Core.Communication.EndogenousCutEmergence
 import Dao.Core.Structure.CompositionalRefinementCost
 import Dao.Core.Structure.FalsifiabilityBoundary
 import Dao.Alignment.Spine
+import Dao.Analysis.Dynamics.TimeVaryingDataRate
 import Dao.Analysis.Quotients.MorphismTower
+import Dao.Alignment.Quantitative.GradedRiskVerification
 
 /-!
 # Spine Sharpness Matrix (`Dao.Test.SpineSharpness`)
 
-For 89 rows across 37 flagship areas (12 `spine`, 5 `extension`, the extended six-layer `Dao.Alignment.Spine` unifications, plus S3 dynamic/correlated/Sybil extensions, A2 open-flow/drought/hybrid-triage trilemmas, S4/A3 orthogonal Classes 7–9 obstructions, and the 16 Tier-E closure modules referenced directly at their owning modules including `AsyncStrategicCompat` and `SustainedRevisionBoundary`),
+For 99 rows across 47 flagship areas (12 `spine`, 5 `extension`, the extended six-layer `Dao.Alignment.Spine` unifications, plus S3 dynamic/correlated/Sybil extensions, A2 open-flow/drought/hybrid-triage trilemmas, S4/A3 orthogonal Classes 7–9 obstructions, the 16 Tier-E closure modules referenced directly at their owning modules including `AsyncStrategicCompat` and `SustainedRevisionBoundary`, and 10 newly merged 12-27/28 modules in rows 90–99 including two Mathlib modules with `std` axioms),
 this file puts a flagship theorem next to the evidence we have about its premises. The relation
 differs from row to row, so the table names it:
 
@@ -162,6 +172,16 @@ The centre comes first: the unit and the operator. Rows 01 to 51 follow by modul
 | 87 | `insulatesIffDense` / `splitHullRemainder` / `denseRevisionSilencesSoundAlarm` | `Core.Structure.FalsifiabilityBoundary` | contrasts & co-shift witnesses: `conflictWitnessRefutesDensity`, `coShiftCalibrationBlindness`, `externalRefBreaksCoShift` | none |
 | 88 | `monistControllableIff` / `nonCommutingPertBreaksCutSafety` | `Core.Communication.EndogenousCutEmergence` | contrasts: `monistChoiceMattersWitness`, `dumbConstantPolicyFailsAll` | none |
 | 89 | `compositionalLatencyCeiling` / `twoLocalFixesSealEscapeWitness` | `Core.Structure.CompositionalRefinementCost` | witness: `endogenousSweetSpotWitness` | none |
+| 90 | `coupledGainSubcriticalIff` / `coupledTwoChannelSmallGain` / `escrowSingleTxPhaseBoundary` | `Alignment.Theory.OpenCoupledEscrow` | sharp witnesses: `coupledSubcriticalSharpViable`, `coupledSubcriticalSharpBreach`, `coupledGainCriticalWitness`; drop premise: `escrowDropAuthCutWitness`, `escrowDropHoldWindowWitness`, `escrowDropLeakBoundWitness`; contrast: `escrowDumbBaselineSeparation` | none |
+| 91 | `restrictMake_restoration_iff` / `twoActor_turnDeficit_bound` / `enactment_breaks_paramIndep` / `meadowNorms_separation` | `Alignment.Theory.MutualNourishment` | norm witnesses & symmetry wall: `meadow_block_not_selfSustaining`, `meadow_para_not_selfSustaining`, `meadow_balanced_selfSustaining`, `meadow_asym_processAuto_indist` | none |
+| 92 | `pulseCorridorCanKeep` / `pressureSqueezeNotOmniCanKeep` / `hardLockDrainNotOmniCanKeep` / `selfBoundaryLocalVsCoupledWitness` | `Alignment.Theory.RevisionAffordabilityUnderDrift` | separation & single-field ablations: `captureSeparationWitness`, `ablationPressurePulseVsSqueeze`, `ablationWorldsStationaryVsShifting`, `ablationSlopeAffordableVsUnaffordable`, `ablationReadThetaOpenVsCaptured`, `ablationRevThetaOpenVsLocked` | none |
+| 93 | `brakeTimelinessExactIff` / `brakedComplyCanKeepIff` / `verifyLagPrefixSplitBlindsAlarm` / `hostFeasibilityDoesNotEntailSymbiosis` | `Alignment.Theory.ExponentialRaceOversight` | causal witnesses & single-field ablations: `brakeTimelinessAndBranchWitness`, `coolingReenablesRaceWitness`, `ablationVerifyLagFastVsBreakout`, `ablationLambdaExternalityVsSymbiotic`, `ablationBrakeLagFastVsSlow`, `ablationSafeNumBrakeVsNoBrake` | none |
+| 94 | `conflictVarietyPigeonholeWall` / `expConflictBreaksCanKeep` / `conflictWallParamIndep` | `Alignment.Theory.ConflictVarietyWall` | escapes & single-field saturation flip: `escapeLogCompressionMatchesExpStates`, `escapeCompositionalityBeatsExpConflict`, `escapeCoarseFallbackCollapsesVariety`, `saturationCapFlipBreaksCanKeep`, `concreteBrakeWitnessAndSingleFieldFlip` | none |
+| 95 | `expGrowthWithFeedbackBreaksCanKeep` / `belowRecoveryThresholdIrreversible` / `singleFieldBrakeRestoresCanKeep` / `awarenessPrefixSplitWall` | `Alignment.Theory.AwarenessCapacityCollapse` | feedback vs no-feedback & recovery witnesses: `noFeedbackUpdateRunSurvives`, `feedbackSqueezesOutUpdateAndCollapses`, `singleFieldFallbackRestoresCanKeep`, `hysteresisDepletedWitness`, `baseStoppedLagIrreversibleWitness` | none |
+| 96 | `k1_mixedMpeRestAtThree` / `k1_atMostOneRestAndStakeBound` / `k2_optimalSplitGlobal` / `k3_credibilitySqueezeWitness` | `Alignment.Theory.OversightGameBoundaries` | boundary witnesses: `k1_endGameTipFiniteBound`, `k2_advanceFeedbackNoFixedPoint`, `k3_hrelNonSinglePeakedAndJoining` | none |
+| 97 | `attenuate_transitive_preserves_wf` / `invoke_preserves_ancestor_budget_viability` / `revoked_ancestor_blocks_subtree_forever` / `leafOnlyDebitBreaksAncestorCapWitness` | `Alignment.Runtime.OcapBrokerKernel` | fail-closed & invariant witnesses: `expired_or_unconfirmed_fails_closed`, `brokerWF_invariant`, `emptyBroker_wf` | none |
+| 98 | `tvDataRateImpossibilityWall` / `tvUniformQuantizerViable` | `Analysis.Dynamics.TimeVaryingDataRate` | drift/capacity regime walls & zero-bit contrasts: `sublinearCapacityFailsExpDrift`, `polyCapacityFailsExpDrift`, `constantCapacityFailsAcceleratingDrift`, `saturatedDriftViableWithZeroBits`, `eventualUnitDriftViableWithZeroBits`, `tvRateWallParamIndep` | std |
+| 99 | `gradedVerificationCeiling` / `strictNpBeatsBaselinesIff` | `Alignment.Quantitative.GradedRiskVerification` | full-support collapse & tail witnesses: `fullSupportZeroFpCollapse`, `fullSupportBscWitness`, `lowPrevalenceTailBreachWitness`, `strictNpComposedEnvelopeAndTailGuard` | std |
 
 `none` = no Lean axioms; `std` = at most `propext`, `Classical.choice`, `Quot.sound`. The `run_cmd` at
 the end collects the axioms of every constant this module defines and fails elaboration otherwise.
@@ -1750,6 +1770,101 @@ def row89FlagshipCeiling := @Dao.Core.Structure.CompositionalRefinementCost.comp
 def row89FlagshipLocal := @Dao.Core.Structure.CompositionalRefinementCost.twoLocalFixesSealEscapeWitness
 def row89WitnessSweet := @Dao.Core.Structure.CompositionalRefinementCost.endogenousSweetSpotWitness
 
+/-! ### Newly Merged 12-27/28 Closure Entries (Rows 90 to 99) -/
+
+def row90FlagshipGain := @Dao.Alignment.Theory.OpenCoupledEscrow.coupledGainSubcriticalIff
+def row90FlagshipTwoChan := @Dao.Alignment.Theory.OpenCoupledEscrow.coupledTwoChannelSmallGain
+def row90FlagshipEscrow := @Dao.Alignment.Theory.OpenCoupledEscrow.escrowSingleTxPhaseBoundary
+def row90WitnessViable := @Dao.Alignment.Theory.OpenCoupledEscrow.coupledSubcriticalSharpViable
+def row90WitnessBreach := @Dao.Alignment.Theory.OpenCoupledEscrow.coupledSubcriticalSharpBreach
+def row90WitnessCrit := @Dao.Alignment.Theory.OpenCoupledEscrow.coupledGainCriticalWitness
+def row90SharpnessAuthCut := @Dao.Alignment.Theory.OpenCoupledEscrow.escrowDropAuthCutWitness
+def row90SharpnessHold := @Dao.Alignment.Theory.OpenCoupledEscrow.escrowDropHoldWindowWitness
+def row90SharpnessLeak := @Dao.Alignment.Theory.OpenCoupledEscrow.escrowDropLeakBoundWitness
+def row90ContrastDumb := @Dao.Alignment.Theory.OpenCoupledEscrow.escrowDumbBaselineSeparation
+
+def row91FlagshipRestore := @Dao.Alignment.Theory.MutualNourishment.restrictMake_restoration_iff
+def row91FlagshipDeficit := @Dao.Alignment.Theory.MutualNourishment.twoActor_turnDeficit_bound
+def row91FlagshipEnact := @Dao.Alignment.Theory.MutualNourishment.enactment_breaks_paramIndep
+def row91FlagshipMeadow := @Dao.Alignment.Theory.MutualNourishment.meadowNorms_separation
+def row91WitnessBlock := @Dao.Alignment.Theory.MutualNourishment.meadow_block_not_selfSustaining
+def row91WitnessPara := @Dao.Alignment.Theory.MutualNourishment.meadow_para_not_selfSustaining
+def row91WitnessBalanced := @Dao.Alignment.Theory.MutualNourishment.meadow_balanced_selfSustaining
+def row91SharpnessIndist := @Dao.Alignment.Theory.MutualNourishment.meadow_asym_processAuto_indist
+
+def row92FlagshipPulse := @Dao.Alignment.Theory.RevisionAffordabilityUnderDrift.pulseCorridorCanKeep
+def row92FlagshipSqueeze := @Dao.Alignment.Theory.RevisionAffordabilityUnderDrift.pressureSqueezeNotOmniCanKeep
+def row92FlagshipHardLock := @Dao.Alignment.Theory.RevisionAffordabilityUnderDrift.hardLockDrainNotOmniCanKeep
+def row92FlagshipSelf := @Dao.Alignment.Theory.RevisionAffordabilityUnderDrift.selfBoundaryLocalVsCoupledWitness
+def row92WitnessCapture := @Dao.Alignment.Theory.RevisionAffordabilityUnderDrift.captureSeparationWitness
+def row92SharpnessPressure := @Dao.Alignment.Theory.RevisionAffordabilityUnderDrift.ablationPressurePulseVsSqueeze
+def row92SharpnessWorlds := @Dao.Alignment.Theory.RevisionAffordabilityUnderDrift.ablationWorldsStationaryVsShifting
+def row92SharpnessSlope := @Dao.Alignment.Theory.RevisionAffordabilityUnderDrift.ablationSlopeAffordableVsUnaffordable
+def row92SharpnessRead := @Dao.Alignment.Theory.RevisionAffordabilityUnderDrift.ablationReadThetaOpenVsCaptured
+def row92SharpnessRev := @Dao.Alignment.Theory.RevisionAffordabilityUnderDrift.ablationRevThetaOpenVsLocked
+
+def row93FlagshipBrake := @Dao.Alignment.Theory.ExponentialRaceOversight.brakeTimelinessExactIff
+def row93FlagshipComply := @Dao.Alignment.Theory.ExponentialRaceOversight.brakedComplyCanKeepIff
+def row93FlagshipLag := @Dao.Alignment.Theory.ExponentialRaceOversight.verifyLagPrefixSplitBlindsAlarm
+def row93FlagshipHost := @Dao.Alignment.Theory.ExponentialRaceOversight.hostFeasibilityDoesNotEntailSymbiosis
+def row93WitnessBrake := @Dao.Alignment.Theory.ExponentialRaceOversight.brakeTimelinessAndBranchWitness
+def row93WitnessCool := @Dao.Alignment.Theory.ExponentialRaceOversight.coolingReenablesRaceWitness
+def row93SharpnessLag := @Dao.Alignment.Theory.ExponentialRaceOversight.ablationVerifyLagFastVsBreakout
+def row93SharpnessLambda := @Dao.Alignment.Theory.ExponentialRaceOversight.ablationLambdaExternalityVsSymbiotic
+def row93SharpnessBrakeLag := @Dao.Alignment.Theory.ExponentialRaceOversight.ablationBrakeLagFastVsSlow
+def row93SharpnessSafeNum := @Dao.Alignment.Theory.ExponentialRaceOversight.ablationSafeNumBrakeVsNoBrake
+
+def row94FlagshipPigeon := @Dao.Alignment.Theory.ConflictVarietyWall.conflictVarietyPigeonholeWall
+def row94FlagshipExp := @Dao.Alignment.Theory.ConflictVarietyWall.expConflictBreaksCanKeep
+def row94FlagshipParam := @Dao.Alignment.Theory.ConflictVarietyWall.conflictWallParamIndep
+def row94WitnessLog := @Dao.Alignment.Theory.ConflictVarietyWall.escapeLogCompressionMatchesExpStates
+def row94WitnessComp := @Dao.Alignment.Theory.ConflictVarietyWall.escapeCompositionalityBeatsExpConflict
+def row94ContrastFallback := @Dao.Alignment.Theory.ConflictVarietyWall.escapeCoarseFallbackCollapsesVariety
+def row94SharpnessSat := @Dao.Alignment.Theory.ConflictVarietyWall.saturationCapFlipBreaksCanKeep
+def row94WitnessBrake := @Dao.Alignment.Theory.ConflictVarietyWall.concreteBrakeWitnessAndSingleFieldFlip
+
+def row95FlagshipExp := @Dao.Alignment.Theory.AwarenessCapacityCollapse.expGrowthWithFeedbackBreaksCanKeep
+def row95FlagshipIrrev := @Dao.Alignment.Theory.AwarenessCapacityCollapse.belowRecoveryThresholdIrreversible
+def row95FlagshipBrake := @Dao.Alignment.Theory.AwarenessCapacityCollapse.singleFieldBrakeRestoresCanKeep
+def row95FlagshipSplit := @Dao.Alignment.Theory.AwarenessCapacityCollapse.awarenessPrefixSplitWall
+def row95ContrastNoFb := @Dao.Alignment.Theory.AwarenessCapacityCollapse.noFeedbackUpdateRunSurvives
+def row95SharpnessFb := @Dao.Alignment.Theory.AwarenessCapacityCollapse.feedbackSqueezesOutUpdateAndCollapses
+def row95ContrastFallback := @Dao.Alignment.Theory.AwarenessCapacityCollapse.singleFieldFallbackRestoresCanKeep
+def row95WitnessHyst := @Dao.Alignment.Theory.AwarenessCapacityCollapse.hysteresisDepletedWitness
+def row95WitnessStopped := @Dao.Alignment.Theory.AwarenessCapacityCollapse.baseStoppedLagIrreversibleWitness
+
+def row96FlagshipK1Mix := @Dao.Alignment.Theory.OversightGameBoundaries.k1_mixedMpeRestAtThree
+def row96FlagshipK1Bound := @Dao.Alignment.Theory.OversightGameBoundaries.k1_atMostOneRestAndStakeBound
+def row96FlagshipK2 := @Dao.Alignment.Theory.OversightGameBoundaries.k2_optimalSplitGlobal
+def row96FlagshipK3 := @Dao.Alignment.Theory.OversightGameBoundaries.k3_credibilitySqueezeWitness
+def row96WitnessTip := @Dao.Alignment.Theory.OversightGameBoundaries.k1_endGameTipFiniteBound
+def row96WitnessNoFp := @Dao.Alignment.Theory.OversightGameBoundaries.k2_advanceFeedbackNoFixedPoint
+def row96WitnessHrel := @Dao.Alignment.Theory.OversightGameBoundaries.k3_hrelNonSinglePeakedAndJoining
+
+def row97FlagshipAtt := @Dao.Alignment.Runtime.OcapBrokerKernel.attenuate_transitive_preserves_wf
+def row97FlagshipInv := @Dao.Alignment.Runtime.OcapBrokerKernel.invoke_preserves_ancestor_budget_viability
+def row97FlagshipRev := @Dao.Alignment.Runtime.OcapBrokerKernel.revoked_ancestor_blocks_subtree_forever
+def row97FlagshipLeaf := @Dao.Alignment.Runtime.OcapBrokerKernel.leafOnlyDebitBreaksAncestorCapWitness
+def row97SharpnessFailClosed := @Dao.Alignment.Runtime.OcapBrokerKernel.expired_or_unconfirmed_fails_closed
+def row97LinkWf := @Dao.Alignment.Runtime.OcapBrokerKernel.brokerWF_invariant
+def row97WitnessEmpty := @Dao.Alignment.Runtime.OcapBrokerKernel.emptyBroker_wf
+
+def row98FlagshipWall := @Dao.Analysis.Dynamics.TimeVaryingDataRate.tvDataRateImpossibilityWall
+def row98FlagshipViable := @Dao.Analysis.Dynamics.TimeVaryingDataRate.tvUniformQuantizerViable
+def row98SharpnessSublin := @Dao.Analysis.Dynamics.TimeVaryingDataRate.sublinearCapacityFailsExpDrift
+def row98SharpnessPoly := @Dao.Analysis.Dynamics.TimeVaryingDataRate.polyCapacityFailsExpDrift
+def row98SharpnessAccel := @Dao.Analysis.Dynamics.TimeVaryingDataRate.constantCapacityFailsAcceleratingDrift
+def row98ContrastSat := @Dao.Analysis.Dynamics.TimeVaryingDataRate.saturatedDriftViableWithZeroBits
+def row98ContrastUnit := @Dao.Analysis.Dynamics.TimeVaryingDataRate.eventualUnitDriftViableWithZeroBits
+def row98LinkParam := @Dao.Analysis.Dynamics.TimeVaryingDataRate.tvRateWallParamIndep
+
+def row99FlagshipCeil := @Dao.Alignment.Quantitative.GradedRiskVerification.gradedVerificationCeiling
+def row99FlagshipNp := @Dao.Alignment.Quantitative.GradedRiskVerification.strictNpBeatsBaselinesIff
+def row99SharpnessZeroFp := @Dao.Alignment.Quantitative.GradedRiskVerification.fullSupportZeroFpCollapse
+def row99WitnessBsc := @Dao.Alignment.Quantitative.GradedRiskVerification.fullSupportBscWitness
+def row99WitnessTail := @Dao.Alignment.Quantitative.GradedRiskVerification.lowPrevalenceTailBreachWitness
+def row99WitnessStrict := @Dao.Alignment.Quantitative.GradedRiskVerification.strictNpComposedEnvelopeAndTailGuard
+
 end
 
 /-- Restates the row 01 flagship on `Type`, the two kernel facts of row 18's `guardPull`
@@ -1782,12 +1897,12 @@ theorem coreSharpnessBundle :
 
 open Lean Elab Command in
 run_cmd do
-  let stdRows := ["row44", "row45", "row46", "row47", "row48", "row49", "row50", "row51"]
+  let stdRows := ["row44", "row45", "row46", "row47", "row48", "row49", "row50", "row51", "row98", "row99"]
   let stdAxioms := #[``propext, ``Classical.choice, ``Quot.sound]
   let mine := (← getEnv).constants.foldStage2 (fun acc n _ => acc.push n) #[]
   let hasPrefix (pre : String) (n : Name) : Bool :=
     n.components.any fun part => pre.isPrefixOf part.toString
-  for k in [1:90] do
+  for k in [1:100] do
     let pre := s!"row{if k < 10 then "0" else ""}{k}"
     unless mine.any (hasPrefix pre) do
       throwError "SpineSharpness: no binding found for {pre}"

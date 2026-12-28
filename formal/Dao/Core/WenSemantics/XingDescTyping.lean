@@ -8386,6 +8386,17 @@ theorem dWeakeningClosed {env : DescIndEnv} {sig : DSig} {w : WallMask}
   rw [listAppendNil, shiftClosedZero Γ.length 0 ht, shiftClosedZero Γ.length 0 hT] at h1
   exact h1
 
+/-- Weakening a closed typed conversion derivation from `[]` into any context `Γ`. -/
+theorem dWeakeningClosedEq {env : DescIndEnv} {sig : DSig} {w : WallMask}
+    (he : DescEnvWf env) (hs : DescSigWf env sig)
+    {t u T : DTm} (h : DEqTm env sig w [] t u T) (Γ : List DCtxEntry)
+    (ht : isClosedAt 0 t = true) (hu : isClosedAt 0 u = true) (hT : isClosedAt 0 T = true) :
+    DEqTm env sig w Γ t u T := by
+  have h1 := dWeakeningEq he hs h Γ
+  rw [listAppendNil, shiftClosedZero Γ.length 0 ht, shiftClosedZero Γ.length 0 hu,
+      shiftClosedZero Γ.length 0 hT] at h1
+  exact h1
+
 /-! ### 5.3 Substitution (`dSubstPreservesTyping`, `dSubstPreservesTypingDefn`) -/
 
 /-- Entry-matching invariant unifying `.bind` and `.defn` substitution proofs. -/
@@ -9916,6 +9927,441 @@ theorem dHasTypeValidType {env : DescIndEnv} {sig : DSig} {w : WallMask}
     let ⟨l, hty⟩ := heT.recTyped tag d recLvls hd hlen
     ⟨l, dWeakeningClosed he hs (dWallMono (wallLeLi w) hty) Γ (recTypeClosed (he tag d hd) recLvls) rfl⟩
   | _, _, _, _, .conv _ hB _ => ⟨_, hB⟩
+
+/-! #### Inductive/Constructor/Recursor Inversion, `DEqTm` Validity, and Type Uniqueness from `piInj` -/
+
+private theorem dIndInvAux {env : DescIndEnv} {sig : DSig} {w : WallMask}
+    {Γ : List DCtxEntry} {tm T : DTm} (h : DHasType env sig w Γ tm T) :
+    ∀ {tag : Nat} {lvls : List XingLevel}, tm = .ind tag lvls →
+      ∃ d, env tag = some d ∧ lvls.length = d.univParams ∧ DTypeChain env sig w Γ (indArity d lvls) T :=
+  match h with
+  | .ind tag lvls d hd hlen => fun ht => by cases ht; exact ⟨d, hd, hlen, .refl _⟩
+  | .conv ht0 hB hEq => fun ht =>
+    let ⟨d, hd, hlen, hch⟩ := dIndInvAux ht0 ht
+    ⟨d, hd, hlen, .step hch hB hEq⟩
+  | .var _ | .sort _ | .const _ _ _ _ _ _ | .pi _ _ | .lam _ _ | .app _ _
+  | .letBind _ _ _ | .fix _ _ _ | .ctor _ _ _ _ _ _ _ _ | .recTm _ _ _ _ _ =>
+    fun ht => nomatch ht
+
+theorem dIndInv {env : DescIndEnv} {sig : DSig} {w : WallMask}
+    {Γ : List DCtxEntry} {tag : Nat} {lvls : List XingLevel} {T : DTm}
+    (h : DHasType env sig w Γ (.ind tag lvls) T) :
+    ∃ d, env tag = some d ∧ lvls.length = d.univParams ∧ DTypeChain env sig w Γ (indArity d lvls) T :=
+  dIndInvAux h rfl
+
+private theorem dCtorInvAux {env : DescIndEnv} {sig : DSig} {w : WallMask}
+    {Γ : List DCtxEntry} {tm T : DTm} (h : DHasType env sig w Γ tm T) :
+    ∀ {tag ci : Nat} {lvls : List XingLevel}, tm = .ctor tag ci lvls →
+      ∃ d c, env tag = some d ∧ getCtorDesc d.ctors ci = some c ∧
+        lvls.length = d.univParams ∧ DTypeChain env sig w Γ (ctorType tag d c lvls) T :=
+  match h with
+  | .ctor tag ci lvls d c hd hc hlen => fun ht => by cases ht; exact ⟨d, c, hd, hc, hlen, .refl _⟩
+  | .conv ht0 hB hEq => fun ht =>
+    let ⟨d, c, hd, hc, hlen, hch⟩ := dCtorInvAux ht0 ht
+    ⟨d, c, hd, hc, hlen, .step hch hB hEq⟩
+  | .var _ | .sort _ | .const _ _ _ _ _ _ | .ind _ _ _ _ _ | .pi _ _ | .lam _ _ | .app _ _
+  | .letBind _ _ _ | .fix _ _ _ | .recTm _ _ _ _ _ =>
+    fun ht => nomatch ht
+
+theorem dCtorInv {env : DescIndEnv} {sig : DSig} {w : WallMask}
+    {Γ : List DCtxEntry} {tag ci : Nat} {lvls : List XingLevel} {T : DTm}
+    (h : DHasType env sig w Γ (.ctor tag ci lvls) T) :
+    ∃ d c, env tag = some d ∧ getCtorDesc d.ctors ci = some c ∧
+      lvls.length = d.univParams ∧ DTypeChain env sig w Γ (ctorType tag d c lvls) T :=
+  dCtorInvAux h rfl
+
+private theorem dRecInvAux {env : DescIndEnv} {sig : DSig} {w : WallMask}
+    {Γ : List DCtxEntry} {tm T : DTm} (h : DHasType env sig w Γ tm T) :
+    ∀ {tag : Nat} {lvls : List XingLevel}, tm = .recTm tag lvls →
+      ∃ d, env tag = some d ∧ lvls.length = recLevelArity d ∧ DTypeChain env sig w Γ (recType tag d lvls) T :=
+  match h with
+  | .recTm tag lvls d hd hlen => fun ht => by cases ht; exact ⟨d, hd, hlen, .refl _⟩
+  | .conv ht0 hB hEq => fun ht =>
+    let ⟨d, hd, hlen, hch⟩ := dRecInvAux ht0 ht
+    ⟨d, hd, hlen, .step hch hB hEq⟩
+  | .var _ | .sort _ | .const _ _ _ _ _ _ | .ind _ _ _ _ _ | .pi _ _ | .lam _ _ | .app _ _
+  | .letBind _ _ _ | .fix _ _ _ | .ctor _ _ _ _ _ _ _ _ =>
+    fun ht => nomatch ht
+
+theorem dRecInv {env : DescIndEnv} {sig : DSig} {w : WallMask}
+    {Γ : List DCtxEntry} {tag : Nat} {lvls : List XingLevel} {T : DTm}
+    (h : DHasType env sig w Γ (.recTm tag lvls) T) :
+    ∃ d, env tag = some d ∧ lvls.length = recLevelArity d ∧ DTypeChain env sig w Γ (recType tag d lvls) T :=
+  dRecInvAux h rfl
+
+/-- A `lam` term cannot be typed at a `sort` (even under typed function `η` and `fix`). -/
+theorem dLamNotSort {env : DescIndEnv} {sig : DSig} {w : WallMask}
+    (hc : DescSigUnfoldClosed sig) (he : DescEnvWf env)
+    {Γ : List DCtxEntry} {A b : DTm} {l : XingLevel}
+    (h : DHasType env sig w Γ (.lam A b) (.sort l)) : False := by
+  have ⟨_, _, _, _, hch⟩ := dLamInv h
+  have ⟨_, _, h1, h2, hl⟩ := erConvChurchRosser hc he (dTypeChainToErConv hc he hch)
+  have ⟨a', b', hc1, _, _⟩ := erParStepsPiInv h1
+  rw [hc1, erParStepsSortInv h2] at hl
+  cases hl
+
+/-- Pointwise level-equal universe substitutions produce `DEqTm`-convertible instances of any
+    well-typed term. -/
+theorem dInstUnivLevelEq {env : DescIndEnv} {sig : DSig} {w : WallMask}
+    {sub₁ sub₂ : Nat → XingLevel} (hsub : ∀ k, LevelEq (sub₁ k) (sub₂ k)) :
+    ∀ {Γ : List DCtxEntry} {t T : DTm},
+      DHasType env sig w Γ t T →
+      DEqTm env sig w (instUnivCtx sub₁ Γ) (instUnivTm sub₁ t) (instUnivTm sub₂ t) (instUnivTm sub₁ T)
+  | Γ, _, _, .var hk => .refl (.var (lookupTyInstUniv sub₁ Γ _ _ hk))
+  | _, _, _, .sort l => .sortLvl (instLevelEqCongr hsub l)
+  | _, _, _, .const id ls ty hty hlen hw => by
+    rw [instUnivTmLevelAt' sub₁ ls ty]
+    exact .constLvl id ty hty ((listMapLen (instLevel sub₁) ls).trans hlen)
+      (instLevelListEqCongr hsub ls) hw
+  | _, _, _, .ind tag lvls d hd hlen => by
+    rw [instUnivIndArity sub₁ d lvls]
+    exact .indLvl tag d hd ((listMapLen (instLevel sub₁) lvls).trans hlen)
+      (instLevelListEqCongr hsub lvls)
+  | _, _, _, .ctor tag ci lvls d c hd hc hlen => by
+    rw [instUnivCtorType sub₁ tag d c lvls]
+    exact .ctorLvl tag ci d c hd hc ((listMapLen (instLevel sub₁) lvls).trans hlen)
+      (instLevelListEqCongr hsub lvls)
+  | _, _, _, .recTm tag recLvls d hd hlen => by
+    rw [instUnivRecType sub₁ tag d recLvls]
+    exact .recLvl tag d hd ((listMapLen (instLevel sub₁) recLvls).trans hlen)
+      (instLevelListEqCongr hsub recLvls)
+  | _, _, _, .pi hA hB => .piCong (dInstUnivLevelEq hsub hA) (dInstUnivLevelEq hsub hB)
+  | _, _, _, .lam hA hb =>
+    .lamCong (dInstUnivPreservesTyping sub₁ hA) (dInstUnivLevelEq hsub hA) (dInstUnivLevelEq hsub hb)
+  | _, _, _, .app hf ha => by
+    change DEqTm env sig w _ (.app _ _) (.app _ _) (instUnivTm sub₁ (substTop _ _))
+    unfold substTop; rw [instUnivSubst]
+    exact .appCong (dInstUnivLevelEq hsub hf) (dInstUnivLevelEq hsub ha)
+  | _, _, _, .letBind hty hv hb => by
+    change DEqTm env sig w _ (.letBind _ _ _) (.letBind _ _ _) (instUnivTm sub₁ (substTop _ _))
+    unfold substTop; rw [instUnivSubst]
+    exact .letCong (dInstUnivPreservesTyping sub₁ hty) (dInstUnivLevelEq hsub hty)
+      (dInstUnivLevelEq hsub hv) (dInstUnivLevelEq hsub hb)
+  | _, _, _, .fix hyun hty hb => by
+    have ihb := dInstUnivLevelEq hsub hb
+    change DEqTm env sig w _ _ _ (instUnivTm sub₁ (shift 1 0 _)) at ihb
+    rw [instUnivShift] at ihb
+    exact .fixCong hyun (dInstUnivPreservesTyping sub₁ hty) (dInstUnivLevelEq hsub hty) ihb
+  | _, _, _, .conv ht hB hEq =>
+    .conv (dInstUnivLevelEq hsub ht) (dInstUnivPreservesTyping sub₁ hB) (dInstUnivPreservesEq sub₁ hEq)
+
+private def idParamLvlsFrom : Nat → Nat → List XingLevel
+  | _, 0 => []
+  | i, n + 1 => .param i :: idParamLvlsFrom (i + 1) n
+
+private theorem idParamLvlsFromLen (i n : Nat) : (idParamLvlsFrom i n).length = n := by
+  induction n generalizing i with
+  | zero => rfl
+  | succ n ih => exact congrArg Nat.succ (ih (i + 1))
+
+private theorem mapInstLevelIdParamFrom (ls : List XingLevel) :
+    (idParamLvlsFrom 0 ls.length).map (instLevel (levelAt ls)) = ls := by
+  have haux : ∀ (xs : List XingLevel) (sub : Nat → XingLevel) (i : Nat),
+      (∀ k, k < xs.length → sub (i + k) = levelAt xs k) →
+      (idParamLvlsFrom i xs.length).map (instLevel sub) = xs := by
+    intro xs sub i h
+    induction xs generalizing i with
+    | nil => rfl
+    | cons x xs ih =>
+      change sub i :: (idParamLvlsFrom (i + 1) xs.length).map (instLevel sub) = x :: xs
+      have h0 : sub i = x := by
+        have := h 0 (Nat.zero_lt_succ _)
+        rw [Nat.add_zero] at this; exact this
+      have hrest := ih (i + 1) (fun k hk => by
+        have := h (k + 1) (Nat.succ_lt_succ hk)
+        have hidx : i + 1 + k = i + (k + 1) := by rw [Nat.add_assoc, Nat.add_comm 1 k]
+        rw [hidx]; exact this)
+      rw [h0, hrest]
+  exact haux ls (levelAt ls) 0 (fun _ _ => by rw [Nat.zero_add])
+
+/-- Semantically equal universe level lists produce `DEqTm`-convertible inductive arities. -/
+theorem dIndArityLevelEq {env : DescIndEnv} {sig : DSig} {w : WallMask}
+    (heT : DescEnvTypesWf env sig)
+    {tag : Nat} {d : IndDesc} {ls₁ ls₂ : List XingLevel}
+    (hd : env tag = some d) (hlen₁ : ls₁.length = d.univParams) (hll : LevelListEq ls₁ ls₂) :
+    ∃ l, DHasType env sig w [] (indArity d ls₁) (.sort l) ∧
+      DEqTm env sig w [] (indArity d ls₁) (indArity d ls₂) (.sort l) := by
+  have hlenP : (idParamLvlsFrom 0 d.univParams).length = d.univParams := idParamLvlsFromLen 0 d.univParams
+  have hlen₂ : ls₂.length = d.univParams := (levelListEqLen hll).symm.trans hlen₁
+  have ⟨l0, h0⟩ := heT.arityTyped tag d (idParamLvlsFrom 0 d.univParams) hd hlenP
+  have h1 := dInstUnivPreservesTyping (levelAt ls₁) h0
+  have hEq := dInstUnivLevelEq (levelListEqAt hll) h0
+  rw [instUnivIndArity, ← hlen₁, mapInstLevelIdParamFrom] at h1 hEq
+  rw [instUnivIndArity, hlen₁, ← hlen₂, mapInstLevelIdParamFrom] at hEq
+  exact ⟨instLevel (levelAt ls₁) l0, dWallMono (wallLeLi w) h1, dWallMonoEq (wallLeLi w) hEq⟩
+
+/-- Semantically equal universe level lists produce `DEqTm`-convertible constructor types. -/
+theorem dCtorTypeLevelEq {env : DescIndEnv} {sig : DSig} {w : WallMask}
+    (heT : DescEnvTypesWf env sig)
+    {tag ci : Nat} {d : IndDesc} {c : CtorDesc} {ls₁ ls₂ : List XingLevel}
+    (hd : env tag = some d) (hc : getCtorDesc d.ctors ci = some c)
+    (hlen₁ : ls₁.length = d.univParams) (hll : LevelListEq ls₁ ls₂) :
+    ∃ l, DHasType env sig w [] (ctorType tag d c ls₁) (.sort l) ∧
+      DEqTm env sig w [] (ctorType tag d c ls₁) (ctorType tag d c ls₂) (.sort l) := by
+  have hlenP : (idParamLvlsFrom 0 d.univParams).length = d.univParams := idParamLvlsFromLen 0 d.univParams
+  have hlen₂ : ls₂.length = d.univParams := (levelListEqLen hll).symm.trans hlen₁
+  have ⟨l0, h0⟩ := heT.ctorTyped tag ci d c (idParamLvlsFrom 0 d.univParams) hd hc hlenP
+  have h1 := dInstUnivPreservesTyping (levelAt ls₁) h0
+  have hEq := dInstUnivLevelEq (levelListEqAt hll) h0
+  rw [instUnivCtorType, ← hlen₁, mapInstLevelIdParamFrom] at h1 hEq
+  rw [instUnivCtorType, hlen₁, ← hlen₂, mapInstLevelIdParamFrom] at hEq
+  exact ⟨instLevel (levelAt ls₁) l0, dWallMono (wallLeLi w) h1, dWallMonoEq (wallLeLi w) hEq⟩
+
+/-- Semantically equal universe level lists produce `DEqTm`-convertible recursor types. -/
+theorem dRecTypeLevelEq {env : DescIndEnv} {sig : DSig} {w : WallMask}
+    (heT : DescEnvTypesWf env sig)
+    {tag : Nat} {d : IndDesc} {ls₁ ls₂ : List XingLevel}
+    (hd : env tag = some d) (hlen₁ : ls₁.length = recLevelArity d) (hll : LevelListEq ls₁ ls₂) :
+    ∃ l, DHasType env sig w [] (recType tag d ls₁) (.sort l) ∧
+      DEqTm env sig w [] (recType tag d ls₁) (recType tag d ls₂) (.sort l) := by
+  have hlenP : (idParamLvlsFrom 0 (recLevelArity d)).length = recLevelArity d := idParamLvlsFromLen 0 (recLevelArity d)
+  have hlen₂ : ls₂.length = recLevelArity d := (levelListEqLen hll).symm.trans hlen₁
+  have ⟨l0, h0⟩ := heT.recTyped tag d (idParamLvlsFrom 0 (recLevelArity d)) hd hlenP
+  have h1 := dInstUnivPreservesTyping (levelAt ls₁) h0
+  have hEq := dInstUnivLevelEq (levelListEqAt hll) h0
+  rw [instUnivRecType, ← hlen₁, mapInstLevelIdParamFrom] at h1 hEq
+  rw [instUnivRecType, hlen₁, ← hlen₂, mapInstLevelIdParamFrom] at hEq
+  exact ⟨instLevel (levelAt ls₁) l0, dWallMono (wallLeLi w) h1, dWallMonoEq (wallLeLi w) hEq⟩
+
+/-- Unconditional validity (both endpoints well-typed at the same type `T`) for `DEqTm`. -/
+theorem dEqTmValid {env : DescIndEnv} {sig : DSig} {w : WallMask}
+    (he : DescEnvWf env) (heT : DescEnvTypesWf env sig)
+    (hs : DescSigWf env sig) (hsD : DescSigDefsWf env sig) :
+    ∀ {Γ : List DCtxEntry} {t u T : DTm},
+      DCtxWf env sig w Γ → DEqTm env sig w Γ t u T →
+      DHasType env sig w Γ t T ∧ DHasType env sig w Γ u T
+  | _, _, _, _, _, .refl ht => ⟨ht, ht⟩
+  | _, _, _, _, hΓ, .symm h =>
+    let ⟨h1, h2⟩ := dEqTmValid he heT hs hsD hΓ h
+    ⟨h2, h1⟩
+  | _, _, _, _, hΓ, .trans h1 h2 =>
+    ⟨(dEqTmValid he heT hs hsD hΓ h1).1, (dEqTmValid he heT hs hsD hΓ h2).2⟩
+  | _, _, _, _, hΓ, .conv h hB hEq =>
+    let ⟨h1, h2⟩ := dEqTmValid he heT hs hsD hΓ h
+    ⟨.conv h1 hB hEq, .conv h2 hB hEq⟩
+  | _, _, _, _, _, .beta hA hb ha =>
+    ⟨.app (.lam hA hb) ha, dSubstTopPreservesTyping he hs hb ha⟩
+  | _, _, _, _, _, .zeta hty hv hb =>
+    ⟨.letBind hty hv hb, dSubstTopPreservesTypingDefn he hs hb hv⟩
+  | _, _, _, _, hΓ, .deltaLocal hk hval =>
+    ⟨.var hk, dLookupValTyped he hs hΓ hk hval⟩
+  | Γ, _, _, _, _, .deltaConst id ls ty body hty hu hlen hw =>
+    have hdef := unfoldOfSomeToDefOf hu
+    have hb0 := dWallMono hw (dInstUnivPreservesTyping (levelAt ls) (hsD.defTyped id ty body hty hdef))
+    ⟨.const id ls ty hty hlen hw,
+     dWeakeningClosed he hs hb0 Γ
+       (instUnivClosed (levelAt ls) 0 body (hs.closedDef id body hdef))
+       (instUnivClosed (levelAt ls) 0 ty (hs.closedTy id ty hty))⟩
+  | _, _, _, _, _, .iota _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ hL hR => ⟨hL, hR⟩
+  | _, _, _, _, _, .eta (f := f) (A := A) (B := B) hA hf =>
+    have hBody : DHasType env sig w (.bind A :: _) (.app (shift 1 0 f) (.var 0)) B := by
+      have h := DHasType.app (dWeakeningHead (e := .bind A) he hs hf) (.var (k := 0) rfl)
+      rwa [substTopShift11] at h
+    ⟨.lam hA hBody, hf⟩
+  | _, _, _, _, _, .sortLvl hl =>
+    ⟨.sort _, .conv (.sort _) (.sort (.succ _)) (.symm (.sortLvl (levelEqSucc hl)))⟩
+  | Γ, _, _, _, _, .constLvl (ls₁ := ls₁) (ls₂ := ls₂) id ty hty hlen₁ hll hw =>
+    have hlen₂ : ls₂.length = sig.arity id := (levelListEqLen hll).symm.trans hlen₁
+    have ⟨_, hty0⟩ := hsD.tyTyped id ty hty
+    have hty1 := dWeakeningClosed he hs (dWallMono hw (dInstUnivPreservesTyping (levelAt ls₁) hty0)) Γ
+      (instUnivClosed (levelAt ls₁) 0 ty (hs.closedTy id ty hty)) rfl
+    have htyEq := dWeakeningClosedEq he hs (dWallMonoEq hw (dInstUnivLevelEq (levelListEqAt hll) hty0)) Γ
+      (instUnivClosed (levelAt ls₁) 0 ty (hs.closedTy id ty hty))
+      (instUnivClosed (levelAt ls₂) 0 ty (hs.closedTy id ty hty)) rfl
+    ⟨.const id ls₁ ty hty hlen₁ hw,
+     .conv (.const id ls₂ ty hty hlen₂ hw) hty1 (.symm htyEq)⟩
+  | Γ, _, _, _, _, .indLvl (lvls₁ := ls₁) (lvls₂ := ls₂) tag d hd hlen₁ hll =>
+    have hlen₂ : ls₂.length = d.univParams := (levelListEqLen hll).symm.trans hlen₁
+    have ⟨_, hty0, hEq0⟩ := dIndArityLevelEq (w := w) heT hd hlen₁ hll
+    have hty1 := dWeakeningClosed he hs hty0 Γ (indArityClosed (he tag d hd) ls₁) rfl
+    have htyEq := dWeakeningClosedEq he hs hEq0 Γ
+      (indArityClosed (he tag d hd) ls₁) (indArityClosed (he tag d hd) ls₂) rfl
+    ⟨.ind tag ls₁ d hd hlen₁, .conv (.ind tag ls₂ d hd hlen₂) hty1 (.symm htyEq)⟩
+  | Γ, _, _, _, _, .ctorLvl (lvls₁ := ls₁) (lvls₂ := ls₂) tag ci d c hd hc hlen₁ hll =>
+    have hlen₂ : ls₂.length = d.univParams := (levelListEqLen hll).symm.trans hlen₁
+    have ⟨_, hty0, hEq0⟩ := dCtorTypeLevelEq (w := w) heT hd hc hlen₁ hll
+    have hty1 := dWeakeningClosed he hs hty0 Γ (ctorTypeClosed (he tag d hd) hc ls₁) rfl
+    have htyEq := dWeakeningClosedEq he hs hEq0 Γ
+      (ctorTypeClosed (he tag d hd) hc ls₁) (ctorTypeClosed (he tag d hd) hc ls₂) rfl
+    ⟨.ctor tag ci ls₁ d c hd hc hlen₁, .conv (.ctor tag ci ls₂ d c hd hc hlen₂) hty1 (.symm htyEq)⟩
+  | Γ, _, _, _, _, .recLvl (recLvls₁ := ls₁) (recLvls₂ := ls₂) tag d hd hlen₁ hll =>
+    have hlen₂ : ls₂.length = recLevelArity d := (levelListEqLen hll).symm.trans hlen₁
+    have ⟨_, hty0, hEq0⟩ := dRecTypeLevelEq (w := w) heT hd hlen₁ hll
+    have hty1 := dWeakeningClosed he hs hty0 Γ (recTypeClosed (he tag d hd) ls₁) rfl
+    have htyEq := dWeakeningClosedEq he hs hEq0 Γ
+      (recTypeClosed (he tag d hd) ls₁) (recTypeClosed (he tag d hd) ls₂) rfl
+    ⟨.recTm tag ls₁ d hd hlen₁, .conv (.recTm tag ls₂ d hd hlen₂) hty1 (.symm htyEq)⟩
+  | _, _, _, _, hΓ, .piCong hA hB =>
+    have ⟨hA1, hA2⟩ := dEqTmValid he heT hs hsD hΓ hA
+    have ⟨hB1, hB2⟩ := dEqTmValid he heT hs hsD (.bind hΓ hA1) hB
+    ⟨.pi hA1 hB1, .pi hA2 (dCtxConvBind he hs hA1 hA hB2)⟩
+  | _, _, _, _, hΓ, .lamCong hA hEqA hb =>
+    have ⟨_, hA2⟩ := dEqTmValid he heT hs hsD hΓ hEqA
+    have ⟨hb1, hb2⟩ := dEqTmValid he heT hs hsD (.bind hΓ hA) hb
+    have ⟨_, hBS⟩ := dHasTypeValidType he heT hs hsD (.bind hΓ hA) hb1
+    ⟨.lam hA hb1,
+     .conv (.lam hA2 (dCtxConvBind he hs hA hEqA hb2)) (.pi hA hBS) (.symm (.piCong hEqA (.refl hBS)))⟩
+  | _, _, _, _, hΓ, .appCong hf ha =>
+    have ⟨hf1, hf2⟩ := dEqTmValid he heT hs hsD hΓ hf
+    have ⟨ha1, ha2⟩ := dEqTmValid he heT hs hsD hΓ ha
+    have ⟨_, hPi⟩ := dHasTypeValidType he heT hs hsD hΓ hf1
+    have ⟨_, _, hA, hB, _⟩ := dPiInv hPi
+    ⟨.app hf1 ha1,
+     .conv (.app hf2 ha2) (dSubstTopPreservesTyping he hs hB ha1) (.symm (dSubstEqTm hA hB ha1 ha2 ha))⟩
+  | _, _, _, _, hΓ, .letCong hty hEqTy hv hb =>
+    have ⟨_, hty2⟩ := dEqTmValid he heT hs hsD hΓ hEqTy
+    have ⟨hv1, hv2⟩ := dEqTmValid he heT hs hsD hΓ hv
+    have ⟨hb1, hb2⟩ := dEqTmValid he heT hs hsD (.defn hΓ hty hv1 (dHasTypeWallBound hv1)) hb
+    have ⟨_, hBS⟩ := dHasTypeValidType he heT hs hsD (.defn hΓ hty hv1 (dHasTypeWallBound hv1)) hb1
+    have hv2' : DHasType env sig w _ _ _ := .conv hv2 hty2 hEqTy
+    have hBS' := dCtxConvDefn he hs hty hEqTy hv hBS
+    have hTyEq : DEqTm env sig w _ (substTop _ _) (substTop _ _) (.sort _) :=
+      .trans (.symm (.zeta hty hv1 hBS))
+        (.trans (.letCong hty hEqTy hv (.refl hBS)) (.zeta hty2 hv2' hBS'))
+    ⟨.letBind hty hv1 hb1,
+     .conv (.letBind hty2 hv2' (dCtxConvDefn he hs hty hEqTy hv hb2))
+       (dSubstTopPreservesTypingDefn he hs hBS hv1) (.symm hTyEq)⟩
+  | _, _, _, _, hΓ, .fixCong hyun hty hEqTy hb =>
+    have ⟨_, hty2⟩ := dEqTmValid he heT hs hsD hΓ hEqTy
+    have ⟨hb1, hb2⟩ := dEqTmValid he heT hs hsD (.bind hΓ hty) hb
+    have hb2' := DHasType.conv (dCtxConvBind he hs hty hEqTy hb2)
+      (dWeakeningHead he hs hty2) (dWeakeningHeadEq he hs hEqTy)
+    ⟨.fix hyun hty hb1, .conv (.fix hyun hty2 hb2') hty (.symm hEqTy)⟩
+
+/-- Symmetry of `DTypeChain` under well-formed context and environment (unconditional). -/
+theorem dTypeChainSymm {env : DescIndEnv} {sig : DSig} {w : WallMask}
+    (he : DescEnvWf env) (heT : DescEnvTypesWf env sig)
+    (hs : DescSigWf env sig) (hsD : DescSigDefsWf env sig)
+    {Γ : List DCtxEntry} (hΓ : DCtxWf env sig w Γ)
+    {A B : DTm} (h : DTypeChain env sig w Γ A B) : DTypeChain env sig w Γ B A := by
+  induction h with
+  | refl => exact .refl _
+  | step _ _ hEq ih =>
+    have ⟨hB, _⟩ := dEqTmValid he heT hs hsD hΓ hEq
+    exact dTypeChainTrans (.step (.refl _) hB (.symm hEq)) ih
+
+/-- Lifting a `DTypeChain` across a `Pi` codomain binder (unconditional). -/
+theorem dTypeChainPiCod {env : DescIndEnv} {sig : DSig} {w : WallMask}
+    {Γ : List DCtxEntry} {A B₁ B₂ : DTm} {l₁ : XingLevel}
+    (hA : DHasType env sig w Γ A (.sort l₁))
+    (hch : DTypeChain env sig w (.bind A :: Γ) B₁ B₂) :
+    DTypeChain env sig w Γ (.pi A B₁) (.pi A B₂) := by
+  induction hch with
+  | refl => exact .refl _
+  | step _ hC hEq ih => exact .step ih (.pi hA hC) (.piCong (.refl hA) hEq)
+
+/-- Lifting a `DTypeChain` across top-level `.bind` substitution (unconditional). -/
+theorem dTypeChainSubstTop {env : DescIndEnv} {sig : DSig} {w : WallMask}
+    (he : DescEnvWf env) (hs : DescSigWf env sig)
+    {Γ : List DCtxEntry} {A arg B₁ B₂ : DTm}
+    (harg : DHasType env sig w Γ arg A)
+    (hch : DTypeChain env sig w (.bind A :: Γ) B₁ B₂) :
+    DTypeChain env sig w Γ (substTop arg B₁) (substTop arg B₂) := by
+  induction hch with
+  | refl => exact .refl _
+  | step _ hC hEq ih =>
+    exact .step ih (dSubstTopPreservesTyping he hs hC harg) (dSubstTopPreservesEq he hs hEq harg)
+
+/-- Lifting a `DTypeChain` across top-level `.defn` substitution (unconditional). -/
+theorem dTypeChainSubstTopDefn {env : DescIndEnv} {sig : DSig} {w : WallMask}
+    (he : DescEnvWf env) (hs : DescSigWf env sig)
+    {Γ : List DCtxEntry} {ty val B₁ B₂ : DTm}
+    (hv : DHasType env sig w Γ val ty)
+    (hch : DTypeChain env sig w (.defn ty val :: Γ) B₁ B₂) :
+    DTypeChain env sig w Γ (substTop val B₁) (substTop val B₂) := by
+  induction hch with
+  | refl => exact .refl _
+  | step _ hC hEq ih =>
+    exact .step ih (dSubstTopPreservesTypingDefn he hs hC hv) (dSubstTopPreservesEqDefn he hs hEq hv)
+
+/-- Uniqueness of types up to `DTypeChain`, derived solely from typed Π-injectivity (`hpiInj`)
+    plus the unconditional `dEqTmValid`, `dHasTypeValidType`, and `DTypeChain` closure lemmas. -/
+theorem dTypeUniqOfPiInj {env : DescIndEnv} {sig : DSig} {w : WallMask}
+    (he : DescEnvWf env) (heT : DescEnvTypesWf env sig)
+    (hs : DescSigWf env sig) (hsD : DescSigDefsWf env sig)
+    (hpiInj : ∀ {Γ : List DCtxEntry} {A₁ A₂ B₁ B₂ : DTm} {l₁ l₂ l₁' l₂' : XingLevel},
+      DHasType env sig w Γ A₁ (.sort l₁) →
+      DHasType env sig w (.bind A₁ :: Γ) B₁ (.sort l₂) →
+      DHasType env sig w Γ A₂ (.sort l₁') →
+      DHasType env sig w (.bind A₂ :: Γ) B₂ (.sort l₂') →
+      DTypeChain env sig w Γ (.pi A₁ B₁) (.pi A₂ B₂) →
+      LevelEq l₁ l₁' ∧ LevelEq l₂ l₂' ∧
+      DEqTm env sig w Γ A₁ A₂ (.sort l₁) ∧
+      DEqTm env sig w (.bind A₁ :: Γ) B₁ B₂ (.sort l₂)) :
+    ∀ {Γ : List DCtxEntry} {t T₁ T₂ : DTm},
+      DCtxWf env sig w Γ →
+      DHasType env sig w Γ t T₁ →
+      DHasType env sig w Γ t T₂ →
+      DTypeChain env sig w Γ T₁ T₂
+  | _, _, _, _, _, .var hk, h₂ =>
+    let ⟨_, hk', hch⟩ := dVarInv h₂
+    by rw [hk] at hk'; cases Option.some.inj hk'; exact hch
+  | _, _, _, _, _, .sort _, h₂ => dSortInv h₂
+  | _, _, _, _, _, .const _ _ _ hty _ _, h₂ =>
+    let ⟨_, hty', _, _, hch⟩ := dConstInv h₂
+    by rw [hty] at hty'; cases Option.some.inj hty'; exact hch
+  | _, _, _, _, _, .ind _ _ _ hd _, h₂ =>
+    let ⟨_, hd', _, hch⟩ := dIndInv h₂
+    by rw [hd] at hd'; cases Option.some.inj hd'; exact hch
+  | _, _, _, _, _, .ctor _ _ _ _ _ hd hc _, h₂ =>
+    let ⟨_, _, hd', hc', _, hch⟩ := dCtorInv h₂
+    by rw [hd] at hd'; cases Option.some.inj hd'; rw [hc] at hc'; cases Option.some.inj hc'; exact hch
+  | _, _, _, _, _, .recTm _ _ _ hd _, h₂ =>
+    let ⟨_, hd', _, hch⟩ := dRecInv h₂
+    by rw [hd] at hd'; cases Option.some.inj hd'; exact hch
+  | _, _, _, _, hΓ, .pi hA hB, h₂ =>
+    let ⟨l₁', l₂', hA', hB', hch⟩ := dPiInv h₂
+    have hl₁ := dTypeChainSortInj (descSigWfToUnfoldClosed hs) he
+      (dTypeUniqOfPiInj he heT hs hsD hpiInj hΓ hA hA')
+    have hl₂ := dTypeChainSortInj (descSigWfToUnfoldClosed hs) he
+      (dTypeUniqOfPiInj he heT hs hsD hpiInj (.bind hΓ hA) hB hB')
+    dTypeChainTrans
+      (.step (.refl _) (.sort (.imax l₁' l₂')) (.symm (.sortLvl (levelEqSymm (levelEqImax hl₁ hl₂))))) hch
+  | _, _, _, _, hΓ, .lam hA hb, h₂ =>
+    let ⟨_, _, _, hb', hch⟩ := dLamInv h₂
+    have hchB := dTypeUniqOfPiInj he heT hs hsD hpiInj (.bind hΓ hA) hb hb'
+    dTypeChainTrans (dTypeChainPiCod hA hchB) hch
+  | _, _, _, _, hΓ, .app hf ha, h₂ =>
+    let ⟨_, _, hf', _, hch⟩ := dAppInv h₂
+    have hchPi := dTypeUniqOfPiInj he heT hs hsD hpiInj hΓ hf hf'
+    have ⟨_, hPi₁⟩ := dHasTypeValidType he heT hs hsD hΓ hf
+    have ⟨_, hPi₂⟩ := dHasTypeValidType he heT hs hsD hΓ hf'
+    have ⟨_, _, hA₁, hB₁, _⟩ := dPiInv hPi₁
+    have ⟨_, _, hA₂, hB₂, _⟩ := dPiInv hPi₂
+    have ⟨_, _, _, hEqB⟩ := hpiInj hA₁ hB₁ hA₂ hB₂ hchPi
+    have ⟨_, hB₂'⟩ := dEqTmValid he heT hs hsD (.bind hΓ hA₁) hEqB
+    dTypeChainTrans (dTypeChainSubstTop he hs ha (.step (.refl _) hB₂' hEqB)) hch
+  | _, _, _, _, hΓ, .letBind hty hv hb, h₂ =>
+    let ⟨_, _, _, _, hb', hch⟩ := dLetInv h₂
+    have hchB := dTypeUniqOfPiInj he heT hs hsD hpiInj (.defn hΓ hty hv (dHasTypeWallBound hv)) hb hb'
+    dTypeChainTrans (dTypeChainSubstTopDefn he hs hv hchB) hch
+  | _, _, _, _, _, .fix _ _ _, h₂ =>
+    let ⟨_, _, _, _, hch⟩ := dFixInv h₂
+    hch
+  | _, _, _, _, hΓ, .conv ht hB hEq, h₂ =>
+    have hchA := dTypeUniqOfPiInj he heT hs hsD hpiInj hΓ ht h₂
+    dTypeChainTrans (dTypeChainSymm he heT hs hsD hΓ (.step (.refl _) hB hEq)) hchA
+
+/-- Same-term sort uniqueness derived solely from typed Π-injectivity (`hpiInj`). -/
+theorem dSortUniqSameOfPiInj {env : DescIndEnv} {sig : DSig} {w : WallMask}
+    (he : DescEnvWf env) (heT : DescEnvTypesWf env sig)
+    (hs : DescSigWf env sig) (hsD : DescSigDefsWf env sig)
+    (hpiInj : ∀ {Γ : List DCtxEntry} {A₁ A₂ B₁ B₂ : DTm} {l₁ l₂ l₁' l₂' : XingLevel},
+      DHasType env sig w Γ A₁ (.sort l₁) →
+      DHasType env sig w (.bind A₁ :: Γ) B₁ (.sort l₂) →
+      DHasType env sig w Γ A₂ (.sort l₁') →
+      DHasType env sig w (.bind A₂ :: Γ) B₂ (.sort l₂') →
+      DTypeChain env sig w Γ (.pi A₁ B₁) (.pi A₂ B₂) →
+      LevelEq l₁ l₁' ∧ LevelEq l₂ l₂' ∧
+      DEqTm env sig w Γ A₁ A₂ (.sort l₁) ∧
+      DEqTm env sig w (.bind A₁ :: Γ) B₁ B₂ (.sort l₂))
+    {Γ : List DCtxEntry} {t : DTm} {l₁ l₂ : XingLevel}
+    (hΓ : DCtxWf env sig w Γ)
+    (h₁ : DHasType env sig w Γ t (.sort l₁))
+    (h₂ : DHasType env sig w Γ t (.sort l₂)) :
+    LevelEq l₁ l₂ :=
+  dTypeChainSortInj (descSigWfToUnfoldClosed hs) he
+    (dTypeUniqOfPiInj he heT hs hsD hpiInj hΓ h₁ h₂)
 
 /-! #### Single-Redex Subject Reduction and Typed `ι`-Conversion on `DHasType` -/
 

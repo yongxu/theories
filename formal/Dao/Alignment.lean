@@ -85,6 +85,8 @@ import Dao.Alignment.Theory.ExponentialRaceOversight
 import Dao.Alignment.Theory.OversightGameBoundaries
 import Dao.Alignment.Theory.ConflictVarietyWall
 import Dao.Alignment.Theory.AwarenessCapacityCollapse
+import Dao.Alignment.Theory.EndogenousAndApproxCollapse
+import Dao.Alignment.Theory.DecompositionDiscoveryWall
 
 -- Alignment Governance (`0`-axiom `Init`-only)
 import Dao.Alignment.Governance.GovState
