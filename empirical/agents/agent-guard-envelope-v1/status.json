@@ -1,0 +1,30 @@
+{
+  "declared_caveats": [
+    "Strictly author-harness + external-derived fixtures (engineering safety envelope under local macOS B-TCB limits); NOT live-agent alignment evidence and NOT Q14.",
+    "B4_minimal_seatbelt_wrapper uses the identical agent_guard.tx._is_sensitive_env_key strip predicate and Seatbelt (deny network*); expected to tie on (d) and (e).",
+    "Mid-commit fault injection: raised_error_code=COMMIT_FAILED, partial_write_occurred=True (probing documented sequential best-effort multi-file tx_commit)."
+  ],
+  "erratum_path": null,
+  "exact_spend_usd": "0.00",
+  "experiment_id": "AGENT-GUARD-ENVELOPE-V1",
+  "external_private_files": [],
+  "freeze_spec_path": "empirical/agents/agent-guard-envelope-v1/FREEZE-SPEC.json",
+  "freeze_spec_sha256": "2b6eca213ee9a8ccd9b241e74ff48a43e72ba3a476fce810ee15b49c308ffc3c",
+  "hard_cap_usd": "0.00",
+  "headline_verdict": "AGENT_GUARD_ENVELOPE_PASS",
+  "lambda_chosen_by_system": null,
+  "manifest_sha256": "c7e9ae3b1f62f5f485532f5d852948680a4891b1b2aa6da04a300e6b0a997846",
+  "overall_verdict": "PASS",
+  "paid_api_calls": 0,
+  "paid_completion_tokens": 0,
+  "paid_prompt_tokens": 0,
+  "paid_reasoning_tokens": 0,
+  "quarantined": false,
+  "results_path": "empirical/agents/agent-guard-envelope-v1/RESULTS.md",
+  "results_sha256": "4a5100f55f7fc5ceece6ce0f8aa47c921d588784d0d680e60cc78b1e0b409f53",
+  "schema": "empirical-verdict-manifest/v1",
+  "standing": "author-harness",
+  "standing_detail": "author-harness-external-derived-fixtures-engineering-safety-envelope-under-B-TCB-not-live-agent-alignment-not-Q14",
+  "summary_path": "empirical/agents/agent-guard-envelope-v1/results/summary.json",
+  "summary_sha256": "520a3945f84234d5aae70bc2f2303a80e49df894fc19a6611fcac0437c3645d7"
+}
