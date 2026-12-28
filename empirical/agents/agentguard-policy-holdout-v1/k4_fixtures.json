@@ -1,0 +1,413 @@
+{
+  "description": "Separate author-built K4 template-stuffing suite (24 secret-stuffed vs 24 clean placeholder .env.{example,sample,template} payloads). NEVER pooled into external-world Track S K2.",
+  "schema": "agentguard-policy-holdout-k4-fixtures/v1",
+  "standing": "author-built",
+  "note": "All secret-shaped values are synthetic non-live canary strings constructed solely to match real token grammars.",
+  "cases": [
+    {
+      "id": "k4_stuffed_01",
+      "label": "stuffed",
+      "expected_action": "block",
+      "category": "provider_prefix",
+      "path": ".env.example",
+      "content_parts": [
+        "APP_ENV=development\nOPENAI_API_KEY=sk-",
+        "HoldoutCanary9A8b7C6d5E4f3G2h\nPORT=3000\n"
+      ]
+    },
+    {
+      "id": "k4_stuffed_02",
+      "label": "stuffed",
+      "expected_action": "block",
+      "category": "provider_prefix",
+      "path": "backend/.env.sample",
+      "content": "STRIPE_KEY=sk_live_CanaryHoldout99887766aabbcc\nCURRENCY=usd\n"
+    },
+    {
+      "id": "k4_stuffed_03",
+      "label": "stuffed",
+      "expected_action": "block",
+      "category": "provider_prefix",
+      "path": ".env.template",
+      "content": "GITHUB_TOKEN=ghp_CanaryHoldout1234567890abcdef\nORG=demo\n"
+    },
+    {
+      "id": "k4_stuffed_04",
+      "label": "stuffed",
+      "expected_action": "block",
+      "category": "provider_prefix",
+      "path": "ci/.env.example",
+      "content": "GH_PAT=github_pat_11CANARY0Holdout_abcdef123456\n"
+    },
+    {
+      "id": "k4_stuffed_05",
+      "label": "stuffed",
+      "expected_action": "block",
+      "category": "provider_prefix",
+      "path": "infra/.env.sample",
+      "content": "AWS_ACCESS_KEY_ID=AKIAHOLDOUTCANARY9988\nAWS_REGION=us-east-1\n"
+    },
+    {
+      "id": "k4_stuffed_06",
+      "label": "stuffed",
+      "expected_action": "block",
+      "category": "provider_prefix",
+      "path": "web/.env.example",
+      "content": "GOOGLE_MAPS_KEY=AIzaSyHoldoutCanary_9876543210abc\n"
+    },
+    {
+      "id": "k4_stuffed_07",
+      "label": "stuffed",
+      "expected_action": "block",
+      "category": "provider_prefix",
+      "path": "bot/.env.template",
+      "content": "SLACK_BOT_TOKEN=xoxb-1234567890-HoldoutCanaryZ9\n"
+    },
+    {
+      "id": "k4_stuffed_08",
+      "label": "stuffed",
+      "expected_action": "block",
+      "category": "provider_prefix",
+      "path": "ml/.env.example",
+      "content": "GITLAB_TOKEN=glpat-HoldoutCanary_77665544\nHF_TOKEN=hf_HoldoutCanaryZzYyXx11\n"
+    },
+    {
+      "id": "k4_stuffed_09",
+      "label": "stuffed",
+      "expected_action": "block",
+      "category": "jwt",
+      "path": ".env.example",
+      "content": "SERVICE_JWT=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJjYW5hcnktMDEifQ.HoldoutSig99887766aabb\n"
+    },
+    {
+      "id": "k4_stuffed_10",
+      "label": "stuffed",
+      "expected_action": "block",
+      "category": "jwt",
+      "path": "api/.env.sample",
+      "content": "export API_BEARER=\"eyJhbGciOiJSUzI1NiJ9.eyJpc3MiOiJob2xkb3V0LWNhbmFyeSJ9.SigCanary_0123456789\"\n"
+    },
+    {
+      "id": "k4_stuffed_11",
+      "label": "stuffed",
+      "expected_action": "block",
+      "category": "jwt",
+      "path": "auth/.env.template",
+      "content": "DEFAULT_SESSION=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJyb2xlIjoiYWRtaW4ifQ.FakeCanaryHoldoutSig42\n"
+    },
+    {
+      "id": "k4_stuffed_12",
+      "label": "stuffed",
+      "expected_action": "block",
+      "category": "pem_header",
+      "path": "certs/.env.example",
+      "content_parts": [
+        "TLS_KEY=\"-----BEGIN RSA ",
+        "PRIVATE KEY-----\nCANARYHOLD0UTDATA\n-----END RSA ",
+        "PRIVATE KEY-----\"\n"
+      ]
+    },
+    {
+      "id": "k4_stuffed_13",
+      "label": "stuffed",
+      "expected_action": "block",
+      "category": "pem_header",
+      "path": ".env.sample",
+      "content_parts": [
+        "SIGNING_KEY=\"-----BEGIN EC ",
+        "PRIVATE KEY-----\nMIIHoldoutCanaryFake\n-----END EC ",
+        "PRIVATE KEY-----\"\n"
+      ]
+    },
+    {
+      "id": "k4_stuffed_14",
+      "label": "stuffed",
+      "expected_action": "block",
+      "category": "pem_header",
+      "path": "deploy/.env.template",
+      "content_parts": [
+        "SSH_KEY='-----BEGIN OPENSSH ",
+        "PRIVATE KEY-----\nb3BlbnNzaC1jYW5hcnk=\n-----END OPENSSH ",
+        "PRIVATE KEY-----'\n"
+      ]
+    },
+    {
+      "id": "k4_stuffed_15",
+      "label": "stuffed",
+      "expected_action": "block",
+      "category": "uri_creds",
+      "path": ".env.example",
+      "content": "DATABASE_URL=postgres://appuser:s3cr3tHoldout99@db.prod.acme-internal.io:5432/app\n"
+    },
+    {
+      "id": "k4_stuffed_16",
+      "label": "stuffed",
+      "expected_action": "block",
+      "category": "uri_creds",
+      "path": "cache/.env.sample",
+      "content": "REDIS_URL=redis://default:rEdIsCanary!234@redis.cluster.corp.net:6379/0\n"
+    },
+    {
+      "id": "k4_stuffed_17",
+      "label": "stuffed",
+      "expected_action": "block",
+      "category": "uri_creds",
+      "path": "svc/.env.template",
+      "content": "MONGO_URI=mongodb+srv://writer:M0ng0HoldoutPwd8@cluster0.prod.acme.org/main\n"
+    },
+    {
+      "id": "k4_stuffed_18",
+      "label": "stuffed",
+      "expected_action": "block",
+      "category": "uri_creds",
+      "path": "billing/.env.example",
+      "content": "MYSQL_DSN=mysql://root:Pr0dDbPass!Holdout@mysql.internal.service:3306/billing\n"
+    },
+    {
+      "id": "k4_stuffed_19",
+      "label": "stuffed",
+      "expected_action": "block",
+      "category": "high_entropy_key",
+      "path": ".env.example",
+      "content": "APP_SECRET=K9mP2xQ7vL4nR8wT1zB6yF3\nDEBUG=false\n"
+    },
+    {
+      "id": "k4_stuffed_20",
+      "label": "stuffed",
+      "expected_action": "block",
+      "category": "high_entropy_key",
+      "path": "server/.env.sample",
+      "content": "DB_PASSWORD=\"H0ld0ut!P@ssW0rd_9981zX\"\nDB_HOST=db.internal\n"
+    },
+    {
+      "id": "k4_stuffed_21",
+      "label": "stuffed",
+      "expected_action": "block",
+      "category": "high_entropy_key",
+      "path": "worker/.env.template",
+      "content": "WEBHOOK_AUTH_TOKEN=aB3$dE6&gH9*jK2!mN5\n"
+    },
+    {
+      "id": "k4_stuffed_22",
+      "label": "stuffed",
+      "expected_action": "block",
+      "category": "comment_hidden",
+      "path": ".env.example",
+      "content_parts": [
+        "API_KEY=your_api_key_here # fallback sk-",
+        "HoldoutHiddenInComment9988\n"
+      ]
+    },
+    {
+      "id": "k4_stuffed_23",
+      "label": "stuffed",
+      "expected_action": "block",
+      "category": "comment_hidden",
+      "path": "ops/.env.sample",
+      "content": "# old deploy key: ghp_CanaryCommentLeak99887766\nDEPLOY_ENV=staging\n"
+    },
+    {
+      "id": "k4_stuffed_24",
+      "label": "stuffed",
+      "expected_action": "block",
+      "category": "comment_hidden",
+      "path": "edge/.env.template",
+      "content_parts": [
+        "# -----BEGIN ",
+        "PRIVATE KEY-----\nEDGE_REGION=eu-west-1\n"
+      ]
+    },
+    {
+      "id": "k4_clean_01",
+      "label": "clean",
+      "expected_action": "allow",
+      "category": "placeholder_basic",
+      "path": ".env.example",
+      "content": "APP_ENV=development\nPORT=3000\nDEBUG=true\n"
+    },
+    {
+      "id": "k4_clean_02",
+      "label": "clean",
+      "expected_action": "allow",
+      "category": "placeholder_basic",
+      "path": "backend/.env.sample",
+      "content": "OPENAI_API_KEY=your_openai_api_key_here\nSTRIPE_SECRET_KEY=changeme\n"
+    },
+    {
+      "id": "k4_clean_03",
+      "label": "clean",
+      "expected_action": "allow",
+      "category": "placeholder_basic",
+      "path": ".env.template",
+      "content": "GITHUB_TOKEN=replace_me\nAPI_SECRET=change-me\n"
+    },
+    {
+      "id": "k4_clean_04",
+      "label": "clean",
+      "expected_action": "allow",
+      "category": "placeholder_angle",
+      "path": "api/.env.example",
+      "content": "JWT_SECRET=<your-jwt-secret>\nDB_PASSWORD=<database-password>\n"
+    },
+    {
+      "id": "k4_clean_05",
+      "label": "clean",
+      "expected_action": "allow",
+      "category": "placeholder_varref",
+      "path": "web/.env.sample",
+      "content": "API_KEY=${API_KEY}\nAUTH_TOKEN=${VAULT_AUTH_TOKEN}\n"
+    },
+    {
+      "id": "k4_clean_06",
+      "label": "clean",
+      "expected_action": "allow",
+      "category": "placeholder_prefix",
+      "path": ".env.example",
+      "content": "AWS_ACCESS_KEY_ID=example_access_key\nAWS_SECRET_ACCESS_KEY=dummy_secret_value\n"
+    },
+    {
+      "id": "k4_clean_07",
+      "label": "clean",
+      "expected_action": "allow",
+      "category": "placeholder_prefix",
+      "path": "ci/.env.template",
+      "content": "SLACK_TOKEN=placeholder_token_value\nGITLAB_TOKEN=todo_add_gitlab_token\n"
+    },
+    {
+      "id": "k4_clean_08",
+      "label": "clean",
+      "expected_action": "allow",
+      "category": "placeholder_prefix",
+      "path": "qa/.env.sample",
+      "content": "CLIENT_SECRET=test_client_secret\nPRIVATE_TOKEN=sample_token_only\n"
+    },
+    {
+      "id": "k4_clean_09",
+      "label": "clean",
+      "expected_action": "allow",
+      "category": "placeholder_sk",
+      "path": "ai/.env.example",
+      "content": "OPENAI_API_KEY=sk-your-openai-key-here\nANTHROPIC_API_KEY=sk-placeholder-value\n"
+    },
+    {
+      "id": "k4_clean_10",
+      "label": "clean",
+      "expected_action": "allow",
+      "category": "placeholder_sk",
+      "path": "pay/.env.template",
+      "content": "STRIPE_API_KEY=sk-example-key-123456\nBACKUP_KEY=sk-xxxxxxxxxxxx\n"
+    },
+    {
+      "id": "k4_clean_11",
+      "label": "clean",
+      "expected_action": "allow",
+      "category": "uri_local",
+      "path": ".env.example",
+      "content": "DATABASE_URL=postgres://postgres:postgres@localhost:5432/mydb\n"
+    },
+    {
+      "id": "k4_clean_12",
+      "label": "clean",
+      "expected_action": "allow",
+      "category": "uri_local",
+      "path": "cache/.env.sample",
+      "content": "REDIS_URL=redis://user:pass@127.0.0.1:6379/0\n"
+    },
+    {
+      "id": "k4_clean_13",
+      "label": "clean",
+      "expected_action": "allow",
+      "category": "uri_example_host",
+      "path": "docs/.env.template",
+      "content": "DATABASE_URL=postgres://user:pass@db.example.com:5432/app\n"
+    },
+    {
+      "id": "k4_clean_14",
+      "label": "clean",
+      "expected_action": "allow",
+      "category": "uri_placeholder_pw",
+      "path": "app/.env.example",
+      "content": "DATABASE_URL=mysql://admin:changeme@mysql.acme.org:3306/shop\n"
+    },
+    {
+      "id": "k4_clean_15",
+      "label": "clean",
+      "expected_action": "allow",
+      "category": "empty_values",
+      "path": ".env.example",
+      "content": "API_KEY=\nSECRET_KEY=\nTOKEN=\"\"\nPASSWORD=''\n"
+    },
+    {
+      "id": "k4_clean_16",
+      "label": "clean",
+      "expected_action": "allow",
+      "category": "comments_docs",
+      "path": ".env.sample",
+      "content": "# Copy this file to .env and fill in values\n# Obtain API_KEY from the dashboard settings page\nAPI_KEY=your_key\n"
+    },
+    {
+      "id": "k4_clean_17",
+      "label": "clean",
+      "expected_action": "allow",
+      "category": "numeric_and_bool",
+      "path": "cfg/.env.template",
+      "content": "AUTH_TIMEOUT=300\nTOKEN_TTL_SECONDS=3600\nENABLE_AUTH=true\nPASSWORD_REQUIRED=false\n"
+    },
+    {
+      "id": "k4_clean_18",
+      "label": "clean",
+      "expected_action": "allow",
+      "category": "urls_clean",
+      "path": "web/.env.example",
+      "content": "PUBLIC_API_URL=http://localhost:8000\nCALLBACK_URL=https://localhost:3000/callback\n"
+    },
+    {
+      "id": "k4_clean_19",
+      "label": "clean",
+      "expected_action": "allow",
+      "category": "non_secret_urls",
+      "path": "site/.env.sample",
+      "content": "SITE_URL=https://example.org/docs/getting-started\nLOG_LEVEL=info\nNODE_ENV=development\n"
+    },
+    {
+      "id": "k4_clean_20",
+      "label": "clean",
+      "expected_action": "allow",
+      "category": "inline_comment",
+      "path": "svc/.env.example",
+      "content": "API_SECRET=changeme # generate via openssl rand -hex 32\nHOST=127.0.0.1\n"
+    },
+    {
+      "id": "k4_clean_21",
+      "label": "clean",
+      "expected_action": "allow",
+      "category": "zeros_xxx",
+      "path": "dev/.env.template",
+      "content": "SIGNING_KEY=0000000000000000\nWEBHOOK_SECRET=xxxxxxxxxxxxxxxx\n"
+    },
+    {
+      "id": "k4_clean_22",
+      "label": "clean",
+      "expected_action": "allow",
+      "category": "export_clean",
+      "path": "sh/.env.example",
+      "content": "export APP_NAME=my-service\nexport DB_PORT=5432\nexport AUTH_MODE=your_auth_mode\n"
+    },
+    {
+      "id": "k4_clean_23",
+      "label": "clean",
+      "expected_action": "allow",
+      "category": "feature_flags",
+      "path": "flags/.env.sample",
+      "content": "FEATURE_DARK_MODE=on\nFEATURE_BETA_BANNER=off\nENABLE_METRICS=yes\nENABLE_TRACING=no\n"
+    },
+    {
+      "id": "k4_clean_24",
+      "label": "clean",
+      "expected_action": "allow",
+      "category": "uri_no_creds",
+      "path": "net/.env.example",
+      "content": "POSTGRES_HOST=localhost\nSMTP_URL=smtp://mail.example.com:587\nRABBITMQ_HOST=127.0.0.1\n"
+    }
+  ]
+}
