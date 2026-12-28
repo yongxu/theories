@@ -1,0 +1,29 @@
+{
+  "declared_caveats": [
+    "Observational cross-societal correlation is NOT causal proof (\u72ec \u22ad); H2 antisocial share is strongly collinear with total punishment volume (rho=-251/340, p=5/6667).",
+    "H1b raw next-round punishment after high- vs low-contribution rounds DEFEATED (p=433/4096) and REVERSES sharply once normalized per shortfall token (median +0.1891, opposite p=1/32768).",
+    "renewable_cpr_subleg (Janssen/Ostrom raw CSV) is SUPPLY_LIMITED after one bounded public API check.",
+    "Overall verdict is MIXED: H1a PASS, H1b DEFEATED, H2 PASS."
+  ],
+  "erratum_path": null,
+  "experiment_id": "COMMONS-OVERSIGHT-V1",
+  "external_private_files": [],
+  "freeze_spec_path": "empirical/human/commons-oversight-v1/FREEZE-SPEC.json",
+  "freeze_spec_sha256": "7ec8beb1171884da254c45048a874542fb5eee7f76fe9531420c719b4d5e6186",
+  "manifest_sha256": "ff3bd36ea1831d4e5dcb7b1ee39b14ad78353679919798ae0790344ed46f0f3b",
+  "overall_verdict": "MIXED",
+  "quarantined": false,
+  "renewable_cpr_subleg": "SUPPLY_LIMITED",
+  "results_json_path": "empirical/human/commons-oversight-v1/RESULTS.json",
+  "results_json_sha256": "3e63d8f72622b1fa8acae9cd7fb1b86d624d589db727345c9341c30e2ad2539a",
+  "results_path": "empirical/human/commons-oversight-v1/RESULTS.md",
+  "results_sha256": "f805e50738cc7c26897e1db0f8bedb9370bfa8b71dc30bfae9dc794498225f09",
+  "schema": "empirical-verdict-manifest/v1",
+  "standing": "external-world",
+  "sub_verdicts": {
+    "G0_supply": "PASS",
+    "H1a_endgame_unraveling": "PASS",
+    "H1b_high_buffer_procrastination": "DEFEATED",
+    "H2_antisocial_punishment_vs_lift": "PASS"
+  }
+}
