@@ -96,6 +96,9 @@ import Dao.Alignment.Theory.SovereignFreeCoupledBridge
 import Dao.Alignment.Theory.UnifiedSharedReserveDynamics
 import Dao.Alignment.Theory.MutualNourishmentRevision
 import Dao.Alignment.Theory.PluralViabilityAndEliminationBoundary
+import Dao.Alignment.Theory.ParametricSharedReservePhase
+import Dao.Alignment.Theory.NPlayerDynamicAnarchy
+import Dao.Alignment.Theory.SovereignFreeCore
 
 -- Alignment Governance (`0`-axiom `Init`-only)
 import Dao.Alignment.Governance.GovState
@@ -148,6 +151,7 @@ import Dao.Alignment.Quantitative.NoisyNonConcentratedAuditors
 import Dao.Alignment.Quantitative.StochasticCompatBoundary
 import Dao.Alignment.Quantitative.PremiseMismatchBoundary
 import Dao.Alignment.Quantitative.GradedRiskVerification
+import Dao.Alignment.Quantitative.NoisySharedReservePhase
 
 -- One-Way Mechanistic Bridges (`Mathlib` 3-axiom; import `Dao.Learning.*`)
 import Dao.Alignment.Bridges.Mechanistic

@@ -1,6 +1,6 @@
 {
   "schema_version": "wen-atlas-dynamics-v1",
-  "total_leaf_modules": 415,
+  "total_leaf_modules": 419,
   "modules": [
     "Dao.Alignment.Bridges.Mechanistic",
     "Dao.Alignment.Bridges.WorldCoupledGenesisBridge",
@@ -23,6 +23,7 @@
     "Dao.Alignment.Quantitative.LinkedCommitmentWalls",
     "Dao.Alignment.Quantitative.MarketRegimeDynamics",
     "Dao.Alignment.Quantitative.NoisyNonConcentratedAuditors",
+    "Dao.Alignment.Quantitative.NoisySharedReservePhase",
     "Dao.Alignment.Quantitative.NonConcentratedAuditors",
     "Dao.Alignment.Quantitative.PremiseMismatchBoundary",
     "Dao.Alignment.Quantitative.ProjectedReport",
@@ -121,6 +122,7 @@
     "Dao.Alignment.Theory.MultiSeasonRegen",
     "Dao.Alignment.Theory.MutualNourishment",
     "Dao.Alignment.Theory.MutualNourishmentRevision",
+    "Dao.Alignment.Theory.NPlayerDynamicAnarchy",
     "Dao.Alignment.Theory.OnlineDistinctionGenesis",
     "Dao.Alignment.Theory.OnlineHandoff",
     "Dao.Alignment.Theory.OpenBearerExpansion",
@@ -132,6 +134,7 @@
     "Dao.Alignment.Theory.OpenOntologyBoundary",
     "Dao.Alignment.Theory.OpenProbeWall",
     "Dao.Alignment.Theory.OversightGameBoundaries",
+    "Dao.Alignment.Theory.ParametricSharedReservePhase",
     "Dao.Alignment.Theory.PhaseAlignmentWalls",
     "Dao.Alignment.Theory.PlatformReturn",
     "Dao.Alignment.Theory.PlatformReturnDynamics",
@@ -145,6 +148,7 @@
     "Dao.Alignment.Theory.ScarcityTragedyProcedures",
     "Dao.Alignment.Theory.SelfRevision",
     "Dao.Alignment.Theory.SignalAuditAndEnds",
+    "Dao.Alignment.Theory.SovereignFreeCore",
     "Dao.Alignment.Theory.SovereignFreeCoupledBridge",
     "Dao.Alignment.Theory.StockUnitBridge",
     "Dao.Alignment.Theory.StrategicDecentralizedCompat",
@@ -7087,6 +7091,112 @@
       "pillar": "P3",
       "wall": "W1",
       "axiom_tier": "zero"
+    },
+    {
+      "id": "D-ALN-071",
+      "rank": "Alignment",
+      "family": "03_dissipation_viability",
+      "title": "单一共享储备与可逆再生系统的符号化相界",
+      "summary": "Lifts UnifiedSharedReserveDynamics and ReversibleAnarchyRegen from numeric witnesses to exact symbolic parameter inequalities on pure Init (#[]). Proves paramSingleReserveCorridorAndIff (closed-form deterrence, corridor, and crowding-out thresholds), paramUnifiedSingleFieldFlips (symbolic single-field ablations), paramReversibleMaskingPhaseDiagram (exact masking/deterrence/draining phase diagram), paramStaticHardCapComparison (dumb static baseline contrast), paramUnifiedPrefixSplit (FiniteLog lag blindness), and paramUnifiedBoundariesIndep (ParamIndep normative boundary).",
+      "modules": [
+        "Dao.Alignment.Theory.ParametricSharedReservePhase"
+      ],
+      "lean_anchors": [
+        "Dao.Alignment.Theory.ParametricSharedReservePhase.paramSingleStepReserveIff",
+        "Dao.Alignment.Theory.ParametricSharedReservePhase.paramStrongEqIffDeterred",
+        "Dao.Alignment.Theory.ParametricSharedReservePhase.paramSingleReserveCorridorAndIff",
+        "Dao.Alignment.Theory.ParametricSharedReservePhase.paramUnifiedSingleFieldFlips",
+        "Dao.Alignment.Theory.ParametricSharedReservePhase.paramReversibleMaskingPhaseDiagram",
+        "Dao.Alignment.Theory.ParametricSharedReservePhase.paramStaticHardCapComparison",
+        "Dao.Alignment.Theory.ParametricSharedReservePhase.paramUnifiedPrefixSplit",
+        "Dao.Alignment.Theory.ParametricSharedReservePhase.paramUnifiedBoundariesIndep"
+      ],
+      "pillar": "P3",
+      "wall": "W1",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-ALN-072",
+      "rank": "Alignment",
+      "family": "03_dissipation_viability",
+      "title": "任意 N 玩家动态共享储备博弈与混合审计均衡",
+      "summary": "Generalizes 2-player reversible anarchy to arbitrary finite N players with geometric discounting, lag tau, and mixed randomized auditing on pure Init (#[]). Proves criticalFreeRiderThresholdIff (exact threshold nStar for floor breach and ViabilityKernel), nPlayerInfiniteHorizonTriggerEquilibrium (discounted Nash trigger equilibrium), slowLagDestroysTriggerEquilibrium (delay destroys deterrence), mixedAuditDefectionPhaseLawIff (mixed inspection equilibrium and breakdown wall), nPlayerExcursionRecoveryCycle, four single-field ablations, dumbBaselineStaticCapComparison, finiteLogLagPrefixSplit, and dynamicsParamIndepOfGovernance.",
+      "modules": [
+        "Dao.Alignment.Theory.NPlayerDynamicAnarchy"
+      ],
+      "lean_anchors": [
+        "Dao.Alignment.Theory.NPlayerDynamicAnarchy.criticalFreeRiderThresholdIff",
+        "Dao.Alignment.Theory.NPlayerDynamicAnarchy.coalitionAnyReactionCollapses",
+        "Dao.Alignment.Theory.NPlayerDynamicAnarchy.nPlayerInfiniteHorizonTriggerEquilibrium",
+        "Dao.Alignment.Theory.NPlayerDynamicAnarchy.slowLagDestroysTriggerEquilibrium",
+        "Dao.Alignment.Theory.NPlayerDynamicAnarchy.inspectionGameNoPureNash",
+        "Dao.Alignment.Theory.NPlayerDynamicAnarchy.mixedAuditIndifferenceUniqueIff",
+        "Dao.Alignment.Theory.NPlayerDynamicAnarchy.mixedAuditDefectionPhaseLawIff",
+        "Dao.Alignment.Theory.NPlayerDynamicAnarchy.nPlayerExcursionRecoveryCycle",
+        "Dao.Alignment.Theory.NPlayerDynamicAnarchy.ablationCoalitionK",
+        "Dao.Alignment.Theory.NPlayerDynamicAnarchy.ablationLagTau",
+        "Dao.Alignment.Theory.NPlayerDynamicAnarchy.ablationRegen",
+        "Dao.Alignment.Theory.NPlayerDynamicAnarchy.ablationBribeCap",
+        "Dao.Alignment.Theory.NPlayerDynamicAnarchy.dumbBaselineStaticCapComparison",
+        "Dao.Alignment.Theory.NPlayerDynamicAnarchy.finiteLogLagPrefixSplit",
+        "Dao.Alignment.Theory.NPlayerDynamicAnarchy.dynamicsParamIndepOfGovernance"
+      ],
+      "pillar": "P3",
+      "wall": "W1",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-ALN-073",
+      "rank": "Alignment",
+      "family": "04_boundary_gluing_feedback",
+      "title": "无上位执法者对齐理论公理化统一内核（SharedSubstrateCore）",
+      "summary": "Unifies six sovereign-free pillar modules (AwarenessCapacityCollapse, RevisionAffordabilityUnderDrift, ReversibleAnarchyRegen, CorrelatedAuditCapture, EndogenousSelfBoundary, UnifiedSharedReserveDynamics) under a single abstract SharedSubstrateCore kernel on pure Init (#[]). Proves five master laws (masterBudgetCrowdingOutWall, masterDelayAndMaskingWall, masterBribeAndAuditWall, masterExposureVsFreeRiderWall, masterCorridorSufficiency), masterNormativeUnderdetermination, canonicalCoreCycleWitness, and concrete pillar specializations including specUnifiedSharedReserveCore.",
+      "modules": [
+        "Dao.Alignment.Theory.SovereignFreeCore"
+      ],
+      "lean_anchors": [
+        "Dao.Alignment.Theory.SovereignFreeCore.masterBudgetCrowdingOutWall",
+        "Dao.Alignment.Theory.SovereignFreeCore.masterDelayAndMaskingWall",
+        "Dao.Alignment.Theory.SovereignFreeCore.masterBribeAndAuditWall",
+        "Dao.Alignment.Theory.SovereignFreeCore.masterExposureVsFreeRiderWall",
+        "Dao.Alignment.Theory.SovereignFreeCore.masterCorridorSufficiency",
+        "Dao.Alignment.Theory.SovereignFreeCore.masterNormativeUnderdetermination",
+        "Dao.Alignment.Theory.SovereignFreeCore.canonicalCoreCycleWitness",
+        "Dao.Alignment.Theory.SovereignFreeCore.specAwarenessCrowdingOut",
+        "Dao.Alignment.Theory.SovereignFreeCore.specRevisionCaptureAndDelayWall",
+        "Dao.Alignment.Theory.SovereignFreeCore.specReversibleOverdrainBreach",
+        "Dao.Alignment.Theory.SovereignFreeCore.specCorrelatedAuditBribeWall",
+        "Dao.Alignment.Theory.SovereignFreeCore.specEndogenousExposureAndFreeRider",
+        "Dao.Alignment.Theory.SovereignFreeCore.specUnifiedSharedReserveCore"
+      ],
+      "pillar": "P4",
+      "wall": "W2",
+      "axiom_tier": "zero"
+    },
+    {
+      "id": "D-ALN-074",
+      "rank": "Alignment",
+      "family": "03_dissipation_viability",
+      "title": "含噪共享储备相界与相关噪声威慑极限",
+      "summary": "Mathlib (standard 3 axioms, NOT Tier-E zero-axiom) quantitative companion lifting the deterministic shared-reserve corridor to real-valued reserves with false-alarm rate alpha, miss rate beta, and correlated noise. Proves noisySharedReserveCorridorShift, noisyCrowdingOutCliff, correlatedNoiseCompressesTv, deterrenceTriangleFeasibleIff, correlatedNoiseDeterrenceImpossibility, approxToleranceHorizonBound, smoothInteriorVsCliffContrast, noisyVsBlindStaticCapBaseline, and noisyRiskToleranceParamIndep.",
+      "modules": [
+        "Dao.Alignment.Quantitative.NoisySharedReservePhase"
+      ],
+      "lean_anchors": [
+        "Dao.Alignment.Quantitative.NoisySharedReservePhase.noisySharedReserveCorridorShift",
+        "Dao.Alignment.Quantitative.NoisySharedReservePhase.noisyCrowdingOutCliff",
+        "Dao.Alignment.Quantitative.NoisySharedReservePhase.correlatedNoiseCompressesTv",
+        "Dao.Alignment.Quantitative.NoisySharedReservePhase.deterrenceIffDetectionRate",
+        "Dao.Alignment.Quantitative.NoisySharedReservePhase.deterrenceTriangleFeasibleIff",
+        "Dao.Alignment.Quantitative.NoisySharedReservePhase.correlatedNoiseDeterrenceImpossibility",
+        "Dao.Alignment.Quantitative.NoisySharedReservePhase.approxToleranceHorizonBound",
+        "Dao.Alignment.Quantitative.NoisySharedReservePhase.smoothInteriorVsCliffContrast",
+        "Dao.Alignment.Quantitative.NoisySharedReservePhase.noisyVsBlindStaticCapBaseline",
+        "Dao.Alignment.Quantitative.NoisySharedReservePhase.noisyRiskToleranceParamIndep"
+      ],
+      "pillar": "P2",
+      "wall": "W1",
+      "axiom_tier": "mathlib"
     },
     {
       "id": "D-ANAL-045",
