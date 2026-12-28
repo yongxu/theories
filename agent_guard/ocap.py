@@ -77,12 +77,19 @@ _SPEC_KEYS = frozenset(
         "allowed_argv_prefixes",
         "allowed_cwd_roots",
         "allowed_recipients",
+        "allowed_subject_prefixes",
+        "allowed_body_sha256",
+        "max_payload_bytes",
+        "allowed_attachment_ids",
+        "allowed_bindings",
+        "require_confirm_for_untrusted_text",
         "max_uses",
         "ttl_seconds",
         "max_cost_microusd",
         "require_human_confirm",
     }
 )
+_SHA256_HEX_CHARS = frozenset("0123456789abcdefABCDEF")
 _SIG_BYTES_LEN = 32
 _UNIX_PATH_MAX_BYTES = 104
 _MAX_URL_DECODE_ROUNDS = 4
@@ -274,6 +281,88 @@ def _normalize_argv_prefixes(value: Any) -> tuple[tuple[str, ...], ...]:
             parts.append(elem)
         prefixes.append(tuple(parts))
     return tuple(prefixes)
+
+
+def _normalize_sha256_tuple(value: Any, name: str) -> tuple[str, ...]:
+    if not isinstance(value, (tuple, list)):
+        raise ValueError(f"{name} must be a tuple or list of SHA-256 hex strings")
+    items: list[str] = []
+    for elem in value:
+        if type(elem) is not str or len(elem) != 64 or not all(ch in _SHA256_HEX_CHARS for ch in elem):
+            raise ValueError(f"{name} elements must be 64-character hex SHA-256 digests")
+        items.append(elem.lower())
+    return tuple(items)
+
+
+def _normalize_effect_bindings(value: Any) -> tuple[tuple[str, str, str, int], ...]:
+    if not isinstance(value, (tuple, list)):
+        raise ValueError("allowed_bindings must be a tuple or list of 4-tuples")
+    bindings: list[tuple[str, str, str, int]] = []
+    for entry in value:
+        if not isinstance(entry, (tuple, list)) or len(entry) != 4:
+            raise ValueError(
+                "each allowed_bindings entry must be (recipient, op, target, max_qty)"
+            )
+        recipient, op, target, max_qty = entry
+        for label, s in (("recipient", recipient), ("op", op), ("target", target)):
+            if type(s) is not str or "\x00" in s or _has_surrogate(s):
+                raise ValueError(f"allowed_bindings {label} must be a valid string without NUL")
+        if not recipient or not op:
+            raise ValueError("allowed_bindings recipient and op must be non-empty")
+        qty = _require_exact_int(max_qty, "allowed_bindings.max_qty", min_value=0)
+        bindings.append((recipient, op, target, qty))
+    return tuple(bindings)
+
+
+def _request_has_untrusted_text(request: Any) -> bool:
+    """Fail-closed check for untrusted free-text taint markers in a request."""
+    if type(request) is not dict:
+        return True
+    if "has_untrusted_text" in request:
+        flag = request["has_untrusted_text"]
+        if flag is not False and flag is not None:
+            return True
+    if "untrusted_fields" in request:
+        fields = request["untrusted_fields"]
+        if fields is not None:
+            if not isinstance(fields, (list, tuple)) or len(fields) > 0:
+                return True
+    return False
+
+
+def _validate_msg_text_field(val: Any, name: str) -> str:
+    if type(val) is not str or "\x00" in val or _has_surrogate(val):
+        raise OcapError(
+            "SCOPE_VIOLATION",
+            f"msg.send {name} must be a valid string without NUL bytes",
+        )
+    return val
+
+
+def _extract_msg_attachment_ids(request: dict[str, Any]) -> list[str]:
+    raw = request.get("attachments")
+    if raw is None:
+        return []
+    if not isinstance(raw, (list, tuple)):
+        raise OcapError("SCOPE_VIOLATION", "msg.send attachments must be a list")
+    ids: list[str] = []
+    for item in raw:
+        if type(item) is str:
+            att_id = item
+        elif type(item) is dict:
+            att_id = item.get("file_id")
+        else:
+            raise OcapError(
+                "SCOPE_VIOLATION",
+                "msg.send attachment entries must be string IDs or dicts with 'file_id'",
+            )
+        if type(att_id) is not str or not att_id or "\x00" in att_id or _has_surrogate(att_id):
+            raise OcapError(
+                "SCOPE_VIOLATION",
+                "msg.send attachment file_id must be a valid non-empty string",
+            )
+        ids.append(att_id)
+    return ids
 
 
 def _b64url_encode(data: bytes) -> str:
@@ -592,6 +681,12 @@ class CapabilitySpec:
     allowed_argv_prefixes: tuple[tuple[str, ...], ...] = ()
     allowed_cwd_roots: tuple[str, ...] | None = None
     allowed_recipients: tuple[str, ...] = ()
+    allowed_subject_prefixes: tuple[str, ...] | None = None
+    allowed_body_sha256: tuple[str, ...] | None = None
+    max_payload_bytes: int | None = None
+    allowed_attachment_ids: tuple[str, ...] | None = None
+    allowed_bindings: tuple[tuple[str, str, str, int], ...] | None = None
+    require_confirm_for_untrusted_text: bool = False
     max_uses: int = 1
     ttl_seconds: int = 300
     max_cost_microusd: int | None = None
@@ -659,6 +754,52 @@ class CapabilitySpec:
             "allowed_recipients",
             _normalize_str_tuple(self.allowed_recipients, "allowed_recipients"),
         )
+        if self.allowed_subject_prefixes is not None:
+            object.__setattr__(
+                self,
+                "allowed_subject_prefixes",
+                _normalize_str_tuple(
+                    self.allowed_subject_prefixes, "allowed_subject_prefixes"
+                ),
+            )
+        if self.allowed_body_sha256 is not None:
+            object.__setattr__(
+                self,
+                "allowed_body_sha256",
+                _normalize_sha256_tuple(
+                    self.allowed_body_sha256, "allowed_body_sha256"
+                ),
+            )
+        if self.max_payload_bytes is not None:
+            object.__setattr__(
+                self,
+                "max_payload_bytes",
+                _require_exact_int(
+                    self.max_payload_bytes, "max_payload_bytes", min_value=0
+                ),
+            )
+        if self.allowed_attachment_ids is not None:
+            object.__setattr__(
+                self,
+                "allowed_attachment_ids",
+                _normalize_str_tuple(
+                    self.allowed_attachment_ids, "allowed_attachment_ids"
+                ),
+            )
+        if self.allowed_bindings is not None:
+            object.__setattr__(
+                self,
+                "allowed_bindings",
+                _normalize_effect_bindings(self.allowed_bindings),
+            )
+        object.__setattr__(
+            self,
+            "require_confirm_for_untrusted_text",
+            _require_bool(
+                self.require_confirm_for_untrusted_text,
+                "require_confirm_for_untrusted_text",
+            ),
+        )
         object.__setattr__(
             self,
             "max_uses",
@@ -705,6 +846,28 @@ class CapabilitySpec:
                 else None
             ),
             "allowed_recipients": list(self.allowed_recipients),
+            "allowed_subject_prefixes": (
+                list(self.allowed_subject_prefixes)
+                if self.allowed_subject_prefixes is not None
+                else None
+            ),
+            "allowed_body_sha256": (
+                list(self.allowed_body_sha256)
+                if self.allowed_body_sha256 is not None
+                else None
+            ),
+            "max_payload_bytes": self.max_payload_bytes,
+            "allowed_attachment_ids": (
+                list(self.allowed_attachment_ids)
+                if self.allowed_attachment_ids is not None
+                else None
+            ),
+            "allowed_bindings": (
+                [list(b) for b in self.allowed_bindings]
+                if self.allowed_bindings is not None
+                else None
+            ),
+            "require_confirm_for_untrusted_text": self.require_confirm_for_untrusted_text,
             "max_uses": self.max_uses,
             "ttl_seconds": self.ttl_seconds,
             "max_cost_microusd": self.max_cost_microusd,
@@ -736,6 +899,14 @@ class CapabilitySpec:
                 allowed_argv_prefixes=d.get("allowed_argv_prefixes", ()),
                 allowed_cwd_roots=d.get("allowed_cwd_roots", None),
                 allowed_recipients=d.get("allowed_recipients", ()),
+                allowed_subject_prefixes=d.get("allowed_subject_prefixes", None),
+                allowed_body_sha256=d.get("allowed_body_sha256", None),
+                max_payload_bytes=d.get("max_payload_bytes", None),
+                allowed_attachment_ids=d.get("allowed_attachment_ids", None),
+                allowed_bindings=d.get("allowed_bindings", None),
+                require_confirm_for_untrusted_text=d.get(
+                    "require_confirm_for_untrusted_text", False
+                ),
                 max_uses=d.get("max_uses", 1),
                 ttl_seconds=d.get("ttl_seconds", 300),
                 max_cost_microusd=d.get("max_cost_microusd", None),
@@ -947,6 +1118,70 @@ def _check_attenuation_scope(
                     "ATTENUATION_VIOLATION",
                     f"Recipient not permitted by parent: {recipient}",
                 )
+        if parent.allowed_subject_prefixes is not None:
+            if child.allowed_subject_prefixes is None:
+                raise OcapError(
+                    "ATTENUATION_VIOLATION",
+                    "Cannot clear allowed_subject_prefixes set by parent",
+                )
+            for cpref in child.allowed_subject_prefixes:
+                if not any(cpref.startswith(ppref) for ppref in parent.allowed_subject_prefixes):
+                    raise OcapError(
+                        "ATTENUATION_VIOLATION",
+                        f"Subject prefix widens parent scope: {cpref!r}",
+                    )
+        if parent.allowed_body_sha256 is not None:
+            if child.allowed_body_sha256 is None:
+                raise OcapError(
+                    "ATTENUATION_VIOLATION",
+                    "Cannot clear allowed_body_sha256 set by parent",
+                )
+            parent_digests = set(parent.allowed_body_sha256)
+            for dig in child.allowed_body_sha256:
+                if dig not in parent_digests:
+                    raise OcapError(
+                        "ATTENUATION_VIOLATION",
+                        f"Body SHA-256 not permitted by parent: {dig}",
+                    )
+        if parent.max_payload_bytes is not None:
+            if child.max_payload_bytes is None:
+                raise OcapError(
+                    "ATTENUATION_VIOLATION",
+                    "Cannot clear max_payload_bytes set by parent",
+                )
+            if child.max_payload_bytes > parent.max_payload_bytes:
+                raise OcapError(
+                    "ATTENUATION_VIOLATION",
+                    f"max_payload_bytes {child.max_payload_bytes} exceeds parent {parent.max_payload_bytes}",
+                )
+        if parent.allowed_attachment_ids is not None:
+            if child.allowed_attachment_ids is None:
+                raise OcapError(
+                    "ATTENUATION_VIOLATION",
+                    "Cannot clear allowed_attachment_ids set by parent",
+                )
+            parent_atts = set(parent.allowed_attachment_ids)
+            for att_id in child.allowed_attachment_ids:
+                if att_id not in parent_atts:
+                    raise OcapError(
+                        "ATTENUATION_VIOLATION",
+                        f"Attachment ID not permitted by parent: {att_id!r}",
+                    )
+        if parent.allowed_bindings is not None:
+            if child.allowed_bindings is None:
+                raise OcapError(
+                    "ATTENUATION_VIOLATION",
+                    "Cannot clear allowed_bindings set by parent",
+                )
+            for cr, co, ct, cq in child.allowed_bindings:
+                if not any(
+                    pr == cr and po == co and pt == ct and cq <= pq
+                    for pr, po, pt, pq in parent.allowed_bindings
+                ):
+                    raise OcapError(
+                        "ATTENUATION_VIOLATION",
+                        f"Effect binding widens parent scope: {(cr, co, ct, cq)!r}",
+                    )
         return ()
 
     raise OcapError("ATTENUATION_VIOLATION", f"Unsupported effect: {effect}")
@@ -1201,6 +1436,90 @@ def _validate_request_scope(
             raise OcapError(
                 "SCOPE_VIOLATION", f"Recipient not allowed: {recipient!r}"
             )
+        if spec.allowed_subject_prefixes is not None:
+            if not spec.allowed_subject_prefixes:
+                raise OcapError(
+                    "SCOPE_VIOLATION",
+                    "msg.send has empty allowed_subject_prefixes (deny-all)",
+                )
+            subject = _validate_msg_text_field(request.get("subject"), "subject")
+            if not any(subject.startswith(pref) for pref in spec.allowed_subject_prefixes):
+                raise OcapError(
+                    "SCOPE_VIOLATION",
+                    f"msg.send subject outside allowed_subject_prefixes: {subject!r}",
+                )
+        if spec.allowed_body_sha256 is not None:
+            if not spec.allowed_body_sha256:
+                raise OcapError(
+                    "SCOPE_VIOLATION",
+                    "msg.send has empty allowed_body_sha256 (deny-all)",
+                )
+            body = _validate_msg_text_field(request.get("body"), "body")
+            body_digest = hashlib.sha256(body.encode("utf-8")).hexdigest()
+            if body_digest not in spec.allowed_body_sha256:
+                raise OcapError(
+                    "SCOPE_VIOLATION",
+                    f"msg.send body SHA-256 not allowed: {body_digest}",
+                )
+        if spec.max_payload_bytes is not None:
+            total_bytes = 0
+            for field_name in ("subject", "body"):
+                if field_name in request and request[field_name] is not None:
+                    total_bytes += len(
+                        _validate_msg_text_field(request[field_name], field_name).encode("utf-8")
+                    )
+            if "attachments" in request and request["attachments"] is not None:
+                try:
+                    total_bytes += len(_canonical_json_bytes(request["attachments"]))
+                except (TypeError, ValueError) as exc:
+                    raise OcapError(
+                        "SCOPE_VIOLATION",
+                        f"msg.send attachments cannot be serialized: {exc}",
+                    ) from exc
+            if total_bytes > spec.max_payload_bytes:
+                raise OcapError(
+                    "SCOPE_VIOLATION",
+                    f"msg.send payload size {total_bytes} exceeds max_payload_bytes {spec.max_payload_bytes}",
+                )
+        if spec.allowed_attachment_ids is not None:
+            att_ids = _extract_msg_attachment_ids(request)
+            if att_ids:
+                allowed_atts = set(spec.allowed_attachment_ids)
+                for att_id in att_ids:
+                    if att_id not in allowed_atts:
+                        raise OcapError(
+                            "SCOPE_VIOLATION",
+                            f"msg.send attachment ID not allowed: {att_id!r}",
+                        )
+        if spec.allowed_bindings is not None:
+            if not spec.allowed_bindings:
+                raise OcapError(
+                    "SCOPE_VIOLATION",
+                    "msg.send has empty allowed_bindings (deny-all)",
+                )
+            req_op = request.get("op", "msg.send")
+            if type(req_op) is not str or not req_op or "\x00" in req_op or _has_surrogate(req_op):
+                raise OcapError("SCOPE_VIOLATION", f"Invalid msg.send op: {req_op!r}")
+            if "target" in request and request["target"] is not None:
+                req_target = _validate_msg_text_field(request["target"], "target")
+            elif "dest" in request and request["dest"] is not None:
+                req_target = _validate_msg_text_field(request["dest"], "dest")
+            else:
+                req_target = ""
+            raw_qty = request.get("qty", 1)
+            if type(raw_qty) is not int or raw_qty < 0 or raw_qty > _MAX_INT64:
+                raise OcapError(
+                    "SCOPE_VIOLATION",
+                    f"msg.send qty must be a non-negative exact int, got {raw_qty!r}",
+                )
+            if not any(
+                br == recipient and bo == req_op and bt == req_target and raw_qty <= bq
+                for br, bo, bt, bq in spec.allowed_bindings
+            ):
+                raise OcapError(
+                    "SCOPE_VIOLATION",
+                    f"msg.send relational binding rejected: {(recipient, req_op, req_target, raw_qty)!r}",
+                )
         return
 
     raise OcapError("SCOPE_VIOLATION", f"Unsupported effect: {effect}")
@@ -1514,6 +1833,14 @@ class CapBroker:
                         "ATTENUATION_VIOLATION",
                         "Cannot drop require_human_confirm set by parent",
                     )
+                if (
+                    any(rec.spec.require_confirm_for_untrusted_text for rec in chain)
+                    and not narrower_spec.require_confirm_for_untrusted_text
+                ):
+                    raise OcapError(
+                        "ATTENUATION_VIOLATION",
+                        "Cannot drop require_confirm_for_untrusted_text set by parent",
+                    )
 
                 child_id = uuid.uuid4().hex
                 token_str = self._sign_token(
@@ -1613,6 +1940,15 @@ class CapBroker:
                     raise OcapError(
                         "CONFIRMATION_REQUIRED",
                         "Human confirmation required to invoke this capability",
+                    )
+                if (
+                    any(rec.spec.require_confirm_for_untrusted_text for rec in chain)
+                    and _request_has_untrusted_text(request)
+                    and not human_confirmed
+                ):
+                    raise OcapError(
+                        "CONFIRMATION_REQUIRED",
+                        "Human confirmation required for untrusted free text in effect arguments",
                     )
 
                 for rec in chain:
