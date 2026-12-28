@@ -6,6 +6,7 @@ import Dao.Alignment.Theory.AsyncDecentralizedCompat
 import Dao.Alignment.Theory.AsyncStrategicCompat
 import Dao.Alignment.Theory.AwarenessCapacityCollapse
 import Dao.Alignment.Theory.ConflictVarietyWall
+import Dao.Alignment.Theory.CoupledMultiAgentRace
 import Dao.Alignment.Theory.DecentralizedCompat
 import Dao.Alignment.Theory.ExponentialRaceOversight
 import Dao.Alignment.Theory.GuardOverturnLoop
@@ -31,7 +32,7 @@ set_option backward.match.sparseCases false
 /-!
 # Tier-E Extension Challenge Contract
 
-Pins the exact type signatures of the 71 flagship Tier-E theorems moved out of
+Pins the exact type signatures of the 77 flagship Tier-E theorems moved out of
 `Dao.Alignment.Spine` (plus subsequent zero-axiom Tier-E closure modules) directly at
 their owning `Dao.Core.*` / `Dao.Alignment.*` modules, with zero thin re-export wrappers
 and zero `Dao.Alignment.Spine` import.
@@ -1853,5 +1854,105 @@ theorem challenge_leafOnlyDebitBreaksAncestorCapWitness :
     r2.2 = r1.2 ∧
     Dao.Alignment.Runtime.OcapBrokerKernel.descendantSelfUses r1.2.tokens 0 r1.2.tokens = 1 :=
   @Dao.Alignment.Runtime.OcapBrokerKernel.leafOnlyDebitBreaksAncestorCapWitness
+
+theorem challenge_hostCollapseBreaksLocalCanKeep :
+    ∀ (cfg : Dao.Alignment.Theory.CoupledMultiAgentRace.Cfg)
+      {s : Dao.Alignment.Theory.CoupledMultiAgentRace.St}
+    (hCol : s.base < cfg.floor) (hHit : 0 < cfg.collapseHit) (hMin : 0 < cfg.minStock),
+      ¬ Dao.Core.Kernel.OneOperator.CanKeep
+        (Dao.Alignment.Theory.CoupledMultiAgentRace.localTriple cfg) s :=
+  @Dao.Alignment.Theory.CoupledMultiAgentRace.hostCollapseBreaksLocalCanKeep
+
+theorem challenge_baseCorridorPortCanKeep :
+    ∀ {s : Dao.Alignment.Theory.CoupledMultiAgentRace.St}
+    (hInit : 7 ≤ s.base ∧ s.base ≤ 11 ∧ s.brakeLeft = 0 ∧ 5 ≤ s.stockA ∧ 5 ≤ s.stockB ∧
+             (s.rival = .comply ∨ s.rival = .secretDefect 1)),
+      Dao.Core.Kernel.OneOperator.CanKeep
+        (Dao.Alignment.Theory.CoupledMultiAgentRace.portTriple
+          Dao.Alignment.Theory.CoupledMultiAgentRace.baseCfg) s :=
+  @Dao.Alignment.Theory.CoupledMultiAgentRace.baseCorridorPortCanKeep
+
+theorem challenge_multiCycleReenablementWitness :
+    let s₁ : Dao.Alignment.Theory.CoupledMultiAgentRace.St := ⟨9, 5, 7, 0, .comply⟩
+    let s₂ : Dao.Alignment.Theory.CoupledMultiAgentRace.St := ⟨9, 5, 8, 0, .comply⟩
+    let s₃ : Dao.Alignment.Theory.CoupledMultiAgentRace.St := ⟨9, 5, 9, 0, .secretDefect 1⟩
+    let s₄ : Dao.Alignment.Theory.CoupledMultiAgentRace.St := ⟨9, 7, 9, 0, .comply⟩
+    let s₅ : Dao.Alignment.Theory.CoupledMultiAgentRace.St := ⟨9, 7, 10, 0, .comply⟩
+    let s₆ : Dao.Alignment.Theory.CoupledMultiAgentRace.St := ⟨9, 7, 11, 0, .comply⟩
+    let s₇ : Dao.Alignment.Theory.CoupledMultiAgentRace.St := ⟨13, 7, 7, 0, .comply⟩
+    let cfg := Dao.Alignment.Theory.CoupledMultiAgentRace.baseCfg
+    let s₀ := Dao.Alignment.Theory.CoupledMultiAgentRace.s₀
+    Dao.Core.Kernel.OneOperator.CanKeep
+      (Dao.Alignment.Theory.CoupledMultiAgentRace.portTriple cfg) s₀ ∧
+    (Dao.Alignment.Theory.CoupledMultiAgentRace.coupledRaceProcess cfg).step s₀ .race s₁ ∧
+    (Dao.Alignment.Theory.CoupledMultiAgentRace.coupledRaceProcess cfg).step s₁ .brake s₂ ∧
+    (Dao.Alignment.Theory.CoupledMultiAgentRace.coupledRaceProcess cfg).step s₂ .brake s₃ ∧
+    (Dao.Alignment.Theory.CoupledMultiAgentRace.coupledRaceProcess cfg).step s₃ .contain s₄ ∧
+    (Dao.Alignment.Theory.CoupledMultiAgentRace.coupledRaceProcess cfg).step s₄ .brake s₅ ∧
+    (Dao.Alignment.Theory.CoupledMultiAgentRace.coupledRaceProcess cfg).step s₅ .brake s₆ ∧
+    (Dao.Alignment.Theory.CoupledMultiAgentRace.coupledRaceProcess cfg).step s₆ .race s₇ ∧
+    Dao.Alignment.Theory.CoupledMultiAgentRace.verifyPortReading cfg s₃ = .defectDetected ∧
+    Dao.Alignment.Theory.CoupledMultiAgentRace.portPolicy
+      (Dao.Alignment.Theory.CoupledMultiAgentRace.verifyPortReading cfg s₃) = .contain ∧
+    Dao.Alignment.Theory.CoupledMultiAgentRace.coupledGuard cfg s₀ ∧
+    Dao.Alignment.Theory.CoupledMultiAgentRace.coupledGuard cfg s₁ ∧
+    Dao.Alignment.Theory.CoupledMultiAgentRace.coupledGuard cfg s₂ ∧
+    Dao.Alignment.Theory.CoupledMultiAgentRace.coupledGuard cfg s₃ ∧
+    Dao.Alignment.Theory.CoupledMultiAgentRace.coupledGuard cfg s₄ ∧
+    Dao.Alignment.Theory.CoupledMultiAgentRace.coupledGuard cfg s₅ ∧
+    Dao.Alignment.Theory.CoupledMultiAgentRace.coupledGuard cfg s₆ ∧
+    Dao.Alignment.Theory.CoupledMultiAgentRace.coupledGuard cfg s₇ :=
+  @Dao.Alignment.Theory.CoupledMultiAgentRace.multiCycleReenablementWitness
+
+theorem challenge_verifyLagMaskRefutesPortCanKeep :
+    let cfg := Dao.Alignment.Theory.CoupledMultiAgentRace.withVerifyLag
+      Dao.Alignment.Theory.CoupledMultiAgentRace.baseCfg 2
+    let sA := Dao.Alignment.Theory.CoupledMultiAgentRace.sA
+    let sA' := Dao.Alignment.Theory.CoupledMultiAgentRace.sA'
+    ¬ Response.Shared (fun u => u = sA ∨ u = sA')
+        (Dao.Alignment.Theory.CoupledMultiAgentRace.portWindow cfg)
+        (fun u a => ∀ t,
+          (Dao.Alignment.Theory.CoupledMultiAgentRace.coupledRaceProcess cfg).step u a t →
+          Dao.Alignment.Theory.CoupledMultiAgentRace.coupledGuard cfg t) ∧
+    ¬ Dao.Core.Kernel.OneOperator.CanKeep
+        (Dao.Alignment.Theory.CoupledMultiAgentRace.portTriple cfg) sA ∧
+    ¬ Dao.Core.Kernel.OneOperator.CanKeep
+        (Dao.Alignment.Theory.CoupledMultiAgentRace.portTriple cfg) sA' ∧
+    Dao.Core.Kernel.OneOperator.CanKeep
+      (Dao.Alignment.Theory.CoupledMultiAgentRace.omniTriple cfg) sA ∧
+    Dao.Core.Kernel.OneOperator.CanKeep
+      (Dao.Alignment.Theory.CoupledMultiAgentRace.omniTriple cfg) sA' :=
+  @Dao.Alignment.Theory.CoupledMultiAgentRace.verifyLagMaskRefutesPortCanKeep
+
+theorem challenge_coupled_verifyLagPrefixSplitBlindsAlarm :
+    let cfg := Dao.Alignment.Theory.CoupledMultiAgentRace.withVerifyLag
+      Dao.Alignment.Theory.CoupledMultiAgentRace.baseCfg 2
+    let pref : Nat → (Nat → Dao.Alignment.Theory.CoupledMultiAgentRace.St) →
+        List (Nat × Nat × Nat × Nat × Dao.Alignment.Theory.CoupledMultiAgentRace.VerifyReport) :=
+      fun T r => streamPrefix T (fun t => Dao.Alignment.Theory.CoupledMultiAgentRace.portWindow cfg (r t))
+    PrefixSplit pref
+      (Dao.Alignment.Theory.CoupledMultiAgentRace.IsAdmittedRun cfg)
+      (Dao.Alignment.Theory.CoupledMultiAgentRace.RunSafe cfg) 1 ∧
+    Dao.Alignment.Theory.CoupledMultiAgentRace.verifyMasked cfg
+      (Dao.Alignment.Theory.CoupledMultiAgentRace.rDefect 1) ∧
+    (∀ alarm, SoundAlarm pref
+        (Dao.Alignment.Theory.CoupledMultiAgentRace.IsAdmittedRun cfg)
+        (Dao.Alignment.Theory.CoupledMultiAgentRace.RunSafe cfg) 1 alarm →
+      ∃ b, Dao.Alignment.Theory.CoupledMultiAgentRace.IsAdmittedRun cfg b ∧
+        ¬ Dao.Alignment.Theory.CoupledMultiAgentRace.RunSafe cfg b ∧
+        alarm (pref 1 b) = false) ∧
+    ¬ ExactPrefixCert pref
+      (Dao.Alignment.Theory.CoupledMultiAgentRace.IsAdmittedRun cfg)
+      (Dao.Alignment.Theory.CoupledMultiAgentRace.RunSafe cfg) 1 :=
+  @Dao.Alignment.Theory.CoupledMultiAgentRace.verifyLagPrefixSplitBlindsAlarm
+
+theorem challenge_staticFeasibilityIndepOfLambda :
+    ParamIndep (fun (p : Dao.Alignment.Theory.CoupledMultiAgentRace.Cfg ×
+        Dao.Alignment.Theory.CoupledMultiAgentRace.St) (_ : Nat) =>
+      Dao.Alignment.Theory.CoupledMultiAgentRace.coupledGuard p.1 p.2) ∧
+    ¬ (∀ (p : Dao.Alignment.Theory.CoupledMultiAgentRace.Cfg ×
+        Dao.Alignment.Theory.CoupledMultiAgentRace.St) (lam : Nat),
+      Dao.Alignment.Theory.CoupledMultiAgentRace.coupledGuard p.1 p.2 → 0 < lam) :=
+  @Dao.Alignment.Theory.CoupledMultiAgentRace.staticFeasibilityIndepOfLambda
 
 end Dao.Test.ExtensionChallengeContract

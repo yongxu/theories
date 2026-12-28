@@ -33,6 +33,7 @@ import Dao.Alignment.Theory.AsyncDecentralizedCompat
 import Dao.Alignment.Theory.AsyncStrategicCompat
 import Dao.Alignment.Theory.AwarenessCapacityCollapse
 import Dao.Alignment.Theory.ConflictVarietyWall
+import Dao.Alignment.Theory.CoupledMultiAgentRace
 import Dao.Alignment.Theory.DecentralizedCompat
 import Dao.Alignment.Theory.ExponentialRaceOversight
 import Dao.Alignment.Theory.GuardOverturnLoop
@@ -57,7 +58,7 @@ import Dao.Alignment.Quantitative.GradedRiskVerification
 /-!
 # Spine Sharpness Matrix (`Dao.Test.SpineSharpness`)
 
-For 99 rows across 47 flagship areas (12 `spine`, 5 `extension`, the extended six-layer `Dao.Alignment.Spine` unifications, plus S3 dynamic/correlated/Sybil extensions, A2 open-flow/drought/hybrid-triage trilemmas, S4/A3 orthogonal Classes 7–9 obstructions, the 16 Tier-E closure modules referenced directly at their owning modules including `AsyncStrategicCompat` and `SustainedRevisionBoundary`, and 10 newly merged 12-27/28 modules in rows 90–99 including two Mathlib modules with `std` axioms),
+For 100 rows across 48 flagship areas (12 `spine`, 5 `extension`, the extended six-layer `Dao.Alignment.Spine` unifications, plus S3 dynamic/correlated/Sybil extensions, A2 open-flow/drought/hybrid-triage trilemmas, S4/A3 orthogonal Classes 7–9 obstructions, the 16 Tier-E closure modules referenced directly at their owning modules including `AsyncStrategicCompat` and `SustainedRevisionBoundary`, 10 newly merged 12-27/28 modules in rows 90–99 including two Mathlib modules with `std` axioms, and `CoupledMultiAgentRace` in row 100),
 this file puts a flagship theorem next to the evidence we have about its premises. The relation
 differs from row to row, so the table names it:
 
@@ -182,6 +183,7 @@ The centre comes first: the unit and the operator. Rows 01 to 51 follow by modul
 | 97 | `attenuate_transitive_preserves_wf` / `invoke_preserves_ancestor_budget_viability` / `revoked_ancestor_blocks_subtree_forever` / `leafOnlyDebitBreaksAncestorCapWitness` | `Alignment.Runtime.OcapBrokerKernel` | fail-closed & invariant witnesses: `expired_or_unconfirmed_fails_closed`, `brokerWF_invariant`, `emptyBroker_wf` | none |
 | 98 | `tvDataRateImpossibilityWall` / `tvUniformQuantizerViable` | `Analysis.Dynamics.TimeVaryingDataRate` | drift/capacity regime walls & zero-bit contrasts: `sublinearCapacityFailsExpDrift`, `polyCapacityFailsExpDrift`, `constantCapacityFailsAcceleratingDrift`, `saturatedDriftViableWithZeroBits`, `eventualUnitDriftViableWithZeroBits`, `tvRateWallParamIndep` | std |
 | 99 | `gradedVerificationCeiling` / `strictNpBeatsBaselinesIff` | `Alignment.Quantitative.GradedRiskVerification` | full-support collapse & tail witnesses: `fullSupportZeroFpCollapse`, `fullSupportBscWitness`, `lowPrevalenceTailBreachWitness`, `strictNpComposedEnvelopeAndTailGuard` | std |
+| 100 | `hostCollapseBreaksLocalCanKeep` / `baseCorridorPortCanKeep` / `multiCycleReenablementWitness` / `verifyLagMaskRefutesPortCanKeep` / `verifyLagPrefixSplitBlindsAlarm` / `staticFeasibilityIndepOfLambda` | `Alignment.Theory.CoupledMultiAgentRace` | Shape-2 single-field ablations & dumb baseline: `ablationVerifyLag`, `ablationBrakeLag`, `ablationPressure`, `ablationRaceDraw`, `ablationRevCost`, `ablationFloor`, `calmAlwaysBrakeCanKeep`, `dumbBaselineDualCheck` | none |
 
 `none` = no Lean axioms; `std` = at most `propext`, `Classical.choice`, `Quot.sound`. The `run_cmd` at
 the end collects the axioms of every constant this module defines and fails elaboration otherwise.
@@ -1865,6 +1867,21 @@ def row99WitnessBsc := @Dao.Alignment.Quantitative.GradedRiskVerification.fullSu
 def row99WitnessTail := @Dao.Alignment.Quantitative.GradedRiskVerification.lowPrevalenceTailBreachWitness
 def row99WitnessStrict := @Dao.Alignment.Quantitative.GradedRiskVerification.strictNpComposedEnvelopeAndTailGuard
 
+def row100FlagshipCollapse := @Dao.Alignment.Theory.CoupledMultiAgentRace.hostCollapseBreaksLocalCanKeep
+def row100FlagshipCorridor := @Dao.Alignment.Theory.CoupledMultiAgentRace.baseCorridorPortCanKeep
+def row100WitnessCycle := @Dao.Alignment.Theory.CoupledMultiAgentRace.multiCycleReenablementWitness
+def row100FlagshipMask := @Dao.Alignment.Theory.CoupledMultiAgentRace.verifyLagMaskRefutesPortCanKeep
+def row100FlagshipSplit := @Dao.Alignment.Theory.CoupledMultiAgentRace.verifyLagPrefixSplitBlindsAlarm
+def row100FlagshipParam := @Dao.Alignment.Theory.CoupledMultiAgentRace.staticFeasibilityIndepOfLambda
+def row100AblationVerifyLag := @Dao.Alignment.Theory.CoupledMultiAgentRace.ablationVerifyLag
+def row100AblationBrakeLag := @Dao.Alignment.Theory.CoupledMultiAgentRace.ablationBrakeLag
+def row100AblationPressure := @Dao.Alignment.Theory.CoupledMultiAgentRace.ablationPressure
+def row100AblationRaceDraw := @Dao.Alignment.Theory.CoupledMultiAgentRace.ablationRaceDraw
+def row100AblationRevCost := @Dao.Alignment.Theory.CoupledMultiAgentRace.ablationRevCost
+def row100AblationFloor := @Dao.Alignment.Theory.CoupledMultiAgentRace.ablationFloor
+def row100ContrastCalm := @Dao.Alignment.Theory.CoupledMultiAgentRace.calmAlwaysBrakeCanKeep
+def row100ContrastDumb := @Dao.Alignment.Theory.CoupledMultiAgentRace.dumbBaselineDualCheck
+
 end
 
 /-- Restates the row 01 flagship on `Type`, the two kernel facts of row 18's `guardPull`
@@ -1902,7 +1919,7 @@ run_cmd do
   let mine := (← getEnv).constants.foldStage2 (fun acc n _ => acc.push n) #[]
   let hasPrefix (pre : String) (n : Name) : Bool :=
     n.components.any fun part => pre.isPrefixOf part.toString
-  for k in [1:100] do
+  for k in [1:101] do
     let pre := s!"row{if k < 10 then "0" else ""}{k}"
     unless mine.any (hasPrefix pre) do
       throwError "SpineSharpness: no binding found for {pre}"
