@@ -57,9 +57,12 @@ and the four irreducible collapse boundaries described in
 ## Scope
 
 Every theorem holds conditionally under the explicitly declared `NonKinConfig` parameters,
-process transitions, and payoff definitions. This module does not calibrate real-world biological
-or economic parameters, does not claim that dissipative persistence entails normativity, and does
-not derive human or AI alignment from game payoffs alone.
+process transitions, and payoff definitions. Note that in `nonKinOrderProcess`, `.sustain` updates
+`s.reserve` using `c.denom`-scaled surplus minus `c.denom`-scaled tax
+(`c.denom * c.synergySurplus - totalTax c`), whereas `.sanction`, `.reroute`, `.triggerBurn`,
+`.recover`, and `.defectExit` update `s.reserve` with unscaled configuration fields. This module
+does not calibrate real-world biological or economic parameters, does not claim that dissipative
+persistence entails normativity, and does not derive human or AI alignment from game payoffs alone.
 -/
 
 namespace Dao.Alignment.Theory.NonKinSyntrophyAndBudgetBreaker
@@ -779,9 +782,9 @@ private theorem marketPayoffOfGrief (c : NonKinConfig) (i : Fin c.nActors)
   rw [h]
 
 /-- Collapse wall (iii): raising only `griefingRent` strictly above `c.rerouteCost` breaks
-`PureNashProfile` of `allCoop`, and for positive `c.burnStake` actor `0`'s deviation to `.grief`
-strictly inflicts a burn loss on every peer `j ≠ 0` (witnessed concretely at actor `1`, guaranteed
-by `3 ≤ c.nActors`). -/
+`PureNashProfile` of `allCoop`, and for positive `c.burnStake` actor `i0 = ⟨0, ...⟩`'s deviation
+to `.grief` strictly inflicts a burn loss on peer `i1 = ⟨1, ...⟩` (both indices guaranteed by
+`3 ≤ c.nActors`). -/
 theorem weaponizedBurningBreaksEquilibrium (c : NonKinConfig) (newRent : Nat)
     (hGriefProfit : c.rerouteCost < newRent) (hBurn : 0 < c.burnStake) :
     let cGrief := griefingAblation c newRent
