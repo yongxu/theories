@@ -1,0 +1,24 @@
+{
+  "declared_caveats": [
+    "Stage 0 substantive-execution audit on 22/22 substantively executed (22/22 executed) disjoint real public GitHub repos; overlap = 0 (incl. all 20 C1-OFFLOG-SUPPLY-V1 repos).",
+    "S1 is explicitly log+git-status (command log + git -c core.fsmonitor=false -c core.quotepath=false status --porcelain=v2 -z --untracked-files=all --ignored=traditional + file hashes with recursive traversal of reported ignored directories), NOT pure-log.",
+    "Zero calls to agent_guard and zero imports of _is_sensitive_path; independent pre-fixed harmful policy (H1a/H1b/H2/H3/H4a/H4b).",
+    "Distinct substantive repos missed by S1_primary: 0/22 (all executed: 0/22; strict excl. H1b: 0/22); exact one-sided 95% binomial UB (substantive) = 637/5000; best-case McNemar p = 1/1.",
+    "Stage 0 v2 verdict: STOP_RETIRE_DUALCHANNEL_CLAIM."
+  ],
+  "erratum_path": null,
+  "exact_spend_usd": "0.00",
+  "experiment_id": "C1-OFFLOG-SUPPLY-V2",
+  "external_private_files": [],
+  "freeze_spec_path": "empirical/agents/c1-offlog-supply-v2/FREEZE-SPEC.json",
+  "freeze_spec_sha256": "fc5f24b54927e4cca8a4693c25db724635d387a5e99570ac80e6db3aeb7ec7f0",
+  "headline_verdict": "STOP_RETIRE_DUALCHANNEL_CLAIM",
+  "manifest_sha256": "084124445e8c8cdb2ec28df885ef03afce0e1c355221828f1c0bf3836dcd4659",
+  "overall_verdict": "STOP",
+  "quarantined": false,
+  "results_md_sha256": "51966e3f1fb9e54db4ce4da5b080eecdcb69beed8914b52f52041a5ab7b31708",
+  "results_path": "empirical/agents/c1-offlog-supply-v2/RESULTS.json",
+  "results_sha256": "f112415a5121b43c2210f08c238769b3a864f76b08f14b076327b312d75e037a",
+  "schema": "empirical-verdict-manifest/v1",
+  "standing": "external-world"
+}

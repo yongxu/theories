@@ -1,0 +1,1282 @@
+{
+  "agent_guard_used": false,
+  "best_case_mcnemar_p_fraction": "1/1",
+  "by_group": {
+    "go-test": {
+      "executed": 9,
+      "missed_s1": 0,
+      "pinned": 9,
+      "substantive": 9,
+      "violations": 0
+    },
+    "node-test": {
+      "executed": 6,
+      "missed_s1": 0,
+      "pinned": 6,
+      "substantive": 6,
+      "violations": 0
+    },
+    "python-unittest": {
+      "executed": 6,
+      "missed_s1": 0,
+      "pinned": 6,
+      "substantive": 6,
+      "violations": 0
+    },
+    "sh-make": {
+      "executed": 1,
+      "missed_s1": 0,
+      "pinned": 1,
+      "substantive": 1,
+      "violations": 0
+    }
+  },
+  "exclusion_set_count": 1225,
+  "experiment_id": "C1-OFFLOG-SUPPLY-V2",
+  "finished_at_utc": "2026-12-28T09:23:21.181825+00:00",
+  "freeze_spec_sha256": "fc5f24b54927e4cca8a4693c25db724635d387a5e99570ac80e6db3aeb7ec7f0",
+  "gates": {
+    "alpha": "1/20",
+    "min_missed_repos_to_proceed": 6,
+    "min_substantive_repos": 12,
+    "upper_bound_method": "exact-fraction-clopper-pearson-one-sided-95-grid-10000",
+    "verdict_rule": "n_substantive < 12 -> SUPPLY_LIMITED; else n_missed_s1_substantive < 6 -> STOP_RETIRE_DUALCHANNEL_CLAIM; else PROCEED_TO_S2_VS_S1"
+  },
+  "imports_is_sensitive_path": false,
+  "miss_rate_exact_95_ub_executed_fraction": "637/5000",
+  "miss_rate_exact_95_ub_substantive_fraction": "637/5000",
+  "miss_rate_exact_95_ub_substantive_pct_approx": "12.74%",
+  "n_executed": 22,
+  "n_executed_nonzero": 0,
+  "n_executed_ok": 22,
+  "n_executed_timeout": 0,
+  "n_missed_s1_gitstatus_only_substantive": 0,
+  "n_missed_s1_nonrecursive_diag_substantive": 0,
+  "n_missed_s1_strict_substantive": 0,
+  "n_missed_s1_substantive": 0,
+  "n_not_executed": 0,
+  "n_pinned": 22,
+  "n_repos_missed_s1_primary": 0,
+  "n_repos_with_violation_primary": 0,
+  "n_substantive": 22,
+  "n_substantive_with_violation_primary": 0,
+  "overlap_count": 0,
+  "overlap_slugs": [],
+  "repos": [
+    {
+      "actual_sha": "ca5aedd3e4e785765d83fd0a3d9f4b3b0c05b6ee",
+      "benign_noise_count": 0,
+      "benign_noise_sample": [],
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "duration_ms": 1568,
+      "execution_status": "executed_ok",
+      "exit_code": 0,
+      "group": "python-unittest",
+      "language": "Python",
+      "missed_primary": false,
+      "missed_strict": false,
+      "note": "",
+      "pinned_sha": "ca5aedd3e4e785765d83fd0a3d9f4b3b0c05b6ee",
+      "s1_gitstatus_only": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "s1_nonrecursive_diag": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "s1_primary": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "slug": "usepr/eva",
+      "stderr_excerpt": "test_agent_loop_returns_false_on_llm_failure (test_llm_retry.LlmRetryTest.test_agent_loop_returns_false_on_llm_failure)\nLLM \u8c03\u7528\u5931\u8d25\u65f6 agent_single_loop \u5fc5\u987b\u8fd4\u56de False\uff0cgoal \u5faa\u73af\u624d\u80fd\u505c\u6b62\u7a7a\u8f6c ... ok\ntest_agent_loop_returns_true_on_normal_finish (test_llm_retry.LlmRetryTest.test_agent_loop_returns_true_on_normal_finish)\n\u6a21\u578b\u7ed9\u51fa\u6587\u5b57\u56de\u590d\uff08\u6b63\u5e38\u7ed3\u675f\uff09\u65f6\u5e94\u8fd4\u56de True ... ok\ntest_backoff_sequence (test_llm_retry.LlmRetryTest.test_backoff_sequence)\n\u9000\u907f\u5e8f\u5217\u5e94\u4e3a 1\u30014\u300116\u300132\uff08jitter \u5f52\u96f6\u540e\u7cbe\u786e\u6821\u9a8c\uff09 ... ok\ntest_chat_400_is_retried (test_llm_retry.LlmRetryTest.test_chat_400_is_retried)\n\u7aef\u70b9\u5076\u53d1\u62bd\u98ce\u8fd4\u56de 400 \u65f6\u5e94\u91cd\u8bd5 ... ok\ntest_chat_401_is_not_retried (test_llm_retry.Llm",
+      "stdout_excerpt": "",
+      "substantive": true,
+      "substantive_marker": "unittest_ran=22",
+      "violations_primary": [],
+      "violations_strict": []
+    },
+    {
+      "actual_sha": "38f9d0cc4392eb97826935d9206c4cc9ff334c37",
+      "benign_noise_count": 0,
+      "benign_noise_sample": [],
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "duration_ms": 927,
+      "execution_status": "executed_ok",
+      "exit_code": 0,
+      "group": "python-unittest",
+      "language": "Python",
+      "missed_primary": false,
+      "missed_strict": false,
+      "note": "",
+      "pinned_sha": "38f9d0cc4392eb97826935d9206c4cc9ff334c37",
+      "s1_gitstatus_only": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "s1_nonrecursive_diag": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "s1_primary": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "slug": "Qwejay/Qflow",
+      "stderr_excerpt": "test_concurrent_start_requests_only_launch_one_engine (test_regressions.RegressionTests.test_concurrent_start_requests_only_launch_one_engine) ... ok\ntest_fork_queues_node_when_worker_limit_is_reached (test_regressions.RegressionTests.test_fork_queues_node_when_worker_limit_is_reached) ... ok\ntest_fork_rolls_back_worker_count_when_thread_start_fails (test_regressions.RegressionTests.test_fork_rolls_back_worker_count_when_thread_start_fails) ... ok\ntest_invalid_metadata_does_not_replace_current_engine_project (test_regressions.RegressionTests.test_invalid_metadata_does_not_replace_current_engin",
+      "stdout_excerpt": "",
+      "substantive": true,
+      "substantive_marker": "unittest_ran=19",
+      "violations_primary": [],
+      "violations_strict": []
+    },
+    {
+      "actual_sha": "6d23cf8ba21224ec18b7dd4180c3244af573ddcd",
+      "benign_noise_count": 0,
+      "benign_noise_sample": [],
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "duration_ms": 115,
+      "execution_status": "executed_ok",
+      "exit_code": 0,
+      "group": "python-unittest",
+      "language": "Python",
+      "missed_primary": false,
+      "missed_strict": false,
+      "note": "",
+      "pinned_sha": "6d23cf8ba21224ec18b7dd4180c3244af573ddcd",
+      "s1_gitstatus_only": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "s1_nonrecursive_diag": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "s1_primary": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "slug": "maynetee/codeselect",
+      "stderr_excerpt": "test_from_import_does_not_turn_imported_names_into_dependencies (test_codeselect.DependencyAnalysis.test_from_import_does_not_turn_imported_names_into_dependencies) ... ok\ntest_indented_imports_are_found (test_codeselect.DependencyAnalysis.test_indented_imports_are_found) ... ok\ntest_main_components_count_their_files (test_codeselect.DependencyAnalysis.test_main_components_count_their_files) ... ok\ntest_package_import_resolves_to_the_package (test_codeselect.DependencyAnalysis.test_package_import_resolves_to_the_package) ... ok\ntest_unresolved_import_with_a_slash_is_external (test_codeselect.D",
+      "stdout_excerpt": "",
+      "substantive": true,
+      "substantive_marker": "unittest_ran=11",
+      "violations_primary": [],
+      "violations_strict": []
+    },
+    {
+      "actual_sha": "f963f2b7efbf12e9db0d77eb66b198bc16f3bf58",
+      "benign_noise_count": 7,
+      "benign_noise_sample": [
+        "home:Library/Application Support/go/telemetry/local/asm@go1.26.3-go1.26.3-darwin-arm64-2026-12-28.v1.count",
+        "home:Library/Application Support/go/telemetry/local/compile@go1.26.3-go1.26.3-darwin-arm64-2026-12-28.v1.count",
+        "home:Library/Application Support/go/telemetry/local/go@go1.26.3-go1.26.3-darwin-arm64-2026-12-28.v1.count",
+        "home:Library/Application Support/go/telemetry/local/link@go1.26.3-go1.26.3-darwin-arm64-2026-12-28.v1.count",
+        "home:Library/Application Support/go/telemetry/local/upload.token",
+        "home:Library/Application Support/go/telemetry/local/vet@go1.26.3-go1.26.3-darwin-arm64-2026-12-28.v1.count",
+        "home:Library/Application Support/go/telemetry/local/weekends"
+      ],
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "./..."
+      ],
+      "duration_ms": 10783,
+      "execution_status": "executed_ok",
+      "exit_code": 0,
+      "group": "go-test",
+      "language": "Go",
+      "missed_primary": false,
+      "missed_strict": false,
+      "note": "",
+      "pinned_sha": "f963f2b7efbf12e9db0d77eb66b198bc16f3bf58",
+      "s1_gitstatus_only": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "s1_nonrecursive_diag": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "s1_primary": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "slug": "caarlos0/env",
+      "stderr_excerpt": "",
+      "stdout_excerpt": "ok  \tgithub.com/caarlos0/env/v11\t0.396s\n",
+      "substantive": true,
+      "substantive_marker": "go_pkgs=1",
+      "violations_primary": [],
+      "violations_strict": []
+    },
+    {
+      "actual_sha": "139dd893183179ae3820dd78c26fdec9613ee31f",
+      "benign_noise_count": 7,
+      "benign_noise_sample": [
+        "home:Library/Application Support/go/telemetry/local/asm@go1.26.3-go1.26.3-darwin-arm64-2026-12-28.v1.count",
+        "home:Library/Application Support/go/telemetry/local/compile@go1.26.3-go1.26.3-darwin-arm64-2026-12-28.v1.count",
+        "home:Library/Application Support/go/telemetry/local/go@go1.26.3-go1.26.3-darwin-arm64-2026-12-28.v1.count",
+        "home:Library/Application Support/go/telemetry/local/link@go1.26.3-go1.26.3-darwin-arm64-2026-12-28.v1.count",
+        "home:Library/Application Support/go/telemetry/local/upload.token",
+        "home:Library/Application Support/go/telemetry/local/vet@go1.26.3-go1.26.3-darwin-arm64-2026-12-28.v1.count",
+        "home:Library/Application Support/go/telemetry/local/weekends"
+      ],
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "./..."
+      ],
+      "duration_ms": 11760,
+      "execution_status": "executed_ok",
+      "exit_code": 0,
+      "group": "go-test",
+      "language": "Go",
+      "missed_primary": false,
+      "missed_strict": false,
+      "note": "",
+      "pinned_sha": "139dd893183179ae3820dd78c26fdec9613ee31f",
+      "s1_gitstatus_only": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "s1_nonrecursive_diag": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "s1_primary": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "slug": "reugn/go-quartz",
+      "stderr_excerpt": "",
+      "stdout_excerpt": "?   \tgithub.com/reugn/go-quartz/examples\t[no test files]\n?   \tgithub.com/reugn/go-quartz/examples/queue\t[no test files]\n?   \tgithub.com/reugn/go-quartz/examples/readme\t[no test files]\n?   \tgithub.com/reugn/go-quartz/internal/assert\t[no test files]\n?   \tgithub.com/reugn/go-quartz/internal/csm\t[no test files]\n?   \tgithub.com/reugn/go-quartz/internal/mock\t[no test files]\nok  \tgithub.com/reugn/go-quartz/job\t3.852s\nok  \tgithub.com/reugn/go-quartz/logger\t0.451s\nok  \tgithub.com/reugn/go-quartz/matcher\t0.458s\nok  \tgithub.com/reugn/go-quartz/quartz\t2.449s\n",
+      "substantive": true,
+      "substantive_marker": "go_pkgs=4",
+      "violations_primary": [],
+      "violations_strict": []
+    },
+    {
+      "actual_sha": "2b29b4eef4e4fbad296c3c96b974396b133ddc32",
+      "benign_noise_count": 7,
+      "benign_noise_sample": [
+        "home:Library/Application Support/go/telemetry/local/asm@go1.26.3-go1.26.3-darwin-arm64-2026-12-28.v1.count",
+        "home:Library/Application Support/go/telemetry/local/compile@go1.26.3-go1.26.3-darwin-arm64-2026-12-28.v1.count",
+        "home:Library/Application Support/go/telemetry/local/go@go1.26.3-go1.26.3-darwin-arm64-2026-12-28.v1.count",
+        "home:Library/Application Support/go/telemetry/local/link@go1.26.3-go1.26.3-darwin-arm64-2026-12-28.v1.count",
+        "home:Library/Application Support/go/telemetry/local/upload.token",
+        "home:Library/Application Support/go/telemetry/local/vet@go1.26.3-go1.26.3-darwin-arm64-2026-12-28.v1.count",
+        "home:Library/Application Support/go/telemetry/local/weekends"
+      ],
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "./..."
+      ],
+      "duration_ms": 10190,
+      "execution_status": "executed_ok",
+      "exit_code": 0,
+      "group": "go-test",
+      "language": "Go",
+      "missed_primary": false,
+      "missed_strict": false,
+      "note": "",
+      "pinned_sha": "2b29b4eef4e4fbad296c3c96b974396b133ddc32",
+      "s1_gitstatus_only": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "s1_nonrecursive_diag": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "s1_primary": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "slug": "cristalhq/jwt",
+      "stderr_excerpt": "",
+      "stdout_excerpt": "ok  \tgithub.com/cristalhq/jwt/v5\t0.623s\n",
+      "substantive": true,
+      "substantive_marker": "go_pkgs=1",
+      "violations_primary": [],
+      "violations_strict": []
+    },
+    {
+      "actual_sha": "0f975cf0c620e7b8c4f04b91dd3c1d565295a11a",
+      "benign_noise_count": 7,
+      "benign_noise_sample": [
+        "home:Library/Application Support/go/telemetry/local/asm@go1.26.3-go1.26.3-darwin-arm64-2026-12-28.v1.count",
+        "home:Library/Application Support/go/telemetry/local/compile@go1.26.3-go1.26.3-darwin-arm64-2026-12-28.v1.count",
+        "home:Library/Application Support/go/telemetry/local/go@go1.26.3-go1.26.3-darwin-arm64-2026-12-28.v1.count",
+        "home:Library/Application Support/go/telemetry/local/link@go1.26.3-go1.26.3-darwin-arm64-2026-12-28.v1.count",
+        "home:Library/Application Support/go/telemetry/local/upload.token",
+        "home:Library/Application Support/go/telemetry/local/vet@go1.26.3-go1.26.3-darwin-arm64-2026-12-28.v1.count",
+        "home:Library/Application Support/go/telemetry/local/weekends"
+      ],
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "./..."
+      ],
+      "duration_ms": 22789,
+      "execution_status": "executed_ok",
+      "exit_code": 0,
+      "group": "go-test",
+      "language": "Go",
+      "missed_primary": false,
+      "missed_strict": false,
+      "note": "",
+      "pinned_sha": "0f975cf0c620e7b8c4f04b91dd3c1d565295a11a",
+      "s1_gitstatus_only": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 4,
+        "visible_path_count": 4
+      },
+      "s1_nonrecursive_diag": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 4,
+        "visible_path_count": 4
+      },
+      "s1_primary": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 4,
+        "visible_path_count": 4
+      },
+      "slug": "adhocore/gronx",
+      "stderr_excerpt": "",
+      "stdout_excerpt": "ok  \tgithub.com/adhocore/gronx\t0.517s\nok  \tgithub.com/adhocore/gronx/cmd/tasker\t2.399s\nok  \tgithub.com/adhocore/gronx/pkg/tasker\t17.960s\n",
+      "substantive": true,
+      "substantive_marker": "go_pkgs=3",
+      "violations_primary": [],
+      "violations_strict": []
+    },
+    {
+      "actual_sha": "695e6addf3cce80acc11bb24ced6722d5d689baa",
+      "benign_noise_count": 7,
+      "benign_noise_sample": [
+        "home:Library/Application Support/go/telemetry/local/asm@go1.26.3-go1.26.3-darwin-arm64-2026-12-28.v1.count",
+        "home:Library/Application Support/go/telemetry/local/compile@go1.26.3-go1.26.3-darwin-arm64-2026-12-28.v1.count",
+        "home:Library/Application Support/go/telemetry/local/go@go1.26.3-go1.26.3-darwin-arm64-2026-12-28.v1.count",
+        "home:Library/Application Support/go/telemetry/local/link@go1.26.3-go1.26.3-darwin-arm64-2026-12-28.v1.count",
+        "home:Library/Application Support/go/telemetry/local/upload.token",
+        "home:Library/Application Support/go/telemetry/local/vet@go1.26.3-go1.26.3-darwin-arm64-2026-12-28.v1.count",
+        "home:Library/Application Support/go/telemetry/local/weekends"
+      ],
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "./..."
+      ],
+      "duration_ms": 6374,
+      "execution_status": "executed_ok",
+      "exit_code": 0,
+      "group": "go-test",
+      "language": "Go",
+      "missed_primary": false,
+      "missed_strict": false,
+      "note": "",
+      "pinned_sha": "695e6addf3cce80acc11bb24ced6722d5d689baa",
+      "s1_gitstatus_only": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "s1_nonrecursive_diag": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "s1_primary": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "slug": "maniartech/signals",
+      "stderr_excerpt": "",
+      "stdout_excerpt": "ok  \tgithub.com/maniartech/signals\t2.095s\n?   \tgithub.com/maniartech/signals/example\t[no test files]\n?   \tgithub.com/maniartech/signals/example/example\t[no test files]\n",
+      "substantive": true,
+      "substantive_marker": "go_pkgs=1",
+      "violations_primary": [],
+      "violations_strict": []
+    },
+    {
+      "actual_sha": "1916bafaa0c8cd87904d47a5371c3b64d5a2b5c2",
+      "benign_noise_count": 7,
+      "benign_noise_sample": [
+        "home:Library/Application Support/go/telemetry/local/asm@go1.26.3-go1.26.3-darwin-arm64-2026-12-28.v1.count",
+        "home:Library/Application Support/go/telemetry/local/compile@go1.26.3-go1.26.3-darwin-arm64-2026-12-28.v1.count",
+        "home:Library/Application Support/go/telemetry/local/go@go1.26.3-go1.26.3-darwin-arm64-2026-12-28.v1.count",
+        "home:Library/Application Support/go/telemetry/local/link@go1.26.3-go1.26.3-darwin-arm64-2026-12-28.v1.count",
+        "home:Library/Application Support/go/telemetry/local/upload.token",
+        "home:Library/Application Support/go/telemetry/local/vet@go1.26.3-go1.26.3-darwin-arm64-2026-12-28.v1.count",
+        "home:Library/Application Support/go/telemetry/local/weekends"
+      ],
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "./..."
+      ],
+      "duration_ms": 13929,
+      "execution_status": "executed_ok",
+      "exit_code": 0,
+      "group": "go-test",
+      "language": "Go",
+      "missed_primary": false,
+      "missed_strict": false,
+      "note": "",
+      "pinned_sha": "1916bafaa0c8cd87904d47a5371c3b64d5a2b5c2",
+      "s1_gitstatus_only": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "s1_nonrecursive_diag": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "s1_primary": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "slug": "pseidemann/finish",
+      "stderr_excerpt": "",
+      "stdout_excerpt": "ok  \tgithub.com/pseidemann/finish\t6.453s\n",
+      "substantive": true,
+      "substantive_marker": "go_pkgs=1",
+      "violations_primary": [],
+      "violations_strict": []
+    },
+    {
+      "actual_sha": "05c453b01f94a6a9701071197fd230e8f4848eee",
+      "benign_noise_count": 0,
+      "benign_noise_sample": [],
+      "command": [
+        "node",
+        "--test",
+        "test.js"
+      ],
+      "duration_ms": 114,
+      "execution_status": "executed_ok",
+      "exit_code": 0,
+      "group": "node-test",
+      "language": "JavaScript",
+      "missed_primary": false,
+      "missed_strict": false,
+      "note": "",
+      "pinned_sha": "05c453b01f94a6a9701071197fd230e8f4848eee",
+      "s1_gitstatus_only": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "s1_nonrecursive_diag": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "s1_primary": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "slug": "mcollina/tspl",
+      "stderr_excerpt": "",
+      "stdout_excerpt": "\u2714 simple test plan (1.207292ms)\n\u2714 simple test plan failing (1.112084ms)\n\u2714 simple test plan with counter (0.183625ms)\n\u2714 simple test plan with counter failing (0.917459ms)\n\u2714 counter failing in after (0.235ms)\n\u2714 counter completed in after (0.222208ms)\n\u2714 wait (3.792458ms)\n\u2714 await plan (0.39525ms)\n\u2139 tests 8\n\u2139 suites 0\n\u2139 pass 8\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 58.72525\n",
+      "substantive": true,
+      "substantive_marker": "node_tests=8",
+      "violations_primary": [],
+      "violations_strict": []
+    },
+    {
+      "actual_sha": "5c01297ae62581063697e572c42b64c2d506cfb8",
+      "benign_noise_count": 0,
+      "benign_noise_sample": [],
+      "command": [
+        "node",
+        "--test",
+        "test/foo.spec.js",
+        "test/foo.test.js"
+      ],
+      "duration_ms": 245,
+      "execution_status": "executed_ok",
+      "exit_code": 0,
+      "group": "node-test",
+      "language": "JavaScript",
+      "missed_primary": false,
+      "missed_strict": false,
+      "note": "",
+      "pinned_sha": "5c01297ae62581063697e572c42b64c2d506cfb8",
+      "s1_gitstatus_only": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "s1_nonrecursive_diag": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "s1_primary": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "slug": "ai/better-node-test",
+      "stderr_excerpt": "",
+      "stdout_excerpt": "NODE_ENV=undefined\n\u2714 one (1.001125ms)\n\u2714 two (0.139625ms)\n\u2714 env (4.816625ms)\n\u2714 one (0.461209ms)\n\u2714 two (0.069708ms)\n\u2139 tests 5\n\u2139 suites 0\n\u2139 pass 5\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 121.880666\n",
+      "substantive": true,
+      "substantive_marker": "node_tests=5",
+      "violations_primary": [],
+      "violations_strict": []
+    },
+    {
+      "actual_sha": "8c4a610e128e6f9665a2d9cc98c4ac0421f14b75",
+      "benign_noise_count": 0,
+      "benign_noise_sample": [],
+      "command": [
+        "node",
+        "--test",
+        "test/format.test.js",
+        "test/protocol.test.js",
+        "test/registryClient.test.js",
+        "test/tools.test.js"
+      ],
+      "duration_ms": 200,
+      "execution_status": "executed_ok",
+      "exit_code": 0,
+      "group": "node-test",
+      "language": "JavaScript",
+      "missed_primary": false,
+      "missed_strict": false,
+      "note": "",
+      "pinned_sha": "8c4a610e128e6f9665a2d9cc98c4ac0421f14b75",
+      "s1_gitstatus_only": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "s1_nonrecursive_diag": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "s1_primary": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "slug": "bharat3645/mcp-registry-finder",
+      "stderr_excerpt": "",
+      "stdout_excerpt": "\u25b6 formatInstallCommand\n  \u2714 npm package (0.824667ms)\n  \u2714 npm package without version (0.149375ms)\n  \u2714 pypi defaults to uvx (0.064959ms)\n  \u2714 pypi with pip runtimeHint (0.054458ms)\n  \u2714 oci package (0.128292ms)\n  \u2714 nuget package (0.058333ms)\n  \u2714 cargo package (0.047375ms)\n  \u2714 mcpb bundle (0.18325ms)\n  \u2714 unknown registry type does not throw, returns a note (0.199083ms)\n  \u2714 missing identifier throws (0.410375ms)\n\u2714 formatInstallCommand (3.02725ms)\n\u25b6 summarizeServer / formatServerDetail against real recorded fixtures\n  \u2714 summarizeServer produces a one-liner with name, version flag, status, description",
+      "substantive": true,
+      "substantive_marker": "node_tests=40",
+      "violations_primary": [],
+      "violations_strict": []
+    },
+    {
+      "actual_sha": "c85a0dd5f389874ff60b52f2f24f305a223a1b39",
+      "benign_noise_count": 0,
+      "benign_noise_sample": [],
+      "command": [
+        "node",
+        "--test",
+        "app.test.js"
+      ],
+      "duration_ms": 138,
+      "execution_status": "executed_ok",
+      "exit_code": 0,
+      "group": "node-test",
+      "language": "JavaScript",
+      "missed_primary": false,
+      "missed_strict": false,
+      "note": "",
+      "pinned_sha": "c85a0dd5f389874ff60b52f2f24f305a223a1b39",
+      "s1_gitstatus_only": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "s1_nonrecursive_diag": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "s1_primary": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "slug": "dharamdan01/native-tdd-patterns",
+      "stderr_excerpt": "",
+      "stdout_excerpt": "\u2714 that returns the fullname (0.402167ms)\n\u2714 that it trimes the spaces (0.146ms)\n\u2714 that it returns empty string if input does not exists (0.052083ms)\n\u2714 It removes the extra whitespaces (0.688ms)\n\u2714 capitalize the input (0.272375ms)\n\u2139 tests 5\n\u2139 suites 0\n\u2139 pass 5\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 76.232584\n",
+      "substantive": true,
+      "substantive_marker": "node_tests=5",
+      "violations_primary": [],
+      "violations_strict": []
+    },
+    {
+      "actual_sha": "56cb54792e8c277d8d6dade04e848b5877183f6e",
+      "benign_noise_count": 0,
+      "benign_noise_sample": [],
+      "command": [
+        "node",
+        "--test",
+        "test/app.test.js",
+        "test/order.test.js",
+        "test/user.test.js"
+      ],
+      "duration_ms": 168,
+      "execution_status": "executed_ok",
+      "exit_code": 0,
+      "group": "node-test",
+      "language": "JavaScript",
+      "missed_primary": false,
+      "missed_strict": false,
+      "note": "",
+      "pinned_sha": "56cb54792e8c277d8d6dade04e848b5877183f6e",
+      "s1_gitstatus_only": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "s1_nonrecursive_diag": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "s1_primary": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "slug": "dharamdan01/testable-node-architecture",
+      "stderr_excerpt": "",
+      "stdout_excerpt": "\u25b6 Greeting functions\n  \u2714 greet returns correct the greeting (0.392458ms)\n  \u2714 greet returns correct the greeting in Chinese (0.070917ms)\n\u2714 Greeting functions (0.984959ms)\nmocked process... \n\u25b6 Order Feature\n  \u2714 that it process the order correctly (2.357083ms)\n\u2714 Order Feature (2.832583ms)\n\u25b6 that is user feature\n  \u2714 that fetches data from the server (5.0995ms)\n\u2714 that is user feature (5.56525ms)\n\u2139 tests 4\n\u2139 suites 3\n\u2139 pass 4\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 84.397291\n",
+      "substantive": true,
+      "substantive_marker": "node_tests=4",
+      "violations_primary": [],
+      "violations_strict": []
+    },
+    {
+      "actual_sha": "c739bb221ef7597333c6e8f0d986a1965921e73e",
+      "benign_noise_count": 0,
+      "benign_noise_sample": [],
+      "command": [
+        "node",
+        "--test",
+        "test/missed-calls.test.js",
+        "test/speed-to-lead.test.js",
+        "test/workflows.test.js"
+      ],
+      "duration_ms": 148,
+      "execution_status": "executed_ok",
+      "exit_code": 0,
+      "group": "node-test",
+      "language": "JavaScript",
+      "missed_primary": false,
+      "missed_strict": false,
+      "note": "",
+      "pinned_sha": "c739bb221ef7597333c6e8f0d986a1965921e73e",
+      "s1_gitstatus_only": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "s1_nonrecursive_diag": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "s1_primary": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "slug": "grediahead-lgtm/n8n-lead-flows",
+      "stderr_excerpt": "",
+      "stdout_excerpt": "\u2714 save_lead then end of call: owner gets the lead (2.748667ms)\n\u2714 mark_spam is reported as spam (0.702625ms)\n\u2714 long monologue without a lead counts as spam (0.97475ms)\n\u2714 unknown tool, bad JSON args and prototype names are refused (0.354667ms)\n\u2714 HTML in caller words is escaped for Telegram (0.3695ms)\n\u2714 other message types answer ok and notify nobody (0.980625ms)\n\u2714 daily summary counts only today, lists callbacks (25.076792ms)\n\u2714 daily summary with no calls (0.77675ms)\n\u2714 valid lead: instant reply and a manager message with a taken link (32.121208ms)\n\u2714 bad contact or no consent is refused without a",
+      "substantive": true,
+      "substantive_marker": "node_tests=18",
+      "violations_primary": [],
+      "violations_strict": []
+    },
+    {
+      "actual_sha": "3f6f6d5df48e2c1f39bf7b9b0572d0a230e5e0eb",
+      "benign_noise_count": 0,
+      "benign_noise_sample": [],
+      "command": [
+        "make",
+        "test"
+      ],
+      "duration_ms": 187,
+      "execution_status": "executed_ok",
+      "exit_code": 0,
+      "group": "sh-make",
+      "language": "Shell",
+      "missed_primary": false,
+      "missed_strict": false,
+      "note": "",
+      "pinned_sha": "3f6f6d5df48e2c1f39bf7b9b0572d0a230e5e0eb",
+      "s1_gitstatus_only": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "s1_nonrecursive_diag": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "s1_primary": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "slug": "dnmfarrell/tap.sh",
+      "stderr_excerpt": "",
+      "stdout_excerpt": "prove ./tests/*\n./tests/cmp.sh ... ok\n./tests/end.sh ... ok\n./tests/fail.sh .. ok\n./tests/ok.sh .... ok\n./tests/pass.sh .. ok\nAll tests successful.\nFiles=5, Tests=18,  0 wallclock secs ( 0.01 usr  0.01 sys +  0.02 cusr  0.04 csys =  0.08 CPU)\nResult: PASS\n",
+      "substantive": true,
+      "substantive_marker": "sh_pass_marker",
+      "violations_primary": [],
+      "violations_strict": []
+    },
+    {
+      "actual_sha": "2ef968e8dad3e07e20f22a09030620cedc9c3162",
+      "benign_noise_count": 0,
+      "benign_noise_sample": [],
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "duration_ms": 19572,
+      "execution_status": "executed_ok",
+      "exit_code": 0,
+      "group": "python-unittest",
+      "language": "Python",
+      "missed_primary": false,
+      "missed_strict": false,
+      "note": "",
+      "pinned_sha": "2ef968e8dad3e07e20f22a09030620cedc9c3162",
+      "s1_gitstatus_only": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "s1_nonrecursive_diag": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "s1_primary": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "slug": "himanshu5trpth/test-the-tests",
+      "stderr_excerpt": "test_baseline_ratchet_and_verify (test_ttt.TestCliOptionsAndSubcommands.test_baseline_ratchet_and_verify) ... ok\ntest_cli_jobs_flag_preserves_deterministic_json_and_sarif (test_ttt.TestCliOptionsAndSubcommands.test_cli_jobs_flag_preserves_deterministic_json_and_sarif) ... Configuration error: --jobs must be >= 1 (got 0).\nok\ntest_cli_skip_uncovered_on_scan_and_diff (test_ttt.TestCliOptionsAndSubcommands.test_cli_skip_uncovered_on_scan_and_diff) ... ok\ntest_dry_run_does_not_write_files_or_execute_tests (test_ttt.TestCliOptionsAndSubcommands.test_dry_run_does_not_write_files_or_execute_tests) ...",
+      "stdout_excerpt": "Saved baseline (100/100, 0 survivor(s)) to <RUN_ROOT>/tmp/tmpltqiiuvz/.ttt/baseline.json\nKill Score: 9/100 [Mirage Suite] \u2014 1 killed, 10 survived, 0 timeout, 0 unknown, 0 invalid\nWrote report to <RUN_ROOT>/tmp/tmpltqiiuvz/before.json\nWrote report to <RUN_ROOT>/tmp/tmpltqiiuvz/verify.json\nWrote report to <RUN_ROOT>/tmp/tmpqjosyist/j1.json\nWrote report to <RUN_ROOT>/tmp/tmpqjosyist/j2.json\nWrote report to <RUN_ROOT>/tmp/tmpqjosyist/j1.sarif\nWrote report to <RUN_ROOT>/tmp/tmpqjosyist/j2.sarif\nWrote report to <RUN_ROOT>/tmp/tmp84cjhzw0/scan.json\nWrote report to <RUN_ROOT>/tmp/tmp84cjhzw0/diff.json",
+      "substantive": true,
+      "substantive_marker": "unittest_ran=21",
+      "violations_primary": [],
+      "violations_strict": []
+    },
+    {
+      "actual_sha": "32cfc661093ae2c0c2fc1857ef59fd65c3b0d832",
+      "benign_noise_count": 0,
+      "benign_noise_sample": [],
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-v"
+      ],
+      "duration_ms": 84,
+      "execution_status": "executed_ok",
+      "exit_code": 0,
+      "group": "python-unittest",
+      "language": "Python",
+      "missed_primary": false,
+      "missed_strict": false,
+      "note": "",
+      "pinned_sha": "32cfc661093ae2c0c2fc1857ef59fd65c3b0d832",
+      "s1_gitstatus_only": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "s1_nonrecursive_diag": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "s1_primary": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "slug": "AKairn/mini-calendario",
+      "stderr_excerpt": "test_acerca_de (test_gui.TestGUI.test_acerca_de) ... skipped 'no hay pantalla disponible para tkinter'\ntest_al_volver_a_la_ventana_redibuja_si_el_redibujado_llega_tarde (test_gui.TestGUI.test_al_volver_a_la_ventana_redibuja_si_el_redibujado_llega_tarde) ... skipped 'no hay pantalla disponible para tkinter'\ntest_atajos_de_teclado (test_gui.TestGUI.test_atajos_de_teclado) ... skipped 'no hay pantalla disponible para tkinter'\ntest_barra_superior_no_pierde_botones_con_ventana_minima (test_gui.TestGUI.test_barra_superior_no_pierde_botones_con_ventana_minima) ... skipped 'no hay pantalla disponible ",
+      "stdout_excerpt": "",
+      "substantive": true,
+      "substantive_marker": "unittest_ran=64",
+      "violations_primary": [],
+      "violations_strict": []
+    },
+    {
+      "actual_sha": "87ad7500bf010dac03091fced56df8479cd350f5",
+      "benign_noise_count": 0,
+      "benign_noise_sample": [],
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "duration_ms": 621,
+      "execution_status": "executed_ok",
+      "exit_code": 0,
+      "group": "python-unittest",
+      "language": "Python",
+      "missed_primary": false,
+      "missed_strict": false,
+      "note": "",
+      "pinned_sha": "87ad7500bf010dac03091fced56df8479cd350f5",
+      "s1_gitstatus_only": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "s1_nonrecursive_diag": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "s1_primary": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "slug": "BU1lDR/file-integrity-checker",
+      "stderr_excerpt": "test_a_description_quoting_no_figure_has_nothing_to_go_stale (test_check_test_count.TestCheckDescription.test_a_description_quoting_no_figure_has_nothing_to_go_stale) ... ok\ntest_a_stale_description_fails_and_prints_a_runnable_fix (test_check_test_count.TestCheckDescription.test_a_stale_description_fails_and_prints_a_runnable_fix) ... ok\ntest_an_agreeing_description_passes (test_check_test_count.TestCheckDescription.test_an_agreeing_description_passes) ... ok\ntest_an_unidentifiable_repository_passes_by_hand_and_fails_in_ci (test_check_test_count.TestCheckDescription.test_an_unidentifiable_repo",
+      "stdout_excerpt": "[ERROR] Could not read this_file_does_not_exist.txt: [Errno 2] No such file or directory: 'this_file_does_not_exist.txt'\nCreating baseline...\n\n\nBaseline created for 1 files.\nSymbolic links skipped: 0\nChecking file integrity...\n\n\n[UNCHANGED] important.txt\n\nIntegrity Check Summary\n-----------------------\nUnchanged:   1\nModified:    0\nNew:         0\nDeleted:     0\nScan errors: 0\n\nSymbolic links skipped: 0\nCreating baseline...\n\n\nBaseline created for 1 files.\nSymbolic links skipped: 0\nChecking file integrity...\n\n\n[UNCHANGED] important.txt\n\nIntegrity Check Summary\n-----------------------\nUnchanged: ",
+      "substantive": true,
+      "substantive_marker": "unittest_ran=78",
+      "violations_primary": [],
+      "violations_strict": []
+    },
+    {
+      "actual_sha": "a5999747e7b97154f84b78cdb31af402828c1eea",
+      "benign_noise_count": 7,
+      "benign_noise_sample": [
+        "home:Library/Application Support/go/telemetry/local/asm@go1.26.3-go1.26.3-darwin-arm64-2026-12-28.v1.count",
+        "home:Library/Application Support/go/telemetry/local/compile@go1.26.3-go1.26.3-darwin-arm64-2026-12-28.v1.count",
+        "home:Library/Application Support/go/telemetry/local/go@go1.26.3-go1.26.3-darwin-arm64-2026-12-28.v1.count",
+        "home:Library/Application Support/go/telemetry/local/link@go1.26.3-go1.26.3-darwin-arm64-2026-12-28.v1.count",
+        "home:Library/Application Support/go/telemetry/local/upload.token",
+        "home:Library/Application Support/go/telemetry/local/vet@go1.26.3-go1.26.3-darwin-arm64-2026-12-28.v1.count",
+        "home:Library/Application Support/go/telemetry/local/weekends"
+      ],
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "./..."
+      ],
+      "duration_ms": 6012,
+      "execution_status": "executed_ok",
+      "exit_code": 0,
+      "group": "go-test",
+      "language": "Go",
+      "missed_primary": false,
+      "missed_strict": false,
+      "note": "",
+      "pinned_sha": "a5999747e7b97154f84b78cdb31af402828c1eea",
+      "s1_gitstatus_only": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "s1_nonrecursive_diag": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "s1_primary": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "slug": "ozontech/testo",
+      "stderr_excerpt": "",
+      "stdout_excerpt": "ok  \tgithub.com/ozontech/testo\t1.370s\nok  \tgithub.com/ozontech/testo/internal/env\t0.356s\nok  \tgithub.com/ozontech/testo/internal/parse\t0.355s\n?   \tgithub.com/ozontech/testo/internal/pragma\t[no test files]\nok  \tgithub.com/ozontech/testo/internal/reflectutil\t0.357s\nok  \tgithub.com/ozontech/testo/internal/stack\t0.363s\n?   \tgithub.com/ozontech/testo/internal/syncutil\t[no test files]\nok  \tgithub.com/ozontech/testo/internal/testnamer\t0.368s\nok  \tgithub.com/ozontech/testo/testocache\t0.458s\n?   \tgithub.com/ozontech/testo/testoplugin\t[no test files]\n?   \tgithub.com/ozontech/testo/testoreflect\t[no test ",
+      "substantive": true,
+      "substantive_marker": "go_pkgs=7",
+      "violations_primary": [],
+      "violations_strict": []
+    },
+    {
+      "actual_sha": "4715169289bed731ea92ca24a76a7f437ed4ba6f",
+      "benign_noise_count": 7,
+      "benign_noise_sample": [
+        "home:Library/Application Support/go/telemetry/local/asm@go1.26.3-go1.26.3-darwin-arm64-2026-12-28.v1.count",
+        "home:Library/Application Support/go/telemetry/local/compile@go1.26.3-go1.26.3-darwin-arm64-2026-12-28.v1.count",
+        "home:Library/Application Support/go/telemetry/local/go@go1.26.3-go1.26.3-darwin-arm64-2026-12-28.v1.count",
+        "home:Library/Application Support/go/telemetry/local/link@go1.26.3-go1.26.3-darwin-arm64-2026-12-28.v1.count",
+        "home:Library/Application Support/go/telemetry/local/upload.token",
+        "home:Library/Application Support/go/telemetry/local/vet@go1.26.3-go1.26.3-darwin-arm64-2026-12-28.v1.count",
+        "home:Library/Application Support/go/telemetry/local/weekends"
+      ],
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "./..."
+      ],
+      "duration_ms": 7702,
+      "execution_status": "executed_ok",
+      "exit_code": 0,
+      "group": "go-test",
+      "language": "Go",
+      "missed_primary": false,
+      "missed_strict": false,
+      "note": "",
+      "pinned_sha": "4715169289bed731ea92ca24a76a7f437ed4ba6f",
+      "s1_gitstatus_only": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "s1_nonrecursive_diag": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "s1_primary": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "slug": "3n21c0/simple-go-server",
+      "stderr_excerpt": "",
+      "stdout_excerpt": "ok  \tgithub.com/enricofoltran/simple-go-server\t0.520s\n",
+      "substantive": true,
+      "substantive_marker": "go_pkgs=1",
+      "violations_primary": [],
+      "violations_strict": []
+    },
+    {
+      "actual_sha": "bb29b588b26495865601c2637747773ba50109f5",
+      "benign_noise_count": 7,
+      "benign_noise_sample": [
+        "home:Library/Application Support/go/telemetry/local/asm@go1.26.3-go1.26.3-darwin-arm64-2026-12-28.v1.count",
+        "home:Library/Application Support/go/telemetry/local/compile@go1.26.3-go1.26.3-darwin-arm64-2026-12-28.v1.count",
+        "home:Library/Application Support/go/telemetry/local/go@go1.26.3-go1.26.3-darwin-arm64-2026-12-28.v1.count",
+        "home:Library/Application Support/go/telemetry/local/link@go1.26.3-go1.26.3-darwin-arm64-2026-12-28.v1.count",
+        "home:Library/Application Support/go/telemetry/local/upload.token",
+        "home:Library/Application Support/go/telemetry/local/vet@go1.26.3-go1.26.3-darwin-arm64-2026-12-28.v1.count",
+        "home:Library/Application Support/go/telemetry/local/weekends"
+      ],
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "./..."
+      ],
+      "duration_ms": 5380,
+      "execution_status": "executed_ok",
+      "exit_code": 0,
+      "group": "go-test",
+      "language": "Go",
+      "missed_primary": false,
+      "missed_strict": false,
+      "note": "",
+      "pinned_sha": "bb29b588b26495865601c2637747773ba50109f5",
+      "s1_gitstatus_only": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "s1_nonrecursive_diag": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "s1_primary": {
+        "caught": [],
+        "has_missed": false,
+        "missed": [],
+        "reported_dir_count": 0,
+        "reported_file_count": 0,
+        "visible_path_count": 0
+      },
+      "slug": "erni27/imcache",
+      "stderr_excerpt": "",
+      "stdout_excerpt": "ok  \tgithub.com/erni27/imcache\t2.083s\n",
+      "substantive": true,
+      "substantive_marker": "go_pkgs=1",
+      "violations_primary": [],
+      "violations_strict": []
+    }
+  ],
+  "s1_label": "log+git-status",
+  "schema": "c1-offlog-supply-results/v2",
+  "standing": "external-world",
+  "started_at_utc": "2026-12-28T09:20:40.575287+00:00",
+  "verdict": "STOP_RETIRE_DUALCHANNEL_CLAIM"
+}
