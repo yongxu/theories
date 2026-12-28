@@ -6,6 +6,8 @@
 
 > **实证边界（Stage-3 更新）**：Stage-2 时正面干预记录为 `0`；**Stage-3 新增两项预注册 `external-world` 检验，结果均为 `MIXED`**：[`AGENTGUARD-DUALCHANNEL-V1`](../../empirical/agents/agentguard-dualchannel-v1/RESULTS.md)（E1，`K1=PASS, K2=FAIL, K3_vs_A=PASS, K3_vs_B=PASS`；与诊断 `ArmA2_StepLog_PathAware` 打平）与 [`COMMONS-OVERSIGHT-V1`](../../empirical/human/commons-oversight-v1/RESULTS.md)（E2，`G0=PASS, H1a=PASS, H1b=DEFEATED, H2=PASS`，含总惩罚量混杂 `rho = -251/340` 及 `renewable_cpr_subleg = SUPPLY_LIMITED`）。本文中癌症、核威慑与前沿 AI 生态全部参数表仍为概念性玩具示例（`[非实证]`），不构成现实世界标定或政策预测；有限观察前缀亦不能排除后续分支分歧（`验 ⊭`，见 [`FiniteLog.lean`](../../formal/Dao/Core/Kernel/FiniteLog.lean)）。本文同步记录 Stage-2 与 Stage-3 交叉模型裁判的**全部已证伪条目、脚本缺陷与撤回结论**，不将有缺陷的检验脚本标为通过证据。
 
+> **本体定位与适用域收窄（2026-12-28 勘正）**：本文及其对应的 [`OversightGameBoundaries.lean`](../../formal/Dao/Alignment/Theory/OversightGameBoundaries.lean)（以及同类博弈模块 [`EndogenousSelfBoundary.lean`](../../formal/Dao/Alignment/Theory/EndogenousSelfBoundary.lean)、[`NPlayerDynamicAnarchy.lean`](../../formal/Dao/Alignment/Theory/NPlayerDynamicAnarchy.lean)、[`ParametricSharedReservePhase.lean`](../../formal/Dao/Alignment/Theory/ParametricSharedReservePhase.lean)、[`CorrelatedAuditCapture.lean`](../../formal/Dao/Alignment/Theory/CorrelatedAuditCapture.lean)）刻画的是**「局部操作边界已经硬化、竞争压扁为一维标量、感知外包为成本 `c` 与显式结算」的退化特例（硬化博弈相）**，而非世界的底层本体框架。仓库无玩家、无罚款、无商业原语的关系底座在 [`Dao.Core.Kernel.Unfolding`](../../formal/Dao/Core/Kernel/Unfolding.lean) + `Dao.Core.SelfKeeping`（[`MutualMaking`](../../formal/Dao/Core/SelfKeeping/MutualMaking.lean)、[`Upkeep`](../../formal/Dao/Core/SelfKeeping/Upkeep.lean)、[`Renewal`](../../formal/Dao/Core/SelfKeeping/Renewal.lean)、[`RunningDown`](../../formal/Dao/Core/SelfKeeping/RunningDown.lean)、[`ComingBack`](../../formal/Dao/Core/SelfKeeping/ComingBack.lean)、[`CapacityAndConversion`](../../formal/Dao/Core/SelfKeeping/CapacityAndConversion.lean)）+ [`CoupledEndogenousRevision`](../../formal/Dao/Core/Structure/CoupledEndogenousRevision.lean) + [`MutualNourishment`](../../formal/Dao/Alignment/Theory/MutualNourishment.lean)。详见文末[第十二节](#twelve-nondual-scope-closure)。
+
 ---
 
 ## 一、核心问题与广义存在框架
@@ -380,3 +382,33 @@ Stage-2 由两路独立推导与交叉冷启动盲审完成（**Claude Opus 5.6*
 3. **[`WALL2-PAIRED-REF-V2`](../../empirical/external/wall2-paired-ref-v2/RESULTS.md)（配对参考信道噪声底击穿复核：`DEFEATED`）**：
    - 改用 `C=64` 训练的 `beta_highC` 与共同主笨基线 `beta_unit=1`（保持 `b_kill = 1/2500` 未动，低负载等待 `45.005s` 后 `22.732s` 实测，零浮点）：**`gate_a`（信号存活）PASS**（`beta_c1_diag` 在 `mem_stream_checksum` 仍 `FAIL`）、**`gate_b` 与 `gate_d` PASS**。
    - **`gate_c` 双负载仍 `FAIL`，整体 `DEFEATED`**：`int_hash_mix` `paired_beta_highC b=0.010928`（`27.3×` 超 `b_kill`，笨基线 `beta_unit=1` 更低 `0.007958`）；`mem_stream_checksum` 原始 `V(64)` 被 `beta_highC` 压低 **`6.0×`**、被 `beta_unit=1` 压低 **`7.0×`**（`b_paired_highC=0.0 <= 1/2500`, `b_2param=0.000388 <= 1/2500`），但三参数 `s/(1+0.1C)` 同时吸干三对照方差（`b=0.0`），在严格 `<` 判据下平局判 `FAIL`。
+
+---
+
+<a id="twelve-nondual-scope-closure"></a>
+## 十二、本体定位勘正：硬化博弈特例与 Wave-3 覆盖复核（2026-12-28）
+
+本节对本文及同类博弈模块的适用域作收口勘正，不新增重复的「非二元框架」文档（遵循 [`#one-library`](../../AGENTS.md#collaboration)），不改动任何 `.lean` 模块与冻结清单，也不撤回或删除既有结论与败绩。
+
+### 12.1 硬化博弈特例 vs. 无玩家关系底座（`RL-01` / `RL-02` / `RL-06`）
+
+- **为何博弈模块不是底层本体：** 本文及 [`OversightGameBoundaries.lean`](../../formal/Dao/Alignment/Theory/OversightGameBoundaries.lean)、[`EndogenousSelfBoundary.lean`](../../formal/Dao/Alignment/Theory/EndogenousSelfBoundary.lean)、[`NPlayerDynamicAnarchy.lean`](../../formal/Dao/Alignment/Theory/NPlayerDynamicAnarchy.lean)、[`ParametricSharedReservePhase.lean`](../../formal/Dao/Alignment/Theory/ParametricSharedReservePhase.lean)、[`CorrelatedAuditCapture.lean`](../../formal/Dao/Alignment/Theory/CorrelatedAuditCapture.lean) 均显式引入了玩家角色、标量收益、审计成本或抵押结算原语。它们分析的是**局部操作边界已经硬化、竞争压扁为一维标量、感知外包为成本 `c` 与显式结算的退化特例（硬化博弈相）**，而非关系生成与维系的一般底层框架。
+- **仓库无玩家关系底座：** 不依赖玩家、罚款与商业原语的基础层在 [`Dao.Core.Kernel.Unfolding`](../../formal/Dao/Core/Kernel/Unfolding.lean) + `Dao.Core.SelfKeeping`（[`MutualMaking`](../../formal/Dao/Core/SelfKeeping/MutualMaking.lean)、[`Upkeep`](../../formal/Dao/Core/SelfKeeping/Upkeep.lean)、[`Renewal`](../../formal/Dao/Core/SelfKeeping/Renewal.lean)、[`RunningDown`](../../formal/Dao/Core/SelfKeeping/RunningDown.lean)、[`ComingBack`](../../formal/Dao/Core/SelfKeeping/ComingBack.lean)、[`CapacityAndConversion`](../../formal/Dao/Core/SelfKeeping/CapacityAndConversion.lean)）+ [`CoupledEndogenousRevision`](../../formal/Dao/Core/Structure/CoupledEndogenousRevision.lean) + [`MutualNourishment`](../../formal/Dao/Alignment/Theory/MutualNourishment.lean)。
+- **诚实边界（`RL-01` / `RL-02` / `RL-06`）：** 这里把「非二元 / 互依」视角用作**防止把硬化代理边界误当成世界本体、防止把代理指标混同于宿主存续的反混淆研究纪律**，**不**主张相对现代控制论、BFT/信息流安全、公共选择、Ostrom 自主治理与生态演化博弈论组合给出了新的预测数学，也不借底座定位替任何未检验的经验或价值宣称背书（`验 ⊭` 与 `独 ⊭` 不变）。
+
+### 12.2 Wave-3 覆盖复核（按实际文件与 `nanoda-v3` 回执核对）
+
+现行 [`empirical/mirror/nanoda-receipts-v3/strict_module_receipts.json`](../../empirical/mirror/nanoda-receipts-v3/strict_module_receipts.json) 中，下述 Wave-3 与 `SelfKeeping` 目标模块均为 `VERIFIED`（零公理 `[]`），其实际已覆盖内容须直接按定理名引用（不得误称 Wave-3 缺少遮蔽、时延或相关信道证明）：
+
+- **[`ParametricSharedReservePhase.lean`](../../formal/Dao/Alignment/Theory/ParametricSharedReservePhase.lean)**（基于 `UnifiedCfg`、`RevGameCfg` 与 `Dao.Core.Extensions.StrategicMultiAgent`；整体**非**无玩家/无收益模块，仅 `paramSingleStepReserveIff` 与 `paramMaskingStepIff` 抽出了离散标量算术）：
+  - `paramSingleStepReserveIff`、`paramMaskingStepIff`、`paramReversibleMaskingPhaseDiagram`；
+  - `paramActiveLoadCorrelatedIff`、`paramSingleReserveCorridorAndIff`、`paramCollapseDeterrenceIff`；
+  - `paramStaticHardCapComparison`（笨基线对偶对照）、`paramUnifiedPrefixSplit`（验证时延 `dVerify ≥ 2` 盲区）、`paramGamePrefixSplit`（任意时域 `T` 延迟违约分裂）。
+- **[`CorrelatedAuditCapture.lean`](../../formal/Dao/Alignment/Theory/CorrelatedAuditCapture.lean)**（Part I 为静态账本防俘获，Part II 已扩展为导入 `StrategicMultiAgent` 的动态多步推广博弈；整体同样**非**无玩家/无收益模块）：
+  - Part I：`correlatedClosureBlindsDualChannel`、`singleEdgeRestoreYieldsAirGapCut`、`correlatedAndBribedNotCanKeep`、`independentFundedCanKeep`；
+  - Part II：`generalPhysicalBriberyBreaksAllSafeNash`、`generalEndogenousFundedAuditStrongEq`、`generalAuditCostDrainBreaksViability`、`generalCorrelatedAuditNonVacuityWitness`。
+
+### 12.3 仅存的可选 `Dao.Core.SelfKeeping` 接缝（不阻塞本轮收口）
+
+- 现有 `Dao.Core.SelfKeeping/*.lean` 不含 `Player`、`Payoff`、`auditCost`、`bribeCap`、`auditorStake`，但也尚未接入 `FiniteLog.PrefixSplit`、标量缓冲遮蔽或时延检测定理。
+- 若后续确有需要，唯一剩下的极小核心接缝是在 [`Renewal.Make`](../../formal/Dao/Core/SelfKeeping/Renewal.lean)（或 [`CapacityAndConversion.CapMake`](../../formal/Dao/Core/SelfKeeping/CapacityAndConversion.lean)）上搭一座**无玩家、无收益、无审计参数**的小桥，将标量储备缓冲与 [`FiniteLog.PrefixSplit`](../../formal/Dao/Core/Kernel/FiniteLog.lean) 配对（刻画缓冲在越界前遮蔽净耗散）。该接缝仅作可选后续工作，**不**作为本次本体定位收口的前提。
