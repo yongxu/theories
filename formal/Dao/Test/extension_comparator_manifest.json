@@ -10,8 +10,10 @@
     "Dao.Alignment.Theory.AsyncStrategicCompat",
     "Dao.Alignment.Theory.AwarenessCapacityCollapse",
     "Dao.Alignment.Theory.ConflictVarietyWall",
+    "Dao.Alignment.Theory.CorrelatedAuditCapture",
     "Dao.Alignment.Theory.CoupledMultiAgentRace",
     "Dao.Alignment.Theory.DecentralizedCompat",
+    "Dao.Alignment.Theory.EndogenousSelfBoundary",
     "Dao.Alignment.Theory.ExponentialRaceOversight",
     "Dao.Alignment.Theory.GuardOverturnLoop",
     "Dao.Alignment.Theory.HandoffMetaBridge",
@@ -20,7 +22,9 @@
     "Dao.Alignment.Theory.MutualNourishment",
     "Dao.Alignment.Theory.OpenCoupledEscrow",
     "Dao.Alignment.Theory.OversightGameBoundaries",
+    "Dao.Alignment.Theory.ReversibleAnarchyRegen",
     "Dao.Alignment.Theory.RevisionAffordabilityUnderDrift",
+    "Dao.Alignment.Theory.SovereignFreeCoupledBridge",
     "Dao.Alignment.Theory.StrategicDecentralizedCompat",
     "Dao.Alignment.Theory.SustainedRevisionBoundary",
     "Dao.Alignment.Theory.VortexAndRepair",
@@ -30,7 +34,7 @@
   ],
   "allowed_axioms": [],
   "lean_toolchain": "leanprover/lean4:v4.30.0-rc2",
-  "contract_sha256": "b1cb20ff82a8d0660a54e55a8fc82b2cfb820329503c18495416d7d1f1153c57",
+  "contract_sha256": "213b55a4f26ae4929aaedc9c7bf0c014ea72a2b502988a5fee439f037c525f38",
   "theorems": [
     {
       "challenge_decl": "Dao.Test.ExtensionChallengeContract.challenge_landedCatchConservationLaw",
@@ -493,6 +497,108 @@
       "target_decl": "Dao.Alignment.Theory.CoupledMultiAgentRace.staticFeasibilityIndepOfLambda",
       "target_module": "Dao.Alignment.Theory.CoupledMultiAgentRace",
       "signature_sha256": "47359039639b7d7e727c5bc19b520c3eaf4ce374ce4f9fbae5c9087beaa8ce34"
+    },
+    {
+      "challenge_decl": "Dao.Test.ExtensionChallengeContract.challenge_reversibleRenewalCorridorCanKeep",
+      "target_decl": "Dao.Alignment.Theory.ReversibleAnarchyRegen.reversibleRenewalCorridorCanKeep",
+      "target_module": "Dao.Alignment.Theory.ReversibleAnarchyRegen",
+      "signature_sha256": "4815c30b54b9ba4f753969a456151f2c81b3bfdde8a9126340f839112e1064bb"
+    },
+    {
+      "challenge_decl": "Dao.Test.ExtensionChallengeContract.challenge_twoCycleRecoveryWitness",
+      "target_decl": "Dao.Alignment.Theory.ReversibleAnarchyRegen.twoCycleRecoveryWitness",
+      "target_module": "Dao.Alignment.Theory.ReversibleAnarchyRegen",
+      "signature_sha256": "4b342c0fa69a64642078942ee9f6976ebdbe3c64a37d043b4ad2d19d1bda0044"
+    },
+    {
+      "challenge_decl": "Dao.Test.ExtensionChallengeContract.challenge_excessDefectionRateBreachesDespiteRegen",
+      "target_decl": "Dao.Alignment.Theory.ReversibleAnarchyRegen.excessDefectionRateBreachesDespiteRegen",
+      "target_module": "Dao.Alignment.Theory.ReversibleAnarchyRegen",
+      "signature_sha256": "b289344c77d07f4259db70c868ffffb0e7c9ce63dc403f465fd3ff713cc2857c"
+    },
+    {
+      "challenge_decl": "Dao.Test.ExtensionChallengeContract.challenge_ablationIrreversibleVsRenewal",
+      "target_decl": "Dao.Alignment.Theory.ReversibleAnarchyRegen.ablationIrreversibleVsRenewal",
+      "target_module": "Dao.Alignment.Theory.ReversibleAnarchyRegen",
+      "signature_sha256": "c3cada29cd078723a1ca8afd54c0fc2c2750d580cddac77b7feaf38a6f8914a8"
+    },
+    {
+      "challenge_decl": "Dao.Test.ExtensionChallengeContract.challenge_correlatedClosureBlindsDualChannel",
+      "target_decl": "Dao.Alignment.Theory.CorrelatedAuditCapture.correlatedClosureBlindsDualChannel",
+      "target_module": "Dao.Alignment.Theory.CorrelatedAuditCapture",
+      "signature_sha256": "2b4c8ff2dce1424452975a3428a66881de96b1e26554e3ed85ea3fef9ea37293"
+    },
+    {
+      "challenge_decl": "Dao.Test.ExtensionChallengeContract.challenge_auditorIncentivePhaseBoundary",
+      "target_decl": "Dao.Alignment.Theory.CorrelatedAuditCapture.auditorIncentivePhaseBoundary",
+      "target_module": "Dao.Alignment.Theory.CorrelatedAuditCapture",
+      "signature_sha256": "e9c8a4280541a3d1f0f0d2bdcacfff228209b5ad72c937aa26204e8087d81bbe"
+    },
+    {
+      "challenge_decl": "Dao.Test.ExtensionChallengeContract.challenge_independentFundedCanKeep",
+      "target_decl": "Dao.Alignment.Theory.CorrelatedAuditCapture.independentFundedCanKeep",
+      "target_module": "Dao.Alignment.Theory.CorrelatedAuditCapture",
+      "signature_sha256": "f45fffb4c5cce7553f30765c7e44f389512777fc682b987317b526894054fd5c"
+    },
+    {
+      "challenge_decl": "Dao.Test.ExtensionChallengeContract.challenge_shape1AuditAndReenableWitness",
+      "target_decl": "Dao.Alignment.Theory.CorrelatedAuditCapture.shape1AuditAndReenableWitness",
+      "target_module": "Dao.Alignment.Theory.CorrelatedAuditCapture",
+      "signature_sha256": "588e0763ce4f314f2a8e3ab9d861a430bfc19e98751d6d64c4cab6a4e6eb1223"
+    },
+    {
+      "challenge_decl": "Dao.Test.ExtensionChallengeContract.challenge_structuralLiftEqSymbiotic",
+      "target_decl": "Dao.Alignment.Theory.EndogenousSelfBoundary.structuralLiftEqSymbiotic",
+      "target_module": "Dao.Alignment.Theory.EndogenousSelfBoundary",
+      "signature_sha256": "8bd6bc996d5be3447ead2bd7d169b2f9fcad08ba730541af9f9b8657231c3b37"
+    },
+    {
+      "challenge_decl": "Dao.Test.ExtensionChallengeContract.challenge_freeRiderInvasionBreachesHost",
+      "target_decl": "Dao.Alignment.Theory.EndogenousSelfBoundary.freeRiderInvasionBreachesHost",
+      "target_module": "Dao.Alignment.Theory.EndogenousSelfBoundary",
+      "signature_sha256": "76c43b9daaf0345c2b2c0ead3e702992358785076b43cad97f24dddfae534bc1"
+    },
+    {
+      "challenge_decl": "Dao.Test.ExtensionChallengeContract.challenge_twoCyclePersistenceWitness",
+      "target_decl": "Dao.Alignment.Theory.EndogenousSelfBoundary.twoCyclePersistenceWitness",
+      "target_module": "Dao.Alignment.Theory.EndogenousSelfBoundary",
+      "signature_sha256": "182602269bffa6d979a31647167bdacf5a9244b72138e4acf9d26fc30d162a75"
+    },
+    {
+      "challenge_decl": "Dao.Test.ExtensionChallengeContract.challenge_decoupledFreeRiderPrefixSplitBlindsAlarm",
+      "target_decl": "Dao.Alignment.Theory.EndogenousSelfBoundary.decoupledFreeRiderPrefixSplitBlindsAlarm",
+      "target_module": "Dao.Alignment.Theory.EndogenousSelfBoundary",
+      "signature_sha256": "89ff569d565959b96b5aa05ac469bf7461798b7ee9e24b240f6202f45646a056"
+    },
+    {
+      "challenge_decl": "Dao.Test.ExtensionChallengeContract.challenge_raceGrowthTriggersConflictAndCollapse",
+      "target_decl": "Dao.Alignment.Theory.SovereignFreeCoupledBridge.raceGrowthTriggersConflictAndCollapse",
+      "target_module": "Dao.Alignment.Theory.SovereignFreeCoupledBridge",
+      "signature_sha256": "c4a482007019cde47272b86fe529608abfc989a8560d94f1192cb3cd21724a9a"
+    },
+    {
+      "challenge_decl": "Dao.Test.ExtensionChallengeContract.challenge_collapseAndCaptureLockRevision",
+      "target_decl": "Dao.Alignment.Theory.SovereignFreeCoupledBridge.collapseAndCaptureLockRevision",
+      "target_module": "Dao.Alignment.Theory.SovereignFreeCoupledBridge",
+      "signature_sha256": "1b9f546488c3a02ac43d9304205c582ded3b340753c6b8561678cbdb3a2d2f9b"
+    },
+    {
+      "challenge_decl": "Dao.Test.ExtensionChallengeContract.challenge_singleFactorRestoreNotEnough",
+      "target_decl": "Dao.Alignment.Theory.SovereignFreeCoupledBridge.singleFactorRestoreNotEnough",
+      "target_module": "Dao.Alignment.Theory.SovereignFreeCoupledBridge",
+      "signature_sha256": "6cf2ac18c7cbfca8271289578f9fda24de00ff763a249fffb4d2bb2171c2d94d"
+    },
+    {
+      "challenge_decl": "Dao.Test.ExtensionChallengeContract.challenge_sovereignFreeEscapeMenuDichotomy",
+      "target_decl": "Dao.Alignment.Theory.SovereignFreeCoupledBridge.sovereignFreeEscapeMenuDichotomy",
+      "target_module": "Dao.Alignment.Theory.SovereignFreeCoupledBridge",
+      "signature_sha256": "e6ad5a4df214e89dde9abad3135f8dd27b7207f1c9fe268086ba01ecc00650a0"
+    },
+    {
+      "challenge_decl": "Dao.Test.ExtensionChallengeContract.challenge_sovereignFreeDualWalls",
+      "target_decl": "Dao.Alignment.Theory.SovereignFreeCoupledBridge.sovereignFreeDualWalls",
+      "target_module": "Dao.Alignment.Theory.SovereignFreeCoupledBridge",
+      "signature_sha256": "9723ba5a05d68e58e4c0c3e62550f8d7443996aa033dc081f5a3c019e0b80b55"
     }
   ]
 }

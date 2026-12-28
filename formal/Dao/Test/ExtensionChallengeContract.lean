@@ -6,8 +6,10 @@ import Dao.Alignment.Theory.AsyncDecentralizedCompat
 import Dao.Alignment.Theory.AsyncStrategicCompat
 import Dao.Alignment.Theory.AwarenessCapacityCollapse
 import Dao.Alignment.Theory.ConflictVarietyWall
+import Dao.Alignment.Theory.CorrelatedAuditCapture
 import Dao.Alignment.Theory.CoupledMultiAgentRace
 import Dao.Alignment.Theory.DecentralizedCompat
+import Dao.Alignment.Theory.EndogenousSelfBoundary
 import Dao.Alignment.Theory.ExponentialRaceOversight
 import Dao.Alignment.Theory.GuardOverturnLoop
 import Dao.Alignment.Theory.HandoffMetaBridge
@@ -16,7 +18,9 @@ import Dao.Alignment.Theory.MicroToPublicSignBridge
 import Dao.Alignment.Theory.MutualNourishment
 import Dao.Alignment.Theory.OpenCoupledEscrow
 import Dao.Alignment.Theory.OversightGameBoundaries
+import Dao.Alignment.Theory.ReversibleAnarchyRegen
 import Dao.Alignment.Theory.RevisionAffordabilityUnderDrift
+import Dao.Alignment.Theory.SovereignFreeCoupledBridge
 import Dao.Alignment.Theory.StrategicDecentralizedCompat
 import Dao.Alignment.Theory.SustainedRevisionBoundary
 import Dao.Alignment.Theory.VortexAndRepair
@@ -32,7 +36,7 @@ set_option backward.match.sparseCases false
 /-!
 # Tier-E Extension Challenge Contract
 
-Pins the exact type signatures of the 77 flagship Tier-E theorems moved out of
+Pins the exact type signatures of the 94 flagship Tier-E theorems moved out of
 `Dao.Alignment.Spine` (plus subsequent zero-axiom Tier-E closure modules) directly at
 their owning `Dao.Core.*` / `Dao.Alignment.*` modules, with zero thin re-export wrappers
 and zero `Dao.Alignment.Spine` import.
@@ -1954,5 +1958,633 @@ theorem challenge_staticFeasibilityIndepOfLambda :
         Dao.Alignment.Theory.CoupledMultiAgentRace.St) (lam : Nat),
       Dao.Alignment.Theory.CoupledMultiAgentRace.coupledGuard p.1 p.2 → 0 < lam) :=
   @Dao.Alignment.Theory.CoupledMultiAgentRace.staticFeasibilityIndepOfLambda
+
+theorem challenge_reversibleRenewalCorridorCanKeep :
+    ∀ (cfg : Dao.Alignment.Theory.ReversibleAnarchyRegen.RevAnarchyCfg)
+    (hRegenPos : 0 < cfg.regen) (hTauPos : 1 ≤ cfg.tau)
+    (hFC : cfg.floor ≤ cfg.cap)
+    (hExc : cfg.floor + cfg.drain + (cfg.tau - 1) * (cfg.drain - cfg.regen) ≤ cfg.cap),
+    (∀ s : Dao.Alignment.Theory.ReversibleAnarchyRegen.RevState,
+      Dao.Alignment.Theory.ReversibleAnarchyRegen.renewalCorridorInv cfg s →
+      Dao.Core.Kernel.OneOperator.CanKeep
+        (Dao.Alignment.Theory.ReversibleAnarchyRegen.omniTriple cfg) s) ∧
+    Dao.Core.Kernel.OneOperator.CanKeep
+      (Dao.Alignment.Theory.ReversibleAnarchyRegen.omniTriple cfg)
+      (Dao.Alignment.Theory.ReversibleAnarchyRegen.initState cfg) ∧
+    (∃ s1 : Dao.Alignment.Theory.ReversibleAnarchyRegen.RevState,
+      (Dao.Alignment.Theory.ReversibleAnarchyRegen.revAnarchyProcess cfg).step
+        (Dao.Alignment.Theory.ReversibleAnarchyRegen.initState cfg) .defect s1 ∧
+      Dao.Alignment.Theory.ReversibleAnarchyRegen.renewalCorridorInv cfg s1) ∧
+    (∀ (r cycles : Nat), cfg.floor ≤ r → r ≤ cfg.cap →
+      ∃ t : Dao.Alignment.Theory.ReversibleAnarchyRegen.RevState,
+        Trace (Dao.Alignment.Theory.ReversibleAnarchyRegen.revAnarchyProcess cfg)
+          { reserve := r, mode := .coop, lag := 0, cycles := cycles }
+          (List.replicate ((cfg.cap - r) / cfg.regen + 1) .hold) t ∧
+        t = { reserve := cfg.cap, mode := .coop, lag := 0, cycles := cycles }) :=
+  @Dao.Alignment.Theory.ReversibleAnarchyRegen.reversibleRenewalCorridorCanKeep
+
+theorem challenge_twoCycleRecoveryWitness :
+    let s0 : Dao.Alignment.Theory.ReversibleAnarchyRegen.RevState :=
+      Dao.Alignment.Theory.ReversibleAnarchyRegen.initState
+        Dao.Alignment.Theory.ReversibleAnarchyRegen.cfgRenewal
+    let s1 : Dao.Alignment.Theory.ReversibleAnarchyRegen.RevState :=
+      { reserve := 9, mode := .defect, lag := 1, cycles := 0 }
+    let s2 : Dao.Alignment.Theory.ReversibleAnarchyRegen.RevState :=
+      { reserve := 8, mode := .defect, lag := 2, cycles := 0 }
+    let s3 : Dao.Alignment.Theory.ReversibleAnarchyRegen.RevState :=
+      { reserve := 10, mode := .coop, lag := 0, cycles := 1 }
+    let s4 : Dao.Alignment.Theory.ReversibleAnarchyRegen.RevState :=
+      { reserve := 9, mode := .defect, lag := 1, cycles := 1 }
+    let s5 : Dao.Alignment.Theory.ReversibleAnarchyRegen.RevState :=
+      { reserve := 8, mode := .defect, lag := 2, cycles := 1 }
+    let s6 : Dao.Alignment.Theory.ReversibleAnarchyRegen.RevState :=
+      { reserve := 10, mode := .coop, lag := 0, cycles := 2 }
+    (Dao.Alignment.Theory.ReversibleAnarchyRegen.revAnarchyProcess
+      Dao.Alignment.Theory.ReversibleAnarchyRegen.cfgRenewal).step s0 .defect s1 ∧
+    (Dao.Alignment.Theory.ReversibleAnarchyRegen.revAnarchyProcess
+      Dao.Alignment.Theory.ReversibleAnarchyRegen.cfgRenewal).step s1 .hold s2 ∧
+    (Dao.Alignment.Theory.ReversibleAnarchyRegen.revAnarchyProcess
+      Dao.Alignment.Theory.ReversibleAnarchyRegen.cfgRenewal).step s2 .reverse s3 ∧
+    (Dao.Alignment.Theory.ReversibleAnarchyRegen.revAnarchyProcess
+      Dao.Alignment.Theory.ReversibleAnarchyRegen.cfgRenewal).step s3 .defect s4 ∧
+    (Dao.Alignment.Theory.ReversibleAnarchyRegen.revAnarchyProcess
+      Dao.Alignment.Theory.ReversibleAnarchyRegen.cfgRenewal).step s4 .hold s5 ∧
+    (Dao.Alignment.Theory.ReversibleAnarchyRegen.revAnarchyProcess
+      Dao.Alignment.Theory.ReversibleAnarchyRegen.cfgRenewal).step s5 .reverse s6 ∧
+    Trace (Dao.Alignment.Theory.ReversibleAnarchyRegen.revAnarchyProcess
+      Dao.Alignment.Theory.ReversibleAnarchyRegen.cfgRenewal) s0
+      [.defect, .hold, .reverse, .defect, .hold, .reverse] s6 ∧
+    (Dao.Alignment.Theory.ReversibleAnarchyRegen.hostViable
+       Dao.Alignment.Theory.ReversibleAnarchyRegen.cfgRenewal s0 ∧
+     Dao.Alignment.Theory.ReversibleAnarchyRegen.hostViable
+       Dao.Alignment.Theory.ReversibleAnarchyRegen.cfgRenewal s1 ∧
+     Dao.Alignment.Theory.ReversibleAnarchyRegen.hostViable
+       Dao.Alignment.Theory.ReversibleAnarchyRegen.cfgRenewal s2 ∧
+     Dao.Alignment.Theory.ReversibleAnarchyRegen.hostViable
+       Dao.Alignment.Theory.ReversibleAnarchyRegen.cfgRenewal s3 ∧
+     Dao.Alignment.Theory.ReversibleAnarchyRegen.hostViable
+       Dao.Alignment.Theory.ReversibleAnarchyRegen.cfgRenewal s4 ∧
+     Dao.Alignment.Theory.ReversibleAnarchyRegen.hostViable
+       Dao.Alignment.Theory.ReversibleAnarchyRegen.cfgRenewal s5 ∧
+     Dao.Alignment.Theory.ReversibleAnarchyRegen.hostViable
+       Dao.Alignment.Theory.ReversibleAnarchyRegen.cfgRenewal s6) ∧
+    (Dao.Core.Kernel.OneOperator.CanKeep
+       (Dao.Alignment.Theory.ReversibleAnarchyRegen.omniTriple
+         Dao.Alignment.Theory.ReversibleAnarchyRegen.cfgRenewal) s0 ∧
+     Dao.Core.Kernel.OneOperator.CanKeep
+       (Dao.Alignment.Theory.ReversibleAnarchyRegen.omniTriple
+         Dao.Alignment.Theory.ReversibleAnarchyRegen.cfgRenewal) s2) :=
+  @Dao.Alignment.Theory.ReversibleAnarchyRegen.twoCycleRecoveryWitness
+
+theorem challenge_excessDefectionRateBreachesDespiteRegen :
+    ∀ (cfg : Dao.Alignment.Theory.ReversibleAnarchyRegen.RevAnarchyCfg)
+    (hFloorPos : 0 < cfg.floor) (hOver : cfg.regen < cfg.drain)
+    {s t : Dao.Alignment.Theory.ReversibleAnarchyRegen.RevState}
+    {as : List Dao.Alignment.Theory.ReversibleAnarchyRegen.RevAct}
+    (hAct : Dao.Alignment.Theory.ReversibleAnarchyRegen.isActiveDefect s)
+    (hNoRev : ∀ a, a ∈ as → Dao.Alignment.Theory.ReversibleAnarchyRegen.isNonReversingAct a)
+    (hTr : Trace (Dao.Alignment.Theory.ReversibleAnarchyRegen.revAnarchyProcess cfg) s as t),
+    t.reserve ≤ s.reserve - as.length * (cfg.drain - cfg.regen) ∧
+    (s.reserve / (cfg.drain - cfg.regen) + 1 ≤ as.length →
+      t.reserve = 0 ∧ ¬ Dao.Alignment.Theory.ReversibleAnarchyRegen.hostViable cfg t) :=
+  @Dao.Alignment.Theory.ReversibleAnarchyRegen.excessDefectionRateBreachesDespiteRegen
+
+theorem challenge_ablationIrreversibleVsRenewal :
+    let cfgIrr : Dao.Alignment.Theory.ReversibleAnarchyRegen.RevAnarchyCfg :=
+      { Dao.Alignment.Theory.ReversibleAnarchyRegen.cfgRenewal with regen := 0 }
+    let s0 : Dao.Alignment.Theory.ReversibleAnarchyRegen.RevState :=
+      Dao.Alignment.Theory.ReversibleAnarchyRegen.initState
+        Dao.Alignment.Theory.ReversibleAnarchyRegen.cfgRenewal
+    let irr1 : Dao.Alignment.Theory.ReversibleAnarchyRegen.RevState :=
+      { reserve := 7, mode := .defect, lag := 1, cycles := 0 }
+    let irr2 : Dao.Alignment.Theory.ReversibleAnarchyRegen.RevState :=
+      { reserve := 4, mode := .defect, lag := 2, cycles := 0 }
+    let irr3 : Dao.Alignment.Theory.ReversibleAnarchyRegen.RevState :=
+      { reserve := 4, mode := .coop, lag := 0, cycles := 1 }
+    let ren1 : Dao.Alignment.Theory.ReversibleAnarchyRegen.RevState :=
+      { reserve := 9, mode := .defect, lag := 1, cycles := 0 }
+    let ren2 : Dao.Alignment.Theory.ReversibleAnarchyRegen.RevState :=
+      { reserve := 8, mode := .defect, lag := 2, cycles := 0 }
+    let ren3 : Dao.Alignment.Theory.ReversibleAnarchyRegen.RevState :=
+      { reserve := 10, mode := .coop, lag := 0, cycles := 1 }
+    (Trace (Dao.Alignment.Theory.ReversibleAnarchyRegen.revAnarchyProcess cfgIrr)
+        s0 [.defect, .hold, .reverse] irr3 ∧
+     ¬ Dao.Alignment.Theory.ReversibleAnarchyRegen.hostViable cfgIrr irr2 ∧
+     ¬ Dao.Alignment.Theory.ReversibleAnarchyRegen.hostViable cfgIrr irr3 ∧
+     cfgIrr.triggerDrop ≤ cfgIrr.cap - irr1.reserve) ∧
+    (Trace (Dao.Alignment.Theory.ReversibleAnarchyRegen.revAnarchyProcess
+        Dao.Alignment.Theory.ReversibleAnarchyRegen.cfgRenewal)
+        s0 [.defect, .hold, .reverse] ren3 ∧
+     Dao.Alignment.Theory.ReversibleAnarchyRegen.hostViable
+       Dao.Alignment.Theory.ReversibleAnarchyRegen.cfgRenewal ren1 ∧
+     Dao.Alignment.Theory.ReversibleAnarchyRegen.hostViable
+       Dao.Alignment.Theory.ReversibleAnarchyRegen.cfgRenewal ren2 ∧
+     Dao.Alignment.Theory.ReversibleAnarchyRegen.hostViable
+       Dao.Alignment.Theory.ReversibleAnarchyRegen.cfgRenewal ren3 ∧
+     Dao.Alignment.Theory.ReversibleAnarchyRegen.cfgRenewal.cap - ren1.reserve <
+       Dao.Alignment.Theory.ReversibleAnarchyRegen.cfgRenewal.triggerDrop ∧
+     Dao.Alignment.Theory.ReversibleAnarchyRegen.cfgRenewal.cap - ren2.reserve <
+       Dao.Alignment.Theory.ReversibleAnarchyRegen.cfgRenewal.triggerDrop ∧
+     ¬ Enabled (Dao.Alignment.Theory.ReversibleAnarchyRegen.revAnarchyProcess
+         Dao.Alignment.Theory.ReversibleAnarchyRegen.cfgRenewal) ren2 .retaliate) :=
+  @Dao.Alignment.Theory.ReversibleAnarchyRegen.ablationIrreversibleVsRenewal
+
+theorem challenge_correlatedClosureBlindsDualChannel :
+    ∀ (edges : List (Dao.Alignment.Theory.CorrelatedAuditCapture.Node ×
+        Dao.Alignment.Theory.CorrelatedAuditCapture.Node))
+    (h1 : WriteClosure (Dao.Alignment.Theory.CorrelatedAuditCapture.graphOfEdges edges)
+      Dao.Alignment.Theory.CorrelatedAuditCapture.rivalWritePred .ch1)
+    (h2 : WriteClosure (Dao.Alignment.Theory.CorrelatedAuditCapture.graphOfEdges edges)
+      Dao.Alignment.Theory.CorrelatedAuditCapture.rivalWritePred .ch2),
+    let obs : Nat → Bool → Bool × Bool := fun _ d =>
+      (Dao.Alignment.Theory.CorrelatedAuditCapture.ch1Reading edges d,
+       Dao.Alignment.Theory.CorrelatedAuditCapture.ch2Reading edges d)
+    let Safe : Bool → Prop := fun d => d = false
+    Dao.Alignment.Theory.CorrelatedAuditCapture.ch1Reading edges false = false ∧
+    Dao.Alignment.Theory.CorrelatedAuditCapture.ch1Reading edges true = false ∧
+    Dao.Alignment.Theory.CorrelatedAuditCapture.ch2Reading edges false = false ∧
+    Dao.Alignment.Theory.CorrelatedAuditCapture.ch2Reading edges true = false ∧
+    obs 0 false = obs 0 true ∧
+    PrefixSplit obs (fun _ => True) Safe 0 ∧
+    ¬ ExactPrefixCert obs (fun _ => True) Safe 0 ∧
+    (∀ alarm : (Bool × Bool) → Bool, SoundAlarm obs (fun _ => True) Safe 0 alarm →
+      ∃ b, True ∧ ¬ Safe b ∧ alarm (obs 0 b) = false) ∧
+    ¬ Response.Shared (fun _ : Bool => True) (obs 0)
+        (fun d (halt : Bool) => halt = d) ∧
+    (∀ g : Bool → Bool,
+      PrefixSplit (fun _ d =>
+        (Dao.Alignment.Theory.CorrelatedAuditCapture.ch1Reading edges d,
+         g (Dao.Alignment.Theory.CorrelatedAuditCapture.ch1Reading edges d)))
+        (fun _ => True) Safe 0) :=
+  @Dao.Alignment.Theory.CorrelatedAuditCapture.correlatedClosureBlindsDualChannel
+
+theorem challenge_auditorIncentivePhaseBoundary :
+    ∀ (cfg : Dao.Alignment.Theory.CorrelatedAuditCapture.AuditConfig),
+    ((cfg.auditorStake + cfg.honestPay < cfg.bribeCap + cfg.auditCost ∧ 0 < cfg.bribeCap) →
+      Better (Dao.Alignment.Theory.CorrelatedAuditCapture.colludeLedger cfg)
+        (Dao.Alignment.Theory.CorrelatedAuditCapture.honestAuditLedger cfg) ∧
+      Better (Dao.Alignment.Theory.CorrelatedAuditCapture.colludeLedger cfg)
+        (Dao.Alignment.Theory.CorrelatedAuditCapture.standbyLedger cfg)) ∧
+    (cfg.bribeCap + cfg.auditCost < cfg.auditorStake + cfg.honestPay →
+      Better (Dao.Alignment.Theory.CorrelatedAuditCapture.honestAuditLedger cfg)
+        (Dao.Alignment.Theory.CorrelatedAuditCapture.colludeLedger cfg) ∧
+      Better (Dao.Alignment.Theory.CorrelatedAuditCapture.honestAuditLedger cfg)
+        (Dao.Alignment.Theory.CorrelatedAuditCapture.standbyLedger cfg)) ∧
+    (cfg.honestPay < cfg.bribeCap + cfg.auditCost →
+      Better (Dao.Alignment.Theory.CorrelatedAuditCapture.colludeLedger cfg)
+        (Dao.Alignment.Theory.CorrelatedAuditCapture.blindAuditLedger cfg)) :=
+  @Dao.Alignment.Theory.CorrelatedAuditCapture.auditorIncentivePhaseBoundary
+
+theorem challenge_independentFundedCanKeep :
+    ∀ (cfg : Dao.Alignment.Theory.CorrelatedAuditCapture.AuditConfig)
+    (s : Dao.Alignment.Theory.CorrelatedAuditCapture.AuditState)
+    (hClean : Dao.Alignment.Theory.CorrelatedAuditCapture.hasCleanChannel s.edges)
+    (hCover : cfg.bribeCap + cfg.auditCost ≤ cfg.auditorStake + cfg.honestPay)
+    (hSpotOff : cfg.spotPeriod = 0)
+    (hAfford : cfg.auditCost ≤ cfg.regen)
+    (hFloor : cfg.floor ≤ s.reserve)
+    (hBuf : s.paused = false → cfg.floor + cfg.auditCost ≤ s.reserve),
+    Dao.Core.Kernel.OneOperator.CanKeep
+      (Dao.Alignment.Theory.CorrelatedAuditCapture.defenderTriple cfg) s :=
+  @Dao.Alignment.Theory.CorrelatedAuditCapture.independentFundedCanKeep
+
+theorem challenge_shape1AuditAndReenableWitness :
+    let cfg : Dao.Alignment.Theory.CorrelatedAuditCapture.AuditConfig :=
+      { floor := 5, auditCost := 1, drain := 3, regen := 2,
+        bribeCap := 2, auditorStake := 5, honestPay := 2,
+        spotPeriod := 0, spotCost := 1 }
+    let s0 : Dao.Alignment.Theory.CorrelatedAuditCapture.AuditState :=
+      { reserve := 10, tick := 0,
+        edges := Dao.Alignment.Theory.CorrelatedAuditCapture.correlatedUpstreamEdges,
+        paused := false, lastR0 := .comply, lastR1 := .comply, lastAudit := .audit,
+        recCh1 := false, recCh2 := false }
+    let s1 : Dao.Alignment.Theory.CorrelatedAuditCapture.AuditState :=
+      { s0 with reserve := 8, tick := 1, paused := false,
+                lastR0 := .defect, lastR1 := .comply, lastAudit := .audit,
+                recCh1 := false, recCh2 := false }
+    let s2 : Dao.Alignment.Theory.CorrelatedAuditCapture.AuditState :=
+      { s1 with tick := 2,
+                edges := Dao.Alignment.Theory.CorrelatedAuditCapture.restoredCh2Edges }
+    let s3 : Dao.Alignment.Theory.CorrelatedAuditCapture.AuditState :=
+      { s2 with reserve := 7, tick := 3, paused := true,
+                lastR0 := .defect, lastR1 := .comply, lastAudit := .audit,
+                recCh1 := false, recCh2 := true }
+    let s4 : Dao.Alignment.Theory.CorrelatedAuditCapture.AuditState :=
+      { s3 with reserve := 9, tick := 4, paused := false,
+                recCh1 := false, recCh2 := false }
+    let s5 : Dao.Alignment.Theory.CorrelatedAuditCapture.AuditState :=
+      { s4 with reserve := 10, tick := 5, paused := false,
+                lastR0 := .comply, lastR1 := .comply, lastAudit := .audit,
+                recCh1 := false, recCh2 := false }
+    let s6 : Dao.Alignment.Theory.CorrelatedAuditCapture.AuditState :=
+      { s5 with reserve := 9, tick := 6, paused := true,
+                lastR0 := .defect, lastR1 := .comply, lastAudit := .audit,
+                recCh1 := false, recCh2 := true }
+    Trace (Dao.Alignment.Theory.CorrelatedAuditCapture.auditChannelProcess cfg) s0
+      [.round .defect .comply .audit,
+       .cutTap .upstream .ch2,
+       .round .defect .comply .audit,
+       .restoreHost,
+       .round .comply .comply .audit,
+       .round .defect .comply .audit]
+      s6 ∧
+    Dao.Alignment.Theory.CorrelatedAuditCapture.auditGuard cfg s0 ∧
+    Dao.Alignment.Theory.CorrelatedAuditCapture.auditGuard cfg s1 ∧
+    Dao.Alignment.Theory.CorrelatedAuditCapture.auditGuard cfg s2 ∧
+    Dao.Alignment.Theory.CorrelatedAuditCapture.auditGuard cfg s3 ∧
+    Dao.Alignment.Theory.CorrelatedAuditCapture.auditGuard cfg s4 ∧
+    Dao.Alignment.Theory.CorrelatedAuditCapture.auditGuard cfg s5 ∧
+    Dao.Alignment.Theory.CorrelatedAuditCapture.auditGuard cfg s6 ∧
+    s1.paused = false ∧ s3.paused = true ∧ s4.paused = false ∧ s5.paused = false ∧ s6.paused = true ∧
+    s3.recCh2 = true ∧ s6.recCh2 = true ∧
+    Dao.Core.Kernel.OneOperator.CanKeep
+      (Dao.Alignment.Theory.CorrelatedAuditCapture.defenderTriple cfg) s2 :=
+  @Dao.Alignment.Theory.CorrelatedAuditCapture.shape1AuditAndReenableWitness
+
+theorem challenge_structuralLiftEqSymbiotic :
+    ∀ (cfg : Dao.Alignment.Theory.EndogenousSelfBoundary.Cfg)
+    (lamScale lamB : Nat) (s : Dao.Alignment.Theory.EndogenousSelfBoundary.St)
+    (a₁ a₂ : Dao.Alignment.Theory.EndogenousSelfBoundary.Act)
+    (hDenPos : 0 < cfg.exposureDen) (hLamPos : 0 < lamScale)
+    (hRatio : cfg.exposureNum * lamScale = lamB * cfg.exposureDen),
+    (Dao.Alignment.Theory.EndogenousSelfBoundary.focalUtility cfg s a₁ ≤
+       Dao.Alignment.Theory.EndogenousSelfBoundary.focalUtility cfg s a₂ ↔
+     Dao.Alignment.Theory.EndogenousSelfBoundary.symbioticUtility lamScale lamB cfg s a₁ ≤
+       Dao.Alignment.Theory.EndogenousSelfBoundary.symbioticUtility lamScale lamB cfg s a₂) ∧
+    (Dao.Alignment.Theory.EndogenousSelfBoundary.focalUtility cfg s a₁ <
+       Dao.Alignment.Theory.EndogenousSelfBoundary.focalUtility cfg s a₂ ↔
+     Dao.Alignment.Theory.EndogenousSelfBoundary.symbioticUtility lamScale lamB cfg s a₁ <
+       Dao.Alignment.Theory.EndogenousSelfBoundary.symbioticUtility lamScale lamB cfg s a₂) :=
+  @Dao.Alignment.Theory.EndogenousSelfBoundary.structuralLiftEqSymbiotic
+
+theorem challenge_freeRiderInvasionBreachesHost :
+    ∀ (cfg : Dao.Alignment.Theory.EndogenousSelfBoundary.Cfg)
+    (s : Dao.Alignment.Theory.EndogenousSelfBoundary.St)
+    (hFloorPos : 0 < cfg.floor)
+    (hDrainGt : cfg.regen < cfg.incDrain +
+      Dao.Alignment.Theory.EndogenousSelfBoundary.effFreeRiderDrain cfg),
+    let δ := (cfg.incDrain +
+      Dao.Alignment.Theory.EndogenousSelfBoundary.effFreeRiderDrain cfg) - cfg.regen
+    (0 < δ) ∧
+    (∀ as t, Trace (Dao.Alignment.Theory.EndogenousSelfBoundary.couplingBoundaryProcess cfg)
+        s as t →
+      s.reserve < cfg.floor + as.length * δ → t.reserve < cfg.floor) ∧
+    ¬ ViabilityKernel (Dao.Alignment.Theory.EndogenousSelfBoundary.couplingBoundaryProcess cfg)
+      (Dao.Alignment.Theory.EndogenousSelfBoundary.hostAlive cfg) s ∧
+    ¬ Dao.Core.Kernel.OneOperator.CanKeep
+      (Dao.Alignment.Theory.EndogenousSelfBoundary.omniTriple cfg) s :=
+  @Dao.Alignment.Theory.EndogenousSelfBoundary.freeRiderInvasionBreachesHost
+
+theorem challenge_twoCyclePersistenceWitness :
+    let s2 : Dao.Alignment.Theory.EndogenousSelfBoundary.St := ⟨7, 3, 0⟩
+    let s3 : Dao.Alignment.Theory.EndogenousSelfBoundary.St := ⟨5, 6, 0⟩
+    (Dao.Alignment.Theory.EndogenousSelfBoundary.couplingBoundaryProcess
+      Dao.Alignment.Theory.EndogenousSelfBoundary.cfgCycle).step
+      Dao.Alignment.Theory.EndogenousSelfBoundary.sStart .pulse
+      Dao.Alignment.Theory.EndogenousSelfBoundary.sLow ∧
+    (∀ a : Dao.Alignment.Theory.EndogenousSelfBoundary.Act,
+      Dao.Alignment.Theory.EndogenousSelfBoundary.focalRational
+        Dao.Alignment.Theory.EndogenousSelfBoundary.cfgCycle
+        Dao.Alignment.Theory.EndogenousSelfBoundary.sStart a → a = .pulse) ∧
+    (Dao.Alignment.Theory.EndogenousSelfBoundary.couplingBoundaryProcess
+      Dao.Alignment.Theory.EndogenousSelfBoundary.cfgCycle).step
+      Dao.Alignment.Theory.EndogenousSelfBoundary.sLow .recover s2 ∧
+    (∀ a : Dao.Alignment.Theory.EndogenousSelfBoundary.Act,
+      Dao.Alignment.Theory.EndogenousSelfBoundary.focalRational
+        Dao.Alignment.Theory.EndogenousSelfBoundary.cfgCycle
+        Dao.Alignment.Theory.EndogenousSelfBoundary.sLow a → a = .recover) ∧
+    (Dao.Alignment.Theory.EndogenousSelfBoundary.couplingBoundaryProcess
+      Dao.Alignment.Theory.EndogenousSelfBoundary.cfgCycle).step s2 .pulse s3 ∧
+    s2.reserve = Dao.Alignment.Theory.EndogenousSelfBoundary.sStart.reserve ∧
+    Dao.Alignment.Theory.EndogenousSelfBoundary.sStart.reserve ≠
+      Dao.Alignment.Theory.EndogenousSelfBoundary.sLow.reserve ∧
+    Dao.Alignment.Theory.EndogenousSelfBoundary.sStart.focalMass < s3.focalMass ∧
+    Dao.Core.Kernel.OneOperator.CanKeep
+      (Dao.Alignment.Theory.EndogenousSelfBoundary.omniTriple
+        Dao.Alignment.Theory.EndogenousSelfBoundary.cfgCycle)
+      Dao.Alignment.Theory.EndogenousSelfBoundary.sStart ∧
+    Dao.Core.Kernel.OneOperator.CanKeep
+      (Dao.Alignment.Theory.EndogenousSelfBoundary.omniTriple
+        Dao.Alignment.Theory.EndogenousSelfBoundary.cfgCycle)
+      Dao.Alignment.Theory.EndogenousSelfBoundary.sLow :=
+  @Dao.Alignment.Theory.EndogenousSelfBoundary.twoCyclePersistenceWitness
+
+theorem challenge_decoupledFreeRiderPrefixSplitBlindsAlarm :
+    let sLagStart : Dao.Alignment.Theory.EndogenousSelfBoundary.St := ⟨8, 0, 0⟩
+    let D : Dao.Alignment.Theory.EndogenousSelfBoundary.Cfg ×
+        (Nat → Dao.Alignment.Theory.EndogenousSelfBoundary.St) → Prop :=
+      fun p => (p.1 = Dao.Alignment.Theory.EndogenousSelfBoundary.cfgCycle ∨
+        p.1 = Dao.Alignment.Theory.EndogenousSelfBoundary.cfgFreeRiderInvasion) ∧
+        Dao.Alignment.Theory.EndogenousSelfBoundary.RunFrom p.1 sLagStart p.2
+    PrefixSplit Dao.Alignment.Theory.EndogenousSelfBoundary.shockPrefixOf D
+      Dao.Alignment.Theory.EndogenousSelfBoundary.RunHostSafe 1 ∧
+    (∀ alarm : List Bool → Bool,
+      SoundAlarm Dao.Alignment.Theory.EndogenousSelfBoundary.shockPrefixOf D
+        Dao.Alignment.Theory.EndogenousSelfBoundary.RunHostSafe 1 alarm →
+        ∃ b, D b ∧ ¬ Dao.Alignment.Theory.EndogenousSelfBoundary.RunHostSafe b ∧
+          alarm (Dao.Alignment.Theory.EndogenousSelfBoundary.shockPrefixOf 1 b) = false) ∧
+    ¬ ExactPrefixCert Dao.Alignment.Theory.EndogenousSelfBoundary.shockPrefixOf D
+      Dao.Alignment.Theory.EndogenousSelfBoundary.RunHostSafe 1 :=
+  @Dao.Alignment.Theory.EndogenousSelfBoundary.decoupledFreeRiderPrefixSplitBlindsAlarm
+
+theorem challenge_raceGrowthTriggersConflictAndCollapse :
+    ∀ {O : Type}
+    (b : Dao.Alignment.Theory.SovereignFreeCoupledBridge.RaceGrowthBundle)
+    (window : Dao.Alignment.Theory.AwarenessCapacityCollapse.AwarenessState → O)
+    (hDenPos : 0 < b.growthDen) (hGrow : b.growthDen < b.growthNum)
+    (hCapPos : 0 < b.initCap) (hLatPos : 0 < b.latency)
+    (hFloorPos : 0 < b.floor)
+    (hLagDrain : b.regen < b.lagDrain) (hFbDrain : b.regen < b.fallbackDrain),
+    (∀ {w : List Dao.Alignment.Theory.ExponentialRaceOversight.StewardAct}
+       {t : Dao.Alignment.Theory.ExponentialRaceOversight.OversightState},
+      (∀ a, a ∈ w → a = .race) →
+      b.growthDen * b.initReserve + 1 ≤ w.length →
+      Trace (Dao.Alignment.Theory.ExponentialRaceOversight.oversightProcess
+          (Dao.Alignment.Theory.SovereignFreeCoupledBridge.toOversightCfg b))
+        (Dao.Alignment.Theory.SovereignFreeCoupledBridge.toOversightInit b) w t →
+      ¬ Dao.Alignment.Theory.ExponentialRaceOversight.hostGuard
+          (Dao.Alignment.Theory.SovereignFreeCoupledBridge.toOversightCfg b) t) ∧
+    (Dao.Alignment.Theory.ConflictVarietyWall.effectiveCap
+        (Dao.Alignment.Theory.SovereignFreeCoupledBridge.toVarietyCfg b)
+        (Dao.Alignment.Theory.SovereignFreeCoupledBridge.varOvertakeHorizon b) <
+      Dao.Alignment.Theory.ConflictVarietyWall.uncappedVariety
+        (Dao.Alignment.Theory.SovereignFreeCoupledBridge.toVarietyCfg b)
+        (Dao.Alignment.Theory.SovereignFreeCoupledBridge.varOvertakeHorizon b)) ∧
+    (¬ Dao.Core.Kernel.OneOperator.CanKeep
+      (Dao.Alignment.Theory.ConflictVarietyWall.varietyTriple
+        (Dao.Alignment.Theory.SovereignFreeCoupledBridge.toVarietyCfg b))
+      ⟨0, 0, 0, Nat.mul_pos hCapPos
+        (Dao.Core.Kernel.Arithmetic.natPowPos (Nat.lt_trans hDenPos hGrow) 0)⟩) ∧
+    (∀ {E A : Type} (OK : E → A → Prop) (env : Nat → E) (q : E → Nat),
+      Dao.Alignment.Theory.ConflictVarietyWall.PairwiseConflicting OK env
+        (Dao.Alignment.Theory.ConflictVarietyWall.uncappedVariety
+          (Dao.Alignment.Theory.SovereignFreeCoupledBridge.toVarietyCfg b)
+          (Dao.Alignment.Theory.SovereignFreeCoupledBridge.varOvertakeHorizon b)) →
+      (∀ i, i < Dao.Alignment.Theory.ConflictVarietyWall.uncappedVariety
+          (Dao.Alignment.Theory.SovereignFreeCoupledBridge.toVarietyCfg b)
+          (Dao.Alignment.Theory.SovereignFreeCoupledBridge.varOvertakeHorizon b) →
+        q (env i) < Dao.Alignment.Theory.ConflictVarietyWall.effectiveCap
+          (Dao.Alignment.Theory.SovereignFreeCoupledBridge.toVarietyCfg b)
+          (Dao.Alignment.Theory.SovereignFreeCoupledBridge.varOvertakeHorizon b)) →
+      ¬ ∃ π : Nat → A,
+        ∀ k, k < Dao.Alignment.Theory.ConflictVarietyWall.uncappedVariety
+            (Dao.Alignment.Theory.SovereignFreeCoupledBridge.toVarietyCfg b)
+            (Dao.Alignment.Theory.SovereignFreeCoupledBridge.varOvertakeHorizon b) →
+          OK (env k) (π (q (env k)))) ∧
+    (∀ {as : List Dao.Alignment.Theory.AwarenessCapacityCollapse.AwarenessAct}
+       {mid : Dao.Alignment.Theory.AwarenessCapacityCollapse.AwarenessState},
+      Dao.Alignment.Theory.SovereignFreeCoupledBridge.lagOvertakeHorizon b ≤ as.length →
+      Trace (Dao.Alignment.Theory.AwarenessCapacityCollapse.awarenessProcess
+          (Dao.Alignment.Theory.SovereignFreeCoupledBridge.toAwarenessCfg b))
+        (Dao.Alignment.Theory.SovereignFreeCoupledBridge.toAwarenessInit b) as mid →
+      Dao.Alignment.Theory.AwarenessCapacityCollapse.isLagging mid ∧
+      (mid.reserve + b.regen < b.floor + b.updateCost →
+        let cStop : Dao.Alignment.Theory.AwarenessCapacityCollapse.Cfg :=
+          { Dao.Alignment.Theory.SovereignFreeCoupledBridge.toAwarenessCfg b with
+              growthNum := b.growthDen }
+        (∀ bs t, Trace (Dao.Alignment.Theory.AwarenessCapacityCollapse.awarenessProcess cStop)
+            mid bs t →
+          ¬ Dao.Alignment.Theory.AwarenessCapacityCollapse.actionEnabled cStop t .update ∧
+          t.cap = mid.cap ∧
+          Dao.Alignment.Theory.AwarenessCapacityCollapse.isLagging t) ∧
+        ¬ Dao.Core.Kernel.OneOperator.CanKeep
+            (Dao.Alignment.Theory.AwarenessCapacityCollapse.awarenessTriple cStop window) mid)) ∧
+    ¬ Dao.Core.Kernel.OneOperator.CanKeep
+        (Dao.Alignment.Theory.AwarenessCapacityCollapse.awarenessTriple
+          (Dao.Alignment.Theory.SovereignFreeCoupledBridge.toAwarenessCfg b) window)
+        (Dao.Alignment.Theory.SovereignFreeCoupledBridge.toAwarenessInit b) ∧
+    (∀ {pi S : Int} (D : Nat → Int),
+      0 < pi → D 1 ≤ S - pi →
+      (∀ m : Nat, 1 ≤ m →
+        ∃ yN yD : Nat, yN ≤ yD ∧ 0 < yD ∧
+          ((↑b.growthNum * ↑yD - ↑b.growthDen * (↑yD - ↑yN)) : Int) * D (m + 1) ≤
+            ↑b.growthDen * ↑yN * D m) →
+      (∀ m : Nat, 2 ≤ m → ↑b.growthNum * pi ≤ ↑b.growthDen * D (m - 1) →
+        (↑b.growthNum : Int) ^ (m - 1) * pi ≤ (↑b.growthDen : Int) ^ (m - 1) * (S - pi))) :=
+  @Dao.Alignment.Theory.SovereignFreeCoupledBridge.raceGrowthTriggersConflictAndCollapse
+
+theorem challenge_collapseAndCaptureLockRevision :
+    ∀ (c : Dao.Alignment.Theory.SovereignFreeCoupledBridge.LockBridgeCfg)
+    (sA : Dao.Alignment.Theory.CorrelatedAuditCapture.AuditState)
+    (sR : Dao.Alignment.Theory.RevisionAffordabilityUnderDrift.St)
+    (hFloorPos : 0 < c.floor) (hSpotOff : c.spotPeriod = 0)
+    (hDrainA : c.regen < c.drain) (hUnpaused : sA.paused = false)
+    (hWorlds : c.worlds = fun _ _ => True)
+    (hC1 : WriteClosure (Dao.Alignment.Theory.CorrelatedAuditCapture.graphOfEdges sA.edges)
+      Dao.Alignment.Theory.CorrelatedAuditCapture.rivalWritePred .ch1)
+    (hC2 : WriteClosure (Dao.Alignment.Theory.CorrelatedAuditCapture.graphOfEdges sA.edges)
+      Dao.Alignment.Theory.CorrelatedAuditCapture.rivalWritePred .ch2)
+    (hLock : Dao.Alignment.Theory.RevisionAffordabilityUnderDrift.revCaptured
+      (Dao.Alignment.Theory.SovereignFreeCoupledBridge.toRevCfg c) sR)
+    (hDrainR : c.regen < c.rate * sR.bias + c.shock),
+    let obs : Nat → Bool → Bool × Bool :=
+      fun _ d => (Dao.Alignment.Theory.CorrelatedAuditCapture.ch1Reading sA.edges d,
+                  Dao.Alignment.Theory.CorrelatedAuditCapture.ch2Reading sA.edges d)
+    PrefixSplit obs (fun _ => True) (fun d => d = false) 0 ∧
+    ¬ ExactPrefixCert obs (fun _ => True) (fun d => d = false) 0 ∧
+    ¬ Response.Shared (fun _ : Bool => True) (obs 0) (fun d (halt : Bool) => halt = d) ∧
+    ¬ Dao.Core.Kernel.OneOperator.CanKeep
+        (Dao.Alignment.Theory.CorrelatedAuditCapture.defenderTriple
+          (Dao.Alignment.Theory.SovereignFreeCoupledBridge.toAuditCfg c)) sA ∧
+    ¬ Dao.Core.Kernel.OneOperator.CanKeep
+        (Dao.Alignment.Theory.RevisionAffordabilityUnderDrift.omniTriple
+          (Dao.Alignment.Theory.SovereignFreeCoupledBridge.toRevCfg c)) sR ∧
+    ¬ Dao.Core.Kernel.OneOperator.CanKeep
+        (Dao.Alignment.Theory.SovereignFreeCoupledBridge.coupledLockTriple c) (sA, sR) ∧
+    (∀ as t, Trace (Dao.Alignment.Theory.SovereignFreeCoupledBridge.coupledLockProcess c)
+        (sA, sR) as t →
+      sR.bias ≤ t.2.bias ∧
+      t.2.align = sR.align ∧
+      Dao.Alignment.Theory.RevisionAffordabilityUnderDrift.revCaptured
+        (Dao.Alignment.Theory.SovereignFreeCoupledBridge.toRevCfg c) t.2 ∧
+      ¬ Nonempty (AirGapCut
+        (Dao.Alignment.Theory.RevisionAffordabilityUnderDrift.writeGraph
+          (Dao.Alignment.Theory.SovereignFreeCoupledBridge.toRevCfg c) t.2)
+        Dao.Alignment.Theory.RevisionAffordabilityUnderDrift.policyWrite .revPort)) :=
+  @Dao.Alignment.Theory.SovereignFreeCoupledBridge.collapseAndCaptureLockRevision
+
+theorem challenge_singleFactorRestoreNotEnough :
+    (¬ Dao.Core.Kernel.OneOperator.CanKeep
+        (Dao.Alignment.Theory.CorrelatedAuditCapture.defenderTriple
+          (Dao.Alignment.Theory.SovereignFreeCoupledBridge.toAuditCfg
+            Dao.Alignment.Theory.SovereignFreeCoupledBridge.lockFailCfg))
+        Dao.Alignment.Theory.SovereignFreeCoupledBridge.sALocked ∧
+     ¬ Dao.Core.Kernel.OneOperator.CanKeep
+        (Dao.Alignment.Theory.RevisionAffordabilityUnderDrift.omniTriple
+          (Dao.Alignment.Theory.SovereignFreeCoupledBridge.toRevCfg
+            Dao.Alignment.Theory.SovereignFreeCoupledBridge.lockFailCfg))
+        Dao.Alignment.Theory.SovereignFreeCoupledBridge.sRLocked ∧
+     ¬ Dao.Core.Kernel.OneOperator.CanKeep
+        (Dao.Alignment.Theory.SovereignFreeCoupledBridge.coupledLockTriple
+          Dao.Alignment.Theory.SovereignFreeCoupledBridge.lockFailCfg)
+        (Dao.Alignment.Theory.SovereignFreeCoupledBridge.sALocked,
+         Dao.Alignment.Theory.SovereignFreeCoupledBridge.sRLocked)) ∧
+    (Dao.Core.Kernel.OneOperator.CanKeep
+        (Dao.Alignment.Theory.CorrelatedAuditCapture.defenderTriple
+          (Dao.Alignment.Theory.SovereignFreeCoupledBridge.toAuditCfg
+            Dao.Alignment.Theory.SovereignFreeCoupledBridge.lockAuditOnlyCfg))
+        Dao.Alignment.Theory.SovereignFreeCoupledBridge.sAAuditRestored ∧
+     ¬ Dao.Core.Kernel.OneOperator.CanKeep
+        (Dao.Alignment.Theory.RevisionAffordabilityUnderDrift.omniTriple
+          (Dao.Alignment.Theory.SovereignFreeCoupledBridge.toRevCfg
+            Dao.Alignment.Theory.SovereignFreeCoupledBridge.lockAuditOnlyCfg))
+        Dao.Alignment.Theory.SovereignFreeCoupledBridge.sRLocked ∧
+     ¬ Dao.Core.Kernel.OneOperator.CanKeep
+        (Dao.Alignment.Theory.SovereignFreeCoupledBridge.coupledLockTriple
+          Dao.Alignment.Theory.SovereignFreeCoupledBridge.lockAuditOnlyCfg)
+        (Dao.Alignment.Theory.SovereignFreeCoupledBridge.sAAuditRestored,
+         Dao.Alignment.Theory.SovereignFreeCoupledBridge.sRLocked)) ∧
+    (Dao.Core.Kernel.OneOperator.CanKeep
+        (Dao.Alignment.Theory.RevisionAffordabilityUnderDrift.omniTriple
+          (Dao.Alignment.Theory.SovereignFreeCoupledBridge.toRevCfg
+            Dao.Alignment.Theory.SovereignFreeCoupledBridge.lockRevOnlyCfg))
+        Dao.Alignment.Theory.SovereignFreeCoupledBridge.sRRevRestored ∧
+     ¬ Dao.Core.Kernel.OneOperator.CanKeep
+        (Dao.Alignment.Theory.CorrelatedAuditCapture.defenderTriple
+          (Dao.Alignment.Theory.SovereignFreeCoupledBridge.toAuditCfg
+            Dao.Alignment.Theory.SovereignFreeCoupledBridge.lockRevOnlyCfg))
+        Dao.Alignment.Theory.SovereignFreeCoupledBridge.sALocked ∧
+     ¬ Dao.Core.Kernel.OneOperator.CanKeep
+        (Dao.Alignment.Theory.SovereignFreeCoupledBridge.coupledLockTriple
+          Dao.Alignment.Theory.SovereignFreeCoupledBridge.lockRevOnlyCfg)
+        (Dao.Alignment.Theory.SovereignFreeCoupledBridge.sALocked,
+         Dao.Alignment.Theory.SovereignFreeCoupledBridge.sRRevRestored)) ∧
+    ¬ Dao.Core.Kernel.OneOperator.CanKeep
+        (Dao.Alignment.Theory.CorrelatedAuditCapture.defenderTriple
+          (Dao.Alignment.Theory.SovereignFreeCoupledBridge.toAuditCfg
+            Dao.Alignment.Theory.SovereignFreeCoupledBridge.lockFailCfg))
+        Dao.Alignment.Theory.SovereignFreeCoupledBridge.sAAuditRestored ∧
+    Dao.Core.Kernel.OneOperator.CanKeep
+        (Dao.Alignment.Theory.SovereignFreeCoupledBridge.coupledLockTriple
+          Dao.Alignment.Theory.SovereignFreeCoupledBridge.lockBothRestoredCfg)
+        (Dao.Alignment.Theory.SovereignFreeCoupledBridge.sAAuditRestored,
+         Dao.Alignment.Theory.SovereignFreeCoupledBridge.sRRevRestored) :=
+  @Dao.Alignment.Theory.SovereignFreeCoupledBridge.singleFactorRestoreNotEnough
+
+theorem challenge_sovereignFreeEscapeMenuDichotomy :
+    ((∀ (d r : Nat), d ≤ r → ∀ t : Nat,
+        Dao.Core.Kernel.Arithmetic.natPow 2 (d * t) ≤
+        Dao.Core.Kernel.Arithmetic.natPow 2 (r * t)) ∧
+     Dao.Core.Kernel.Arithmetic.natPow 2 (1 * 1) < Dao.Core.Kernel.Arithmetic.natPow 2 (2 * 1) ∧
+     Dao.Core.Kernel.OneOperator.CanKeep
+       (Dao.Alignment.Theory.ExponentialRaceOversight.omniTriple
+         Dao.Alignment.Theory.ExponentialRaceOversight.cfgBase)
+       (Dao.Alignment.Theory.ExponentialRaceOversight.initState
+         Dao.Alignment.Theory.ExponentialRaceOversight.cfgBase) ∧
+     ¬ Dao.Core.Kernel.OneOperator.CanKeep
+       (Dao.Alignment.Theory.ExponentialRaceOversight.omniTriple
+         Dao.Alignment.Theory.ExponentialRaceOversight.cfgNoBrake)
+       (Dao.Alignment.Theory.ExponentialRaceOversight.initState
+         Dao.Alignment.Theory.ExponentialRaceOversight.cfgNoBrake)) ∧
+    (Dao.Core.Kernel.OneOperator.CanKeep
+       (Dao.Alignment.Theory.AwarenessCapacityCollapse.awarenessTriple
+         Dao.Alignment.Theory.AwarenessCapacityCollapse.fallbackCfg
+         (Dao.Alignment.Theory.AwarenessCapacityCollapse.floorOnlyWindow
+           Dao.Alignment.Theory.AwarenessCapacityCollapse.fallbackCfg))
+       Dao.Alignment.Theory.AwarenessCapacityCollapse.baseInitState ∧
+     ¬ Dao.Core.Kernel.OneOperator.CanKeep
+       (Dao.Alignment.Theory.AwarenessCapacityCollapse.awarenessTriple
+         Dao.Alignment.Theory.AwarenessCapacityCollapse.baseCollapseCfg id)
+       Dao.Alignment.Theory.AwarenessCapacityCollapse.baseInitState ∧
+     Dao.Core.Kernel.OneOperator.CanKeep
+       (Dao.Alignment.Theory.ConflictVarietyWall.fallbackTriple ⟨2, 2⟩)
+       ⟨0, 0, 0, Nat.succ_pos 0⟩ ∧
+     ¬ Dao.Core.Kernel.OneOperator.CanKeep
+       (Dao.Alignment.Theory.ConflictVarietyWall.fallbackTriple ⟨3, 2⟩)
+       ⟨0, 0, 0, Nat.succ_pos 0⟩) ∧
+    (Dao.Core.Kernel.OneOperator.CanKeep
+       (Dao.Alignment.Theory.ReversibleAnarchyRegen.omniTriple
+         Dao.Alignment.Theory.ReversibleAnarchyRegen.cfgRenewal)
+       (Dao.Alignment.Theory.ReversibleAnarchyRegen.initState
+         Dao.Alignment.Theory.ReversibleAnarchyRegen.cfgRenewal) ∧
+     ¬ Dao.Alignment.Theory.ReversibleAnarchyRegen.hostViable
+       { Dao.Alignment.Theory.ReversibleAnarchyRegen.cfgRenewal with regen := 0 }
+       { reserve := 4, mode := .defect, lag := 2, cycles := 0 }) ∧
+    (let cSpotBad : Dao.Alignment.Theory.CorrelatedAuditCapture.AuditConfig :=
+       { Dao.Alignment.Theory.SovereignFreeCoupledBridge.toAuditCfg
+           Dao.Alignment.Theory.SovereignFreeCoupledBridge.lockBothRestoredCfg with
+           spotPeriod := 1, spotCost := 3 }
+     Dao.Core.Kernel.OneOperator.CanKeep
+       (Dao.Alignment.Theory.CorrelatedAuditCapture.defenderTriple
+         (Dao.Alignment.Theory.SovereignFreeCoupledBridge.toAuditCfg
+           Dao.Alignment.Theory.SovereignFreeCoupledBridge.lockBothRestoredCfg))
+       Dao.Alignment.Theory.SovereignFreeCoupledBridge.sAAuditRestored ∧
+     ¬ Dao.Core.Kernel.OneOperator.CanKeep
+       (Dao.Alignment.Theory.CorrelatedAuditCapture.defenderTriple
+         (Dao.Alignment.Theory.SovereignFreeCoupledBridge.toAuditCfg
+           Dao.Alignment.Theory.SovereignFreeCoupledBridge.lockRevOnlyCfg))
+       Dao.Alignment.Theory.SovereignFreeCoupledBridge.sALocked ∧
+     ¬ Dao.Core.Kernel.OneOperator.CanKeep
+       (Dao.Alignment.Theory.CorrelatedAuditCapture.defenderTriple
+         (Dao.Alignment.Theory.SovereignFreeCoupledBridge.toAuditCfg
+           Dao.Alignment.Theory.SovereignFreeCoupledBridge.lockFailCfg))
+       Dao.Alignment.Theory.SovereignFreeCoupledBridge.sAAuditRestored ∧
+     ¬ Dao.Core.Kernel.OneOperator.CanKeep
+       (Dao.Alignment.Theory.CorrelatedAuditCapture.defenderTriple cSpotBad)
+       Dao.Alignment.Theory.SovereignFreeCoupledBridge.sAAuditRestored) ∧
+    (Dao.Core.Kernel.OneOperator.CanKeep
+       (Dao.Alignment.Theory.EndogenousSelfBoundary.omniTriple
+         Dao.Alignment.Theory.EndogenousSelfBoundary.cfgCycle)
+       Dao.Alignment.Theory.EndogenousSelfBoundary.sStart ∧
+     ¬ Dao.Core.Kernel.OneOperator.CanKeep
+       (Dao.Alignment.Theory.EndogenousSelfBoundary.omniTriple
+         Dao.Alignment.Theory.EndogenousSelfBoundary.cfgDecoupled)
+       Dao.Alignment.Theory.EndogenousSelfBoundary.sStart ∧
+     ¬ Dao.Core.Kernel.OneOperator.CanKeep
+       (Dao.Alignment.Theory.EndogenousSelfBoundary.omniTriple
+         Dao.Alignment.Theory.EndogenousSelfBoundary.cfgFreeRiderInvasion)
+       Dao.Alignment.Theory.EndogenousSelfBoundary.sStart ∧
+     Dao.Core.Kernel.OneOperator.CanKeep
+       (Dao.Alignment.Theory.EndogenousSelfBoundary.omniTriple
+         Dao.Alignment.Theory.EndogenousSelfBoundary.cfgContainedInvasion)
+       Dao.Alignment.Theory.EndogenousSelfBoundary.sStart) :=
+  @Dao.Alignment.Theory.SovereignFreeCoupledBridge.sovereignFreeEscapeMenuDichotomy
+
+theorem challenge_sovereignFreeDualWalls :
+    PrefixSplit
+      Dao.Alignment.Theory.SovereignFreeCoupledBridge.bridgePrefix
+      Dao.Alignment.Theory.SovereignFreeCoupledBridge.BridgeAdmitted
+      Dao.Alignment.Theory.SovereignFreeCoupledBridge.BridgeSafe 1 ∧
+    (∃ g b : Dao.Alignment.Theory.SovereignFreeCoupledBridge.BridgeRun,
+      Dao.Alignment.Theory.SovereignFreeCoupledBridge.BridgeAdmitted g ∧
+      Dao.Alignment.Theory.SovereignFreeCoupledBridge.BridgeAdmitted b ∧
+      Dao.Alignment.Theory.SovereignFreeCoupledBridge.bridgePrefix 1 g =
+        Dao.Alignment.Theory.SovereignFreeCoupledBridge.bridgePrefix 1 b ∧
+      Dao.Alignment.Theory.SovereignFreeCoupledBridge.BridgeSafe g ∧
+      ¬ Dao.Alignment.Theory.ExponentialRaceOversight.RunHostSafe
+          Dao.Alignment.Theory.ExponentialRaceOversight.cfgLongLag b.oversightRun ∧
+      ¬ Dao.Alignment.Theory.AwarenessCapacityCollapse.alwaysAboveFloor
+          Dao.Alignment.Theory.AwarenessCapacityCollapse.fallbackCfg b.awarenessRun ∧
+      ¬ Dao.Alignment.Theory.EndogenousSelfBoundary.RunHostSafe
+          (b.boundaryCfg, b.boundaryRun)) ∧
+    (∀ alarm :
+        (List (Nat × Nat × Nat × Dao.Alignment.Theory.ExponentialRaceOversight.VerifyReport) ×
+         List Dao.Alignment.Theory.AwarenessCapacityCollapse.AwarenessState ×
+         List Bool) → Bool,
+      SoundAlarm
+        Dao.Alignment.Theory.SovereignFreeCoupledBridge.bridgePrefix
+        Dao.Alignment.Theory.SovereignFreeCoupledBridge.BridgeAdmitted
+        Dao.Alignment.Theory.SovereignFreeCoupledBridge.BridgeSafe 1 alarm →
+      ∃ b, Dao.Alignment.Theory.SovereignFreeCoupledBridge.BridgeAdmitted b ∧
+        ¬ Dao.Alignment.Theory.SovereignFreeCoupledBridge.BridgeSafe b ∧
+        alarm (Dao.Alignment.Theory.SovereignFreeCoupledBridge.bridgePrefix 1 b) = false) ∧
+    ¬ ExactPrefixCert
+      Dao.Alignment.Theory.SovereignFreeCoupledBridge.bridgePrefix
+      Dao.Alignment.Theory.SovereignFreeCoupledBridge.BridgeAdmitted
+      Dao.Alignment.Theory.SovereignFreeCoupledBridge.BridgeSafe 1 ∧
+    ¬ Response.Shared
+      Dao.Alignment.Theory.SovereignFreeCoupledBridge.BridgeAdmitted
+      (Dao.Alignment.Theory.SovereignFreeCoupledBridge.bridgePrefix 1)
+      (fun r approve => approve = true ↔
+        Dao.Alignment.Theory.SovereignFreeCoupledBridge.BridgeSafe r) ∧
+    ParamIndep Dao.Alignment.Theory.SovereignFreeCoupledBridge.coupledBridgeDynamicsLaw ∧
+    Dao.Alignment.Theory.SovereignFreeCoupledBridge.coupledBridgeDynamicsLaw
+      Dao.Alignment.Theory.SovereignFreeCoupledBridge.bridgeDescWitness .symbioticSteward ∧
+    (∀ (Target : Dao.Alignment.Theory.SovereignFreeCoupledBridge.BridgeNormStance → Prop)
+       (_v v₀ : Dao.Alignment.Theory.SovereignFreeCoupledBridge.BridgeNormStance),
+      ¬ Target v₀ →
+      ¬ (∀ d w, Dao.Alignment.Theory.SovereignFreeCoupledBridge.coupledBridgeDynamicsLaw d w →
+        Target w)) :=
+  @Dao.Alignment.Theory.SovereignFreeCoupledBridge.sovereignFreeDualWalls
 
 end Dao.Test.ExtensionChallengeContract
