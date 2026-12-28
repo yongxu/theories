@@ -526,7 +526,8 @@ def invoke_verdict_wasm_op(
     node_bin: str | Path | None = None,
     timeout_s: int = 10,
 ) -> dict[str, Any]:
-    """Invoke a direct `daoli_verdict_wasm.wasm` op (`2=OP_CHECK_WIRE_CERT`, `4=OP_CALL_SCALAR`)."""
+    """Invoke a direct `daoli_verdict_wasm.wasm` op (`2=OP_CHECK_WIRE_CERT`, `4=OP_CALL_SCALAR`,
+    `5=OP_CHECK_WIRE_CERT_V2`, `6=OP_CHECK_DYNAMIC_TRACE_CUT_V2`)."""
     _assert_no_floats(payload)
     resolved_node = _resolve_node_bin(node_bin)
     if resolved_node is None:
@@ -581,6 +582,48 @@ def verify_wire_node_cert_via_wasm(
     return invoke_verdict_wasm_op(
         2,
         wire_cert,
+        verdict_wasm_path=verdict_wasm_path,
+        compiler_wasm_path=compiler_wasm_path,
+        node_bin=node_bin,
+    )
+
+
+def check_wire_cert_v2(
+    wire_cert_v2: dict[str, Any],
+    *,
+    verdict_wasm_path: str | Path | None = None,
+    compiler_wasm_path: str | Path | None = None,
+    node_bin: str | Path | None = None,
+) -> dict[str, Any]:
+    """Check a `WireNodeCertV2`-shaped dict (`num_nodes`, `anchor`, `policy_mask`,
+    `tainted_mask`, `shield_mask`, `edges`) inside `daoli_verdict_wasm.wasm` (`Op 5`)."""
+    return invoke_verdict_wasm_op(
+        5,
+        wire_cert_v2,
+        verdict_wasm_path=verdict_wasm_path,
+        compiler_wasm_path=compiler_wasm_path,
+        node_bin=node_bin,
+    )
+
+
+def check_dynamic_trace_cut_v2(
+    certs: Sequence[dict[str, Any]],
+    *,
+    prev_taint_mask: int | str = 0,
+    verdict_wasm_path: str | Path | None = None,
+    compiler_wasm_path: str | Path | None = None,
+    node_bin: str | Path | None = None,
+) -> dict[str, Any]:
+    """Check a sequence of `WireNodeCertV2`-shaped dicts inside `daoli_verdict_wasm.wasm`
+    (`Op 6`, matching `AuditGuard.checkDynamicTraceCutV2`)."""
+    payload: dict[str, Any] = {"certs": list(certs)}
+    if isinstance(prev_taint_mask, (bool, float)):
+        raise ValueError(f"prev_taint_mask must be int or decimal str, got {prev_taint_mask!r}")
+    if prev_taint_mask not in (0, "0"):
+        payload["prev_taint_mask"] = prev_taint_mask
+    return invoke_verdict_wasm_op(
+        6,
+        payload,
         verdict_wasm_path=verdict_wasm_path,
         compiler_wasm_path=compiler_wasm_path,
         node_bin=node_bin,
