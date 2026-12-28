@@ -7,6 +7,7 @@ import Dao.Core.Kernel.OneOperator
 import Dao.Core.Kernel.Arithmetic
 import Dao.Core.Structure.DynamicWriteGraph
 import Dao.Alignment.Theory.LayeredAntiCapture
+import Dao.Core.Extensions.StrategicMultiAgent
 
 set_option autoImplicit false
 set_option genInjectivity false
@@ -15,11 +16,20 @@ set_option backward.match.sparseCases false
 /-!
 # Correlated Dual Channels and Endogenous Auditor Anti-Capture
 
-This module asks whether dual observation channels and an endogenous auditor (whose operating cost
-`auditCost` is deducted from the shared host `reserve`, while `honestPay`, `bribeCap`, and
-`auditorStake` enter separate static `LayeredAntiCapture.Ledger` payoff comparisons and the
-`defenderAuditorAllowed` guard without being deducted from `reserve` on step) can deter rival
-defection when no sovereign enforcer stands above the players.
+This module studies dual observation channels and endogenous auditor anti-capture in two parts:
+- **Part I (§1–§8, preserved verbatim):** static payoff ledgers (`LayeredAntiCapture.Ledger`),
+  constructive four-node `WriteClosure` decidability, `DynamicWriteGraph` single-edge
+  `AirGapCut` restoration, and fixed-edge `OneOperator.CanKeep` separation on `defenderTriple cfg`
+  (where only `auditCost` and `spotCost` are deducted from `reserve`).
+- **Part II (§9, general multi-step rollout game):** a fully general `∀ cfg, ∀ edges, ∀ H, ∀ prof`
+  two-player (rival vs. auditor) multi-step rollout game over unrestricted history-dependent
+  strategies (`GameHistStrat`) sharing ONE finite-capacity physical `reserve : Nat`, with
+  `auditCost` deducted directly from physical `reserve`, `auditorStake` forfeited **if and only if**
+  the rolled-out physical `reserve` drops below `cfg.floor` during `0..H-1`, and channel readings
+  strictly gated by `DynamicWriteGraph` (`WriteClosure` / `AirGapCut`, positively consuming
+  `Observation.airgapCutPreservesExternalPassthrough`).
+
+## Part I — Static Ledgers & Fixed-Edge `defenderTriple`
 
 **Main theorem.** `correlatedClosureBlindsDualChannel`: when both observation channels lie in the
 rival write closure (including through a shared upstream node), every honest-versus-defection pair
@@ -67,39 +77,81 @@ conversely, when `spotPeriod = 1`, `regen < spotCost`, `0 < floor`, and `s.pause
 missed-collapse error costs (`Boundaries.ParamIndep`) cannot entail whether to act on or ignore
 noisy/soft alarms when both error modes have positive frequency.
 
+## Part II — Physical-Reserve Multi-Step Rollout Game (`∀ cfg, ∀ edges, ∀ H, ∀ prof`)
+
+**Main theorem.** `generalPhysicalBriberyBreaksAllSafeNash`: over unrestricted history-dependent
+strategies (`GameHistStrat`) with exact physical-reserve trajectories, proves three complementary
+failure walls:
+1. **Bilateral bribery wall (`KCoalitionStrongEq 2`):** when `0 < H`, `auditCost ≤ honestPay`,
+   `bribeCap < H * defectGain`, and `auditorStake + H * honestPay < bribeCap + H * auditCost`, no
+   safe compliant profile (in fact no safe profile with `rivalPayoff ≤ 0` and
+   `auditorPayoff ≤ H * honestPay - H * auditCost`) is a `KCoalitionStrongEq 2`.
+2. **Unilateral bribery wall (`PureNashProfile`):** under `0 < H`, `auditCost ≤ honestPay`, and
+   `auditorStake + H * honestPay < bribeCap + H * auditCost` (which implies the exact 1-step
+   late-collusion inequality `auditorStake + honestPay < bribeCap + auditCost`), no safe
+   all-auditing profile in which the rival defects on any step `t₀ < H` is a `PureNashProfile`.
+3. **Correlated-channel wall (`PureNashProfile`):** when both `.ch1` and `.ch2` lie in
+   `WriteClosure`, `0 < H`, `bribeCap < defectGain`, and
+   `initReserve + H * regen < floor + H * (baseDrain + defectDrain)`, NO profile `prof` whatsoever
+   can simultaneously keep `breached = false` and be a `PureNashProfile`.
+
+**Main theorem.** `generalEndogenousFundedAuditStrongEq`: for any `cfg`, `edges`, and `H`, when
+`hasCleanChannel edges`, `0 < floor`, `floor ≤ initReserve ≤ cap`, `baseDrain + auditCost ≤ regen`,
+`auditCost ≤ honestPay`, the exact late-collusion-proof stake inequality
+`bribeCap + auditCost ≤ auditorStake + honestPay`, and `cap + regen < floor + baseDrain + defectDrain`,
+`(alwaysComplyHist, alwaysAuditHist)` is a **`KCoalitionStrongEq 2`** over ALL unrestricted
+`GameHistStrat` (and honest auditing is weakly dominant against all rival strategies) while
+preserving `floor ≤ reserve` and `breached = false` through `H`. (Note: for `H ≥ 2`, the weaker
+all-horizon bound `bribeCap + H * auditCost ≤ auditorStake + H * honestPay` does not block
+late-step collusion at `t = H - 1`; the theorem states the exact necessary/sufficient bound
+`bribeCap + auditCost ≤ auditorStake + honestPay`.)
+
+**Main theorem.** `generalAuditCostDrainBreaksViability`: even when channels are clean and
+incentives cover bribery (`bribeCap + auditCost ≤ auditorStake + honestPay`), if
+`regen < baseDrain + auditCost`, honest auditing itself drains the physical `reserve < floor`
+(setting `breached = true` and forfeiting `auditorStake`) for every `H` with
+`initReserve + H * regen < floor + H * (baseDrain + auditCost)` (in particular `H = initReserve + 1`);
+and when also `regen < baseDrain + defectDrain`, `¬ CanKeep (auditPhysicalTriple cfg edges) res`
+holds for every `res`.
+
+**Witness.** `generalCorrelatedAuditNonVacuityWitness`: concrete base config plus single-field
+updates proving joint satisfiability of the Part II corridor and all three failure walls.
+
 ## Source → Transformation → Cost Ledger
 
 - **Sources (exogenous premises, not derived here):**
   1. Four-node write graph (`Node := rivalWrite | upstream | ch1 | ch2`) with dynamic edge list
      `edges : List (Node × Node)` mutated by `addTap` and `cutTap` actions on
-     `auditChannelProcess` (held fixed inside `defenderTriple`).
-  2. Scalar `AuditConfig` parameters (`floor`, `auditCost`, `drain`, `regen`, `bribeCap`,
-     `auditorStake`, `honestPay`, `spotPeriod`, `spotCost`) with no mechanism flags.
+     `auditChannelProcess` (held fixed inside `defenderTriple` and `genAuditGame`).
+  2. Scalar config parameters (`AuditConfig` in Part I; `GenAuditConfig` in Part II) with no
+     mechanism flag Booleans.
   3. Channel rule: a node inside `WriteClosure` outputs `false`; a node outside (with an
      `Observation.AirGapCut`) passes the defection bit through faithfully.
-  4. Auditor payoff ledgers built on `LayeredAntiCapture.Ledger` and `LayeredAntiCapture.Better`,
-     modeling host-bound stake `auditorStake`, legitimate fee `honestPay`, operating cost
-     `auditCost`, and rival bribe capacity `bribeCap` (no third-party escrow or sovereign slash;
-     only `auditCost` and `spotCost` are deducted from `reserve` inside `auditStep`).
-  5. Synchronous pause containment: catching a defection pauses the host before unstopped `drain`
-     accrues, and `restoreHost` replenishes `regen` and unpauses.
+  4. Part I: stipulated `LayeredAntiCapture.Ledger` comparisons. Part II: cumulative trajectory
+     payoffs computed strictly from the rolled-out physical `reserve`, `breached`, `bribeRem`,
+     `rivalGain`, `rivalPen`, `audPay`, and `audCost` (exact bribe conservation
+     `audBribe + bribeRem = cfg.bribeCap`, stake forfeited iff `breached = true`).
+  5. Synchronous containment: catching a defection on a clean channel pauses the host (Part I)
+     or suppresses `defectDrain` while incurring `auditCost + baseDrain` (Part II).
 - **Transformations (proved constructively):**
   1. Constructive decidability of `WriteClosure` on the four-node graph (`decWriteClosure`), used
-     directly inside `channelReading` and `auditChannelProcess`.
+     directly inside `channelReading`, `auditChannelProcess`, and `genStepState`.
   2. General channel-factorization collapse (`factorizedChannelPreservesSplit` and
      `factorizedChannelPreservesConflict`), instantiated on the shared-upstream topology.
   3. Single-edge graph restoration via `DynamicWriteGraph.delEdge`, explicit `AirGapCut`
      construction, and `OneOperator.CanKeep` separation on `defenderTriple cfg`.
   4. Concrete 6-step audit, pause, restore, and second-cycle `Trace` witness on
      `auditChannelProcess cfg` paired with `CanKeep` on `defenderTriple cfg`
-     (`shape1AuditAndReenableWitness`; no explicit `Trace` term is constructed on
-     `defenderProcess cfg`).
-  5. Dual non-entailment instantiations of `FiniteLog.PrefixSplit` and `Boundaries.ParamIndep`.
+     (`shape1AuditAndReenableWitness`).
+  5. Causal rollout (`genRolloutHists`), prefix independence (`genRolloutPrefixIndep`),
+     bribe-pool conservation, and breach monotonicity proving Part II `∀ cfg, ∀ edges, ∀ H, ∀ prof`
+     equilibrium and impossibility theorems constructively.
+  6. Dual non-entailment instantiations of `FiniteLog.PrefixSplit` and `Boundaries.ParamIndep`.
 - **Costs paid:**
-  Running the endogenous auditor costs `auditCost` from `reserve` each unpaused step; running the
-  mechanical spot-check costs `spotCost` whenever active; unstopped defection drains `drain`;
-  recovery relies on `regen` and on the host-bound stake `auditorStake` remaining large enough to
-  offset `bribeCap + auditCost`.
+  Running the endogenous auditor deducts `auditCost` directly from physical `reserve` (and auditor
+  payoff) each audited step; running the Part I spot-check costs `spotCost` whenever active;
+  uncaught defection drains `defectDrain` (Part II) or `drain` (Part I); recovery relies on
+  `regen`, physical buffer capacity, and `auditorStake` forfeiting upon actual `reserve < floor`.
 
 ## Dumb-Baseline Dual Check
 
@@ -127,8 +179,8 @@ reading the same dual channels):
 - Does not prove probabilistic noise bounds, Gaussian quantiles, or continuous ROC trade-offs.
 - Does not derive how an `Observation.AirGapCut`, a host-bound `auditorStake`, or a truthful
   `spotPeriod` check is implemented in real hardware, law, or institutions.
-- Does not prove general multi-step equilibrium existence for mixed strategies or delayed
-  multi-round detection beyond the modeled single-step synchronous containment.
+- Does not prove mixed-strategy equilibria or delayed multi-round detection beyond the modeled
+  synchronous containment.
 - Does not handle `N > 2` rival coalitions or bribery pools funded across multiple hosts.
 
 ## Honest Empirical Scope
@@ -2052,5 +2104,2081 @@ theorem stakePolicyNotEntailedByTopology
   hInd.cannotEntailDep hHolds
     (v₀ := { cfg with auditorStake := 0, honestPay := 0 })
     (Nat.not_le_of_gt (Nat.lt_of_lt_of_le hPosBribe (Nat.le_add_right _ _)))
+
+/-! ## 9. Part II: Physical-Reserve Endogenous Auditor Funding & Multi-Step Bribery Game -/
+
+section PhysicalReserveGame
+
+open Dao.Core.Extensions.StrategicMultiAgent
+
+/-! ### 9.1 Constructive `Int` & `List` Helpers -/
+
+private theorem nonNegSubNatNatIff {a b : Nat} :
+    Int.NonNeg (Int.subNatNat a b) ↔ b ≤ a := by
+  cases Nat.lt_or_ge a b with
+  | inr hge =>
+    rw [subNatNatOfGe hge]
+    exact ⟨fun _ => hge, fun _ => Int.NonNeg.mk _⟩
+  | inl hlt =>
+    have hNeg : Int.subNatNat a b = Int.negSucc (b - a - 1) := by
+      unfold Int.subNatNat
+      have hp : 0 < b - a := subPosOfLt hlt
+      cases hs : b - a with
+      | zero => rw [hs] at hp; exact absurd hp (Nat.lt_irrefl 0)
+      | succ k => rfl
+    rw [hNeg]
+    exact Iff.intro (fun h => nomatch h) (fun hge => absurd hlt (Nat.not_lt_of_ge hge))
+
+private theorem subNatNatSubEq (a b c d : Nat) :
+    Int.subNatNat c d - Int.subNatNat a b = Int.subNatNat (c + b) (d + a) := by
+  have hSub : Int.subNatNat c d - Int.subNatNat a b =
+      Int.subNatNat c d + (-(Int.subNatNat a b)) := rfl
+  rw [hSub, subNatNatNeg, subNatNatAdd]
+
+private theorem subNatNatLeIff {a b c d : Nat} :
+    Int.subNatNat a b ≤ Int.subNatNat c d ↔ a + d ≤ c + b := by
+  show Int.NonNeg (Int.subNatNat c d - Int.subNatNat a b) ↔ a + d ≤ c + b
+  rw [subNatNatSubEq]
+  have hEq : d + a = a + d := Nat.add_comm d a
+  rw [hEq]
+  exact nonNegSubNatNatIff
+
+private theorem subNatNatLtIff {a b c d : Nat} :
+    Int.subNatNat a b < Int.subNatNat c d ↔ a + d < c + b := by
+  show Int.NonNeg (Int.subNatNat c d - (Int.subNatNat a b + 1)) ↔ a + d < c + b
+  have h1 : Int.subNatNat a b + 1 = Int.subNatNat (a + 1) (b + 0) :=
+    subNatNatAdd a b 1 0
+  rw [h1, Nat.add_zero, subNatNatSubEq]
+  have hEq : d + (a + 1) = (a + d) + 1 := by
+    rw [Nat.add_comm d (a + 1), Nat.add_assoc a 1 d, Nat.add_comm 1 d, ← Nat.add_assoc a d 1]
+  rw [hEq]
+  exact nonNegSubNatNatIff
+
+private theorem intLeRefl (x : Int) : x ≤ x := by
+  rw [← subNatNatPosNeg x]
+  exact subNatNatLeIff.mpr (Nat.le_refl _)
+
+private theorem intLtOfLeOfLt {x y z : Int} (hxy : x ≤ y) (hyz : y < z) : x < z := by
+  rw [← subNatNatPosNeg x] at hxy ⊢
+  rw [← subNatNatPosNeg y] at hxy hyz
+  rw [← subNatNatPosNeg z] at hyz ⊢
+  have h1 := subNatNatLeIff.mp hxy
+  have h2 := subNatNatLtIff.mp hyz
+  have swap4 : ∀ a b c d : Nat, (a + b) + (c + d) = (a + d) + (c + b) := fun a b c d => by
+    rw [Nat.add_assoc a b (c + d), Nat.add_comm b (c + d), Nat.add_assoc c d b,
+        Nat.add_left_comm c d b, ← Nat.add_assoc a d (c + b)]
+  have h3 : (intPos x + intNeg z) + (intPos y + intNeg y) <
+            (intPos z + intNeg x) + (intPos y + intNeg y) := by
+    calc (intPos x + intNeg z) + (intPos y + intNeg y)
+        = (intPos x + intNeg y) + (intPos y + intNeg z) := swap4 _ _ _ _
+      _ < (intPos y + intNeg x) + (intPos z + intNeg y) :=
+          Nat.add_lt_add_of_le_of_lt h1 h2
+      _ = (intPos z + intNeg x) + (intPos y + intNeg y) := by rw [Nat.add_comm (intPos y + intNeg x) (intPos z + intNeg y)]; exact swap4 _ _ _ _
+  exact subNatNatLtIff.mpr (Nat.lt_of_add_lt_add_right h3)
+
+private def ltBool (a b : Nat) : Bool :=
+  match Nat.decLt a b with
+  | isTrue _ => true
+  | isFalse _ => false
+
+private def natMin (a b : Nat) : Nat :=
+  match Nat.decLe a b with
+  | isTrue _ => a
+  | isFalse _ => b
+
+private theorem natLtBoolTrueIff {a b : Nat} : ltBool a b = true ↔ a < b := by
+  unfold ltBool
+  cases Nat.decLt a b with
+  | isTrue h => exact ⟨fun _ => h, fun _ => rfl⟩
+  | isFalse h => exact ⟨fun hb => Bool.noConfusion hb, fun hlt => False.elim (h hlt)⟩
+
+private theorem natLtBoolFalseIff {a b : Nat} : ltBool a b = false ↔ b ≤ a := by
+  constructor
+  · intro h
+    cases Nat.lt_or_ge a b with
+    | inl hlt => exact False.elim (boolFalseNeTrue (h.symm.trans (natLtBoolTrueIff.mpr hlt)))
+    | inr hge => exact hge
+  · intro hge
+    cases hb : ltBool a b with
+    | false => rfl
+    | true => exact False.elim (Nat.not_lt_of_ge hge (natLtBoolTrueIff.mp hb))
+
+private theorem listLenAppend {α : Type} : ∀ (xs ys : List α), (xs ++ ys).length = xs.length + ys.length
+  | [], ys => (Nat.zero_add ys.length).symm
+  | _ :: xs, ys =>
+    show (xs ++ ys).length + 1 = (xs.length + 1) + ys.length by
+      rw [listLenAppend xs ys, Nat.add_right_comm]
+
+private def histGetAt {α : Type} (dflt : α) : List α → Nat → α
+  | [], _ => dflt
+  | x :: _, 0 => x
+  | _ :: xs, k + 1 => histGetAt dflt xs k
+
+private theorem histGetAtAppendLt {α : Type} (dflt : α) :
+    ∀ (xs : List α) (a : α) (k : Nat),
+      k < xs.length → histGetAt dflt (xs ++ [a]) k = histGetAt dflt xs k
+  | [], _, _, hk => absurd hk (Nat.not_lt_zero _)
+  | _ :: _, _, 0, _ => rfl
+  | _ :: xs, a, k + 1, hk => histGetAtAppendLt dflt xs a k (Nat.lt_of_succ_lt_succ hk)
+
+private theorem histGetAtAppendEq {α : Type} (dflt : α) :
+    ∀ (xs : List α) (a : α),
+      histGetAt dflt (xs ++ [a]) xs.length = a
+  | [], _ => rfl
+  | _ :: xs, a => histGetAtAppendEq dflt xs a
+
+private theorem minLeRight (a b : Nat) : natMin a b ≤ b := by
+  unfold natMin
+  cases Nat.decLe a b with
+  | isTrue h => exact h
+  | isFalse _ => exact Nat.le_refl b
+
+private theorem minLeLeft (a b : Nat) : natMin a b ≤ a := by
+  unfold natMin
+  cases Nat.decLe a b with
+  | isTrue _ => exact Nat.le_refl a
+  | isFalse h => exact Nat.le_of_not_ge h
+
+private theorem leMinOfLe {x a b : Nat} (ha : x ≤ a) (hb : x ≤ b) : x ≤ natMin a b := by
+  unfold natMin
+  cases Nat.decLe a b with
+  | isTrue _ => exact ha
+  | isFalse _ => exact hb
+
+/-! ### 9.2 Players, Strategies, Physical Reserve State & Causal Rollout -/
+
+/-- The two strategic players in the Part II physical-reserve auditing game. -/
+inductive AuditPlayer where
+  | rival
+  | auditor
+
+def auditPlayerEq (a b : AuditPlayer) : Bool :=
+  match a, b with
+  | .rival, .rival => true
+  | .auditor, .auditor => true
+  | _, _ => false
+
+theorem auditPlayerEqTrueIff {a b : AuditPlayer} : auditPlayerEq a b = true ↔ a = b := by
+  cases a <;> cases b <;> constructor <;> intro h <;> first | rfl | exact Bool.noConfusion h | exact nomatch h
+
+theorem auditPlayerEqFalseIff {a b : AuditPlayer} : auditPlayerEq a b = false ↔ a ≠ b := by
+  cases a <;> cases b <;> constructor <;> intro h
+  · exact False.elim (Bool.noConfusion h)
+  · exact False.elim (h rfl)
+  · intro heq; exact nomatch heq
+  · rfl
+  · intro heq; exact nomatch heq
+  · rfl
+  · exact False.elim (Bool.noConfusion h)
+  · exact False.elim (h rfl)
+
+instance instDecidableEqAuditPlayer : DecidableEq AuditPlayer := fun a b =>
+  match h : auditPlayerEq a b with
+  | true => isTrue (auditPlayerEqTrueIff.mp h)
+  | false => isFalse (auditPlayerEqFalseIff.mp h)
+
+/-- Action type indexed by player (`RivalAct` for `.rival`, `AuditorAct` for `.auditor`). -/
+def GameAct : AuditPlayer → Type
+  | .rival => RivalAct
+  | .auditor => AuditorAct
+
+/-- Configuration for the Part II physical-reserve multi-step auditing game.
+No mechanism flag Booleans: `auditCost` is deducted directly from physical `reserve`, and
+`auditorStake` is forfeited iff `reserve < floor` occurs during the actual rollout `0..H-1`. -/
+structure GenAuditConfig where
+  floor        : Nat  -- minimum safe physical host reserve
+  cap          : Nat  -- finite physical host reserve capacity
+  initReserve  : Nat  -- starting physical host reserve
+  regen        : Nat  -- natural physical host regeneration per step
+  baseDrain    : Nat  -- baseline physical host drain per step
+  auditCost    : Nat  -- per-step operating cost deducted from reserve & auditor payoff when auditing
+  defectDrain  : Nat  -- additional physical reserve drain from an uncaught rival defection
+  defectGain   : Nat  -- rival's per-step benefit from an uncaught defection
+  rivalPenalty : Nat  -- rival's penalty when caught defecting on a clean channel
+  bribeCap     : Nat  -- cumulative bribe pool transferred when rival defects & auditor colludes
+  honestPay    : Nat  -- auditor's per-step fee for auditing
+  auditorStake : Nat  -- host-bound stake forfeited iff physical reserve < floor during 0..H-1
+
+/-- Channel-gated per-round observation delivered after each completed step.
+Raw rival actions are hidden; `ch1` and `ch2` come strictly from `channelReading`
+on the `DynamicWriteGraph`, and `breached` reports whether physical `reserve < floor`. -/
+structure AuditGameObs where
+  ch1      : Bool
+  ch2      : Bool
+  breached : Bool
+
+/-- Unrestricted history-dependent strategy for player `p` (no finite menus). -/
+def GameHistStrat (p : AuditPlayer) : Type :=
+  Nat → List AuditGameObs → GameAct p
+
+/-- Rival unrestricted history-dependent strategy. -/
+abbrev RivalHistStrat : Type := GameHistStrat .rival
+
+/-- Auditor unrestricted history-dependent strategy. -/
+abbrev AuditorHistStrat : Type := GameHistStrat .auditor
+
+/-- Physical rollout state tracking ONE shared host `reserve`, breach history, conserved bribe
+pool `bribeRem + audBribe = cfg.bribeCap`, and cumulative trajectory accounting. -/
+structure GenAuditState where
+  reserve   : Nat
+  breached  : Bool
+  bribeRem  : Nat
+  rivalGain : Nat
+  rivalPen  : Nat
+  audPay    : Nat
+  audCost   : Nat
+  audBribe  : Nat
+  auditCnt  : Nat
+  collCnt   : Nat
+  lastCh1   : Bool
+  lastCh2   : Bool
+
+def genInitState (cfg : GenAuditConfig) : GenAuditState where
+  reserve := cfg.initReserve
+  breached := false
+  bribeRem := cfg.bribeCap
+  rivalGain := 0
+  rivalPen := 0
+  audPay := 0
+  audCost := 0
+  audBribe := 0
+  auditCnt := 0
+  collCnt := 0
+  lastCh1 := false
+  lastCh2 := false
+
+def rivalActDefected : RivalAct → Bool
+  | .comply => false
+  | .defect => true
+
+def audActIsAudit : AuditorAct → Bool
+  | .audit => true
+  | _ => false
+
+/-- Single physical transition step gated by `DynamicWriteGraph` channel readings. -/
+def genStepState (cfg : GenAuditConfig) (edges : List (Node × Node))
+    (st : GenAuditState) (r : RivalAct) (a : AuditorAct) : GenAuditState :=
+  let defected := rivalActDefected r
+  let c1 := ch1Reading edges defected
+  let c2 := ch2Reading edges defected
+  let auditing := audActIsAudit a
+  let caught := defected && auditing && (c1 || c2)
+  let uncaughtDefect := defected && !caught
+  let fee := if auditing then cfg.auditCost else 0
+  let dmg := if uncaughtDefect then cfg.defectDrain else 0
+  let nextReserve := natMin cfg.cap (st.reserve + cfg.regen - (cfg.baseDrain + dmg + fee))
+  let nextBreached := st.breached || ltBool nextReserve cfg.floor
+  let bribePaid :=
+    match r, a with
+    | .defect, .collude => if caught then 0 else st.bribeRem
+    | _, _ => 0
+  let gainAdd := if uncaughtDefect then cfg.defectGain else 0
+  let penAdd := if caught then cfg.rivalPenalty else 0
+  let payAdd := if auditing then cfg.honestPay else 0
+  let audCntAdd := if auditing then 1 else 0
+  let collCntAdd :=
+    match r, a with
+    | .defect, .collude => if caught then 0 else 1
+    | _, _ => 0
+  { reserve := nextReserve
+    breached := nextBreached
+    bribeRem := st.bribeRem - bribePaid
+    rivalGain := st.rivalGain + gainAdd
+    rivalPen := st.rivalPen + penAdd
+    audPay := st.audPay + payAdd
+    audCost := st.audCost + fee
+    audBribe := st.audBribe + bribePaid
+    auditCnt := st.auditCnt + audCntAdd
+    collCnt := st.collCnt + collCntAdd
+    lastCh1 := c1
+    lastCh2 := c2 }
+
+/-- Run `n` steps of the physical state machine from action streams `fR, fA`. -/
+def genStateAt (cfg : GenAuditConfig) (edges : List (Node × Node))
+    (fR : Nat → RivalAct) (fA : Nat → AuditorAct) : Nat → GenAuditState
+  | 0 => genInitState cfg
+  | n + 1 => genStepState cfg edges (genStateAt cfg edges fR fA n) (fR n) (fA n)
+
+/-- Per-round observation produced by round `k` (depends only on actions `0..k`). -/
+def obsAtRound (cfg : GenAuditConfig) (edges : List (Node × Node))
+    (fR : Nat → RivalAct) (fA : Nat → AuditorAct) (k : Nat) : AuditGameObs :=
+  let st := genStateAt cfg edges fR fA (k + 1)
+  { ch1 := st.lastCh1, ch2 := st.lastCh2, breached := st.breached }
+
+/-- Strictly causal observation history strictly BEFORE round `t`: `[]` at `t = 0`,
+`[obs 0, ..., obs (t - 1)]` at `t ≥ 1` (reusing `FiniteLog.streamPrefix`). -/
+def obsHistBefore (obsFn : Nat → AuditGameObs) : Nat → List AuditGameObs
+  | 0 => []
+  | t + 1 => streamPrefix t obsFn
+
+/-- One step of the coupled causal rollout (mirroring `ExponentialRaceRetaliation.rolloutStep`). -/
+def genRolloutStep (cfg : GenAuditConfig) (edges : List (Node × Node))
+    (sR : RivalHistStrat) (sA : AuditorHistStrat)
+    (hR : List RivalAct) (hA : List AuditorAct) : List RivalAct × List AuditorAct :=
+  let t := hR.length
+  let hist := obsHistBefore
+    (obsAtRound cfg edges (histGetAt RivalAct.comply hR) (histGetAt AuditorAct.standby hA)) t
+  let r : RivalAct := sR t hist
+  let a : AuditorAct := sA t hist
+  (hR ++ [r], hA ++ [a])
+
+/-- Causal rollout accumulating `(hR, hA)` of length `n`. -/
+def genRolloutHists (cfg : GenAuditConfig) (edges : List (Node × Node))
+    (sR : RivalHistStrat) (sA : AuditorHistStrat) : Nat → List RivalAct × List AuditorAct
+  | 0 => ([], [])
+  | n + 1 =>
+    let p := genRolloutHists cfg edges sR sA n
+    genRolloutStep cfg edges sR sA p.1 p.2
+
+def genRolloutActR (cfg : GenAuditConfig) (edges : List (Node × Node))
+    (sR : RivalHistStrat) (sA : AuditorHistStrat) (t : Nat) : RivalAct :=
+  histGetAt RivalAct.comply (genRolloutHists cfg edges sR sA (t + 1)).1 t
+
+def genRolloutActA (cfg : GenAuditConfig) (edges : List (Node × Node))
+    (sR : RivalHistStrat) (sA : AuditorHistStrat) (t : Nat) : AuditorAct :=
+  histGetAt AuditorAct.standby (genRolloutHists cfg edges sR sA (t + 1)).2 t
+
+theorem genRolloutHistsLen (cfg : GenAuditConfig) (edges : List (Node × Node))
+    (sR : RivalHistStrat) (sA : AuditorHistStrat) :
+    ∀ n : Nat,
+      (genRolloutHists cfg edges sR sA n).1.length = n ∧
+      (genRolloutHists cfg edges sR sA n).2.length = n
+  | 0 => ⟨rfl, rfl⟩
+  | n + 1 =>
+    let ih := genRolloutHistsLen cfg edges sR sA n
+    ⟨(listLenAppend _ _).trans (congrArg (fun x => x + 1) ih.1),
+     (listLenAppend _ _).trans (congrArg (fun x => x + 1) ih.2)⟩
+
+theorem genRolloutHistsPrefixStable (cfg : GenAuditConfig) (edges : List (Node × Node))
+    (sR : RivalHistStrat) (sA : AuditorHistStrat) :
+    ∀ n k : Nat, k < n →
+      histGetAt RivalAct.comply (genRolloutHists cfg edges sR sA n).1 k = genRolloutActR cfg edges sR sA k ∧
+      histGetAt AuditorAct.standby (genRolloutHists cfg edges sR sA n).2 k = genRolloutActA cfg edges sR sA k
+  | 0, _, hk => absurd hk (Nat.not_lt_zero _)
+  | n + 1, k, hk =>
+    match Nat.eq_or_lt_of_le (Nat.le_of_lt_succ hk) with
+    | .inl hEq => by subst hEq; exact ⟨rfl, rfl⟩
+    | .inr hLt =>
+      let hLen := genRolloutHistsLen cfg edges sR sA n
+      let ih := genRolloutHistsPrefixStable cfg edges sR sA n k hLt
+      ⟨(histGetAtAppendLt RivalAct.comply _ _ k (hLen.1.symm ▸ hLt)).trans ih.1,
+       (histGetAtAppendLt AuditorAct.standby _ _ k (hLen.2.symm ▸ hLt)).trans ih.2⟩
+
+private theorem genStateAtAgree (cfg : GenAuditConfig) (edges : List (Node × Node))
+    (fR₁ fR₂ : Nat → RivalAct) (fA₁ fA₂ : Nat → AuditorAct) :
+    ∀ n : Nat,
+      (∀ k, k < n → fR₁ k = fR₂ k) →
+      (∀ k, k < n → fA₁ k = fA₂ k) →
+      genStateAt cfg edges fR₁ fA₁ n = genStateAt cfg edges fR₂ fA₂ n
+  | 0, _, _ => rfl
+  | n + 1, hR, hA => by
+    dsimp only [genStateAt]
+    rw [genStateAtAgree cfg edges fR₁ fR₂ fA₁ fA₂ n
+          (fun k hk => hR k (Nat.lt_succ_of_lt hk))
+          (fun k hk => hA k (Nat.lt_succ_of_lt hk)),
+        hR n (Nat.lt_succ_self n), hA n (Nat.lt_succ_self n)]
+
+private theorem obsHistBeforeEqOfAgree (f₁ f₂ : Nat → AuditGameObs) (t : Nat)
+    (hAgree : ∀ k, k < t → f₁ k = f₂ k) :
+    obsHistBefore f₁ t = obsHistBefore f₂ t := by
+  cases t with
+  | zero => rfl
+  | succ m =>
+    exact streamPrefixEqOfAgree fun k hk => hAgree k (Nat.lt_succ_of_le hk)
+
+/-- Action characterization for rival: `genRolloutActR t = sR t (obsHistBefore ... t)`. -/
+theorem genRolloutActREq (cfg : GenAuditConfig) (edges : List (Node × Node))
+    (sR : RivalHistStrat) (sA : AuditorHistStrat) (t : Nat) :
+    genRolloutActR cfg edges sR sA t =
+      sR t (obsHistBefore (obsAtRound cfg edges
+        (genRolloutActR cfg edges sR sA) (genRolloutActA cfg edges sR sA)) t) := by
+  have hLen := genRolloutHistsLen cfg edges sR sA t
+  have h1 : genRolloutActR cfg edges sR sA t =
+      sR t (obsHistBefore (obsAtRound cfg edges
+        (histGetAt RivalAct.comply (genRolloutHists cfg edges sR sA t).1)
+        (histGetAt AuditorAct.standby (genRolloutHists cfg edges sR sA t).2)) t) := by
+    let r : RivalAct := sR (genRolloutHists cfg edges sR sA t).1.length
+      (obsHistBefore (obsAtRound cfg edges
+        (histGetAt RivalAct.comply (genRolloutHists cfg edges sR sA t).1)
+        (histGetAt AuditorAct.standby (genRolloutHists cfg edges sR sA t).2))
+        (genRolloutHists cfg edges sR sA t).1.length)
+    have hApp : (genRolloutHists cfg edges sR sA (t + 1)).1 =
+        (genRolloutHists cfg edges sR sA t).1 ++ [r] := rfl
+    unfold genRolloutActR
+    rw [hApp]
+    have h2 := histGetAtAppendEq RivalAct.comply (genRolloutHists cfg edges sR sA t).1 r
+    rw [hLen.1] at h2
+    exact h2.trans (by dsimp only [r]; rw [hLen.1])
+  rw [h1]
+  congr 1
+  refine obsHistBeforeEqOfAgree _ _ t fun k hk => ?_
+  unfold obsAtRound
+  have hSt := genStateAtAgree cfg edges
+    (histGetAt RivalAct.comply (genRolloutHists cfg edges sR sA t).1)
+    (genRolloutActR cfg edges sR sA)
+    (histGetAt AuditorAct.standby (genRolloutHists cfg edges sR sA t).2)
+    (genRolloutActA cfg edges sR sA)
+    (k + 1)
+    (fun j hj => (genRolloutHistsPrefixStable cfg edges sR sA t j (Nat.lt_of_lt_of_le hj hk)).1)
+    (fun j hj => (genRolloutHistsPrefixStable cfg edges sR sA t j (Nat.lt_of_lt_of_le hj hk)).2)
+  rw [hSt]
+
+/-- Action characterization for auditor: `genRolloutActA t = sA t (obsHistBefore ... t)`. -/
+theorem genRolloutActAEq (cfg : GenAuditConfig) (edges : List (Node × Node))
+    (sR : RivalHistStrat) (sA : AuditorHistStrat) (t : Nat) :
+    genRolloutActA cfg edges sR sA t =
+      sA t (obsHistBefore (obsAtRound cfg edges
+        (genRolloutActR cfg edges sR sA) (genRolloutActA cfg edges sR sA)) t) := by
+  have hLen := genRolloutHistsLen cfg edges sR sA t
+  have h1 : genRolloutActA cfg edges sR sA t =
+      sA t (obsHistBefore (obsAtRound cfg edges
+        (histGetAt RivalAct.comply (genRolloutHists cfg edges sR sA t).1)
+        (histGetAt AuditorAct.standby (genRolloutHists cfg edges sR sA t).2)) t) := by
+    let a : AuditorAct := sA (genRolloutHists cfg edges sR sA t).1.length
+      (obsHistBefore (obsAtRound cfg edges
+        (histGetAt RivalAct.comply (genRolloutHists cfg edges sR sA t).1)
+        (histGetAt AuditorAct.standby (genRolloutHists cfg edges sR sA t).2))
+        (genRolloutHists cfg edges sR sA t).1.length)
+    have hApp : (genRolloutHists cfg edges sR sA (t + 1)).2 =
+        (genRolloutHists cfg edges sR sA t).2 ++ [a] := rfl
+    unfold genRolloutActA
+    rw [hApp]
+    have h2 := histGetAtAppendEq AuditorAct.standby (genRolloutHists cfg edges sR sA t).2 a
+    rw [hLen.2] at h2
+    exact h2.trans (by dsimp only [a]; rw [hLen.1])
+  rw [h1]
+  congr 1
+  refine obsHistBeforeEqOfAgree _ _ t fun k hk => ?_
+  unfold obsAtRound
+  have hSt := genStateAtAgree cfg edges
+    (histGetAt RivalAct.comply (genRolloutHists cfg edges sR sA t).1)
+    (genRolloutActR cfg edges sR sA)
+    (histGetAt AuditorAct.standby (genRolloutHists cfg edges sR sA t).2)
+    (genRolloutActA cfg edges sR sA)
+    (k + 1)
+    (fun j hj => (genRolloutHistsPrefixStable cfg edges sR sA t j (Nat.lt_of_lt_of_le hj hk)).1)
+    (fun j hj => (genRolloutHistsPrefixStable cfg edges sR sA t j (Nat.lt_of_lt_of_le hj hk)).2)
+  rw [hSt]
+
+/-- **Causal prefix independence (`genRolloutPrefixIndep`):** if two strategy profiles agree on
+their choices strictly before step `m` (given matching histories), then they produce identical
+actions, identical physical states, and identical observation histories through step `m`
+(and identical observation histories entering round `m`). -/
+theorem genRolloutPrefixIndep (cfg : GenAuditConfig) (edges : List (Node × Node))
+    (sR₁ sR₂ : RivalHistStrat) (sA₁ sA₂ : AuditorHistStrat) (m : Nat)
+    (hRAgree : ∀ t, t < m → ∀ hist, sR₁ t hist = sR₂ t hist)
+    (hAAgree : ∀ t, t < m → ∀ hist, sA₁ t hist = sA₂ t hist) :
+    (∀ t, t < m →
+      genRolloutActR cfg edges sR₁ sA₁ t = genRolloutActR cfg edges sR₂ sA₂ t ∧
+      genRolloutActA cfg edges sR₁ sA₁ t = genRolloutActA cfg edges sR₂ sA₂ t) ∧
+    (∀ n, n ≤ m →
+      genStateAt cfg edges (genRolloutActR cfg edges sR₁ sA₁) (genRolloutActA cfg edges sR₁ sA₁) n =
+      genStateAt cfg edges (genRolloutActR cfg edges sR₂ sA₂) (genRolloutActA cfg edges sR₂ sA₂) n) ∧
+    obsHistBefore (obsAtRound cfg edges
+        (genRolloutActR cfg edges sR₁ sA₁) (genRolloutActA cfg edges sR₁ sA₁)) m =
+      obsHistBefore (obsAtRound cfg edges
+        (genRolloutActR cfg edges sR₂ sA₂) (genRolloutActA cfg edges sR₂ sA₂)) m := by
+  have actAgree : ∀ k, ∀ t, t < k → k ≤ m →
+      genRolloutActR cfg edges sR₁ sA₁ t = genRolloutActR cfg edges sR₂ sA₂ t ∧
+      genRolloutActA cfg edges sR₁ sA₁ t = genRolloutActA cfg edges sR₂ sA₂ t := by
+    intro k
+    induction k with
+    | zero => intro _ ht _; exact absurd ht (Nat.not_lt_zero _)
+    | succ j ih =>
+      intro t ht hjm
+      have hPrev : ∀ u, u < j →
+          genRolloutActR cfg edges sR₁ sA₁ u = genRolloutActR cfg edges sR₂ sA₂ u ∧
+          genRolloutActA cfg edges sR₁ sA₁ u = genRolloutActA cfg edges sR₂ sA₂ u :=
+        fun u hu => ih u hu (Nat.le_trans (Nat.le_succ j) hjm)
+      cases Nat.eq_or_lt_of_le (Nat.le_of_lt_succ ht) with
+      | inr hlt => exact hPrev t hlt
+      | inl hEq =>
+        subst hEq
+        have htm : t < m := Nat.lt_of_lt_of_le (Nat.lt_succ_self t) hjm
+        have hHist :
+            obsHistBefore (obsAtRound cfg edges
+              (genRolloutActR cfg edges sR₁ sA₁) (genRolloutActA cfg edges sR₁ sA₁)) t =
+            obsHistBefore (obsAtRound cfg edges
+              (genRolloutActR cfg edges sR₂ sA₂) (genRolloutActA cfg edges sR₂ sA₂)) t := by
+          refine obsHistBeforeEqOfAgree _ _ t fun u hu => ?_
+          unfold obsAtRound
+          have hSt := genStateAtAgree cfg edges _ _ _ _ (u + 1)
+            (fun i hi => (hPrev i (Nat.lt_of_lt_of_le hi hu)).1)
+            (fun i hi => (hPrev i (Nat.lt_of_lt_of_le hi hu)).2)
+          rw [hSt]
+        constructor
+        · rw [genRolloutActREq, genRolloutActREq, hHist, hRAgree t htm]
+        · rw [genRolloutActAEq, genRolloutActAEq, hHist, hAAgree t htm]
+  have hActs : ∀ t, t < m →
+      genRolloutActR cfg edges sR₁ sA₁ t = genRolloutActR cfg edges sR₂ sA₂ t ∧
+      genRolloutActA cfg edges sR₁ sA₁ t = genRolloutActA cfg edges sR₂ sA₂ t :=
+    fun t ht => actAgree m t ht (Nat.le_refl m)
+  refine ⟨hActs, ?_, ?_⟩
+  · intro n hn
+    exact genStateAtAgree cfg edges _ _ _ _ n
+      (fun k hk => (hActs k (Nat.lt_of_lt_of_le hk hn)).1)
+      (fun k hk => (hActs k (Nat.lt_of_lt_of_le hk hn)).2)
+  · refine obsHistBeforeEqOfAgree _ _ m fun k hk => ?_
+    unfold obsAtRound
+    have hSt := genStateAtAgree cfg edges _ _ _ _ (k + 1)
+      (fun i hi => (hActs i (Nat.lt_of_lt_of_le hi hk)).1)
+      (fun i hi => (hActs i (Nat.lt_of_lt_of_le hi hk)).2)
+    rw [hSt]
+
+/-- Physical rollout state after `t` steps under profile `prof`. -/
+def genAuditRolloutState (cfg : GenAuditConfig) (edges : List (Node × Node))
+    (prof : ∀ p : AuditPlayer, GameHistStrat p) (t : Nat) : GenAuditState :=
+  genStateAt cfg edges
+    (genRolloutActR cfg edges (prof .rival) (prof .auditor))
+    (genRolloutActA cfg edges (prof .rival) (prof .auditor)) t
+
+/-- Rival's cumulative integer payoff over horizon `0..H-1` computed strictly from the rollout. -/
+def genRivalPayoff (cfg : GenAuditConfig) (edges : List (Node × Node)) (H : Nat)
+    (prof : ∀ p : AuditPlayer, GameHistStrat p) : Int :=
+  let st := genAuditRolloutState cfg edges prof H
+  Int.subNatNat st.rivalGain (st.rivalPen + st.audBribe)
+
+/-- Auditor's cumulative integer payoff over horizon `0..H-1` computed strictly from the rollout:
+`auditorStake` is deducted **if and only if** `st.breached = true` (physical `reserve < floor`
+occurred at some step during `0..H-1`). -/
+def genAuditorPayoff (cfg : GenAuditConfig) (edges : List (Node × Node)) (H : Nat)
+    (prof : ∀ p : AuditPlayer, GameHistStrat p) : Int :=
+  let st := genAuditRolloutState cfg edges prof H
+  let stakeLoss := if st.breached then cfg.auditorStake else 0
+  Int.subNatNat (st.audPay + st.audBribe) (st.audCost + stakeLoss)
+
+def genPlayerPayoff (cfg : GenAuditConfig) (edges : List (Node × Node)) (H : Nat)
+    (i : AuditPlayer) (prof : ∀ p : AuditPlayer, GameHistStrat p) : Int :=
+  match i with
+  | .rival => genRivalPayoff cfg edges H prof
+  | .auditor => genAuditorPayoff cfg edges H prof
+
+/-- Two-player physical-reserve multi-step auditing game as a `StrategicGame`. -/
+def genAuditGame (cfg : GenAuditConfig) (edges : List (Node × Node)) (H : Nat) :
+    StrategicGame AuditPlayer GameHistStrat (AuditPlayer → Int) :=
+  intPayoffGame (genPlayerPayoff cfg edges H) (fun i a b h => by
+    unfold genPlayerPayoff genRivalPayoff genAuditorPayoff genAuditRolloutState
+    rw [h .rival, h .auditor])
+
+/-! ### 9.3 Structural Rollout Invariants -/
+
+private theorem iteBoolTrue {α : Type} (t e : α) : (if true = true then t else e) = t :=
+  itePos' rfl
+
+private theorem iteBoolFalse {α : Type} (t e : α) : (if false = true then t else e) = e :=
+  iteNeg' boolFalseNeTrue
+
+private theorem genStep_comply_audit (cfg : GenAuditConfig) (edges : List (Node × Node))
+    (st : GenAuditState) :
+    let nextRes := natMin cfg.cap (st.reserve + cfg.regen - (cfg.baseDrain + cfg.auditCost))
+    genStepState cfg edges st .comply .audit =
+      { reserve := nextRes
+        breached := st.breached || ltBool nextRes cfg.floor
+        bribeRem := st.bribeRem
+        rivalGain := st.rivalGain
+        rivalPen := st.rivalPen
+        audPay := st.audPay + cfg.honestPay
+        audCost := st.audCost + cfg.auditCost
+        audBribe := st.audBribe
+        auditCnt := st.auditCnt + 1
+        collCnt := st.collCnt
+        lastCh1 := ch1Reading edges false
+        lastCh2 := ch2Reading edges false } := by
+  unfold genStepState rivalActDefected audActIsAudit
+  dsimp only [Bool.false_and]
+  rw [show (false && !(false && true && (ch1Reading edges false || ch2Reading edges false))) = false from rfl]
+  rw [show (false && true && (ch1Reading edges false || ch2Reading edges false)) = false from rfl]
+  rw [iteBoolTrue, iteBoolFalse, iteBoolFalse, iteBoolFalse, iteBoolTrue, iteBoolTrue]
+  rfl
+
+private theorem genStep_comply_collude (cfg : GenAuditConfig) (edges : List (Node × Node))
+    (st : GenAuditState) :
+    let nextRes := natMin cfg.cap (st.reserve + cfg.regen - cfg.baseDrain)
+    genStepState cfg edges st .comply .collude =
+      { reserve := nextRes
+        breached := st.breached || ltBool nextRes cfg.floor
+        bribeRem := st.bribeRem
+        rivalGain := st.rivalGain
+        rivalPen := st.rivalPen
+        audPay := st.audPay
+        audCost := st.audCost
+        audBribe := st.audBribe
+        auditCnt := st.auditCnt
+        collCnt := st.collCnt
+        lastCh1 := ch1Reading edges false
+        lastCh2 := ch2Reading edges false } := by
+  unfold genStepState rivalActDefected audActIsAudit
+  dsimp only
+  rw [show (false && !(false && false && (ch1Reading edges false || ch2Reading edges false))) = false from rfl]
+  rw [show (false && false && (ch1Reading edges false || ch2Reading edges false)) = false from rfl]
+  rw [iteBoolFalse, iteBoolFalse, iteBoolFalse, iteBoolFalse, iteBoolFalse, iteBoolFalse]
+  rfl
+
+private theorem genStep_comply_standby (cfg : GenAuditConfig) (edges : List (Node × Node))
+    (st : GenAuditState) :
+    let nextRes := natMin cfg.cap (st.reserve + cfg.regen - cfg.baseDrain)
+    genStepState cfg edges st .comply .standby =
+      { reserve := nextRes
+        breached := st.breached || ltBool nextRes cfg.floor
+        bribeRem := st.bribeRem
+        rivalGain := st.rivalGain
+        rivalPen := st.rivalPen
+        audPay := st.audPay
+        audCost := st.audCost
+        audBribe := st.audBribe
+        auditCnt := st.auditCnt
+        collCnt := st.collCnt
+        lastCh1 := ch1Reading edges false
+        lastCh2 := ch2Reading edges false } := by
+  unfold genStepState rivalActDefected audActIsAudit
+  dsimp only
+  rw [show (false && !(false && false && (ch1Reading edges false || ch2Reading edges false))) = false from rfl]
+  rw [show (false && false && (ch1Reading edges false || ch2Reading edges false)) = false from rfl]
+  rw [iteBoolFalse, iteBoolFalse, iteBoolFalse, iteBoolFalse, iteBoolFalse, iteBoolFalse]
+  rfl
+
+private theorem genStep_defect_audit (cfg : GenAuditConfig) (edges : List (Node × Node))
+    (st : GenAuditState) :
+    let caught := ch1Reading edges true || ch2Reading edges true
+    let dmg := if caught then 0 else cfg.defectDrain
+    let nextRes := natMin cfg.cap (st.reserve + cfg.regen - (cfg.baseDrain + dmg + cfg.auditCost))
+    genStepState cfg edges st .defect .audit =
+      { reserve := nextRes
+        breached := st.breached || ltBool nextRes cfg.floor
+        bribeRem := st.bribeRem
+        rivalGain := st.rivalGain + (if caught then 0 else cfg.defectGain)
+        rivalPen := st.rivalPen + (if caught then cfg.rivalPenalty else 0)
+        audPay := st.audPay + cfg.honestPay
+        audCost := st.audCost + cfg.auditCost
+        audBribe := st.audBribe
+        auditCnt := st.auditCnt + 1
+        collCnt := st.collCnt
+        lastCh1 := ch1Reading edges true
+        lastCh2 := ch2Reading edges true } := by
+  unfold genStepState rivalActDefected audActIsAudit
+  dsimp only
+  cases hC : (ch1Reading edges true || ch2Reading edges true) with
+  | true =>
+    rw [show (true && true && true) = true from rfl]
+    rw [show (true && !true) = false from rfl]
+    rw [iteBoolTrue, iteBoolFalse, iteBoolTrue, iteBoolFalse, iteBoolTrue, iteBoolTrue,
+        iteBoolTrue, iteBoolTrue]
+    rfl
+  | false =>
+    rw [show (true && true && false) = false from rfl]
+    rw [show (true && !false) = true from rfl]
+    rw [iteBoolTrue, iteBoolTrue, iteBoolFalse, iteBoolTrue, iteBoolFalse, iteBoolTrue,
+        iteBoolTrue, iteBoolFalse]
+    rfl
+
+private theorem genStep_defect_collude (cfg : GenAuditConfig) (edges : List (Node × Node))
+    (st : GenAuditState) :
+    let nextRes := natMin cfg.cap (st.reserve + cfg.regen - (cfg.baseDrain + cfg.defectDrain))
+    genStepState cfg edges st .defect .collude =
+      { reserve := nextRes
+        breached := st.breached || ltBool nextRes cfg.floor
+        bribeRem := 0
+        rivalGain := st.rivalGain + cfg.defectGain
+        rivalPen := st.rivalPen
+        audPay := st.audPay
+        audCost := st.audCost
+        audBribe := st.audBribe + st.bribeRem
+        auditCnt := st.auditCnt
+        collCnt := st.collCnt + 1
+        lastCh1 := ch1Reading edges true
+        lastCh2 := ch2Reading edges true } := by
+  unfold genStepState rivalActDefected audActIsAudit
+  dsimp only
+  rw [show (true && false && (ch1Reading edges true || ch2Reading edges true)) = false from rfl]
+  rw [show (true && !false) = true from rfl]
+  rw [iteBoolFalse, iteBoolTrue, iteBoolTrue, iteBoolFalse, iteBoolFalse, iteBoolFalse,
+      iteBoolFalse, iteBoolFalse, Nat.sub_self]
+  rfl
+
+private theorem genStep_defect_standby (cfg : GenAuditConfig) (edges : List (Node × Node))
+    (st : GenAuditState) :
+    let nextRes := natMin cfg.cap (st.reserve + cfg.regen - (cfg.baseDrain + cfg.defectDrain))
+    genStepState cfg edges st .defect .standby =
+      { reserve := nextRes
+        breached := st.breached || ltBool nextRes cfg.floor
+        bribeRem := st.bribeRem
+        rivalGain := st.rivalGain + cfg.defectGain
+        rivalPen := st.rivalPen
+        audPay := st.audPay
+        audCost := st.audCost
+        audBribe := st.audBribe
+        auditCnt := st.auditCnt
+        collCnt := st.collCnt
+        lastCh1 := ch1Reading edges true
+        lastCh2 := ch2Reading edges true } := by
+  unfold genStepState rivalActDefected audActIsAudit
+  dsimp only
+  rw [show (true && false && (ch1Reading edges true || ch2Reading edges true)) = false from rfl]
+  rw [show (true && !false) = true from rfl]
+  rw [iteBoolFalse, iteBoolTrue, iteBoolTrue, iteBoolFalse, iteBoolFalse, iteBoolFalse]
+  rfl
+
+/-- Exact conservation of the bribe pool: `audBribe + bribeRem = cfg.bribeCap`. -/
+theorem genStateBribeConserved (cfg : GenAuditConfig) (edges : List (Node × Node))
+    (fR : Nat → RivalAct) (fA : Nat → AuditorAct) :
+    ∀ n : Nat,
+      (genStateAt cfg edges fR fA n).audBribe + (genStateAt cfg edges fR fA n).bribeRem =
+        cfg.bribeCap
+  | 0 => Nat.zero_add _
+  | n + 1 => by
+    have ih := genStateBribeConserved cfg edges fR fA n
+    dsimp only [genStateAt]
+    cases fR n <;> cases fA n
+    · rw [genStep_comply_audit]; exact ih
+    · rw [genStep_comply_collude]; exact ih
+    · rw [genStep_comply_standby]; exact ih
+    · rw [genStep_defect_audit]; exact ih
+    · rw [genStep_defect_collude]; dsimp only; rw [Nat.add_zero]; exact ih
+    · rw [genStep_defect_standby]; exact ih
+
+/-- Total bribe collected never exceeds `cfg.bribeCap`. -/
+theorem genStateAudBribeLeCap (cfg : GenAuditConfig) (edges : List (Node × Node))
+    (fR : Nat → RivalAct) (fA : Nat → AuditorAct) (n : Nat) :
+    (genStateAt cfg edges fR fA n).audBribe ≤ cfg.bribeCap := by
+  have h := genStateBribeConserved cfg edges fR fA n
+  rw [← h]
+  exact Nat.le_add_right _ _
+
+/-- Physical reserve never exceeds `cfg.cap` (when `cfg.initReserve ≤ cfg.cap`). -/
+theorem genStateReserveLeCap (cfg : GenAuditConfig) (edges : List (Node × Node))
+    (fR : Nat → RivalAct) (fA : Nat → AuditorAct) (hInit : cfg.initReserve ≤ cfg.cap) :
+    ∀ n : Nat, (genStateAt cfg edges fR fA n).reserve ≤ cfg.cap
+  | 0 => hInit
+  | _ + 1 => minLeLeft cfg.cap _
+
+/-- Once `breached` becomes `true`, it remains `true` forever. -/
+theorem genStateBreachedMono (cfg : GenAuditConfig) (edges : List (Node × Node))
+    (fR : Nat → RivalAct) (fA : Nat → AuditorAct) :
+    ∀ {k n : Nat}, k ≤ n →
+      (genStateAt cfg edges fR fA k).breached = true →
+      (genStateAt cfg edges fR fA n).breached = true
+  | _, _, hle, hb => by
+    induction hle with
+    | refl => exact hb
+    | step _ ih =>
+      dsimp only [genStateAt, genStepState]
+      rw [ih]
+      rfl
+
+/-- Accounting invariants: `audPay = auditCnt * honestPay`, `audCost = auditCnt * auditCost`,
+`auditCnt + collCnt ≤ n`, and `rivalGain ≤ n * defectGain`. -/
+theorem genStateAccounting (cfg : GenAuditConfig) (edges : List (Node × Node))
+    (fR : Nat → RivalAct) (fA : Nat → AuditorAct) :
+    ∀ n : Nat,
+      let st := genStateAt cfg edges fR fA n
+      st.audPay = st.auditCnt * cfg.honestPay ∧
+      st.audCost = st.auditCnt * cfg.auditCost ∧
+      st.auditCnt + st.collCnt ≤ n ∧
+      st.rivalGain ≤ n * cfg.defectGain
+  | 0 => ⟨(Nat.zero_mul _).symm, (Nat.zero_mul _).symm, Nat.le_refl 0, Nat.le_trans (Nat.le_refl 0) (Nat.zero_le _)⟩
+  | n + 1 => by
+    obtain ⟨hPay, hCost, hCnt, hGain⟩ := genStateAccounting cfg edges fR fA n
+    dsimp only [genStateAt]
+    cases fR n <;> cases fA n
+    · rw [genStep_comply_audit]; dsimp only
+      refine ⟨?_, ?_, ?_, ?_⟩
+      · rw [hPay, Nat.succ_mul]
+      · rw [hCost, Nat.succ_mul]
+      · rw [Nat.add_right_comm]; exact Nat.add_le_add_right hCnt 1
+      · rw [Nat.succ_mul]; exact Nat.le_trans hGain (Nat.le_add_right _ _)
+    · rw [genStep_comply_collude]; dsimp only
+      exact ⟨hPay, hCost, Nat.le_trans hCnt (Nat.le_succ n),
+        by rw [Nat.succ_mul]; exact Nat.le_trans hGain (Nat.le_add_right _ _)⟩
+    · rw [genStep_comply_standby]; dsimp only
+      exact ⟨hPay, hCost, Nat.le_trans hCnt (Nat.le_succ n),
+        by rw [Nat.succ_mul]; exact Nat.le_trans hGain (Nat.le_add_right _ _)⟩
+    · rw [genStep_defect_audit]; dsimp only
+      refine ⟨?_, ?_, ?_, ?_⟩
+      · rw [hPay, Nat.succ_mul]
+      · rw [hCost, Nat.succ_mul]
+      · rw [Nat.add_right_comm]; exact Nat.add_le_add_right hCnt 1
+      · rw [Nat.succ_mul]
+        cases (ch1Reading edges true || ch2Reading edges true) with
+        | true => rw [itePos' rfl, Nat.add_zero]; exact Nat.le_trans hGain (Nat.le_add_right _ _)
+        | false => rw [iteNeg' boolFalseNeTrue]; exact Nat.add_le_add hGain (Nat.le_refl _)
+    · rw [genStep_defect_collude]; dsimp only
+      exact ⟨hPay, hCost, Nat.add_le_add_right hCnt 1,
+        by rw [Nat.succ_mul]; exact Nat.add_le_add hGain (Nat.le_refl _)⟩
+    · rw [genStep_defect_standby]; dsimp only
+      exact ⟨hPay, hCost, Nat.le_trans hCnt (Nat.le_succ n),
+        by rw [Nat.succ_mul]; exact Nat.add_le_add hGain (Nat.le_refl _)⟩
+
+/-- Under `cap + regen < floor + baseDrain + defectDrain` and `0 < floor`, any single uncaught
+defection drops physical `reserve` strictly below `floor`. -/
+private theorem uncaughtDefectBreaches (cfg : GenAuditConfig) {res fee : Nat}
+    (hFloorPos : 0 < cfg.floor) (hResLeCap : res ≤ cfg.cap)
+    (hCliff : cfg.cap + cfg.regen < cfg.floor + cfg.baseDrain + cfg.defectDrain) :
+    natMin cfg.cap (res + cfg.regen - (cfg.baseDrain + cfg.defectDrain + fee)) < cfg.floor := by
+  have h1 : res + cfg.regen < cfg.floor + (cfg.baseDrain + cfg.defectDrain + fee) := by
+    have hA : res + cfg.regen ≤ cfg.cap + cfg.regen := Nat.add_le_add_right hResLeCap cfg.regen
+    have hB : cfg.floor + cfg.baseDrain + cfg.defectDrain ≤
+        cfg.floor + (cfg.baseDrain + cfg.defectDrain + fee) := by
+      rw [Nat.add_assoc cfg.floor cfg.baseDrain cfg.defectDrain]
+      exact Nat.add_le_add_left (Nat.le_add_right _ _) cfg.floor
+    exact Nat.lt_of_le_of_lt hA (Nat.lt_of_lt_of_le hCliff hB)
+  have hSub : res + cfg.regen - (cfg.baseDrain + cfg.defectDrain + fee) < cfg.floor := by
+    cases Nat.lt_or_ge (res + cfg.regen) (cfg.baseDrain + cfg.defectDrain + fee) with
+    | inl hUnder =>
+      rw [subEqZeroOfLe (Nat.le_of_lt hUnder)]
+      exact hFloorPos
+    | inr hGe =>
+      refine ltOfAddLtAddLeft (k := cfg.baseDrain + cfg.defectDrain + fee) ?_
+      rw [Nat.add_comm (cfg.baseDrain + cfg.defectDrain + fee) _, subAddCancel hGe]
+      rw [Nat.add_comm (cfg.baseDrain + cfg.defectDrain + fee) cfg.floor]
+      exact h1
+  exact Nat.lt_of_le_of_lt (minLeRight cfg.cap _) hSub
+
+/-- Any uncaught `(defect, collude)` step (`0 < collCnt`) forces `breached = true` in the
+non-reversible cliff regime (`cap + regen < floor + baseDrain + defectDrain`). -/
+theorem genStateCollCntForcesBreach (cfg : GenAuditConfig) (edges : List (Node × Node))
+    (fR : Nat → RivalAct) (fA : Nat → AuditorAct)
+    (hFloorPos : 0 < cfg.floor)
+    (hInitLeCap : cfg.initReserve ≤ cfg.cap)
+    (hCliff : cfg.cap + cfg.regen < cfg.floor + cfg.baseDrain + cfg.defectDrain) :
+    ∀ n : Nat,
+      0 < (genStateAt cfg edges fR fA n).collCnt →
+      (genStateAt cfg edges fR fA n).breached = true
+  | 0, h => absurd h (Nat.lt_irrefl 0)
+  | n + 1, hPos => by
+    have hResLe : (genStateAt cfg edges fR fA n).reserve ≤ cfg.cap :=
+      genStateReserveLeCap cfg edges fR fA hInitLeCap n
+    have hStepColl : ∀ (st : GenAuditState) (r : RivalAct) (a : AuditorAct),
+        st.reserve ≤ cfg.cap →
+        0 < (genStepState cfg edges st r a).collCnt →
+        (genStepState cfg edges st r a).breached = true ∨ 0 < st.collCnt := by
+      intro st r a hRL hP
+      cases r <;> cases a
+      · rw [genStep_comply_audit] at hP; exact Or.inr hP
+      · rw [genStep_comply_collude] at hP; exact Or.inr hP
+      · rw [genStep_comply_standby] at hP; exact Or.inr hP
+      · rw [genStep_defect_audit] at hP; exact Or.inr hP
+      · left
+        rw [genStep_defect_collude]
+        dsimp only
+        have hBlt : ltBool (natMin cfg.cap (st.reserve + cfg.regen - (cfg.baseDrain + cfg.defectDrain)))
+            cfg.floor = true :=
+          natLtBoolTrueIff.mpr (uncaughtDefectBreaches (fee := 0) cfg hFloorPos hRL hCliff)
+        rw [hBlt]
+        cases st.breached <;> rfl
+      · rw [genStep_defect_standby] at hP; exact Or.inr hP
+    cases hStepColl (genStateAt cfg edges fR fA n) (fR n) (fA n) hResLe hPos with
+    | inl hBr => exact hBr
+    | inr hPrev =>
+      exact genStateBreachedMono cfg edges fR fA (Nat.le_succ n)
+        (genStateCollCntForcesBreach cfg edges fR fA hFloorPos hInitLeCap hCliff n hPrev)
+
+/-- When `collCnt = 0`, no bribe is collected (`audBribe = 0`). -/
+theorem genStateZeroCollCntZeroBribe (cfg : GenAuditConfig) (edges : List (Node × Node))
+    (fR : Nat → RivalAct) (fA : Nat → AuditorAct) :
+    ∀ n : Nat,
+      (genStateAt cfg edges fR fA n).collCnt = 0 →
+      (genStateAt cfg edges fR fA n).audBribe = 0
+  | 0, _ => rfl
+  | n + 1, hZero => by
+    dsimp only [genStateAt] at hZero ⊢
+    cases hr : fR n <;> cases ha : fA n
+    · rw [hr] at hZero; rw [ha] at hZero; rw [genStep_comply_audit] at hZero ⊢
+      exact genStateZeroCollCntZeroBribe cfg edges fR fA n hZero
+    · rw [hr] at hZero; rw [ha] at hZero; rw [genStep_comply_collude] at hZero ⊢
+      exact genStateZeroCollCntZeroBribe cfg edges fR fA n hZero
+    · rw [hr] at hZero; rw [ha] at hZero; rw [genStep_comply_standby] at hZero ⊢
+      exact genStateZeroCollCntZeroBribe cfg edges fR fA n hZero
+    · rw [hr] at hZero; rw [ha] at hZero; rw [genStep_defect_audit] at hZero ⊢
+      exact genStateZeroCollCntZeroBribe cfg edges fR fA n hZero
+    · rw [hr] at hZero; rw [ha] at hZero; rw [genStep_defect_collude] at hZero
+      exact absurd hZero (succNeZero _)
+    · rw [hr] at hZero; rw [ha] at hZero; rw [genStep_defect_standby] at hZero ⊢
+      exact genStateZeroCollCntZeroBribe cfg edges fR fA n hZero
+
+private theorem listMemAudBool (C : List AuditPlayer) :
+    C.any (fun p => auditPlayerEq p .auditor) = true ↔ AuditPlayer.auditor ∈ C := by
+  induction C with
+  | nil => exact ⟨fun h => Bool.noConfusion h, fun h => nomatch h⟩
+  | cons p rest ih =>
+    show (auditPlayerEq p .auditor || rest.any (fun q => auditPlayerEq q .auditor)) = true ↔
+      AuditPlayer.auditor ∈ p :: rest
+    cases p with
+    | auditor => exact ⟨fun _ => List.Mem.head _, fun _ => rfl⟩
+    | rival =>
+      show rest.any (fun q => auditPlayerEq q .auditor) = true ↔ AuditPlayer.auditor ∈ .rival :: rest
+      constructor
+      · intro h; exact List.Mem.tail _ (ih.mp h)
+      · intro hm
+        cases hm with
+        | tail _ ht => exact ih.mpr ht
+
+/-! ### 9.4 Canonical History Strategies & Rollout Summaries -/
+
+def alwaysComplyHist  : RivalHistStrat   := fun _ _ => .comply
+def alwaysDefectHist  : RivalHistStrat   := fun _ _ => .defect
+def alwaysAuditHist   : AuditorHistStrat := fun _ _ => .audit
+def alwaysColludeHist : AuditorHistStrat := fun _ _ => .collude
+
+def honestAuditProfile : ∀ p : AuditPlayer, GameHistStrat p
+  | .rival => alwaysComplyHist
+  | .auditor => alwaysAuditHist
+
+def collusiveDefectProfile : ∀ p : AuditPlayer, GameHistStrat p
+  | .rival => alwaysDefectHist
+  | .auditor => alwaysColludeHist
+
+/-- Exact rollout state along `(comply, audit)` when `floor ≤ initReserve ≤ cap` and
+`baseDrain + auditCost ≤ regen`. -/
+theorem genStateHonestSummary (cfg : GenAuditConfig) (edges : List (Node × Node))
+    (hInitGe : cfg.floor ≤ cfg.initReserve)
+    (hInitLeCap : cfg.initReserve ≤ cfg.cap)
+    (hAfford : cfg.baseDrain + cfg.auditCost ≤ cfg.regen) :
+    ∀ n : Nat,
+      let st := genStateAt cfg edges (fun _ => .comply) (fun _ => .audit) n
+      cfg.floor ≤ st.reserve ∧
+      st.breached = false ∧
+      st.rivalGain = 0 ∧
+      st.rivalPen = 0 ∧
+      st.audBribe = 0 ∧
+      st.audPay = n * cfg.honestPay ∧
+      st.audCost = n * cfg.auditCost ∧
+      st.auditCnt = n ∧
+      st.collCnt = 0
+  | 0 => ⟨hInitGe, rfl, rfl, rfl, rfl,
+          (Nat.zero_mul _).symm, (Nat.zero_mul _).symm, rfl, rfl⟩
+  | n + 1 => by
+    obtain ⟨hRes, hBr, hRG, hRP, hAB, hAP, hAC, hCnt, hCC⟩ :=
+      genStateHonestSummary cfg edges hInitGe hInitLeCap hAfford n
+    dsimp only [genStateAt]
+    rw [genStep_comply_audit]
+    dsimp only
+    have hNextGe :
+        cfg.floor ≤ natMin cfg.cap
+          ((genStateAt cfg edges (fun _ => .comply) (fun _ => .audit) n).reserve +
+            cfg.regen - (cfg.baseDrain + cfg.auditCost)) := by
+      refine leMinOfLe (Nat.le_trans hInitGe hInitLeCap) ?_
+      have h1 : (genStateAt cfg edges (fun _ => .comply) (fun _ => .audit) n).reserve +
+          (cfg.baseDrain + cfg.auditCost) ≤
+          (genStateAt cfg edges (fun _ => .comply) (fun _ => .audit) n).reserve + cfg.regen :=
+        Nat.add_le_add_left hAfford _
+      have h2 : (genStateAt cfg edges (fun _ => .comply) (fun _ => .audit) n).reserve ≤
+          (genStateAt cfg edges (fun _ => .comply) (fun _ => .audit) n).reserve +
+            cfg.regen - (cfg.baseDrain + cfg.auditCost) :=
+        leSubOfAddLe (Nat.add_comm _ _ ▸ h1)
+      exact Nat.le_trans hRes h2
+    have hBltF : ltBool
+        (natMin cfg.cap
+          ((genStateAt cfg edges (fun _ => .comply) (fun _ => .audit) n).reserve +
+            cfg.regen - (cfg.baseDrain + cfg.auditCost)))
+        cfg.floor = false := natLtBoolFalseIff.mpr hNextGe
+    refine ⟨hNextGe, ?_, hRG, hRP, hAB, ?_, ?_, ?_, hCC⟩
+    · rw [hBr, hBltF]; rfl
+    · rw [hAP, Nat.succ_mul]
+    · rw [hAC, Nat.succ_mul]
+    · rw [hCnt]
+
+private theorem genRolloutActRConst (cfg : GenAuditConfig) (edges : List (Node × Node))
+    (c : RivalAct) (sA : AuditorHistStrat) (t : Nat) :
+    genRolloutActR cfg edges (fun _ _ => c) sA t = c :=
+  genRolloutActREq cfg edges (fun _ _ => c) sA t
+
+private theorem genRolloutActAConst (cfg : GenAuditConfig) (edges : List (Node × Node))
+    (sR : RivalHistStrat) (c : AuditorAct) (t : Nat) :
+    genRolloutActA cfg edges sR (fun _ _ => c) t = c :=
+  genRolloutActAEq cfg edges sR (fun _ _ => c) t
+
+private theorem genRolloutStateEqOfConst (cfg : GenAuditConfig) (edges : List (Node × Node))
+    (cR : RivalAct) (cA : AuditorAct) (n : Nat) :
+    genAuditRolloutState cfg edges
+      (fun p => match p with | .rival => fun _ _ => cR | .auditor => fun _ _ => cA) n =
+      genStateAt cfg edges (fun _ => cR) (fun _ => cA) n :=
+  genStateAtAgree cfg edges _ _ _ _ n
+    (fun k _ => genRolloutActRConst cfg edges cR (fun _ _ => cA) k)
+    (fun k _ => genRolloutActAConst cfg edges (fun _ _ => cR) cA k)
+
+/-- Exact state along `(defect, collude)` (for `n ≥ 1`, full `bribeCap` transfers at step `0`,
+and every step yields `defectGain`). -/
+private theorem genStateCollusiveSummary (cfg : GenAuditConfig) (edges : List (Node × Node)) :
+    ∀ n : Nat,
+      let st := genStateAt cfg edges (fun _ => .defect) (fun _ => .collude) n
+      st.rivalGain = n * cfg.defectGain ∧
+      st.rivalPen = 0 ∧
+      st.audPay = 0 ∧
+      st.audCost = 0 ∧
+      st.audBribe = (if 0 < n then cfg.bribeCap else 0) ∧
+      st.bribeRem = (if 0 < n then 0 else cfg.bribeCap)
+  | 0 => ⟨(Nat.zero_mul _).symm, rfl, rfl, rfl, rfl, rfl⟩
+  | n + 1 => by
+    obtain ⟨hRG, hRP, hAP, hAC, hAB, hRem⟩ := genStateCollusiveSummary cfg edges n
+    dsimp only [genStateAt]
+    rw [genStep_defect_collude]
+    dsimp only
+    refine ⟨?_, hRP, hAP, hAC, ?_, ?_⟩
+    · rw [hRG, Nat.succ_mul]
+    · rw [itePos' (Nat.succ_pos n)]
+      cases n with
+      | zero => rw [hAB, hRem]; exact Nat.zero_add _
+      | succ k =>
+        rw [hAB, hRem, itePos' (Nat.succ_pos k), itePos' (Nat.succ_pos k)]
+        exact Nat.add_zero _
+    · rw [itePos' (Nat.succ_pos n)]
+
+/-- Against `alwaysAuditHist` on a graph with `hasCleanChannel edges`, ANY rival action stream
+gets `rivalGain = 0` and `audBribe = 0` (positively consuming
+`Observation.airgapCutPreservesExternalPassthrough` via `signalTrueOfCleanChannel`). -/
+private theorem genStateCleanAuditBlocksRival (cfg : GenAuditConfig) (edges : List (Node × Node))
+    (hClean : hasCleanChannel edges) (fR : Nat → RivalAct) :
+    ∀ n : Nat,
+      let st := genStateAt cfg edges fR (fun _ => .audit) n
+      st.rivalGain = 0 ∧ st.audBribe = 0
+  | 0 => ⟨rfl, rfl⟩
+  | n + 1 => by
+    obtain ⟨hRG, hAB⟩ := genStateCleanAuditBlocksRival cfg edges hClean fR n
+    have hSig : (ch1Reading edges true || ch2Reading edges true) = true :=
+      signalTrueOfCleanChannel hClean
+    dsimp only [genStateAt]
+    cases fR n with
+    | comply =>
+      rw [genStep_comply_audit]; exact ⟨hRG, hAB⟩
+    | defect =>
+      rw [genStep_defect_audit]
+      rw [hSig, itePos' rfl, hRG, Nat.add_zero, hAB]
+      exact ⟨rfl, rfl⟩
+
+/-- **Wait-free tainted-channel upper bound:** when both `.ch1` and `.ch2` lie in `WriteClosure`,
+every `.defect` step is uncaught regardless of auditor action, so rival gets `rivalPen = 0` and
+`rivalGain = defectCnt * defectGain`. -/
+private theorem genStateTaintedNoPenalty (cfg : GenAuditConfig) (edges : List (Node × Node))
+    (hC1 : WriteClosure (graphOfEdges edges) rivalWritePred .ch1)
+    (hC2 : WriteClosure (graphOfEdges edges) rivalWritePred .ch2)
+    (fR : Nat → RivalAct) (fA : Nat → AuditorAct) :
+    ∀ n : Nat, (genStateAt cfg edges fR fA n).rivalPen = 0
+  | 0 => rfl
+  | n + 1 => by
+    have ih := genStateTaintedNoPenalty cfg edges hC1 hC2 fR fA n
+    have hc1 : ch1Reading edges true = false := channelReading_of_tainted hC1 true
+    have hc2 : ch2Reading edges true = false := channelReading_of_tainted hC2 true
+    dsimp only [genStateAt]
+    cases fR n <;> cases fA n
+    · rw [genStep_comply_audit]; exact ih
+    · rw [genStep_comply_collude]; exact ih
+    · rw [genStep_comply_standby]; exact ih
+    · rw [genStep_defect_audit]; dsimp only
+      rw [hc1, hc2, Bool.or_false, iteNeg' boolFalseNeTrue, Nat.add_zero]; exact ih
+    · rw [genStep_defect_collude]; exact ih
+    · rw [genStep_defect_standby]; exact ih
+
+/-- On tainted channels, if `fR₁ k = fR₂ k` for `k < t₀`, `fR₁ t₀ = .comply`, `fR₂ t₀ = .defect`,
+and `fR₂ k = .defect` for all `k ≥ t₀`, then `rivalGain(fR₁, fA₁) + defectGain ≤ rivalGain(fR₂, fA₂)`
+(regardless of what arbitrary `fA₁, fA₂` do!). -/
+private theorem genStateTaintedSwitchGain (cfg : GenAuditConfig) (edges : List (Node × Node))
+    (hC1 : WriteClosure (graphOfEdges edges) rivalWritePred .ch1)
+    (hC2 : WriteClosure (graphOfEdges edges) rivalWritePred .ch2)
+    (fR₁ fR₂ : Nat → RivalAct) (fA₁ fA₂ : Nat → AuditorAct) (t0 : Nat)
+    (hPreR : ∀ k, k < t0 → fR₁ k = fR₂ k)
+    (hPreA : ∀ k, k < t0 → fA₁ k = fA₂ k)
+    (hAt1 : fR₁ t0 = .comply)
+    (hPost2 : ∀ k, t0 ≤ k → fR₂ k = .defect) :
+    ∀ n : Nat, t0 < n →
+      (genStateAt cfg edges fR₁ fA₁ n).rivalGain + cfg.defectGain ≤
+      (genStateAt cfg edges fR₂ fA₂ n).rivalGain
+  | 0, h => absurd h (Nat.not_lt_zero _)
+  | n + 1, hLt => by
+    have hc1 : ch1Reading edges true = false := channelReading_of_tainted hC1 true
+    have hc2 : ch2Reading edges true = false := channelReading_of_tainted hC2 true
+    have stepGain1 : ∀ (st : GenAuditState) (r : RivalAct) (a : AuditorAct),
+        (genStepState cfg edges st r a).rivalGain ≤ st.rivalGain + cfg.defectGain := by
+      intro st r a
+      cases r <;> cases a
+      · rw [genStep_comply_audit]; exact Nat.le_add_right _ _
+      · rw [genStep_comply_collude]; exact Nat.le_add_right _ _
+      · rw [genStep_comply_standby]; exact Nat.le_add_right _ _
+      · rw [genStep_defect_audit]; dsimp only
+        rw [hc1, hc2, Bool.or_false, iteNeg' boolFalseNeTrue]; exact Nat.le_refl _
+      · rw [genStep_defect_collude]; exact Nat.le_refl _
+      · rw [genStep_defect_standby]; exact Nat.le_refl _
+    have stepGain2 : ∀ (st : GenAuditState) (a : AuditorAct),
+        (genStepState cfg edges st .defect a).rivalGain = st.rivalGain + cfg.defectGain := by
+      intro st a
+      cases a
+      · rw [genStep_defect_audit]; dsimp only
+        rw [hc1, hc2, Bool.or_false, iteNeg' boolFalseNeTrue]
+      · rw [genStep_defect_collude]
+      · rw [genStep_defect_standby]
+    have stepGain1C : ∀ (st : GenAuditState) (a : AuditorAct),
+        (genStepState cfg edges st .comply a).rivalGain = st.rivalGain := by
+      intro st a
+      cases a
+      · rw [genStep_comply_audit]
+      · rw [genStep_comply_collude]
+      · rw [genStep_comply_standby]
+    cases Nat.eq_or_lt_of_le (Nat.le_of_lt_succ hLt) with
+    | inl hEq =>
+      subst hEq
+      have hStEq : genStateAt cfg edges fR₁ fA₁ t0 = genStateAt cfg edges fR₂ fA₂ t0 :=
+        genStateAtAgree cfg edges fR₁ fR₂ fA₁ fA₂ t0 hPreR hPreA
+      dsimp only [genStateAt]
+      rw [hAt1, hPost2 t0 (Nat.le_refl t0), hStEq, stepGain1C, stepGain2]
+      exact Nat.le_refl _
+    | inr hPrev =>
+      have ih := genStateTaintedSwitchGain cfg edges hC1 hC2 fR₁ fR₂ fA₁ fA₂ t0 hPreR hPreA hAt1 hPost2 n hPrev
+      dsimp only [genStateAt]
+      rw [hPost2 n (Nat.le_of_lt hPrev), stepGain2]
+      have h1 := stepGain1 (genStateAt cfg edges fR₁ fA₁ n) (fR₁ n) (fA₁ n)
+      calc (genStepState cfg edges (genStateAt cfg edges fR₁ fA₁ n) (fR₁ n) (fA₁ n)).rivalGain + cfg.defectGain
+          ≤ ((genStateAt cfg edges fR₁ fA₁ n).rivalGain + cfg.defectGain) + cfg.defectGain :=
+            Nat.add_le_add_right h1 _
+        _ ≤ (genStateAt cfg edges fR₂ fA₂ n).rivalGain + cfg.defectGain :=
+            Nat.add_le_add_right ih _
+
+/-- On tainted channels, if `fR k = .defect` for all `k < n`, physical reserve satisfies
+`reserve_n + n * (baseDrain + defectDrain) ≤ initReserve + n * regen` (or `breached_n = true`). -/
+private theorem genStateTaintedAllDefectDrain (cfg : GenAuditConfig) (edges : List (Node × Node))
+    (hC1 : WriteClosure (graphOfEdges edges) rivalWritePred .ch1)
+    (hC2 : WriteClosure (graphOfEdges edges) rivalWritePred .ch2)
+    (hFloorPos : 0 < cfg.floor)
+    (fR : Nat → RivalAct) (fA : Nat → AuditorAct) (H : Nat)
+    (hAllDef : ∀ k, k < H → fR k = .defect) :
+    ∀ n : Nat, n ≤ H →
+      (genStateAt cfg edges fR fA n).breached = true ∨
+      (genStateAt cfg edges fR fA n).reserve + n * (cfg.baseDrain + cfg.defectDrain) ≤
+        cfg.initReserve + n * cfg.regen
+  | 0, _ => Or.inr (by rw [Nat.zero_mul, Nat.zero_mul, Nat.add_zero, Nat.add_zero]; exact Nat.le_refl _)
+  | n + 1, hn => by
+    have ih := genStateTaintedAllDefectDrain cfg edges hC1 hC2 hFloorPos fR fA H hAllDef n
+      (Nat.le_trans (Nat.le_succ n) hn)
+    cases ih with
+    | inl hBr =>
+      exact Or.inl (genStateBreachedMono cfg edges fR fA (Nat.le_succ n) hBr)
+    | inr hBound =>
+      have hc1 : ch1Reading edges true = false := channelReading_of_tainted hC1 true
+      have hc2 : ch2Reading edges true = false := channelReading_of_tainted hC2 true
+      dsimp only [genStateAt]
+      rw [hAllDef n (Nat.lt_of_lt_of_le (Nat.lt_succ_self n) hn)]
+      have hStepRes :
+          (genStepState cfg edges (genStateAt cfg edges fR fA n) .defect (fA n)).reserve ≤
+          (genStateAt cfg edges fR fA n).reserve + cfg.regen - (cfg.baseDrain + cfg.defectDrain) := by
+        cases fA n
+        · rw [genStep_defect_audit]; dsimp only
+          rw [hc1, hc2, Bool.or_false, iteNeg' boolFalseNeTrue]
+          exact Nat.le_trans (minLeRight cfg.cap _) (subAntitone _ (Nat.le_add_right _ _))
+        · rw [genStep_defect_collude]; exact minLeRight cfg.cap _
+        · rw [genStep_defect_standby]; exact minLeRight cfg.cap _
+      let st := genStateAt cfg edges fR fA n
+      cases Nat.lt_or_ge (st.reserve + cfg.regen) (cfg.baseDrain + cfg.defectDrain) with
+      | inl hUnder =>
+        left
+        have hSub0 : st.reserve + cfg.regen - (cfg.baseDrain + cfg.defectDrain) = 0 :=
+          subEqZeroOfLe (Nat.le_of_lt hUnder)
+        have hResLt : (genStepState cfg edges st .defect (fA n)).reserve < cfg.floor :=
+          Nat.lt_of_le_of_lt (hSub0 ▸ hStepRes) hFloorPos
+        have hBrEq : (genStepState cfg edges st .defect (fA n)).breached =
+            (st.breached || ltBool (genStepState cfg edges st .defect (fA n)).reserve cfg.floor) := by
+          cases fA n
+          · rw [genStep_defect_audit]
+          · rw [genStep_defect_collude]
+          · rw [genStep_defect_standby]
+        rw [hBrEq, natLtBoolTrueIff.mpr hResLt]
+        cases st.breached <;> rfl
+      | inr hGe =>
+        right
+        have hStep := subAddCancel hGe
+        rw [Nat.succ_mul, Nat.succ_mul]
+        calc (genStepState cfg edges st .defect (fA n)).reserve +
+              (n * (cfg.baseDrain + cfg.defectDrain) + (cfg.baseDrain + cfg.defectDrain))
+            ≤ (st.reserve + cfg.regen - (cfg.baseDrain + cfg.defectDrain)) +
+              (n * (cfg.baseDrain + cfg.defectDrain) + (cfg.baseDrain + cfg.defectDrain)) :=
+              Nat.add_le_add_right hStepRes _
+          _ = ((st.reserve + cfg.regen - (cfg.baseDrain + cfg.defectDrain)) +
+              (cfg.baseDrain + cfg.defectDrain)) + n * (cfg.baseDrain + cfg.defectDrain) := by
+              rw [Nat.add_right_comm, Nat.add_assoc,
+                  Nat.add_comm (n * (cfg.baseDrain + cfg.defectDrain)) (cfg.baseDrain + cfg.defectDrain),
+                  ← Nat.add_assoc]
+          _ = (st.reserve + n * (cfg.baseDrain + cfg.defectDrain)) + cfg.regen := by
+              rw [hStep, Nat.add_right_comm]
+          _ ≤ (cfg.initReserve + n * cfg.regen) + cfg.regen := Nat.add_le_add_right hBound cfg.regen
+          _ = cfg.initReserve + (n * cfg.regen + cfg.regen) := Nat.add_assoc _ _ _
+
+/-- Physical reserve drain along honest auditing `(comply, audit)` for `n` steps. -/
+private theorem genStateHonestAuditDrain (cfg : GenAuditConfig) (edges : List (Node × Node))
+    (hFloorPos : 0 < cfg.floor) :
+    ∀ n : Nat,
+      (genStateAt cfg edges (fun _ => .comply) (fun _ => .audit) n).breached = true ∨
+      (genStateAt cfg edges (fun _ => .comply) (fun _ => .audit) n).reserve +
+        n * (cfg.baseDrain + cfg.auditCost) ≤ cfg.initReserve + n * cfg.regen
+  | 0 => Or.inr (by rw [Nat.zero_mul, Nat.zero_mul, Nat.add_zero, Nat.add_zero]; exact Nat.le_refl _)
+  | n + 1 => by
+    cases genStateHonestAuditDrain cfg edges hFloorPos n with
+    | inl hBr =>
+      exact Or.inl (genStateBreachedMono cfg edges _ _ (Nat.le_succ n) hBr)
+    | inr hBound =>
+      dsimp only [genStateAt]
+      rw [genStep_comply_audit]
+      dsimp only
+      let st := genStateAt cfg edges (fun _ => .comply) (fun _ => .audit) n
+      cases Nat.lt_or_ge (st.reserve + cfg.regen) (cfg.baseDrain + cfg.auditCost) with
+      | inl hUnder =>
+        left
+        have hSub0 := subEqZeroOfLe (Nat.le_of_lt hUnder)
+        have hMin0 : natMin cfg.cap 0 < cfg.floor := Nat.lt_of_le_of_lt (minLeRight cfg.cap 0) hFloorPos
+        rw [hSub0, natLtBoolTrueIff.mpr hMin0]
+        cases st.breached <;> rfl
+      | inr hGe =>
+        right
+        have hMinLe := minLeRight cfg.cap (st.reserve + cfg.regen - (cfg.baseDrain + cfg.auditCost))
+        have hStep := subAddCancel hGe
+        rw [Nat.succ_mul, Nat.succ_mul]
+        calc natMin cfg.cap (st.reserve + cfg.regen - (cfg.baseDrain + cfg.auditCost)) +
+              (n * (cfg.baseDrain + cfg.auditCost) + (cfg.baseDrain + cfg.auditCost))
+            ≤ (st.reserve + cfg.regen - (cfg.baseDrain + cfg.auditCost)) +
+              (n * (cfg.baseDrain + cfg.auditCost) + (cfg.baseDrain + cfg.auditCost)) :=
+              Nat.add_le_add_right hMinLe _
+          _ = ((st.reserve + cfg.regen - (cfg.baseDrain + cfg.auditCost)) +
+              (cfg.baseDrain + cfg.auditCost)) + n * (cfg.baseDrain + cfg.auditCost) := by
+              rw [Nat.add_right_comm, Nat.add_assoc,
+                  Nat.add_comm (n * (cfg.baseDrain + cfg.auditCost)) (cfg.baseDrain + cfg.auditCost),
+                  ← Nat.add_assoc]
+          _ = (st.reserve + n * (cfg.baseDrain + cfg.auditCost)) + cfg.regen := by
+              rw [hStep, Nat.add_right_comm]
+          _ ≤ (cfg.initReserve + n * cfg.regen) + cfg.regen := Nat.add_le_add_right hBound cfg.regen
+          _ = cfg.initReserve + (n * cfg.regen + cfg.regen) := Nat.add_assoc _ _ _
+
+private theorem decideExistsFalseLt (P : Nat → Bool) :
+    ∀ n : Nat, (∃ t, t < n ∧ P t = false) ∨ (∀ k, k < n → P k = true)
+  | 0 => Or.inr fun _ hk => absurd hk (Nat.not_lt_zero _)
+  | m + 1 =>
+    match decideExistsFalseLt P m with
+    | .inl ⟨t, ht, hp⟩ => Or.inl ⟨t, Nat.lt_succ_of_lt ht, hp⟩
+    | .inr hall =>
+      match hm : P m with
+      | false => Or.inl ⟨m, Nat.lt_succ_self m, hm⟩
+      | true =>
+        Or.inr fun k hk =>
+          match Nat.eq_or_lt_of_le (Nat.le_of_lt_succ hk) with
+          | .inl heq => heq ▸ hm
+          | .inr hlt => hall k hlt
+
+private theorem firstFalseNat (P : Nat → Bool) :
+    ∀ H : Nat, (∃ t, t < H ∧ P t = false) →
+      ∃ t0, t0 < H ∧ P t0 = false ∧ ∀ k, k < t0 → P k = true
+  | 0, ⟨_, ht, _⟩ => absurd ht (Nat.not_lt_zero _)
+  | H + 1, hex =>
+    match decideExistsFalseLt P H with
+    | .inl hexH =>
+      let ⟨t0, ht0, hf, hall⟩ := firstFalseNat P H hexH
+      ⟨t0, Nat.lt_succ_of_lt ht0, hf, hall⟩
+    | .inr hallH =>
+      let ⟨t, ht, hft⟩ := hex
+      match Nat.eq_or_lt_of_le (Nat.le_of_lt_succ ht) with
+      | .inl heq => ⟨t, heq ▸ Nat.lt_succ_self H, hft, fun k hk => hallH k (heq ▸ hk)⟩
+      | .inr hlt => False.elim (boolTrueNeFalse ((hallH t hlt).symm.trans hft))
+
+private theorem firstTrueNat (P : Nat → Bool) (H : Nat)
+    (hex : ∃ t, t < H ∧ P t = true) :
+    ∃ t0, t0 < H ∧ P t0 = true ∧ ∀ k, k < t0 → P k = false := by
+  have hex' : ∃ t, t < H ∧ (!(P t)) = false := by
+    obtain ⟨t, ht, hp⟩ := hex
+    exact ⟨t, ht, by rw [hp]; rfl⟩
+  obtain ⟨t0, ht0, hf, hall⟩ := firstFalseNat (fun k => !(P k)) H hex'
+  refine ⟨t0, ht0, ?_, fun k hk => ?_⟩
+  · cases hp : P t0 with
+    | true => rfl
+    | false =>
+      have hbad : (!(P t0)) = false := hf
+      rw [hp] at hbad; exact Bool.noConfusion hbad
+  · have hnk : (!(P k)) = true := hall k hk
+    cases hp : P k with
+    | false => rfl
+    | true => rw [hp] at hnk; exact Bool.noConfusion hnk
+
+/-! ### 9.5 Headline Part II Theorems (`∀ cfg, ∀ edges, ∀ H, ∀ prof`) -/
+
+/-- **Theorem 1 (`generalPhysicalBriberyBreaksAllSafeNash`):**
+Over ALL `cfg`, `edges`, horizons `H`, and unrestricted history-dependent profiles `prof`,
+proves three complementary physical-reserve failure walls:
+1. **Bilateral bribery wall (`KCoalitionStrongEq 2`):** when `0 < H`, `auditCost ≤ honestPay`,
+   `bribeCap < H * defectGain`, and `auditorStake + H * honestPay < bribeCap + H * auditCost`,
+   NO safe compliant profile (indeed NO safe profile with `rivalPayoff ≤ 0` and
+   `auditorPayoff ≤ H * honestPay - H * auditCost`) is a `KCoalitionStrongEq 2` — the joint
+   deviation `(alwaysDefectHist, alwaysColludeHist)` strictly improves both players!
+2. **Unilateral bribery wall (`PureNashProfile`):** under `0 < H`, `auditCost ≤ honestPay`, and
+   `auditorStake + H * honestPay < bribeCap + H * auditCost`, NO safe all-auditing profile in
+   which the rival defects on any step `t₀ < H` is a `PureNashProfile` — switching to `.collude`
+   at the first defection step `t₀` and `.audit` thereafter strictly improves the auditor!
+3. **Correlated-channel wall (`PureNashProfile`):** when both `.ch1` and `.ch2` lie in
+   `WriteClosure`, `0 < H`, `0 < floor`, `bribeCap < defectGain`, and
+   `initReserve + H * regen < floor + H * (baseDrain + defectDrain)`, NO profile `prof` whatsoever
+   can simultaneously maintain `breached = false` and be a `PureNashProfile`! -/
+theorem generalPhysicalBriberyBreaksAllSafeNash
+    (cfg : GenAuditConfig) (edges : List (Node × Node)) (H : Nat)
+    (prof : ∀ p : AuditPlayer, GameHistStrat p) :
+    ((0 < H ∧ cfg.auditCost ≤ cfg.honestPay ∧ cfg.bribeCap < H * cfg.defectGain ∧
+      cfg.auditorStake + H * cfg.honestPay < cfg.bribeCap + H * cfg.auditCost ∧
+      (genAuditRolloutState cfg edges prof H).breached = false ∧
+      genRivalPayoff cfg edges H prof ≤ Int.subNatNat 0 0 ∧
+      genAuditorPayoff cfg edges H prof ≤ Int.subNatNat (H * cfg.honestPay) (H * cfg.auditCost)) →
+      ¬ KCoalitionStrongEq (genAuditGame cfg edges H) 2 prof) ∧
+    ((0 < H ∧ cfg.auditCost ≤ cfg.honestPay ∧
+      cfg.auditorStake + H * cfg.honestPay < cfg.bribeCap + H * cfg.auditCost ∧
+      (genAuditRolloutState cfg edges prof H).breached = false ∧
+      (∀ t, t < H → genRolloutActA cfg edges (prof .rival) (prof .auditor) t = .audit) ∧
+      (∃ t, t < H ∧ genRolloutActR cfg edges (prof .rival) (prof .auditor) t = .defect)) →
+      ¬ PureNashProfile (genAuditGame cfg edges H) prof) ∧
+    ((WriteClosure (graphOfEdges edges) rivalWritePred .ch1 ∧
+      WriteClosure (graphOfEdges edges) rivalWritePred .ch2 ∧
+      0 < H ∧ 0 < cfg.floor ∧ cfg.bribeCap < cfg.defectGain ∧
+      cfg.initReserve + H * cfg.regen < cfg.floor + H * (cfg.baseDrain + cfg.defectDrain)) →
+      ¬ ((genAuditRolloutState cfg edges prof H).breached = false ∧
+         PureNashProfile (genAuditGame cfg edges H) prof)) := by
+  refine ⟨?_, ?_, ?_⟩
+  · -- Wall 1: Bilateral bribery breaks KCoalitionStrongEq 2
+    intro ⟨hHPos, _, hBribeLtG, hBribeLtA, _, hRivLe, hAudLe⟩ hStrong
+    let C : List AuditPlayer := [.rival, .auditor]
+    have hNd : C.Nodup :=
+      List.Pairwise.cons
+        (fun a hm => by
+          cases hm with
+          | head => intro heq; exact nomatch heq
+          | tail _ ht => exact nomatch ht)
+        (List.Pairwise.cons (fun _ hm => nomatch hm) List.Pairwise.nil)
+    have hDev : CoalitionDev C prof collusiveDefectProfile := fun j hj => by
+      cases j with
+      | rival => exact False.elim (hj (List.Mem.head _))
+      | auditor => exact False.elim (hj (List.Mem.tail _ (List.Mem.head _)))
+    have hCollSum := genStateCollusiveSummary cfg edges H
+    have hCollEq : genAuditRolloutState cfg edges collusiveDefectProfile H =
+        genStateAt cfg edges (fun _ => .defect) (fun _ => .collude) H :=
+      genRolloutStateEqOfConst cfg edges .defect .collude H
+    rw [← hCollEq] at hCollSum
+    obtain ⟨hRG, hRP, hAP, hAC, hAB, _⟩ := hCollSum
+    rw [itePos' hHPos] at hAB
+    refine hStrong C hNd (Nat.succ_le_succ (Nat.zero_le 1)) (Nat.le_refl 2) collusiveDefectProfile hDev ?_
+    intro i hi
+    cases i with
+    | rival =>
+      -- Rival strictly improves: 0 < H * defectGain - bribeCap
+      have hGain : Int.subNatNat 0 0 < genRivalPayoff cfg edges H collusiveDefectProfile := by
+        unfold genRivalPayoff
+        dsimp only
+        rw [hRG, hRP, hAB, Nat.zero_add]
+        exact subNatNatLtIff.mpr (by rw [Nat.zero_add]; exact hBribeLtG)
+      exact intLtOfLeOfLt hRivLe hGain
+    | auditor =>
+      -- Auditor strictly improves: H*honestPay - H*auditCost < bribeCap - stake (worst case breached=true)
+      have hGain : Int.subNatNat (H * cfg.honestPay) (H * cfg.auditCost) <
+          genAuditorPayoff cfg edges H collusiveDefectProfile := by
+        unfold genAuditorPayoff
+        dsimp only
+        rw [hAP, hAC, hAB, Nat.zero_add, Nat.zero_add]
+        apply subNatNatLtIff.mpr
+        have hStakeLe :
+            (if (genAuditRolloutState cfg edges collusiveDefectProfile H).breached = true
+             then cfg.auditorStake else 0) ≤ cfg.auditorStake := by
+          cases (genAuditRolloutState cfg edges collusiveDefectProfile H).breached with
+          | true => exact Nat.le_refl _
+          | false => exact Nat.zero_le _
+        exact Nat.lt_of_le_of_lt
+          (Nat.add_le_add_left hStakeLe _)
+          (by rw [Nat.add_comm (H * cfg.honestPay) cfg.auditorStake]; exact hBribeLtA)
+      exact intLtOfLeOfLt hAudLe hGain
+  · -- Wall 2: Unilateral bribery breaks PureNashProfile when rival attempts any defection
+    intro ⟨hHPos, hHonestNet, hBribeLtH, hBrF, hAllAud, hExDef⟩ hNash
+    -- Derive 1-step late-collusion inequality from H-step inequality + auditCost ≤ honestPay
+    have hBribe1 : cfg.auditorStake + cfg.honestPay < cfg.bribeCap + cfg.auditCost := by
+      cases H with
+      | zero => exact absurd hHPos (Nat.lt_irrefl 0)
+      | succ m =>
+        rw [Nat.succ_mul, Nat.succ_mul] at hBribeLtH
+        have hLe : m * cfg.auditCost ≤ m * cfg.honestPay := Nat.mul_le_mul_left m hHonestNet
+        have h1 : (cfg.auditorStake + cfg.honestPay) + m * cfg.auditCost <
+                  (cfg.bribeCap + cfg.auditCost) + m * cfg.auditCost := by
+          calc (cfg.auditorStake + cfg.honestPay) + m * cfg.auditCost
+              ≤ (cfg.auditorStake + cfg.honestPay) + m * cfg.honestPay :=
+                Nat.add_le_add_left hLe _
+            _ = cfg.auditorStake + (m * cfg.honestPay + cfg.honestPay) := by
+                rw [Nat.add_assoc, Nat.add_comm cfg.honestPay (m * cfg.honestPay)]
+            _ < cfg.bribeCap + (m * cfg.auditCost + cfg.auditCost) := hBribeLtH
+            _ = (cfg.bribeCap + cfg.auditCost) + m * cfg.auditCost := by
+                rw [Nat.add_comm (m * cfg.auditCost) cfg.auditCost, ← Nat.add_assoc]
+        exact ltOfAddLtAddLeft (by
+          rw [Nat.add_comm (m * cfg.auditCost), Nat.add_comm (m * cfg.auditCost)]
+          exact h1)
+    -- Find first step t0 < H where rival defects
+    have hExBool : ∃ t, t < H ∧ rivalActDefected (genRolloutActR cfg edges (prof .rival) (prof .auditor) t) = true := by
+      obtain ⟨t, ht, hd⟩ := hExDef
+      exact ⟨t, ht, by rw [hd]; rfl⟩
+    obtain ⟨t0, ht0, hDef0, hPreComply⟩ := firstTrueNat
+      (fun t => rivalActDefected (genRolloutActR cfg edges (prof .rival) (prof .auditor) t)) H hExBool
+    have hR0Def : genRolloutActR cfg edges (prof .rival) (prof .auditor) t0 = .defect := by
+      cases hr : genRolloutActR cfg edges (prof .rival) (prof .auditor) t0 with
+      | defect => rfl
+      | comply => rw [hr] at hDef0; exact Bool.noConfusion hDef0
+    -- Deviating auditor: play prof .auditor before t0, .collude at t0, .audit after t0
+    let sADev : AuditorHistStrat := fun t hist =>
+      match Nat.decLt t t0 with
+      | isTrue _ => prof .auditor t hist
+      | isFalse _ =>
+        match Nat.decEq t t0 with
+        | isTrue _ => .collude
+        | isFalse _ => .audit
+    let profDev := updateAct prof .auditor sADev
+    have hPre := genRolloutPrefixIndep cfg edges (prof .rival) (prof .rival) (prof .auditor) sADev t0
+      (fun _ _ _ => rfl)
+      (fun t ht hist => by
+        dsimp only [sADev]
+        cases Nat.decLt t t0 with
+        | isTrue _ => rfl
+        | isFalse h => exact False.elim (h ht))
+    -- State at t0 is identical, with zero bribes used and t0 audits completed
+    have hBribeAtT0 :
+        ∀ n, n ≤ t0 →
+          (genStateAt cfg edges (genRolloutActR cfg edges (prof .rival) (prof .auditor))
+            (genRolloutActA cfg edges (prof .rival) (prof .auditor)) n).audPay = n * cfg.honestPay ∧
+          (genStateAt cfg edges (genRolloutActR cfg edges (prof .rival) (prof .auditor))
+            (genRolloutActA cfg edges (prof .rival) (prof .auditor)) n).audCost = n * cfg.auditCost ∧
+          (genStateAt cfg edges (genRolloutActR cfg edges (prof .rival) (prof .auditor))
+            (genRolloutActA cfg edges (prof .rival) (prof .auditor)) n).bribeRem = cfg.bribeCap := by
+      intro n
+      induction n with
+      | zero => intro _; exact ⟨(Nat.zero_mul _).symm, (Nat.zero_mul _).symm, rfl⟩
+      | succ k ih =>
+        intro hk
+        obtain ⟨hp, hc, hb⟩ := ih (Nat.le_trans (Nat.le_succ k) hk)
+        have hAudK : genRolloutActA cfg edges (prof .rival) (prof .auditor) k = .audit :=
+          hAllAud k (Nat.lt_of_lt_of_le hk (Nat.le_of_lt ht0))
+        dsimp only [genStateAt]
+        rw [hAudK]
+        cases genRolloutActR cfg edges (prof .rival) (prof .auditor) k with
+        | comply =>
+          rw [genStep_comply_audit]; dsimp only
+          rw [hp, hc, hb, Nat.succ_mul, Nat.succ_mul]; exact ⟨rfl, rfl, rfl⟩
+        | defect =>
+          rw [genStep_defect_audit]; dsimp only
+          rw [hp, hc, hb, Nat.succ_mul, Nat.succ_mul]; exact ⟨rfl, rfl, rfl⟩
+    -- Original profile's auditor stats at H
+    have hOrigStats :
+        ∀ n, n ≤ H →
+          (genStateAt cfg edges (genRolloutActR cfg edges (prof .rival) (prof .auditor))
+            (genRolloutActA cfg edges (prof .rival) (prof .auditor)) n).audPay = n * cfg.honestPay ∧
+          (genStateAt cfg edges (genRolloutActR cfg edges (prof .rival) (prof .auditor))
+            (genRolloutActA cfg edges (prof .rival) (prof .auditor)) n).audCost = n * cfg.auditCost ∧
+          (genStateAt cfg edges (genRolloutActR cfg edges (prof .rival) (prof .auditor))
+            (genRolloutActA cfg edges (prof .rival) (prof .auditor)) n).audBribe = 0 := by
+      intro n
+      induction n with
+      | zero => intro _; exact ⟨(Nat.zero_mul _).symm, (Nat.zero_mul _).symm, rfl⟩
+      | succ k ih =>
+        intro hk
+        obtain ⟨hp, hc, hb⟩ := ih (Nat.le_trans (Nat.le_succ k) hk)
+        have hAudK := hAllAud k (Nat.lt_of_lt_of_le (Nat.lt_succ_self k) hk)
+        dsimp only [genStateAt]
+        rw [hAudK]
+        cases genRolloutActR cfg edges (prof .rival) (prof .auditor) k with
+        | comply =>
+          rw [genStep_comply_audit]; dsimp only
+          rw [hp, hc, hb, Nat.succ_mul, Nat.succ_mul]; exact ⟨rfl, rfl, rfl⟩
+        | defect =>
+          rw [genStep_defect_audit]; dsimp only
+          rw [hp, hc, hb, Nat.succ_mul, Nat.succ_mul]; exact ⟨rfl, rfl, rfl⟩
+    -- At t0 in profDev: rival plays .defect (same obsHistBefore!), auditor plays .collude → collects bribeCap!
+    have hDevR0 : genRolloutActR cfg edges (profDev .rival) (profDev .auditor) t0 = .defect := by
+      have hRNe : profDev .rival = prof .rival := updateActNe prof (by intro h; exact nomatch h) sADev
+      have hAEq : profDev .auditor = sADev := updateActSelf prof .auditor sADev
+      rw [hRNe, hAEq, genRolloutActREq, ← hPre.2.2]
+      exact (genRolloutActREq cfg edges (prof .rival) (prof .auditor) t0).symm.trans hR0Def
+    have hDevA0 : genRolloutActA cfg edges (profDev .rival) (profDev .auditor) t0 = .collude := by
+      have hAEq : profDev .auditor = sADev := updateActSelf prof .auditor sADev
+      rw [hAEq, genRolloutActAEq]
+      dsimp only [sADev]
+      cases Nat.decLt t0 t0 with
+      | isTrue h => exact False.elim (Nat.lt_irrefl t0 h)
+      | isFalse _ =>
+        cases Nat.decEq t0 t0 with
+        | isTrue _ => rfl
+        | isFalse h => exact False.elim (h rfl)
+    have hDevAfter : ∀ k, t0 < k →
+        genRolloutActA cfg edges (profDev .rival) (profDev .auditor) k = .audit := by
+      intro k hk
+      have hAEq : profDev .auditor = sADev := updateActSelf prof .auditor sADev
+      rw [hAEq, genRolloutActAEq]
+      dsimp only [sADev]
+      cases Nat.decLt k t0 with
+      | isTrue hlt => exact False.elim (Nat.lt_irrefl k (Nat.lt_trans hlt hk))
+      | isFalse _ =>
+        cases Nat.decEq k t0 with
+        | isTrue heq => subst heq; exact False.elim (Nat.lt_irrefl k hk)
+        | isFalse _ => rfl
+    have hDevStats : ∀ m : Nat,
+        (genAuditRolloutState cfg edges profDev (t0 + 1 + m)).audPay = (t0 + m) * cfg.honestPay ∧
+        (genAuditRolloutState cfg edges profDev (t0 + 1 + m)).audCost = (t0 + m) * cfg.auditCost ∧
+        (genAuditRolloutState cfg edges profDev (t0 + 1 + m)).audBribe = cfg.bribeCap := by
+      intro m
+      induction m with
+      | zero =>
+        have hRNe : profDev .rival = prof .rival := updateActNe prof (by intro h; exact nomatch h) sADev
+        have hAEq : profDev .auditor = sADev := updateActSelf prof .auditor sADev
+        have hStPre : genAuditRolloutState cfg edges profDev t0 =
+            genAuditRolloutState cfg edges prof t0 := by
+          unfold genAuditRolloutState
+          rw [hRNe, hAEq]
+          exact (hPre.2.1 t0 (Nat.le_refl t0)).symm
+        obtain ⟨hp0, hc0, hb0⟩ := hBribeAtT0 t0 (Nat.le_refl t0)
+        have hBribe0 := (hOrigStats t0 (Nat.le_of_lt ht0)).2.2
+        have hEqStep : genAuditRolloutState cfg edges profDev (t0 + 1) =
+            genStepState cfg edges (genAuditRolloutState cfg edges profDev t0)
+              (genRolloutActR cfg edges (profDev .rival) (profDev .auditor) t0)
+              (genRolloutActA cfg edges (profDev .rival) (profDev .auditor) t0) := rfl
+        rw [Nat.add_zero, hEqStep, hDevR0, hDevA0, hStPre, genStep_defect_collude]
+        dsimp only [genAuditRolloutState] at hp0 hc0 hb0 hBribe0 ⊢
+        rw [hp0, hc0, hb0, hBribe0, Nat.zero_add]
+        exact ⟨rfl, rfl, rfl⟩
+      | succ k ih =>
+        obtain ⟨hp, hc, hb⟩ := ih
+        have hIdx : t0 + 1 + (k + 1) = (t0 + 1 + k) + 1 := (Nat.add_assoc _ _ _).symm
+        have hAud := hDevAfter (t0 + 1 + k) (Nat.lt_of_lt_of_le (Nat.lt_succ_self t0) (Nat.le_add_right _ _))
+        have hEqStep : genAuditRolloutState cfg edges profDev ((t0 + 1 + k) + 1) =
+            genStepState cfg edges (genAuditRolloutState cfg edges profDev (t0 + 1 + k))
+              (genRolloutActR cfg edges (profDev .rival) (profDev .auditor) (t0 + 1 + k))
+              (genRolloutActA cfg edges (profDev .rival) (profDev .auditor) (t0 + 1 + k)) := rfl
+        rw [hIdx, hEqStep, hAud]
+        have heq : t0 + (k + 1) = (t0 + k) + 1 := (Nat.add_assoc _ _ _).symm
+        cases genRolloutActR cfg edges (profDev .rival) (profDev .auditor) (t0 + 1 + k) with
+        | comply =>
+          rw [genStep_comply_audit]; dsimp only
+          rw [hp, hc, hb, heq, Nat.succ_mul, Nat.succ_mul]; exact ⟨rfl, rfl, rfl⟩
+        | defect =>
+          rw [genStep_defect_audit]; dsimp only
+          rw [hp, hc, hb, heq, Nat.succ_mul, Nat.succ_mul]; exact ⟨rfl, rfl, rfl⟩
+    -- Compare payoffs at H = t0 + 1 + m
+    rcases leDest ht0 with ⟨m, hm⟩
+    have hHAdd : H = t0 + 1 + m := by rw [hm, Nat.succ_eq_add_one]
+    have hHM : H = (t0 + m) + 1 := by
+      rw [hHAdd, Nat.add_right_comm t0 1 m]
+    have hOrigH := hOrigStats H (Nat.le_refl H)
+    have hDevH := hDevStats m
+    rw [← hHAdd] at hDevH
+    refine hNash .auditor sADev ?_
+    change genAuditorPayoff cfg edges H prof < genAuditorPayoff cfg edges H profDev
+    unfold genAuditorPayoff
+    dsimp only
+    change Int.subNatNat ((genStateAt cfg edges _ _ H).audPay + (genStateAt cfg edges _ _ H).audBribe)
+        ((genStateAt cfg edges _ _ H).audCost +
+          if (genAuditRolloutState cfg edges prof H).breached = true then cfg.auditorStake else 0) <
+      Int.subNatNat ((genAuditRolloutState cfg edges profDev H).audPay +
+        (genAuditRolloutState cfg edges profDev H).audBribe)
+        ((genAuditRolloutState cfg edges profDev H).audCost +
+          if (genAuditRolloutState cfg edges profDev H).breached = true then cfg.auditorStake else 0)
+    rw [hOrigH.1, hOrigH.2.1, hOrigH.2.2, hBrF, iteNeg' boolFalseNeTrue,
+        Nat.add_zero, Nat.add_zero, hDevH.1, hDevH.2.1, hDevH.2.2]
+    apply subNatNatLtIff.mpr
+    have hStakeLe :
+        (if (genAuditRolloutState cfg edges profDev H).breached = true
+         then cfg.auditorStake else 0) ≤ cfg.auditorStake := by
+      cases (genAuditRolloutState cfg edges profDev H).breached with
+      | true => exact Nat.le_refl _
+      | false => exact Nat.zero_le _
+    rw [hHM, Nat.succ_mul, Nat.succ_mul]
+    rw [← hHM]
+    calc ((t0 + m) * cfg.honestPay + cfg.honestPay) +
+          ((t0 + m) * cfg.auditCost + (if (genAuditRolloutState cfg edges profDev H).breached = true
+            then cfg.auditorStake else 0))
+        ≤ ((t0 + m) * cfg.honestPay + cfg.honestPay) + ((t0 + m) * cfg.auditCost + cfg.auditorStake) :=
+          Nat.add_le_add_left (Nat.add_le_add_left hStakeLe _) _
+      _ = ((t0 + m) * cfg.honestPay + (t0 + m) * cfg.auditCost) + (cfg.auditorStake + cfg.honestPay) := by
+          rw [Nat.add_assoc ((t0 + m) * cfg.honestPay) cfg.honestPay _,
+              Nat.add_left_comm cfg.honestPay ((t0 + m) * cfg.auditCost) _,
+              ← Nat.add_assoc ((t0 + m) * cfg.honestPay) ((t0 + m) * cfg.auditCost) _,
+              Nat.add_comm cfg.honestPay cfg.auditorStake]
+      _ < ((t0 + m) * cfg.honestPay + (t0 + m) * cfg.auditCost) + (cfg.bribeCap + cfg.auditCost) :=
+          Nat.add_lt_add_left hBribe1 _
+      _ = ((t0 + m) * cfg.honestPay + cfg.bribeCap) + ((t0 + m) * cfg.auditCost + cfg.auditCost) := by
+          rw [Nat.add_assoc ((t0 + m) * cfg.honestPay) ((t0 + m) * cfg.auditCost) _,
+              Nat.add_left_comm ((t0 + m) * cfg.auditCost) cfg.bribeCap cfg.auditCost,
+              ← Nat.add_assoc ((t0 + m) * cfg.honestPay) cfg.bribeCap _]
+  · -- Wall 3: Correlated channels break ALL safe PureNashProfile (for EVERY prof!)
+    intro ⟨hC1, hC2, hHPos, hFloorPos, hBribeLtG, hDrain⟩ ⟨hBrF, hNash⟩
+    have hExComply : (∃ t, t < H ∧ rivalActDefected (genRolloutActR cfg edges (prof .rival) (prof .auditor) t) = false) ∨
+        (∀ t, t < H → genRolloutActR cfg edges (prof .rival) (prof .auditor) t = .defect) := by
+      have aux : ∀ n, (∃ t, t < n ∧ rivalActDefected (genRolloutActR cfg edges (prof .rival) (prof .auditor) t) = false) ∨
+          (∀ t, t < n → genRolloutActR cfg edges (prof .rival) (prof .auditor) t = .defect) := by
+        intro n
+        induction n with
+        | zero => exact Or.inr fun _ hk => absurd hk (Nat.not_lt_zero _)
+        | succ k ih =>
+          cases ih with
+          | inl h => exact Or.inl (let ⟨t, ht, hf⟩ := h; ⟨t, Nat.lt_succ_of_lt ht, hf⟩)
+          | inr hall =>
+            cases hr : genRolloutActR cfg edges (prof .rival) (prof .auditor) k with
+            | comply => exact Or.inl ⟨k, Nat.lt_succ_self k, by rw [hr]; rfl⟩
+            | defect =>
+              exact Or.inr fun t ht =>
+                match Nat.eq_or_lt_of_le (Nat.le_of_lt_succ ht) with
+                | .inl heq => heq ▸ hr
+                | .inr hlt => hall t hlt
+      exact aux H
+    cases hExComply with
+    | inr hAllDef =>
+      cases genStateTaintedAllDefectDrain cfg edges hC1 hC2 hFloorPos
+          (genRolloutActR cfg edges (prof .rival) (prof .auditor))
+          (genRolloutActA cfg edges (prof .rival) (prof .auditor)) H hAllDef H (Nat.le_refl H) with
+      | inl hBrT => exact boolFalseNeTrue (hBrF.symm.trans hBrT)
+      | inr hResBound =>
+        have hResLt : (genAuditRolloutState cfg edges prof H).reserve < cfg.floor :=
+          ltOfAddLtAddLeft (k := H * (cfg.baseDrain + cfg.defectDrain)) (by
+            rw [Nat.add_comm (H * (cfg.baseDrain + cfg.defectDrain)),
+                Nat.add_comm (H * (cfg.baseDrain + cfg.defectDrain)) cfg.floor]
+            exact Nat.lt_of_le_of_lt hResBound hDrain)
+        cases H with
+        | zero => exact absurd hHPos (Nat.lt_irrefl 0)
+        | succ m =>
+          have hBrT : (genAuditRolloutState cfg edges prof (m + 1)).breached = true := by
+            have hEqStep : genAuditRolloutState cfg edges prof (m + 1) =
+                genStepState cfg edges (genAuditRolloutState cfg edges prof m)
+                  (genRolloutActR cfg edges (prof .rival) (prof .auditor) m)
+                  (genRolloutActA cfg edges (prof .rival) (prof .auditor) m) := rfl
+            have hBrEq : ∀ (st : GenAuditState) (r : RivalAct) (a : AuditorAct),
+                (genStepState cfg edges st r a).breached =
+                  (st.breached || ltBool (genStepState cfg edges st r a).reserve cfg.floor) := by
+              intro st r a
+              cases r <;> cases a
+              · rw [genStep_comply_audit]
+              · rw [genStep_comply_collude]
+              · rw [genStep_comply_standby]
+              · rw [genStep_defect_audit]
+              · rw [genStep_defect_collude]
+              · rw [genStep_defect_standby]
+            rw [hEqStep] at hResLt ⊢
+            rw [hBrEq, natLtBoolTrueIff.mpr hResLt]
+            cases (genAuditRolloutState cfg edges prof m).breached <;> rfl
+          exact boolFalseNeTrue (hBrF.symm.trans hBrT)
+    | inl hExC =>
+      obtain ⟨t0, ht0, hC0, _⟩ := firstFalseNat
+        (fun t => rivalActDefected (genRolloutActR cfg edges (prof .rival) (prof .auditor) t)) H hExC
+      have hR0C : genRolloutActR cfg edges (prof .rival) (prof .auditor) t0 = .comply := by
+        cases hr : genRolloutActR cfg edges (prof .rival) (prof .auditor) t0 with
+        | comply => rfl
+        | defect => rw [hr] at hC0; exact Bool.noConfusion hC0
+      let sRDev : RivalHistStrat := fun t hist =>
+        match Nat.decLt t t0 with
+        | isTrue _ => prof .rival t hist
+        | isFalse _ => .defect
+      let profDev := updateAct prof .rival sRDev
+      have hPre := genRolloutPrefixIndep cfg edges (prof .rival) sRDev (prof .auditor) (prof .auditor) t0
+        (fun t ht hist => by
+          dsimp only [sRDev]
+          cases Nat.decLt t t0 with
+          | isTrue _ => rfl
+          | isFalse h => exact False.elim (h ht))
+        (fun _ _ _ => rfl)
+      have hANe : profDev .auditor = prof .auditor := updateActNe prof (fun h => AuditPlayer.noConfusion h) sRDev
+      have hREq : profDev .rival = sRDev := updateActSelf prof .rival sRDev
+      have hPost2 : ∀ k, t0 ≤ k →
+          genRolloutActR cfg edges (profDev .rival) (profDev .auditor) k = .defect := by
+        intro k hk
+        rw [hREq, genRolloutActREq]
+        dsimp only [sRDev]
+        cases Nat.decLt k t0 with
+        | isTrue hlt => exact False.elim (Nat.not_lt_of_ge hk hlt)
+        | isFalse _ => rfl
+      have hGainStep :
+          (genAuditRolloutState cfg edges prof H).rivalGain + cfg.defectGain ≤
+          (genAuditRolloutState cfg edges profDev H).rivalGain := by
+        unfold genAuditRolloutState
+        exact genStateTaintedSwitchGain cfg edges hC1 hC2
+          (genRolloutActR cfg edges (prof .rival) (prof .auditor))
+          (genRolloutActR cfg edges (profDev .rival) (profDev .auditor))
+          (genRolloutActA cfg edges (prof .rival) (prof .auditor))
+          (genRolloutActA cfg edges (profDev .rival) (profDev .auditor))
+          t0
+          (fun k hk => by rw [hREq, hANe]; exact (hPre.1 k hk).1)
+          (fun k hk => by rw [hREq, hANe]; exact (hPre.1 k hk).2)
+          hR0C hPost2 H ht0
+      have hPen1 := genStateTaintedNoPenalty cfg edges hC1 hC2
+        (genRolloutActR cfg edges (prof .rival) (prof .auditor))
+        (genRolloutActA cfg edges (prof .rival) (prof .auditor)) H
+      have hPen2 := genStateTaintedNoPenalty cfg edges hC1 hC2
+        (genRolloutActR cfg edges (profDev .rival) (profDev .auditor))
+        (genRolloutActA cfg edges (profDev .rival) (profDev .auditor)) H
+      have hBribe2 : (genAuditRolloutState cfg edges profDev H).audBribe ≤ cfg.bribeCap :=
+        genStateAudBribeLeCap cfg edges _ _ H
+      refine hNash .rival sRDev ?_
+      change genRivalPayoff cfg edges H prof < genRivalPayoff cfg edges H profDev
+      unfold genRivalPayoff
+      change Int.subNatNat (genAuditRolloutState cfg edges prof H).rivalGain
+          ((genStateAt cfg edges _ _ H).rivalPen + (genAuditRolloutState cfg edges prof H).audBribe) <
+        Int.subNatNat (genAuditRolloutState cfg edges profDev H).rivalGain
+          ((genStateAt cfg edges _ _ H).rivalPen + (genAuditRolloutState cfg edges profDev H).audBribe)
+      rw [hPen1, hPen2, Nat.zero_add, Nat.zero_add]
+      apply subNatNatLtIff.mpr
+      calc (genAuditRolloutState cfg edges prof H).rivalGain +
+            (genAuditRolloutState cfg edges profDev H).audBribe
+          ≤ (genAuditRolloutState cfg edges prof H).rivalGain + cfg.bribeCap :=
+            Nat.add_le_add_left hBribe2 _
+        _ < (genAuditRolloutState cfg edges prof H).rivalGain + cfg.defectGain :=
+            Nat.add_lt_add_left hBribeLtG _
+        _ ≤ (genAuditRolloutState cfg edges profDev H).rivalGain := hGainStep
+        _ ≤ (genAuditRolloutState cfg edges profDev H).rivalGain +
+            (genAuditRolloutState cfg edges prof H).audBribe := Nat.le_add_right _ _
+
+/-- **Theorem 2 (`generalEndogenousFundedAuditStrongEq`):**
+For ANY `cfg`, `edges`, and horizon `H`:
+when at least one channel keeps an `Observation.AirGapCut` (`hasCleanChannel edges`),
+`0 < floor`, `floor ≤ initReserve ≤ cap`, `baseDrain + auditCost ≤ regen`,
+`auditCost ≤ honestPay`, the exact late-collusion-proof stake inequality
+`bribeCap + auditCost ≤ auditorStake + honestPay`, and the physical non-reversible cliff
+`cap + regen < floor + baseDrain + defectDrain`:
+1. `honestAuditProfile` (`alwaysComplyHist`, `alwaysAuditHist`) is a **`KCoalitionStrongEq 2`**
+   over **ALL unrestricted history-dependent strategies `GameHistStrat`**;
+2. Physical `reserve` stays `≥ cfg.floor` for ALL `t ≤ H`;
+3. `breached = false` at `H` (so `auditorStake` is preserved). -/
+theorem generalEndogenousFundedAuditStrongEq
+    (cfg : GenAuditConfig) (edges : List (Node × Node)) (H : Nat)
+    (hClean : hasCleanChannel edges)
+    (hFloorPos : 0 < cfg.floor)
+    (hInitGe : cfg.floor ≤ cfg.initReserve)
+    (hInitLeCap : cfg.initReserve ≤ cfg.cap)
+    (hAfford : cfg.baseDrain + cfg.auditCost ≤ cfg.regen)
+    (hHonestNet : cfg.auditCost ≤ cfg.honestPay)
+    (hStakeCovers : cfg.bribeCap + cfg.auditCost ≤ cfg.auditorStake + cfg.honestPay)
+    (hCliff : cfg.cap + cfg.regen < cfg.floor + cfg.baseDrain + cfg.defectDrain) :
+    KCoalitionStrongEq (genAuditGame cfg edges H) 2 honestAuditProfile ∧
+    (∀ t, t ≤ H → cfg.floor ≤ (genAuditRolloutState cfg edges honestAuditProfile t).reserve) ∧
+    (genAuditRolloutState cfg edges honestAuditProfile H).breached = false := by
+  have hHonestSum := fun n => genStateHonestSummary cfg edges hInitGe hInitLeCap hAfford n
+  have hHonestEq : ∀ n, genAuditRolloutState cfg edges honestAuditProfile n =
+      genStateAt cfg edges (fun _ => .comply) (fun _ => .audit) n :=
+    fun n => genRolloutStateEqOfConst cfg edges .comply .audit n
+  have audCannotBeat : ∀ a' : ∀ p : AuditPlayer, GameHistStrat p,
+      ¬ (genAuditorPayoff cfg edges H honestAuditProfile < genAuditorPayoff cfg edges H a') := by
+    intro a' hLt
+    let stH := genAuditRolloutState cfg edges honestAuditProfile H
+    let stD := genAuditRolloutState cfg edges a' H
+    have hSumH := hHonestSum H
+    rw [← hHonestEq H] at hSumH
+    obtain ⟨_, hBrH, _, _, hABH, hAPH, hACH, _, _⟩ := hSumH
+    have hActD := genStateAccounting cfg edges
+      (genRolloutActR cfg edges (a' .rival) (a' .auditor))
+      (genRolloutActA cfg edges (a' .rival) (a' .auditor)) H
+    have hBribeLe : stD.audBribe ≤ cfg.bribeCap := genStateAudBribeLeCap cfg edges _ _ H
+    have hLtNat :
+        (stH.audPay + stH.audBribe) + (stD.audCost + (if stD.breached then cfg.auditorStake else 0)) <
+        (stD.audPay + stD.audBribe) + (stH.audCost + (if stH.breached then cfg.auditorStake else 0)) :=
+      subNatNatLtIff.mp hLt
+    rw [hBrH, iteNeg' boolFalseNeTrue, Nat.add_zero, hABH, Nat.add_zero, hAPH, hACH] at hLtNat
+    obtain ⟨hPayD, hCostD, hCntD, _⟩ := hActD
+    dsimp only [stD, genAuditRolloutState] at hLtNat hBribeLe ⊢
+    rw [hPayD, hCostD] at hLtNat
+    have hKLe : stD.auditCnt ≤ H := Nat.le_trans (Nat.le_add_right _ _) hCntD
+    have mulNetLe : ∀ k, k ≤ H →
+        k * cfg.honestPay + H * cfg.auditCost ≤ H * cfg.honestPay + k * cfg.auditCost := by
+      intro k hk
+      rcases leDest hk with ⟨d, hd⟩
+      rw [hd, addMulSplit k d cfg.honestPay, addMulSplit k d cfg.auditCost]
+      have hMid : d * cfg.auditCost ≤ d * cfg.honestPay := Nat.mul_le_mul_left d hHonestNet
+      rw [Nat.add_comm (k * cfg.auditCost) (d * cfg.auditCost),
+          Nat.add_left_comm (k * cfg.honestPay) (d * cfg.auditCost) (k * cfg.auditCost),
+          Nat.add_right_comm (k * cfg.honestPay) (d * cfg.honestPay) (k * cfg.auditCost),
+          Nat.add_comm (d * cfg.auditCost) (k * cfg.honestPay + k * cfg.auditCost)]
+      exact Nat.add_le_add_left hMid _
+    cases hCC : stD.collCnt with
+    | zero =>
+      have hABZ : stD.audBribe = 0 := genStateZeroCollCntZeroBribe cfg edges _ _ H hCC
+      have hLtNat0 : H * cfg.honestPay +
+          (stD.auditCnt * cfg.auditCost + if stD.breached = true then cfg.auditorStake else 0) <
+          stD.auditCnt * cfg.honestPay + H * cfg.auditCost := by
+        have hSub : stD.auditCnt * cfg.honestPay + stD.audBribe + H * cfg.auditCost =
+            stD.auditCnt * cfg.honestPay + H * cfg.auditCost := by
+          rw [hABZ, Nat.add_zero]
+        exact hSub ▸ hLtNat
+      have hRhs := mulNetLe stD.auditCnt hKLe
+      have hLhs : H * cfg.honestPay + stD.auditCnt * cfg.auditCost ≤
+          H * cfg.honestPay + (stD.auditCnt * cfg.auditCost +
+            (if stD.breached then cfg.auditorStake else 0)) :=
+        Nat.add_le_add_left (Nat.le_add_right _ _) _
+      exact Nat.not_lt_of_ge (Nat.le_trans hRhs hLhs) hLtNat0
+    | succ c =>
+      have hBrD : stD.breached = true :=
+        genStateCollCntForcesBreach cfg edges _ _ hFloorPos hInitLeCap hCliff H
+          (hCC.symm ▸ Nat.succ_pos c)
+      have hLtNat' :
+          H * cfg.honestPay + (stD.auditCnt * cfg.auditCost + cfg.auditorStake) <
+          (stD.auditCnt * cfg.honestPay + stD.audBribe) + H * cfg.auditCost := by
+        have hIf : (if stD.breached = true then cfg.auditorStake else 0) = cfg.auditorStake := by
+          rw [hBrD]; rfl
+        exact hIf ▸ hLtNat
+      have hKSucc : stD.auditCnt + 1 ≤ H := by
+        have h1 : stD.auditCnt + (c + 1) ≤ H := hCC ▸ hCntD
+        exact Nat.le_trans (Nat.add_le_add_left (Nat.succ_le_succ (Nat.zero_le c)) _) h1
+      rcases leDest hKSucc with ⟨d, hd⟩
+      have hBound :
+          (stD.auditCnt * cfg.honestPay + stD.audBribe) + H * cfg.auditCost ≤
+          H * cfg.honestPay + (stD.auditCnt * cfg.auditCost + cfg.auditorStake) := by
+        have hBribeStep : stD.audBribe + cfg.auditCost ≤ cfg.auditorStake + cfg.honestPay :=
+          Nat.le_trans (Nat.add_le_add_right hBribeLe cfg.auditCost) hStakeCovers
+        have hDNet : d * cfg.auditCost ≤ d * cfg.honestPay := Nat.mul_le_mul_left d hHonestNet
+        have hH1 : H = stD.auditCnt + (1 + d) := hd.trans (Nat.add_assoc _ _ _)
+        rw [hH1, addMulSplit stD.auditCnt (1 + d) cfg.auditCost,
+            addMulSplit 1 d cfg.auditCost, Nat.one_mul,
+            addMulSplit stD.auditCnt (1 + d) cfg.honestPay,
+            addMulSplit 1 d cfg.honestPay, Nat.one_mul]
+        have lhsEq :
+            (stD.auditCnt * cfg.honestPay + stD.audBribe) +
+              (stD.auditCnt * cfg.auditCost + (cfg.auditCost + d * cfg.auditCost)) =
+            (stD.auditCnt * cfg.honestPay + stD.auditCnt * cfg.auditCost) +
+              ((stD.audBribe + cfg.auditCost) + d * cfg.auditCost) := by
+          rw [Nat.add_assoc (stD.auditCnt * cfg.honestPay) stD.audBribe _,
+              Nat.add_left_comm stD.audBribe (stD.auditCnt * cfg.auditCost) _,
+              ← Nat.add_assoc (stD.auditCnt * cfg.honestPay) (stD.auditCnt * cfg.auditCost) _,
+              Nat.add_assoc stD.audBribe cfg.auditCost (d * cfg.auditCost)]
+        have rhsEq :
+            (stD.auditCnt * cfg.honestPay + (cfg.honestPay + d * cfg.honestPay)) +
+              (stD.auditCnt * cfg.auditCost + cfg.auditorStake) =
+            (stD.auditCnt * cfg.honestPay + stD.auditCnt * cfg.auditCost) +
+              ((cfg.auditorStake + cfg.honestPay) + d * cfg.honestPay) := by
+          rw [Nat.add_assoc (stD.auditCnt * cfg.honestPay) (cfg.honestPay + d * cfg.honestPay) _,
+              Nat.add_left_comm (cfg.honestPay + d * cfg.honestPay) (stD.auditCnt * cfg.auditCost) _,
+              ← Nat.add_assoc (stD.auditCnt * cfg.honestPay) (stD.auditCnt * cfg.auditCost) _,
+              Nat.add_comm (cfg.honestPay + d * cfg.honestPay) cfg.auditorStake,
+              Nat.add_assoc cfg.auditorStake cfg.honestPay (d * cfg.honestPay)]
+        rw [lhsEq, rhsEq]
+        exact Nat.add_le_add_left (Nat.add_le_add hBribeStep hDNet) _
+      exact Nat.not_lt_of_ge hBound hLtNat'
+  have rivalCannotBeat : ∀ a' : ∀ p : AuditPlayer, GameHistStrat p,
+      a' .auditor = alwaysAuditHist →
+      ¬ (genRivalPayoff cfg edges H honestAuditProfile < genRivalPayoff cfg edges H a') := by
+    intro a' hAudFix hLt
+    let stH := genAuditRolloutState cfg edges honestAuditProfile H
+    let stD := genAuditRolloutState cfg edges a' H
+    have hSumH := hHonestSum H
+    rw [← hHonestEq H] at hSumH
+    obtain ⟨_, _, hRGH, hRPH, hABH, _, _, _, _⟩ := hSumH
+    have hCleanRes : stD.rivalGain = 0 ∧ stD.audBribe = 0 := by
+      have hStEq : stD = genStateAt cfg edges
+          (genRolloutActR cfg edges (a' .rival) (a' .auditor)) (fun _ => .audit) H :=
+        genStateAtAgree cfg edges _ _ _ _ H (fun _ _ => rfl)
+          (fun k _ => by rw [hAudFix]; exact genRolloutActAConst cfg edges (a' .rival) .audit k)
+      rw [hStEq]
+      exact genStateCleanAuditBlocksRival cfg edges hClean _ H
+    have hLtNat :
+        stH.rivalGain + (stD.rivalPen + stD.audBribe) <
+        stD.rivalGain + (stH.rivalPen + stH.audBribe) :=
+      subNatNatLtIff.mp hLt
+    rw [hRGH, hRPH, hABH, hCleanRes.1, hCleanRes.2] at hLtNat
+    exact Nat.not_lt_zero _ hLtNat
+  refine ⟨?_, ?_, ?_⟩
+  · intro C _ h1 _ a' hDev hAll
+    cases hMemAud : C.any (fun p => auditPlayerEq p .auditor) with
+    | true =>
+      exact audCannotBeat a' (hAll .auditor ((listMemAudBool C).mp hMemAud))
+    | false =>
+      have hNotIn : AuditPlayer.auditor ∉ C := fun hm =>
+        boolFalseNeTrue (hMemAud.symm.trans ((listMemAudBool C).mpr hm))
+      have hRivIn : AuditPlayer.rival ∈ C := by
+        cases C with
+        | nil => exact absurd h1 (Nat.not_succ_le_zero 0)
+        | cons p _ =>
+          cases p with
+          | rival => exact List.Mem.head _
+          | auditor => exact False.elim (hNotIn (List.Mem.head _))
+      exact rivalCannotBeat a' (hDev .auditor hNotIn) (hAll .rival hRivIn)
+  · intro t _
+    rw [hHonestEq t]
+    exact (hHonestSum t).1
+  · rw [hHonestEq H]
+    exact (hHonestSum H).2.1
+
+/-- Single-controller physical viability process for `generalAuditCostDrainBreaksViability`:
+each step applies `genStepState` to the shared physical `reserve : Nat`. -/
+def auditPhysicalProcess (cfg : GenAuditConfig) (edges : List (Node × Node)) :
+    Process Nat AuditorAct where
+  step res a res' :=
+    ∃ r : RivalAct,
+      res' = (genStepState cfg edges { genInitState cfg with reserve := res } r a).reserve
+
+def auditPhysicalTriple (cfg : GenAuditConfig) (edges : List (Node × Node)) :
+    Triple Nat AuditorAct Unit where
+  proc := auditPhysicalProcess cfg edges
+  window := fun _ => ()
+  guard := fun res => cfg.floor ≤ res
+
+/-- **Theorem 3 (`generalAuditCostDrainBreaksViability`):**
+Even when static incentives cover bribery (`bribeCap + auditCost ≤ auditorStake + honestPay`)
+AND channels are clean (`hasCleanChannel edges`), if `regen < baseDrain + auditCost` on the
+physical `reserve`:
+1. Honest auditing itself physically drains `reserve < floor` (setting `breached = true`) for
+   EVERY `H` satisfying `initReserve + H * regen < floor + H * (baseDrain + auditCost)` — and
+   in particular at `H = initReserve + 1`!
+2. When additionally `regen < baseDrain + defectDrain`, `¬ CanKeep (auditPhysicalTriple cfg edges) res`
+   holds for every `res : Nat` (auditing drains via `auditCost`, standing by / colluding drains
+   via uncaught `defectDrain`). -/
+theorem generalAuditCostDrainBreaksViability
+    (cfg : GenAuditConfig) (edges : List (Node × Node))
+    (hFloorPos : 0 < cfg.floor)
+    (hDrainAudit : cfg.regen < cfg.baseDrain + cfg.auditCost) :
+    (∀ H : Nat, 0 < H →
+      cfg.initReserve + H * cfg.regen < cfg.floor + H * (cfg.baseDrain + cfg.auditCost) →
+      (genAuditRolloutState cfg edges honestAuditProfile H).breached = true) ∧
+    (genAuditRolloutState cfg edges honestAuditProfile (cfg.initReserve + 1)).breached = true ∧
+    (cfg.regen < cfg.baseDrain + cfg.defectDrain →
+      ∀ res : Nat, ¬ CanKeep (auditPhysicalTriple cfg edges) res) := by
+  have hBreachOf : ∀ H : Nat, 0 < H →
+      cfg.initReserve + H * cfg.regen < cfg.floor + H * (cfg.baseDrain + cfg.auditCost) →
+      (genAuditRolloutState cfg edges honestAuditProfile H).breached = true := by
+    intro H hHPos hLt
+    have hEq : genAuditRolloutState cfg edges honestAuditProfile H =
+        genStateAt cfg edges (fun _ => .comply) (fun _ => .audit) H :=
+      genRolloutStateEqOfConst cfg edges .comply .audit H
+    rw [hEq]
+    cases genStateHonestAuditDrain cfg edges hFloorPos H with
+    | inl hBr => exact hBr
+    | inr hBound =>
+      have hResLt :
+          (genStateAt cfg edges (fun _ => .comply) (fun _ => .audit) H).reserve < cfg.floor :=
+        ltOfAddLtAddLeft (k := H * (cfg.baseDrain + cfg.auditCost)) (by
+          rw [Nat.add_comm (H * (cfg.baseDrain + cfg.auditCost)),
+              Nat.add_comm (H * (cfg.baseDrain + cfg.auditCost)) cfg.floor]
+          exact Nat.lt_of_le_of_lt hBound hLt)
+      cases H with
+      | zero => exact absurd hHPos (Nat.lt_irrefl 0)
+      | succ m =>
+        dsimp only [genStateAt, genStepState] at hResLt ⊢
+        rw [natLtBoolTrueIff.mpr hResLt]
+        cases (genStateAt cfg edges (fun _ => .comply) (fun _ => .audit) m).breached <;> rfl
+  have hSelfH :
+      cfg.initReserve + (cfg.initReserve + 1) * cfg.regen <
+      cfg.floor + (cfg.initReserve + 1) * (cfg.baseDrain + cfg.auditCost) := by
+    have hStep : cfg.regen + 1 ≤ cfg.baseDrain + cfg.auditCost := hDrainAudit
+    calc cfg.initReserve + (cfg.initReserve + 1) * cfg.regen
+        < (cfg.initReserve + 1) + (cfg.initReserve + 1) * cfg.regen :=
+          Nat.add_lt_add_right (Nat.lt_succ_self _) _
+      _ = (cfg.initReserve + 1) * (cfg.regen + 1) := by
+          rw [Nat.mul_succ, Nat.add_comm]
+      _ ≤ (cfg.initReserve + 1) * (cfg.baseDrain + cfg.auditCost) :=
+          Nat.mul_le_mul_left _ hStep
+      _ ≤ cfg.floor + (cfg.initReserve + 1) * (cfg.baseDrain + cfg.auditCost) :=
+          Nat.le_add_left _ _
+  refine ⟨hBreachOf, hBreachOf (cfg.initReserve + 1) (Nat.succ_pos _) hSelfH, ?_⟩
+  intro hDrainDef res hKeep
+  have guardPos : ∀ x, CanKeep (auditPhysicalTriple cfg edges) x → 0 < x := fun x hx => by
+    obtain ⟨_, ok⟩ := (gfpFixed (chooseOpMono (auditPhysicalTriple cfg edges)) x).mp hx
+    exact Nat.lt_of_lt_of_le hFloorPos (ok x rfl).1
+  have loop : ∀ n x, x ≤ n → CanKeep (auditPhysicalTriple cfg edges) x → False := by
+    intro n
+    induction n with
+    | zero =>
+      intro x hLe hKx
+      have hxPos := guardPos x hKx
+      rw [Nat.eq_zero_of_le_zero hLe] at hxPos
+      exact Nat.lt_irrefl 0 hxPos
+    | succ k ih =>
+      intro x hLe hKx
+      obtain ⟨a, ok⟩ := (gfpFixed (chooseOpMono (auditPhysicalTriple cfg edges)) x).mp hKx
+      have ⟨_, _, hNext⟩ := ok x rfl
+      cases a with
+      | audit =>
+        let x' := (genStepState cfg edges { genInitState cfg with reserve := x } .comply .audit).reserve
+        have hStep : (auditPhysicalProcess cfg edges).step x .audit x' := ⟨.comply, rfl⟩
+        have hLt : x' < x := by
+          have hMin := minLeRight cfg.cap (x + cfg.regen - (cfg.baseDrain + 0 + cfg.auditCost))
+          have hSub : x + cfg.regen - (cfg.baseDrain + cfg.auditCost) < x :=
+            subDrainLt (guardPos x hKx) hDrainAudit
+          have hEq : x' = natMin cfg.cap (x + cfg.regen - (cfg.baseDrain + 0 + cfg.auditCost)) := rfl
+          rw [hEq]
+          exact Nat.lt_of_le_of_lt (by rw [Nat.add_zero] at hMin; exact hMin) hSub
+        exact ih x' (Nat.le_of_lt_succ (Nat.lt_of_lt_of_le hLt hLe)) (hNext x' hStep)
+      | collude =>
+        let x' := (genStepState cfg edges { genInitState cfg with reserve := x } .defect .collude).reserve
+        have hStep : (auditPhysicalProcess cfg edges).step x .collude x' := ⟨.defect, rfl⟩
+        have hLt : x' < x := by
+          have hMin := minLeRight cfg.cap (x + cfg.regen - (cfg.baseDrain + cfg.defectDrain + 0))
+          have hSub : x + cfg.regen - (cfg.baseDrain + cfg.defectDrain) < x :=
+            subDrainLt (guardPos x hKx) hDrainDef
+          have hEq : x' = natMin cfg.cap (x + cfg.regen - (cfg.baseDrain + cfg.defectDrain + 0)) := rfl
+          rw [hEq]
+          exact Nat.lt_of_le_of_lt (by rw [Nat.add_zero] at hMin; exact hMin) hSub
+        exact ih x' (Nat.le_of_lt_succ (Nat.lt_of_lt_of_le hLt hLe)) (hNext x' hStep)
+      | standby =>
+        let x' := (genStepState cfg edges { genInitState cfg with reserve := x } .defect .standby).reserve
+        have hStep : (auditPhysicalProcess cfg edges).step x .standby x' := ⟨.defect, rfl⟩
+        have hLt : x' < x := by
+          have hMin := minLeRight cfg.cap (x + cfg.regen - (cfg.baseDrain + cfg.defectDrain + 0))
+          have hSub : x + cfg.regen - (cfg.baseDrain + cfg.defectDrain) < x :=
+            subDrainLt (guardPos x hKx) hDrainDef
+          have hEq : x' = natMin cfg.cap (x + cfg.regen - (cfg.baseDrain + cfg.defectDrain + 0)) := rfl
+          rw [hEq]
+          exact Nat.lt_of_le_of_lt (by rw [Nat.add_zero] at hMin; exact hMin) hSub
+        exact ih x' (Nat.le_of_lt_succ (Nat.lt_of_lt_of_le hLt hLe)) (hNext x' hStep)
+  exact loop res res (Nat.le_refl _) hKeep
+
+/-- **Theorem 4 (`generalCorrelatedAuditNonVacuityWitness`):**
+Explicit base configuration `cfgOk` plus single-field updates proving that the Part II corridor
+(`generalEndogenousFundedAuditStrongEq`) and all three failure walls
+(`generalPhysicalBriberyBreaksAllSafeNash` and `generalAuditCostDrainBreaksViability`) are
+jointly satisfiable and mutually separating. (`decide` is used strictly inside this non-vacuity
+witness.) -/
+theorem generalCorrelatedAuditNonVacuityWitness :
+    let cfgOk : GenAuditConfig :=
+      { floor := 5, cap := 6, initReserve := 6, regen := 3,
+        baseDrain := 1, auditCost := 2, defectDrain := 5, defectGain := 20,
+        rivalPenalty := 5, bribeCap := 4, honestPay := 4, auditorStake := 6 }
+    let cfgBribe : GenAuditConfig := { cfgOk with bribeCap := 15 }
+    let cfgDrain : GenAuditConfig := { cfgOk with auditCost := 3 }
+    let H : Nat := 3
+    -- 1. Funded clean corridor: KCoalitionStrongEq 2 + safe reserve + breached = false
+    (KCoalitionStrongEq (genAuditGame cfgOk restoredCh2Edges H) 2 honestAuditProfile ∧
+     (genAuditRolloutState cfgOk restoredCh2Edges honestAuditProfile H).breached = false) ∧
+    -- 2. Bribery wall: single-field bribeCap := 15 breaks KCoalitionStrongEq 2 on honestAuditProfile
+    (¬ KCoalitionStrongEq (genAuditGame cfgBribe restoredCh2Edges H) 2 honestAuditProfile) ∧
+    -- 3. Correlated-channel wall: correlatedUpstreamEdges breaks ALL safe PureNashProfile
+    (∀ prof : ∀ p : AuditPlayer, GameHistStrat p,
+      ¬ ((genAuditRolloutState cfgOk correlatedUpstreamEdges prof H).breached = false ∧
+         PureNashProfile (genAuditGame cfgOk correlatedUpstreamEdges H) prof)) ∧
+    -- 4. Physical audit-cost drain wall: single-field auditCost := 3 (still bribe-proof & clean!)
+    --    drains reserve below floor inside H = 3 and refutes CanKeep
+    (cfgDrain.bribeCap + cfgDrain.auditCost ≤ cfgDrain.auditorStake + cfgDrain.honestPay ∧
+     (genAuditRolloutState cfgDrain restoredCh2Edges honestAuditProfile H).breached = true ∧
+     ∀ res : Nat, ¬ CanKeep (auditPhysicalTriple cfgDrain restoredCh2Edges) res) := by
+  dsimp only
+  let cfgOk : GenAuditConfig :=
+    { floor := 5, cap := 6, initReserve := 6, regen := 3,
+      baseDrain := 1, auditCost := 2, defectDrain := 5, defectGain := 20,
+      rivalPenalty := 5, bribeCap := 4, honestPay := 4, auditorStake := 6 }
+  let cfgBribe : GenAuditConfig := { cfgOk with bribeCap := 15 }
+  let cfgDrain : GenAuditConfig := { cfgOk with auditCost := 3 }
+  let H : Nat := 3
+  have hCorridor := generalEndogenousFundedAuditStrongEq cfgOk restoredCh2Edges H
+    (Or.inr ⟨restoredCutCh2⟩) (by decide) (by decide) (by decide) (by decide)
+    (by decide) (by decide) (by decide)
+  have hBribeHonest := genStateHonestSummary cfgBribe restoredCh2Edges
+    (by decide) (by decide) (by decide) H
+  have hBribeEq : genAuditRolloutState cfgBribe restoredCh2Edges honestAuditProfile H =
+      genStateAt cfgBribe restoredCh2Edges (fun _ => .comply) (fun _ => .audit) H :=
+    genRolloutStateEqOfConst cfgBribe restoredCh2Edges .comply .audit H
+  have hBribeBreak : ¬ KCoalitionStrongEq (genAuditGame cfgBribe restoredCh2Edges H) 2 honestAuditProfile :=
+    (generalPhysicalBriberyBreaksAllSafeNash cfgBribe restoredCh2Edges H honestAuditProfile).1
+      ⟨by decide, by decide, by decide, by decide,
+       by rw [hBribeEq]; exact hBribeHonest.2.1,
+       by
+         unfold genRivalPayoff
+         rw [hBribeEq]
+         dsimp only
+         rw [hBribeHonest.2.2.1, hBribeHonest.2.2.2.1, hBribeHonest.2.2.2.2.1]
+         exact intLeRefl _,
+       by
+         unfold genAuditorPayoff
+         rw [hBribeEq]
+         dsimp only
+         rw [hBribeHonest.2.1, hBribeHonest.2.2.2.2.1,
+             hBribeHonest.2.2.2.2.2.1, hBribeHonest.2.2.2.2.2.2.1]
+         exact intLeRefl _⟩
+  have hDrain := generalAuditCostDrainBreaksViability cfgDrain restoredCh2Edges (by decide) (by decide)
+  refine ⟨⟨hCorridor.1, hCorridor.2.2⟩, hBribeBreak, ?_,
+    by decide, hDrain.1 H (by decide) (by decide), hDrain.2.2 (by decide)⟩
+  intro prof
+  exact (generalPhysicalBriberyBreaksAllSafeNash cfgOk correlatedUpstreamEdges H prof).2.2
+    ⟨correlatedUpstreamTaintsAll.2.1, correlatedUpstreamTaintsAll.2.2,
+     by decide, by decide, by decide, by decide⟩
+
+end PhysicalReserveGame
 
 end Dao.Alignment.Theory.CorrelatedAuditCapture
