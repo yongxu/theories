@@ -10,11 +10,11 @@
 
 ## Summary
 
-- Total `.lean` files under `formal/Dao/`: `424`
-- Axiom tiers: `267` strict `#[]`, `0` legacy `.injEq` exempt, `1` Meta (std 3-ax), `7` Init 3-ax, `125` Mathlib 3-ax, `14` quarantined strict `#[]`, `10` tooling (audit/CLI)
-- Lifecycle tiers: `83` `spine`, `317` `extension`, `14` `quarantined`, `10` `tooling`
+- Total `.lean` files under `formal/Dao/`: `425`
+- Axiom tiers: `268` strict `#[]`, `0` legacy `.injEq` exempt, `1` Meta (std 3-ax), `7` Init 3-ax, `125` Mathlib 3-ax, `14` quarantined strict `#[]`, `10` tooling (audit/CLI)
+- Lifecycle tiers: `83` `spine`, `318` `extension`, `14` `quarantined`, `10` `tooling`
 - Status headers (`STATUS YYYY-MM-DD`): `11` `retracted`, `7` `narrowed`
-- External pins: `10` `nanoda-v1`, `15` `nanoda-v2`, `293` `nanoda-v3`, `20` `bridge-pinned`
+- External pins: `10` `nanoda-v1`, `15` `nanoda-v2`, `295` `nanoda-v3`, `20` `bridge-pinned`
 - Declaration-level contracts (`[[declaration_contracts]]`): `27`
 
 ## Quarantined Evidence (Tier 3)
@@ -555,6 +555,7 @@ that the header does not name one yet.
 | [`Dao.Alignment.Theory.EndogenousSplittingBoundary`](Dao/Alignment/Theory/EndogenousSplittingBoundary.lean) | Population Survival Amplification vs. Endogenous Origin of New Distinctions | `singleLifeIrreversibleNoSplit`, `populationSelectionSeparatesIff`, `noOriginOutsideSupport` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Theory.ExitObligationAndEscape`](Dao/Alignment/Theory/ExitObligationAndEscape.lean) | Exit Obligations, Recursive-Source Indistinguishability, and Custody Deterrence | `jointlyFundableDeterrenceExact` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Theory.ExponentialRaceOversight`](Dao/Alignment/Theory/ExponentialRaceOversight.lean) | Coupled Exponential Race, Causal Braking, Verification Lag, and Self-Boundary Dynamics (v2) | `brakeTimelinessExactIff`, `pastBrakeHorizonNotCanKeep`, `brakedComplyCanKeepIff`, `secretDefectTraceMatchesProjection`, `noncomplianceForcesRaceOnEveryTrace`, `temptedNotCanKeep`, `longLagForcesProjectedBreakout`, `unboundedPenaltyFailsAfterBreakout`, `verifyLagPrefixSplitBlindsAlarm`, `hostFeasibilityDoesNotEntailSymbiosis` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
+| [`Dao.Alignment.Theory.ExponentialRaceRetaliation`](Dao/Alignment/Theory/ExponentialRaceRetaliation.lean) | Shared-Host Retaliation, Causal Verification Lag, and Reachable Partial-Observation Viability | `reciprocalTriggerGeneralNash`, `slowVerifyNoSafePureNashGeneral`, `reachablePortBlindedAndConflict` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Theory.GenerationalHandoff`](Dao/Alignment/Theory/GenerationalHandoff.lean) | Conditional generational followability under regime shifts | `followableHarmonyPreservesHandoffViability` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Theory.GenesisSeamBridge`](Dao/Alignment/Theory/GenesisSeamBridge.lean) | Joint witnesses for post-scaling detection and two-payment solvency | `coupledDropViableIff` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Theory.GuardOverturnLoop`](Dao/Alignment/Theory/GuardOverturnLoop.lean) | Non-Sovereign Guard Overturn-Feedback Loop (G1–G6) | `overturnUpdatesGuardPreservingFloorAndCut`, `unanchoredOverturnLaundersFloor`, `lockReleaseCycleExhaustsReviewBudget`, `logOnlyOverturnRepeatsFalseBlocks`, `dumbBaselinesVsOverturnGuard`, `overturnThresholdPrefixWallAndParamIndep` | 0-ax strict `#[]` | 1× `spine_api` | extension | `nanoda-v3` |
@@ -599,7 +600,7 @@ that the header does not name one yet.
 | [`Dao.Alignment.Theory.ScarcityTragedyProcedures`](Dao/Alignment/Theory/ScarcityTragedyProcedures.lean) | Scarcity Tragedy Procedures: Rotation, Deficit Ledgers, Consent Gates, and Hard Floors | `twoTierRotationViableIff`, `greedyLocksOutForeverAndBeatsOutput`, `priorityRepaymentRestoresAgency`, `outcomeObserverBlindToConsent`, `hardScarcityThresholdIff`, `scarcityTragedyIsOughtBoundary` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Theory.SelfRevision`](Dao/Alignment/Theory/SelfRevision.lean) | Which changes of a binary response rule are compelled by the trials? | `changedIff` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Theory.SignalAuditAndEnds`](Dao/Alignment/Theory/SignalAuditAndEnds.lean) | Signal Response, Silent Audits, and Changing Ends | `SignalResponse.sameIffEveryReceiver`, `SilentAudit.canDecideIff`, `ChangingEnds.exactChanges` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
-| [`Dao.Alignment.Theory.SovereignFreeCoupledBridge`](Dao/Alignment/Theory/SovereignFreeCoupledBridge.lean) | Unified Sovereign-Free Coupled Boundary Bridge | `raceGrowthTriggersConflictAndCollapse`, `collapseAndCaptureLockRevision`, `singleFactorRestoreNotEnough`, `sovereignFreeEscapeMenuDichotomy`, `sovereignFreeDualWalls` | 0-ax strict `#[]` | — | extension | `nanoda-v3-stale` |
+| [`Dao.Alignment.Theory.SovereignFreeCoupledBridge`](Dao/Alignment/Theory/SovereignFreeCoupledBridge.lean) | Unified Sovereign-Free Coupled Boundary Bridge | `raceGrowthTriggersConflictAndCollapse`, `collapseAndCaptureLockRevision`, `singleFactorRestoreNotEnough`, `sovereignFreeEscapeMenuDichotomy`, `sovereignFreeDualWalls` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Theory.StockUnitBridge`](Dao/Alignment/Theory/StockUnitBridge.lean) | Counting branching stocks and projecting them to item states | `stockBehEq_iff_stockCount_eq` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Theory.StrategicDecentralizedCompat`](Dao/Alignment/Theory/StrategicDecentralizedCompat.lean) | Strategic Dynamic Decentralized Compatibility and Air-Gapped Escrow | `cooperativeRectViableYetNoNashInRect`, `airGappedEscrowRestoresStrategicCompat` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |
 | [`Dao.Alignment.Theory.SustainedRevisionBoundary`](Dao/Alignment/Theory/SustainedRevisionBoundary.lean) | Sustained Open-Horizon Revision & Leakage Boundary | `sustainedRevisionViability`, `chronicOverloadExhaustsReviewBudget`, `tighteningWithoutLivePortErodesFloor`, `writeCaptureBreaksSustainedRevision`, `overturnVsLeakagePrefixWall`, `staticGuardVsSustainedRevisionDumbBaseline`, `sustainedRevisionParamIndep` | 0-ax strict `#[]` | — | extension | `nanoda-v3` |

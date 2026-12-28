@@ -83,11 +83,16 @@ import Dao.Alignment.Theory.OpenCoupledEscrow
 import Dao.Alignment.Theory.MutualNourishment
 import Dao.Alignment.Theory.RevisionAffordabilityUnderDrift
 import Dao.Alignment.Theory.ExponentialRaceOversight
+import Dao.Alignment.Theory.ExponentialRaceRetaliation
 import Dao.Alignment.Theory.OversightGameBoundaries
 import Dao.Alignment.Theory.ConflictVarietyWall
 import Dao.Alignment.Theory.AwarenessCapacityCollapse
 import Dao.Alignment.Theory.EndogenousAndApproxCollapse
 import Dao.Alignment.Theory.DecompositionDiscoveryWall
+import Dao.Alignment.Theory.ReversibleAnarchyRegen
+import Dao.Alignment.Theory.CorrelatedAuditCapture
+import Dao.Alignment.Theory.EndogenousSelfBoundary
+import Dao.Alignment.Theory.SovereignFreeCoupledBridge
 
 -- Alignment Governance (`0`-axiom `Init`-only)
 import Dao.Alignment.Governance.GovState

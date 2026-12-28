@@ -166,6 +166,16 @@
 
 ---
 
+## 6C. 无上位执法者存在动力学（Tier E 扩展簇）
+
+在 `SL1–SL6` 与正交轴 `Class 7–9` 之上，无上位执法者（$P_{\max} = 0, B_K = 0$）条件模型簇统一收拢于 [**`docs/design/SOVEREIGN-FREE-ALIGNMENT-THEORY.zh.md`**](design/SOVEREIGN-FREE-ALIGNMENT-THEORY.zh.md)（不改变 `Spine.lean` 绑定，亦不新增实证 `PASS`）：
+
+- **上游 5 模块（`#[]`）：** [`RevisionAffordabilityUnderDrift`](../formal/Dao/Alignment/Theory/RevisionAffordabilityUnderDrift.lean)（v3 漂移与改制余裕）、[`ExponentialRaceOversight`](../formal/Dao/Alignment/Theory/ExponentialRaceOversight.lean)（v2 指数竞逐与核查/刹车时延）、[`ConflictVarietyWall`](../formal/Dao/Alignment/Theory/ConflictVarietyWall.lean)（冲突变体鸽笼墙）、[`AwarenessCapacityCollapse`](../formal/Dao/Alignment/Theory/AwarenessCapacityCollapse.lean)（滞后反噬与感知容量崩塌）、[`OversightGameBoundaries`](../formal/Dao/Alignment/Theory/OversightGameBoundaries.lean)（K1/K2/K3 有限代数与博弈见证）。
+- **新增 4 模块（`#[]`）：** [`ReversibleAnarchyRegen`](../formal/Dao/Alignment/Theory/ReversibleAnarchyRegen.lean)（聚合状态可逆偏移与再生相界，非 K3 战略挤压）、[`CorrelatedAuditCapture`](../formal/Dao/Alignment/Theory/CorrelatedAuditCapture.lean)（相关双通道致盲、静态账本防俘获与机械抽检对偶）、[`EndogenousSelfBoundary`](../formal/Dao/Alignment/Theory/EndogenousSelfBoundary.lean)（单战略焦点主体结构暴露耦合、搭便车入侵与 RL-01 系谱等价）、[`SovereignFreeCoupledBridge`](../formal/Dao/Alignment/Theory/SovereignFreeCoupledBridge.lean)（共享 `(growthNum, growthDen, initCap)` / `(floor, regen)` 耦合桥、单修无效见证、5 类跨载体逃生菜单与 `T = 1` 联合双墙；`sA.reserve` 与 `sR.base` 为各自独立可变字段）。
+- **边界与交接：** 报复边界模块 [`ExponentialRaceRetaliation`](../formal/Dao/Alignment/Theory/ExponentialRaceRetaliation.lean) 现已合入 `main`（`7ea5c22875` / `16cc359644`），耦合桥 `SovereignFreeCoupledBridge` 仍刻意保持不导入；全部定理均为条件性模型结果，严守 `验 ⊭` / `独 ⊭`，现实世界正向对齐干预 `PASS` 记录仍为 `0`（见 [`docs/LOOP.md`](LOOP.md)）。
+
+---
+
 ## 7. 运行时与治理执行精化边界（含 TCB 声明）
 
 在理论层之外，现役零公理运行时与治理模块（[`GovState`](../formal/Dao/Alignment/Governance/GovState.lean)、[`GovExec`](../formal/Dao/Alignment/Governance/GovExec.lean)、[`GovV5Contract`](../formal/Dao/Alignment/Governance/GovV5Contract.lean)、[`AuditGuard`](../formal/Dao/Alignment/Runtime/AuditGuard.lean)、[`GatedRuntime`](../formal/Dao/Alignment/Runtime/GatedRuntime.lean)、[`VerdictKernel`](../formal/Dao/Alignment/Runtime/VerdictKernel.lean)、[`ExtractorRefinement`](../formal/Dao/Alignment/Runtime/ExtractorRefinement.lean)、[`VerdictWasmModule`](../formal/Dao/Alignment/Runtime/VerdictWasmModule.lean)、[`GovExecWasmModule`](../formal/Dao/Alignment/Runtime/GovExecWasmModule.lean)、[`GovExecRefinement`](../formal/Dao/Alignment/Runtime/GovExecRefinement.lean)、[`ReflectiveCertChecker`](../formal/Dao/Alignment/Runtime/ReflectiveCertChecker.lean)）现已完成四项严格 `#[]` 运行时闭环（对应 `LOOP.md` `L4`）：
