@@ -1,0 +1,1460 @@
+{
+  "created_at_utc": "2026-12-28T05:52:48Z",
+  "domains": [
+    "rfc_text",
+    "json_metadata",
+    "c_source",
+    "go_source",
+    "tabular_csv",
+    "markup_or_prose"
+  ],
+  "items": [
+    {
+      "description": "Structured ASCII internet technical specification prose",
+      "domain": "rfc_text",
+      "id": "S01",
+      "preview_mode": "utf8_text",
+      "provenance": {
+        "fetched_at_utc": "2026-12-28T05:52:48Z",
+        "raw_bytes_read": 94208,
+        "raw_sha256": "5db6adc248807d71d0dd99267ca22db803d51f0f3eae5de18805499c1f11ea6b",
+        "seal_sha256": "b5eac354e04fff8c8f38409d8f165e8533643e1359e9276d35dab34934a18c57",
+        "source_url": "https://www.rfc-editor.org/rfc/rfc9110.txt",
+        "vis_sha256": "79ce6172cdc57e404cc4b14b65b03b9be3553e182da717ea9349d7e867d97a90"
+      },
+      "seal_bytes": 16384,
+      "seal_rel_path": "blocks/S01_seal.bin",
+      "vis_bytes": 8192,
+      "vis_preview": "﻿\n\n\n\nInternet Engineering Task Force (IETF)                  R. Fielding, Ed.\nRequest for Comments: 9110                                         Adobe\nSTD: 97                                               M. Nottingham, Ed.\nObsoletes: 2818, 7230, 7231, 7232, 7233, 7235,                    Fastly\n           7538, 7615, 7694                              J. Reschke, Ed.\nUpdates: 3864                                                 greenbytes\nCategory: Standards Track                                      June 2022\nISSN: 2070-1721\n\n\n                             HTTP Semantics\n\nAbstract\n\n   The Hypertext Transfer Protocol (HTTP) is a stateless application-\n   level protocol for distributed, collaborative, hypertext information\n   systems.  This document describes the overall architecture of HTTP,\n   establishes common terminology, and defines aspects of the protocol\n   that are shared by all versions.  In this definition are core\n   protocol elements, extensibility mechanisms, and the \"http\" and\n   \"https\" Unifor",
+      "vis_rel_path": "blocks/S01_vis.bin",
+      "vis_stats": {
+        "newline_count": 236,
+        "null_byte_count": 0,
+        "printable_ascii_ratio": "8189/8192",
+        "top_bytes": [
+          {
+            "byte": 32,
+            "count": 2251
+          },
+          {
+            "byte": 101,
+            "count": 542
+          },
+          {
+            "byte": 116,
+            "count": 453
+          },
+          {
+            "byte": 46,
+            "count": 435
+          },
+          {
+            "byte": 110,
+            "count": 348
+          },
+          {
+            "byte": 111,
+            "count": 331
+          },
+          {
+            "byte": 105,
+            "count": 330
+          },
+          {
+            "byte": 115,
+            "count": 297
+          }
+        ],
+        "total_bytes": 8192,
+        "unique_bytes": 73
+      }
+    },
+    {
+      "description": "Structured ASCII internet technical specification prose",
+      "domain": "rfc_text",
+      "id": "S02",
+      "preview_mode": "utf8_text",
+      "provenance": {
+        "fetched_at_utc": "2026-12-28T05:52:48Z",
+        "raw_bytes_read": 84477,
+        "raw_sha256": "aeb52adb3279d5f23dae34f68af11bd5cef0a0aff7ffcd014c9ca93c5302cf3e",
+        "seal_sha256": "510c3cef49d1ada655390d6dc7d5fecc6cdaa6705a871b3e4501cdb68d32761f",
+        "source_url": "https://www.rfc-editor.org/rfc/rfc9111.txt",
+        "vis_sha256": "e6096d23e209dc910c57407da974ad4ef8961503d228873cb85fae473d34ea8c"
+      },
+      "seal_bytes": 16384,
+      "seal_rel_path": "blocks/S02_seal.bin",
+      "vis_bytes": 8192,
+      "vis_preview": "﻿\n\n\n\nInternet Engineering Task Force (IETF)                  R. Fielding, Ed.\nRequest for Comments: 9111                                         Adobe\nSTD: 98                                               M. Nottingham, Ed.\nObsoletes: 7234                                                   Fastly\nCategory: Standards Track                                J. Reschke, Ed.\nISSN: 2070-1721                                               greenbytes\n                                                               June 2022\n\n\n                              HTTP Caching\n\nAbstract\n\n   The Hypertext Transfer Protocol (HTTP) is a stateless application-\n   level protocol for distributed, collaborative, hypertext information\n   systems.  This document defines HTTP caches and the associated header\n   fields that control cache behavior or indicate cacheable response\n   messages.\n\n   This document obsoletes RFC 7234.\n\nStatus of This Memo\n\n   This is an Internet Standards Track document.\n\n   This document is a product of the Intern",
+      "vis_rel_path": "blocks/S02_vis.bin",
+      "vis_stats": {
+        "newline_count": 201,
+        "null_byte_count": 0,
+        "printable_ascii_ratio": "8189/8192",
+        "top_bytes": [
+          {
+            "byte": 32,
+            "count": 1937
+          },
+          {
+            "byte": 101,
+            "count": 653
+          },
+          {
+            "byte": 116,
+            "count": 455
+          },
+          {
+            "byte": 115,
+            "count": 400
+          },
+          {
+            "byte": 110,
+            "count": 396
+          },
+          {
+            "byte": 105,
+            "count": 387
+          },
+          {
+            "byte": 111,
+            "count": 371
+          },
+          {
+            "byte": 97,
+            "count": 361
+          }
+        ],
+        "total_bytes": 8192,
+        "unique_bytes": 79
+      }
+    },
+    {
+      "description": "Structured ASCII internet technical specification prose",
+      "domain": "rfc_text",
+      "id": "S03",
+      "preview_mode": "utf8_text",
+      "provenance": {
+        "fetched_at_utc": "2026-12-28T05:52:48Z",
+        "raw_bytes_read": 94208,
+        "raw_sha256": "6dcc1d2b85aad7affd91a660f27ff19e083cb95f9ed11a685cca99c9f872821a",
+        "seal_sha256": "69217f22f35e872fb0e1a3bb572b355e1a7774a3bfd237da2dc3dfb9f9691fc3",
+        "source_url": "https://www.rfc-editor.org/rfc/rfc9114.txt",
+        "vis_sha256": "9d46c95a6de1f19ecd96d995712c84bc90325c673fa0264f9e027f9bb277c218"
+      },
+      "seal_bytes": 16384,
+      "seal_rel_path": "blocks/S03_seal.bin",
+      "vis_bytes": 8192,
+      "vis_preview": "﻿\n\n\n\nInternet Engineering Task Force (IETF)                    M. Bishop, Ed.\nRequest for Comments: 9114                                        Akamai\nCategory: Standards Track                                      June 2022\nISSN: 2070-1721\n\n\n                                 HTTP/3\n\nAbstract\n\n   The QUIC transport protocol has several features that are desirable\n   in a transport for HTTP, such as stream multiplexing, per-stream flow\n   control, and low-latency connection establishment.  This document\n   describes a mapping of HTTP semantics over QUIC.  This document also\n   identifies HTTP/2 features that are subsumed by QUIC and describes\n   how HTTP/2 extensions can be ported to HTTP/3.\n\nStatus of This Memo\n\n   This is an Internet Standards Track document.\n\n   This document is a product of the Internet Engineering Task Force\n   (IETF).  It represents the consensus of the IETF community.  It has\n   received public review and has been approved for publication by the\n   Internet Engineering Steering Group (I",
+      "vis_rel_path": "blocks/S03_vis.bin",
+      "vis_stats": {
+        "newline_count": 206,
+        "null_byte_count": 0,
+        "printable_ascii_ratio": "8189/8192",
+        "top_bytes": [
+          {
+            "byte": 32,
+            "count": 1799
+          },
+          {
+            "byte": 101,
+            "count": 612
+          },
+          {
+            "byte": 116,
+            "count": 424
+          },
+          {
+            "byte": 110,
+            "count": 396
+          },
+          {
+            "byte": 111,
+            "count": 390
+          },
+          {
+            "byte": 105,
+            "count": 370
+          },
+          {
+            "byte": 114,
+            "count": 368
+          },
+          {
+            "byte": 115,
+            "count": 361
+          }
+        ],
+        "total_bytes": 8192,
+        "unique_bytes": 77
+      }
+    },
+    {
+      "description": "Structured ASCII internet technical specification prose",
+      "domain": "rfc_text",
+      "id": "S04",
+      "preview_mode": "utf8_text",
+      "provenance": {
+        "fetched_at_utc": "2026-12-28T05:52:48Z",
+        "raw_bytes_read": 94208,
+        "raw_sha256": "26db3f6c1101cb0e59a4ab663053a561804bfc1c556623d4b392cf68616ca4a9",
+        "seal_sha256": "d5b79ab01cf7bfaea70626853570b5e0768ae9f7b2e379ea08ace465b4d045a3",
+        "source_url": "https://www.rfc-editor.org/rfc/rfc9000.txt",
+        "vis_sha256": "b2bd54b5ba98c633725992837d43c06ea1f10570b57e22d110c8a42451b43bdb"
+      },
+      "seal_bytes": 16384,
+      "seal_rel_path": "blocks/S04_seal.bin",
+      "vis_bytes": 8192,
+      "vis_preview": "﻿\n\n\n\nInternet Engineering Task Force (IETF)                   J. Iyengar, Ed.\nRequest for Comments: 9000                                        Fastly\nCategory: Standards Track                                M. Thomson, Ed.\nISSN: 2070-1721                                                  Mozilla\n                                                                May 2021\n\n\n           QUIC: A UDP-Based Multiplexed and Secure Transport\n\nAbstract\n\n   This document defines the core of the QUIC transport protocol.  QUIC\n   provides applications with flow-controlled streams for structured\n   communication, low-latency connection establishment, and network path\n   migration.  QUIC includes security measures that ensure\n   confidentiality, integrity, and availability in a range of deployment\n   circumstances.  Accompanying documents describe the integration of\n   TLS for key negotiation, loss detection, and an exemplary congestion\n   control algorithm.\n\nStatus of This Memo\n\n   This is an Internet Standards Track docume",
+      "vis_rel_path": "blocks/S04_vis.bin",
+      "vis_stats": {
+        "newline_count": 216,
+        "null_byte_count": 0,
+        "printable_ascii_ratio": "8189/8192",
+        "top_bytes": [
+          {
+            "byte": 32,
+            "count": 2039
+          },
+          {
+            "byte": 101,
+            "count": 490
+          },
+          {
+            "byte": 110,
+            "count": 421
+          },
+          {
+            "byte": 116,
+            "count": 409
+          },
+          {
+            "byte": 46,
+            "count": 379
+          },
+          {
+            "byte": 97,
+            "count": 360
+          },
+          {
+            "byte": 105,
+            "count": 356
+          },
+          {
+            "byte": 111,
+            "count": 340
+          }
+        ],
+        "total_bytes": 8192,
+        "unique_bytes": 75
+      }
+    },
+    {
+      "description": "Real-world nested JSON package release metadata record",
+      "domain": "json_metadata",
+      "id": "S05",
+      "preview_mode": "utf8_text",
+      "provenance": {
+        "fetched_at_utc": "2026-12-28T05:52:48Z",
+        "raw_bytes_read": 94208,
+        "raw_sha256": "ea9de202e1f1202c539c951de041a56ab7861c9a664adbd3a8b029b594975ec4",
+        "seal_sha256": "623ad29424807fbfbb4c34b6c1280a520ad4fd08eff08515c3e42814e271d0d2",
+        "source_url": "https://pypi.org/pypi/numpy/json",
+        "vis_sha256": "3cba2393d37977e9eb65c23fe51ed3e150151699d3366c578caa5634f3ff58ef"
+      },
+      "seal_bytes": 16384,
+      "seal_rel_path": "blocks/S05_seal.bin",
+      "vis_bytes": 8192,
+      "vis_preview": "{\"info\":{\"author\":\"Travis E. Oliphant et al.\",\"author_email\":null,\"bugtrack_url\":null,\"classifiers\":[\"Development Status :: 5 - Production/Stable\",\"Intended Audience :: Developers\",\"Intended Audience :: Science/Research\",\"Operating System :: MacOS\",\"Operating System :: Microsoft :: Windows\",\"Operating System :: POSIX\",\"Operating System :: Unix\",\"Programming Language :: C\",\"Programming Language :: Python\",\"Programming Language :: Python :: 3\",\"Programming Language :: Python :: 3 :: Only\",\"Programming Language :: Python :: 3.12\",\"Programming Language :: Python :: 3.13\",\"Programming Language :: Python :: 3.14\",\"Programming Language :: Python :: 3.15\",\"Programming Language :: Python :: Implementation :: CPython\",\"Topic :: Scientific/Engineering\",\"Topic :: Software Development\",\"Typing :: Typed\"],\"description\":\"<h1 align=\\\"center\\\">\\n<img src=\\\"https://raw.githubusercontent.com/numpy/numpy/main/branding/logo/primary/numpylogo.svg\\\" width=\\\"300\\\">\\n</h1><br>\\n\\n\\n[![Powered by NumFOCUS](https://img.shields.io/badge",
+      "vis_rel_path": "blocks/S05_vis.bin",
+      "vis_stats": {
+        "newline_count": 0,
+        "null_byte_count": 0,
+        "printable_ascii_ratio": "8183/8192",
+        "top_bytes": [
+          {
+            "byte": 110,
+            "count": 479
+          },
+          {
+            "byte": 101,
+            "count": 472
+          },
+          {
+            "byte": 32,
+            "count": 459
+          },
+          {
+            "byte": 116,
+            "count": 415
+          },
+          {
+            "byte": 111,
+            "count": 403
+          },
+          {
+            "byte": 97,
+            "count": 358
+          },
+          {
+            "byte": 34,
+            "count": 341
+          },
+          {
+            "byte": 105,
+            "count": 328
+          }
+        ],
+        "total_bytes": 8192,
+        "unique_bytes": 89
+      }
+    },
+    {
+      "description": "Real-world nested JSON package release metadata record",
+      "domain": "json_metadata",
+      "id": "S06",
+      "preview_mode": "utf8_text",
+      "provenance": {
+        "fetched_at_utc": "2026-12-28T05:52:48Z",
+        "raw_bytes_read": 94208,
+        "raw_sha256": "804f7e37bb05a202bd8d6e2c02c03cfff1263b31c2f549d3c7e6978102d4d473",
+        "seal_sha256": "d8fbdc66a6466bbf2e74f29470117f01b87abd5810b61e84ee8fbf409dc252b3",
+        "source_url": "https://pypi.org/pypi/scipy/json",
+        "vis_sha256": "214510ba26a9c060f999b2847c4cb5c235ac935fcb6cc1140c51829905b2ad29"
+      },
+      "seal_bytes": 16384,
+      "seal_rel_path": "blocks/S06_seal.bin",
+      "vis_bytes": 8192,
+      "vis_preview": "{\"info\":{\"author\":null,\"author_email\":null,\"bugtrack_url\":null,\"classifiers\":[\"Development Status :: 5 - Production/Stable\",\"Intended Audience :: Developers\",\"Intended Audience :: Science/Research\",\"License :: OSI Approved :: BSD License\",\"Operating System :: MacOS\",\"Operating System :: Microsoft :: Windows\",\"Operating System :: POSIX\",\"Operating System :: POSIX :: Linux\",\"Operating System :: Unix\",\"Programming Language :: C\",\"Programming Language :: Python\",\"Programming Language :: Python :: 3\",\"Programming Language :: Python :: 3.12\",\"Programming Language :: Python :: 3.13\",\"Programming Language :: Python :: 3.14\",\"Programming Language :: Python :: 3.15\",\"Topic :: Scientific/Engineering\",\"Topic :: Software Development :: Libraries\"],\"description\":\".. image:: https://raw.githubusercontent.com/scipy/scipy/main/doc/source/_static/logo.svg\\n  :target: https://scipy.org\\n  :width: 110\\n  :height: 110\\n  :align: left\\n\\n.. image:: https://img.shields.io/badge/powered%20by-NumFOCUS-orange.svg?style=flat&colorA=E15",
+      "vis_rel_path": "blocks/S06_vis.bin",
+      "vis_stats": {
+        "newline_count": 0,
+        "null_byte_count": 0,
+        "printable_ascii_ratio": "4093/4096",
+        "top_bytes": [
+          {
+            "byte": 32,
+            "count": 1419
+          },
+          {
+            "byte": 110,
+            "count": 463
+          },
+          {
+            "byte": 116,
+            "count": 439
+          },
+          {
+            "byte": 101,
+            "count": 435
+          },
+          {
+            "byte": 105,
+            "count": 433
+          },
+          {
+            "byte": 111,
+            "count": 406
+          },
+          {
+            "byte": 115,
+            "count": 333
+          },
+          {
+            "byte": 114,
+            "count": 303
+          }
+        ],
+        "total_bytes": 8192,
+        "unique_bytes": 88
+      }
+    },
+    {
+      "description": "Real-world nested JSON package release metadata record",
+      "domain": "json_metadata",
+      "id": "S07",
+      "preview_mode": "utf8_text",
+      "provenance": {
+        "fetched_at_utc": "2026-12-28T05:52:48Z",
+        "raw_bytes_read": 94208,
+        "raw_sha256": "c9c27ef251a760146c58c7ebcf11a8b4a2f20e9c9c9fc07aa710e0dc5b818e12",
+        "seal_sha256": "d2000b12e185603a6f9fd3dff74564d6da918b0f984dcf8b6ceea610d61238b3",
+        "source_url": "https://pypi.org/pypi/pandas/json",
+        "vis_sha256": "6f5d09eb2afe232986d21f9271a091244765690ab8c7e93535bd46486d4fe05a"
+      },
+      "seal_bytes": 16384,
+      "seal_rel_path": "blocks/S07_seal.bin",
+      "vis_bytes": 8192,
+      "vis_preview": "{\"info\":{\"author\":null,\"author_email\":\"The Pandas Development Team <pandas-dev@python.org>\",\"bugtrack_url\":null,\"classifiers\":[\"Development Status :: 5 - Production/Stable\",\"Environment :: Console\",\"Intended Audience :: Science/Research\",\"Operating System :: OS Independent\",\"Programming Language :: Cython\",\"Programming Language :: Python\",\"Programming Language :: Python :: 3\",\"Programming Language :: Python :: 3 :: Only\",\"Programming Language :: Python :: 3.11\",\"Programming Language :: Python :: 3.12\",\"Programming Language :: Python :: 3.13\",\"Programming Language :: Python :: 3.14\",\"Programming Language :: Python :: 3.15\",\"Topic :: Scientific/Engineering\"],\"description\":\"<picture align=\\\"center\\\">\\n  <source media=\\\"(prefers-color-scheme: dark)\\\" srcset=\\\"https://pandas.pydata.org/static/img/pandas_white.svg\\\">\\n  <img alt=\\\"Pandas Logo\\\" src=\\\"https://pandas.pydata.org/static/img/pandas.svg\\\">\\n</picture>\\n\\n-----------------\\n\\n# pandas: A Powerful Python Data Analysis Toolkit\\n\\n| | |\\n| --- | --- |\\n| Tes",
+      "vis_rel_path": "blocks/S07_vis.bin",
+      "vis_stats": {
+        "newline_count": 0,
+        "null_byte_count": 0,
+        "printable_ascii_ratio": "1/1",
+        "top_bytes": [
+          {
+            "byte": 32,
+            "count": 653
+          },
+          {
+            "byte": 97,
+            "count": 608
+          },
+          {
+            "byte": 110,
+            "count": 560
+          },
+          {
+            "byte": 101,
+            "count": 516
+          },
+          {
+            "byte": 116,
+            "count": 503
+          },
+          {
+            "byte": 115,
+            "count": 453
+          },
+          {
+            "byte": 105,
+            "count": 385
+          },
+          {
+            "byte": 111,
+            "count": 376
+          }
+        ],
+        "total_bytes": 8192,
+        "unique_bytes": 82
+      }
+    },
+    {
+      "description": "Real-world nested JSON package release metadata record",
+      "domain": "json_metadata",
+      "id": "S08",
+      "preview_mode": "utf8_text",
+      "provenance": {
+        "fetched_at_utc": "2026-12-28T05:52:48Z",
+        "raw_bytes_read": 94208,
+        "raw_sha256": "ad5831367c05bb5e1d30964248b2cd78a4b0cab258460fbf05eee34778274ebb",
+        "seal_sha256": "f46fb6c9cc83d36ea95ff109013e0e7fc0f772315d0149c117bdc2609a59658a",
+        "source_url": "https://pypi.org/pypi/pytest/json",
+        "vis_sha256": "94d3ac7634fdd42453d78fad1ad13ca157167ec087fbb16c623346404abf1c1c"
+      },
+      "seal_bytes": 16384,
+      "seal_rel_path": "blocks/S08_seal.bin",
+      "vis_bytes": 8192,
+      "vis_preview": "{\"info\":{\"author\":\"Brianna Laugher, Bruno Oliveira, Floris Bruynooghe, Freya Bruhin, Holger Krekel, Others (See AUTHORS), Ronny Pfannschmidt\",\"author_email\":null,\"bugtrack_url\":null,\"classifiers\":[\"Development Status :: 6 - Mature\",\"Intended Audience :: Developers\",\"Operating System :: MacOS\",\"Operating System :: Microsoft :: Windows\",\"Operating System :: POSIX\",\"Operating System :: Unix\",\"Programming Language :: Python :: 3 :: Only\",\"Programming Language :: Python :: 3.10\",\"Programming Language :: Python :: 3.11\",\"Programming Language :: Python :: 3.12\",\"Programming Language :: Python :: 3.13\",\"Programming Language :: Python :: 3.14\",\"Programming Language :: Python :: 3.15\",\"Topic :: Software Development :: Libraries\",\"Topic :: Software Development :: Testing\",\"Topic :: Utilities\"],\"description\":\".. image:: https://github.com/pytest-dev/pytest/raw/main/doc/en/img/pytest_logo_curves.svg\\n   :target: https://docs.pytest.org/en/stable/\\n   :align: center\\n   :height: 200\\n   :alt: pytest\\n\\n\\n------\\n\\n.. image",
+      "vis_rel_path": "blocks/S08_vis.bin",
+      "vis_stats": {
+        "newline_count": 0,
+        "null_byte_count": 0,
+        "printable_ascii_ratio": "1/1",
+        "top_bytes": [
+          {
+            "byte": 32,
+            "count": 706
+          },
+          {
+            "byte": 116,
+            "count": 651
+          },
+          {
+            "byte": 101,
+            "count": 632
+          },
+          {
+            "byte": 110,
+            "count": 457
+          },
+          {
+            "byte": 115,
+            "count": 433
+          },
+          {
+            "byte": 111,
+            "count": 339
+          },
+          {
+            "byte": 97,
+            "count": 326
+          },
+          {
+            "byte": 105,
+            "count": 307
+          }
+        ],
+        "total_bytes": 8192,
+        "unique_bytes": 86
+      }
+    },
+    {
+      "description": "Production systems C source code with headers and comments",
+      "domain": "c_source",
+      "id": "S09",
+      "preview_mode": "utf8_text",
+      "provenance": {
+        "fetched_at_utc": "2026-12-28T05:52:48Z",
+        "raw_bytes_read": 94208,
+        "raw_sha256": "015dccf6939cdad3a30b24c66584ca2abf19f97f1fb57ab1c0fd14b8cb885ebd",
+        "seal_sha256": "7bd66aefa20d3c4ceffc2ff460ea47ccd35bf2c528e820854f187411a386b01e",
+        "source_url": "https://raw.githubusercontent.com/sqlite/sqlite/master/src/btree.c",
+        "vis_sha256": "57d2adc750066d686ffc8e4727e002b8053ad91202fd9f880588db08e58ef059"
+      },
+      "seal_bytes": 16384,
+      "seal_rel_path": "blocks/S09_seal.bin",
+      "vis_bytes": 8192,
+      "vis_preview": "/*\n** 2004 April 6\n**\n** The author disclaims copyright to this source code.  In place of\n** a legal notice, here is a blessing:\n**\n**    May you do good and not evil.\n**    May you find forgiveness for yourself and forgive others.\n**    May you share freely, never taking more than you give.\n**\n*************************************************************************\n** This file implements an external (disk-based) database using BTrees.\n** See the header comment on \"btreeInt.h\" for additional information.\n** Including a description of file format and an overview of operation.\n*/\n#include \"btreeInt.h\"\n\n/*\n** Suppress false-positive compiler warnings from GCC.  Warnings are\n** re-enabled at the bottom of this source file.\n*/\n#if defined(__GNUC__) && __GNUC__>=11\n# pragma GCC diagnostic push\n# pragma GCC diagnostic ignored \"-Wstringop-overread\"\n# pragma GCC diagnostic ignored \"-Wstringop-overflow\"\n#endif\n\n/*\n** The header string that appears at the beginning of every\n** SQLite database.\n*/\nstatic const char zMa",
+      "vis_rel_path": "blocks/S09_vis.bin",
+      "vis_stats": {
+        "newline_count": 248,
+        "null_byte_count": 0,
+        "printable_ascii_ratio": "1/1",
+        "top_bytes": [
+          {
+            "byte": 32,
+            "count": 1200
+          },
+          {
+            "byte": 101,
+            "count": 678
+          },
+          {
+            "byte": 116,
+            "count": 417
+          },
+          {
+            "byte": 97,
+            "count": 388
+          },
+          {
+            "byte": 105,
+            "count": 338
+          },
+          {
+            "byte": 111,
+            "count": 317
+          },
+          {
+            "byte": 42,
+            "count": 316
+          },
+          {
+            "byte": 114,
+            "count": 286
+          }
+        ],
+        "total_bytes": 8192,
+        "unique_bytes": 86
+      }
+    },
+    {
+      "description": "Production systems C source code with headers and comments",
+      "domain": "c_source",
+      "id": "S10",
+      "preview_mode": "utf8_text",
+      "provenance": {
+        "fetched_at_utc": "2026-12-28T05:52:48Z",
+        "raw_bytes_read": 94208,
+        "raw_sha256": "d7da0a6e8a0516cf03626eda5dad47b57fed7ab19fdf770b6ec81fad3e697012",
+        "seal_sha256": "3389176fff6091e6d597fae6dd7f47b8f2e689dd80c64a50c5c9c614fb629364",
+        "source_url": "https://raw.githubusercontent.com/sqlite/sqlite/master/src/vdbe.c",
+        "vis_sha256": "abdea91429a3c73a8e34409202e936d41c03571f8638dd30bc4385931a2feb66"
+      },
+      "seal_bytes": 16384,
+      "seal_rel_path": "blocks/S10_seal.bin",
+      "vis_bytes": 8192,
+      "vis_preview": "/*\n** 2001 September 15\n**\n** The author disclaims copyright to this source code.  In place of\n** a legal notice, here is a blessing:\n**\n**    May you do good and not evil.\n**    May you find forgiveness for yourself and forgive others.\n**    May you share freely, never taking more than you give.\n**\n*************************************************************************\n** The code in this file implements the function that runs the\n** bytecode of a prepared statement.\n**\n** Various scripts scan this source file in order to generate HTML\n** documentation, headers files, or other derived files.  The formatting\n** of the code in this file is, therefore, important.  See other comments\n** in this file for details.  If in doubt, do not deviate from existing\n** commenting and indentation practices when changing or adding code.\n*/\n#include \"sqliteInt.h\"\n#include \"vdbeInt.h\"\n\n/*\n** High-resolution hardware timer used for debugging and testing only.\n*/\n#if defined(VDBE_PROFILE)  \\\n || defined(SQLITE_PERFORMANCE_TRACE",
+      "vis_rel_path": "blocks/S10_vis.bin",
+      "vis_stats": {
+        "newline_count": 212,
+        "null_byte_count": 0,
+        "printable_ascii_ratio": "1/1",
+        "top_bytes": [
+          {
+            "byte": 32,
+            "count": 1385
+          },
+          {
+            "byte": 101,
+            "count": 658
+          },
+          {
+            "byte": 116,
+            "count": 447
+          },
+          {
+            "byte": 105,
+            "count": 412
+          },
+          {
+            "byte": 111,
+            "count": 370
+          },
+          {
+            "byte": 110,
+            "count": 357
+          },
+          {
+            "byte": 114,
+            "count": 352
+          },
+          {
+            "byte": 97,
+            "count": 351
+          }
+        ],
+        "total_bytes": 8192,
+        "unique_bytes": 86
+      }
+    },
+    {
+      "description": "Production systems C source code with headers and comments",
+      "domain": "c_source",
+      "id": "S11",
+      "preview_mode": "utf8_text",
+      "provenance": {
+        "fetched_at_utc": "2026-12-28T05:52:48Z",
+        "raw_bytes_read": 94208,
+        "raw_sha256": "0f9a9a6860a1027b6cbf1a74826f244f2336f181d901c4a37a722902ec466e2d",
+        "seal_sha256": "02b19c6c1e3e51da489342d3a9b7840f1c6646433a01ffffbf2b48190ae3e9e9",
+        "source_url": "https://raw.githubusercontent.com/redis/redis/unstable/src/server.c",
+        "vis_sha256": "6532d3fdd59a5f7e4119b8dcad0bebe39452b285ed5e83d75b48e23ece0a2c04"
+      },
+      "seal_bytes": 16384,
+      "seal_rel_path": "blocks/S11_seal.bin",
+      "vis_bytes": 8192,
+      "vis_preview": "/*\n * Copyright (c) 2009-Present, Redis Ltd.\n * All rights reserved.\n *\n * Copyright (c) 2024-present, Valkey contributors.\n * All rights reserved.\n *\n * Licensed under your choice of (a) the Redis Source Available License 2.0\n * (RSALv2); or (b) the Server Side Public License v1 (SSPLv1); or (c) the\n * GNU Affero General Public License v3 (AGPLv3).\n *\n * Portions of this file are available under BSD3 terms; see REDISCONTRIBUTIONS for more information.\n */\n\n#include \"server.h\"\n#include \"monotonic.h\"\n#include \"cluster.h\"\n#include \"cluster_slot_stats.h\"\n#include \"slowlog.h\"\n#include \"bio.h\"\n#include \"latency.h\"\n#include \"atomicvar.h\"\n#include \"mt19937-64.h\"\n#include \"functions.h\"\n#include \"hdr_histogram.h\"\n#include \"syscheck.h\"\n#include \"threads_mngr.h\"\n#include \"fmtargs.h\"\n#include \"mstr.h\"\n#include \"ebuckets.h\"\n#include \"cluster_asm.h\"\n#include \"fwtree.h\"\n#include \"estore.h\"\n#include \"chk.h\"\n#include \"fast_float_strtod.h\"\n#include \"bitroar.h\"\n\n#include <time.h>\n#include <signal.h>\n#include <sys/wait.h>\n#inclu",
+      "vis_rel_path": "blocks/S11_vis.bin",
+      "vis_stats": {
+        "newline_count": 247,
+        "null_byte_count": 0,
+        "printable_ascii_ratio": "1/1",
+        "top_bytes": [
+          {
+            "byte": 32,
+            "count": 1318
+          },
+          {
+            "byte": 101,
+            "count": 548
+          },
+          {
+            "byte": 116,
+            "count": 398
+          },
+          {
+            "byte": 115,
+            "count": 358
+          },
+          {
+            "byte": 105,
+            "count": 352
+          },
+          {
+            "byte": 114,
+            "count": 334
+          },
+          {
+            "byte": 110,
+            "count": 309
+          },
+          {
+            "byte": 111,
+            "count": 297
+          }
+        ],
+        "total_bytes": 8192,
+        "unique_bytes": 86
+      }
+    },
+    {
+      "description": "Production systems C source code with headers and comments",
+      "domain": "c_source",
+      "id": "S12",
+      "preview_mode": "utf8_text",
+      "provenance": {
+        "fetched_at_utc": "2026-12-28T05:52:48Z",
+        "raw_bytes_read": 80903,
+        "raw_sha256": "097fa4d48a2a504ea622ca19c2a5db076e110a65e61c2965cdf4af76a2ae38a8",
+        "seal_sha256": "51b4de6c912969cac59b35ca5ea549044e59e848f990bf476b82da9d659fa1e6",
+        "source_url": "https://raw.githubusercontent.com/git/git/master/builtin/log.c",
+        "vis_sha256": "a7fa2ee529c2621ecebaf3dbf1dce264192827c5f33caab84f9ebcb3673bad19"
+      },
+      "seal_bytes": 16384,
+      "seal_rel_path": "blocks/S12_seal.bin",
+      "vis_bytes": 8192,
+      "vis_preview": "/*\n * Builtin \"git log\" and related commands (show, whatchanged)\n *\n * (C) Copyright 2006 Linus Torvalds\n *\t\t 2006 Junio Hamano\n */\n\n#define USE_THE_REPOSITORY_VARIABLE\n\n#include \"builtin.h\"\n#include \"abspath.h\"\n#include \"config.h\"\n#include \"environment.h\"\n#include \"gettext.h\"\n#include \"hex.h\"\n#include \"refs.h\"\n#include \"object-name.h\"\n#include \"odb.h\"\n#include \"odb/streaming.h\"\n#include \"pager.h\"\n#include \"color.h\"\n#include \"commit.h\"\n#include \"diff.h\"\n#include \"diffcore.h\"\n#include \"diff-merges.h\"\n#include \"revision.h\"\n#include \"log-tree.h\"\n#include \"oid-array.h\"\n#include \"oidset.h\"\n#include \"tag.h\"\n#include \"reflog-walk.h\"\n#include \"patch-ids.h\"\n#include \"path.h\"\n#include \"shortlog.h\"\n#include \"remote.h\"\n#include \"string-list.h\"\n#include \"parse-options.h\"\n#include \"line-log.h\"\n#include \"branch.h\"\n#include \"version.h\"\n#include \"mailmap.h\"\n#include \"progress.h\"\n#include \"commit-slab.h\"\n#include \"advice.h\"\n#include \"utf8.h\"\n\n#include \"commit-reach.h\"\n#include \"promisor-remote.h\"\n#include \"range-diff.h\"\n#inclu",
+      "vis_rel_path": "blocks/S12_vis.bin",
+      "vis_stats": {
+        "newline_count": 297,
+        "null_byte_count": 0,
+        "printable_ascii_ratio": "1/1",
+        "top_bytes": [
+          {
+            "byte": 101,
+            "count": 578
+          },
+          {
+            "byte": 32,
+            "count": 576
+          },
+          {
+            "byte": 116,
+            "count": 528
+          },
+          {
+            "byte": 105,
+            "count": 428
+          },
+          {
+            "byte": 95,
+            "count": 361
+          },
+          {
+            "byte": 114,
+            "count": 355
+          },
+          {
+            "byte": 99,
+            "count": 343
+          },
+          {
+            "byte": 97,
+            "count": 332
+          }
+        ],
+        "total_bytes": 8192,
+        "unique_bytes": 88
+      }
+    },
+    {
+      "description": "Production Go standard library or compiler source code",
+      "domain": "go_source",
+      "id": "S13",
+      "preview_mode": "utf8_text",
+      "provenance": {
+        "fetched_at_utc": "2026-12-28T05:52:48Z",
+        "raw_bytes_read": 94208,
+        "raw_sha256": "8fbb617f3bcfb23e0a112b98783d6eef5fb47ce046e6bfb961c95164fcbea4ae",
+        "seal_sha256": "d20a87c8b4949bc793d104ea7c9547a48e8cd9db91f2feeea29c68cce550b7f5",
+        "source_url": "https://raw.githubusercontent.com/golang/go/master/src/net/http/server.go",
+        "vis_sha256": "7426159c1e0d389d6e447c7812538648be4a325e124d4cd92c3b3069acb14b87"
+      },
+      "seal_bytes": 16384,
+      "seal_rel_path": "blocks/S13_seal.bin",
+      "vis_bytes": 8192,
+      "vis_preview": "// Copyright 2009 The Go Authors. All rights reserved.\n// Use of this source code is governed by a BSD-style\n// license that can be found in the LICENSE file.\n\n// HTTP server. See RFC 7230 through 7235.\n\npackage http\n\nimport (\n\t\"bufio\"\n\t\"bytes\"\n\t\"context\"\n\t\"crypto/tls\"\n\t\"errors\"\n\t\"fmt\"\n\t\"internal/godebug\"\n\t\"io\"\n\t\"log\"\n\t\"maps\"\n\t\"math/rand/v2\"\n\t\"mime/multipart\"\n\t\"net\"\n\t\"net/http/internal\"\n\t\"net/textproto\"\n\t\"net/url\"\n\turlpkg \"net/url\"\n\t\"path\"\n\t\"runtime\"\n\t\"slices\"\n\t\"strconv\"\n\t\"strings\"\n\t\"sync\"\n\t\"sync/atomic\"\n\t\"time\"\n\t_ \"unsafe\" // for linkname\n\n\t\"golang.org/x/net/http/httpguts\"\n)\n\n// Errors used by the HTTP server.\nvar (\n\t// ErrBodyNotAllowed is returned by ResponseWriter.Write calls\n\t// when the HTTP method or response code does not permit a\n\t// body.\n\tErrBodyNotAllowed = internal.ErrBodyNotAllowed\n\n\t// ErrHijacked is returned by ResponseWriter.Write calls when\n\t// the underlying connection has been hijacked using the\n\t// Hijacker interface. A zero-byte write on a hijacked\n\t// connection will return ErrHijacked ",
+      "vis_rel_path": "blocks/S13_vis.bin",
+      "vis_stats": {
+        "newline_count": 211,
+        "null_byte_count": 0,
+        "printable_ascii_ratio": "1/1",
+        "top_bytes": [
+          {
+            "byte": 32,
+            "count": 1097
+          },
+          {
+            "byte": 101,
+            "count": 897
+          },
+          {
+            "byte": 116,
+            "count": 597
+          },
+          {
+            "byte": 114,
+            "count": 499
+          },
+          {
+            "byte": 97,
+            "count": 386
+          },
+          {
+            "byte": 110,
+            "count": 382
+          },
+          {
+            "byte": 115,
+            "count": 371
+          },
+          {
+            "byte": 111,
+            "count": 354
+          }
+        ],
+        "total_bytes": 8192,
+        "unique_bytes": 73
+      }
+    },
+    {
+      "description": "Production Go standard library or compiler source code",
+      "domain": "go_source",
+      "id": "S14",
+      "preview_mode": "utf8_text",
+      "provenance": {
+        "fetched_at_utc": "2026-12-28T05:52:48Z",
+        "raw_bytes_read": 36597,
+        "raw_sha256": "27b5bdccdec4b5b73f9481ae1c02b376d6f5965e6a4ccc7f2d41e33d2d96ec58",
+        "seal_sha256": "06fe00a66c4546083e759d3681da8f25b35478d727df7e9507a985a422436ca6",
+        "source_url": "https://raw.githubusercontent.com/golang/go/master/src/encoding/json/decode.go",
+        "vis_sha256": "a3b286e03e4749661046e94e5ac6322c998cf69af2e3dccbf4aeebfc2d6584b8"
+      },
+      "seal_bytes": 16384,
+      "seal_rel_path": "blocks/S14_seal.bin",
+      "vis_bytes": 8192,
+      "vis_preview": "// Copyright 2010 The Go Authors. All rights reserved.\n// Use of this source code is governed by a BSD-style\n// license that can be found in the LICENSE file.\n\n// Represents JSON data structure using native Go types: booleans, floats,\n// strings, arrays, and maps.\n\n//go:build !goexperiment.jsonv2\n\npackage json\n\nimport (\n\t\"encoding\"\n\t\"encoding/base64\"\n\t\"fmt\"\n\t\"reflect\"\n\t\"strconv\"\n\t\"strings\"\n\t\"unicode\"\n\t\"unicode/utf16\"\n\t\"unicode/utf8\"\n)\n\n// Unmarshal parses the JSON-encoded data and stores the result\n// in the value pointed to by v. If v is nil or not a pointer,\n// Unmarshal returns an [InvalidUnmarshalError].\n//\n// Unmarshal uses the inverse of the encodings that\n// [Marshal] uses, allocating maps, slices, and pointers as necessary,\n// with the following additional rules:\n//\n// To unmarshal JSON into a pointer, Unmarshal first handles the case of\n// the JSON being the JSON literal null. In that case, Unmarshal sets\n// the pointer to nil. Otherwise, Unmarshal unmarshals the JSON into\n// the value pointed at by ",
+      "vis_rel_path": "blocks/S14_vis.bin",
+      "vis_stats": {
+        "newline_count": 212,
+        "null_byte_count": 0,
+        "printable_ascii_ratio": "4093/4096",
+        "top_bytes": [
+          {
+            "byte": 32,
+            "count": 1185
+          },
+          {
+            "byte": 101,
+            "count": 683
+          },
+          {
+            "byte": 114,
+            "count": 519
+          },
+          {
+            "byte": 97,
+            "count": 506
+          },
+          {
+            "byte": 116,
+            "count": 492
+          },
+          {
+            "byte": 110,
+            "count": 462
+          },
+          {
+            "byte": 115,
+            "count": 362
+          },
+          {
+            "byte": 111,
+            "count": 322
+          }
+        ],
+        "total_bytes": 8192,
+        "unique_bytes": 82
+      }
+    },
+    {
+      "description": "Production Go standard library or compiler source code",
+      "domain": "go_source",
+      "id": "S15",
+      "preview_mode": "utf8_text",
+      "provenance": {
+        "fetched_at_utc": "2026-12-28T05:52:48Z",
+        "raw_bytes_read": 59221,
+        "raw_sha256": "5d17021cdf7884f5462d0e6574aed496ede8c91c86a03e9413a814aca615fb67",
+        "seal_sha256": "c1646a7f54a212d3fa7badf24ef0d9d91234de43e4ca89c56f0292f70b7ab724",
+        "source_url": "https://raw.githubusercontent.com/golang/go/master/src/crypto/tls/conn.go",
+        "vis_sha256": "f81f0ab34f28ecb3fc3cf1c7f8220245c8331874a938a7878ff8e4a154b6e8cd"
+      },
+      "seal_bytes": 16384,
+      "seal_rel_path": "blocks/S15_seal.bin",
+      "vis_bytes": 8192,
+      "vis_preview": "// Copyright 2010 The Go Authors. All rights reserved.\n// Use of this source code is governed by a BSD-style\n// license that can be found in the LICENSE file.\n\n// TLS low level connection and record layer\n\npackage tls\n\nimport (\n\t\"bytes\"\n\t\"context\"\n\t\"crypto/cipher\"\n\t\"crypto/subtle\"\n\t\"crypto/x509\"\n\t\"errors\"\n\t\"fmt\"\n\t\"hash\"\n\t\"io\"\n\t\"net\"\n\t\"sync\"\n\t\"sync/atomic\"\n\t\"time\"\n)\n\n// A Conn represents a secured connection.\n// It implements the net.Conn interface.\ntype Conn struct {\n\t// constant\n\tconn        net.Conn\n\tisClient    bool\n\thandshakeFn func(context.Context) error // (*Conn).clientHandshake or serverHandshake\n\tquic        *quicState                  // nil for non-QUIC connections\n\n\t// isHandshakeComplete is true if the connection is currently transferring\n\t// application data (i.e. is not currently processing a handshake).\n\t// isHandshakeComplete is true implies handshakeErr == nil.\n\tisHandshakeComplete atomic.Bool\n\t// constant after handshake; protected by handshakeMutex\n\thandshakeMutex sync.Mutex\n\thandshakeErr ",
+      "vis_rel_path": "blocks/S15_vis.bin",
+      "vis_stats": {
+        "newline_count": 231,
+        "null_byte_count": 0,
+        "printable_ascii_ratio": "1/1",
+        "top_bytes": [
+          {
+            "byte": 32,
+            "count": 1174
+          },
+          {
+            "byte": 101,
+            "count": 828
+          },
+          {
+            "byte": 116,
+            "count": 585
+          },
+          {
+            "byte": 110,
+            "count": 527
+          },
+          {
+            "byte": 114,
+            "count": 496
+          },
+          {
+            "byte": 111,
+            "count": 394
+          },
+          {
+            "byte": 105,
+            "count": 385
+          },
+          {
+            "byte": 115,
+            "count": 355
+          }
+        ],
+        "total_bytes": 8192,
+        "unique_bytes": 78
+      }
+    },
+    {
+      "description": "Production Go standard library or compiler source code",
+      "domain": "go_source",
+      "id": "S16",
+      "preview_mode": "utf8_text",
+      "provenance": {
+        "fetched_at_utc": "2026-12-28T05:52:48Z",
+        "raw_bytes_read": 33618,
+        "raw_sha256": "b403bb827bd9048a729dd19a74c3ff9d9baa78a528e4f3971a85b8bc38bf71b6",
+        "seal_sha256": "15bb9f3280d2fe160faf9ab07b504258fe20b76972b2f84a4c658e77a883b95e",
+        "source_url": "https://raw.githubusercontent.com/golang/go/master/src/fmt/print.go",
+        "vis_sha256": "c9b9603641347a9791442b1482b6953da196c82ef211bed555f156ed2be33b60"
+      },
+      "seal_bytes": 16384,
+      "seal_rel_path": "blocks/S16_seal.bin",
+      "vis_bytes": 8192,
+      "vis_preview": "// Copyright 2009 The Go Authors. All rights reserved.\n// Use of this source code is governed by a BSD-style\n// license that can be found in the LICENSE file.\n\npackage fmt\n\nimport (\n\t\"internal/fmtsort\"\n\t\"io\"\n\t\"os\"\n\t\"reflect\"\n\t\"strconv\"\n\t\"sync\"\n\t\"unicode/utf8\"\n)\n\n// Strings for use with buffer.WriteString.\n// This is less overhead than using buffer.Write with byte arrays.\nconst (\n\tcommaSpaceString  = \", \"\n\tnilAngleString    = \"<nil>\"\n\tnilParenString    = \"(nil)\"\n\tnilString         = \"nil\"\n\tmapString         = \"map[\"\n\tpercentBangString = \"%!\"\n\tmissingString     = \"(MISSING)\"\n\tbadIndexString    = \"(BADINDEX)\"\n\tpanicString       = \"(PANIC=\"\n\textraString       = \"%!(EXTRA \"\n\tbadWidthString    = \"%!(BADWIDTH)\"\n\tbadPrecString     = \"%!(BADPREC)\"\n\tnoVerbString      = \"%!(NOVERB)\"\n\tinvReflectString  = \"<invalid reflect.Value>\"\n)\n\n// State represents the printer state passed to custom formatters.\n// It provides access to the [io.Writer] interface plus information about\n// the flags and options for the operand's format ",
+      "vis_rel_path": "blocks/S16_vis.bin",
+      "vis_stats": {
+        "newline_count": 269,
+        "null_byte_count": 0,
+        "printable_ascii_ratio": "4093/4096",
+        "top_bytes": [
+          {
+            "byte": 32,
+            "count": 1143
+          },
+          {
+            "byte": 101,
+            "count": 623
+          },
+          {
+            "byte": 116,
+            "count": 594
+          },
+          {
+            "byte": 114,
+            "count": 581
+          },
+          {
+            "byte": 110,
+            "count": 452
+          },
+          {
+            "byte": 105,
+            "count": 379
+          },
+          {
+            "byte": 97,
+            "count": 360
+          },
+          {
+            "byte": 111,
+            "count": 310
+          }
+        ],
+        "total_bytes": 8192,
+        "unique_bytes": 87
+      }
+    },
+    {
+      "description": "Real-world tabular CSV dataset with headers and numeric/text columns",
+      "domain": "tabular_csv",
+      "id": "S17",
+      "preview_mode": "utf8_text",
+      "provenance": {
+        "fetched_at_utc": "2026-12-28T05:52:48Z",
+        "raw_bytes_read": 94208,
+        "raw_sha256": "3757042b1162eb6847f6af7ce10d1cbde8b7dd4e8f5eed3c2d8f3f8295d682b4",
+        "seal_sha256": "dd48d6eb4006048041421c531341995dd65a02d9c5b82ff4b44d602a03d69a27",
+        "source_url": "https://raw.githubusercontent.com/vega/vega-datasets/main/data/airports.csv",
+        "vis_sha256": "fad4189c80575739b581b861c1acc4d817ca912f7f6382677bc5d5300c89ce63"
+      },
+      "seal_bytes": 16384,
+      "seal_rel_path": "blocks/S17_seal.bin",
+      "vis_bytes": 8192,
+      "vis_preview": "iata,name,city,state,country,latitude,longitude\n00M,Thigpen,Bay Springs,MS,USA,31.95376472,-89.23450472\n00R,Livingston Municipal,Livingston,TX,USA,30.68586111,-95.01792778\n00V,Meadow Lake,Colorado Springs,CO,USA,38.94574889,-104.5698933\n01G,Perry-Warsaw,Perry,NY,USA,42.74134667,-78.05208056\n01J,Hilliard Airpark,Hilliard,FL,USA,30.6880125,-81.90594389\n01M,Tishomingo County,Belmont,MS,USA,34.49166667,-88.20111111\n02A,Gragg-Wade,Clanton,AL,USA,32.85048667,-86.61145333\n02C,Capitol,Brookfield,WI,USA,43.08751,-88.17786917\n02G,Columbiana County,East Liverpool,OH,USA,40.67331278,-80.64140639\n03D,Memphis Memorial,Memphis,MO,USA,40.44725889,-92.22696056\n04M,Calhoun County,Pittsboro,MS,USA,33.93011222,-89.34285194\n04Y,Hawley Municipal,Hawley,MN,USA,46.88384889,-96.35089861\n05C,Griffith-Merrillville,Griffith,IN,USA,41.51961917,-87.40109333\n05F,Gatesville - City/County,Gatesville,TX,USA,31.42127556,-97.79696778\n05U,Eureka,Eureka,NV,USA,39.60416667,-116.0050597\n06A,Moton  Municipal,Tuskegee,AL,USA,32.46047167,-85.68003611\n",
+      "vis_rel_path": "blocks/S17_vis.bin",
+      "vis_stats": {
+        "newline_count": 133,
+        "null_byte_count": 0,
+        "printable_ascii_ratio": "1/1",
+        "top_bytes": [
+          {
+            "byte": 44,
+            "count": 804
+          },
+          {
+            "byte": 49,
+            "count": 386
+          },
+          {
+            "byte": 51,
+            "count": 328
+          },
+          {
+            "byte": 56,
+            "count": 320
+          },
+          {
+            "byte": 48,
+            "count": 315
+          },
+          {
+            "byte": 54,
+            "count": 288
+          },
+          {
+            "byte": 52,
+            "count": 272
+          },
+          {
+            "byte": 97,
+            "count": 269
+          }
+        ],
+        "total_bytes": 8192,
+        "unique_bytes": 66
+      }
+    },
+    {
+      "description": "Real-world tabular CSV dataset with headers and numeric/text columns",
+      "domain": "tabular_csv",
+      "id": "S18",
+      "preview_mode": "utf8_text",
+      "provenance": {
+        "fetched_at_utc": "2026-12-28T05:52:48Z",
+        "raw_bytes_read": 48219,
+        "raw_sha256": "0845078a290b48e3149ab8639966824110a251db4e06fc144c06ebb534af23be",
+        "seal_sha256": "0f0e86f479cc1aa7823102ccf6dfb8cc47accdcfc7804cc293a382892848a110",
+        "source_url": "https://raw.githubusercontent.com/vega/vega-datasets/main/data/seattle-weather.csv",
+        "vis_sha256": "921b2a78272c983b8e8e9d69c68f91e6fba49740b6bba3f74f224fad8a480ff0"
+      },
+      "seal_bytes": 16384,
+      "seal_rel_path": "blocks/S18_seal.bin",
+      "vis_bytes": 8192,
+      "vis_preview": "date,precipitation,temp_max,temp_min,wind,weather\n2012-01-01,0.0,12.8,5.0,4.7,drizzle\n2012-01-02,10.9,10.6,2.8,4.5,rain\n2012-01-03,0.8,11.7,7.2,2.3,rain\n2012-01-04,20.3,12.2,5.6,4.7,rain\n2012-01-05,1.3,8.9,2.8,6.1,rain\n2012-01-06,2.5,4.4,2.2,2.2,rain\n2012-01-07,0.0,7.2,2.8,2.3,rain\n2012-01-08,0.0,10.0,2.8,2.0,sun\n2012-01-09,4.3,9.4,5.0,3.4,rain\n2012-01-10,1.0,6.1,0.6,3.4,rain\n2012-01-11,0.0,6.1,-1.1,5.1,sun\n2012-01-12,0.0,6.1,-1.7,1.9,sun\n2012-01-13,0.0,5.0,-2.8,1.3,sun\n2012-01-14,4.1,4.4,0.6,5.3,snow\n2012-01-15,5.3,1.1,-3.3,3.2,snow\n2012-01-16,2.5,1.7,-2.8,5.0,snow\n2012-01-17,8.1,3.3,0.0,5.6,snow\n2012-01-18,19.8,0.0,-2.8,5.0,snow\n2012-01-19,15.2,-1.1,-2.8,1.6,snow\n2012-01-20,13.5,7.2,-1.1,2.3,snow\n2012-01-21,3.0,8.3,3.3,8.2,rain\n2012-01-22,6.1,6.7,2.2,4.8,rain\n2012-01-23,0.0,8.3,1.1,3.6,rain\n2012-01-24,8.6,10.0,2.2,5.1,rain\n2012-01-25,8.1,8.9,4.4,5.4,rain\n2012-01-26,4.8,8.9,1.1,4.8,rain\n2012-01-27,0.0,6.7,-2.2,1.4,drizzle\n2012-01-28,0.0,6.7,0.6,2.2,rain\n2012-01-29,27.7,9.4,3.9,4.5,rain\n2012-01-30,3.6,8.3,6.1",
+      "vis_rel_path": "blocks/S18_vis.bin",
+      "vis_stats": {
+        "newline_count": 246,
+        "null_byte_count": 0,
+        "printable_ascii_ratio": "1/1",
+        "top_bytes": [
+          {
+            "byte": 44,
+            "count": 1233
+          },
+          {
+            "byte": 48,
+            "count": 1039
+          },
+          {
+            "byte": 46,
+            "count": 982
+          },
+          {
+            "byte": 50,
+            "count": 939
+          },
+          {
+            "byte": 49,
+            "count": 798
+          },
+          {
+            "byte": 45,
+            "count": 508
+          },
+          {
+            "byte": 51,
+            "count": 333
+          },
+          {
+            "byte": 10,
+            "count": 246
+          }
+        ],
+        "total_bytes": 8192,
+        "unique_bytes": 35
+      }
+    },
+    {
+      "description": "Real-world tabular CSV dataset with headers and numeric/text columns",
+      "domain": "tabular_csv",
+      "id": "S19",
+      "preview_mode": "utf8_text",
+      "provenance": {
+        "fetched_at_utc": "2026-12-28T05:52:48Z",
+        "raw_bytes_read": 94208,
+        "raw_sha256": "41e85d0f124ddc1547246cd5193ec2687584ff69dc0ac994b4e339f1bfa1ec3f",
+        "seal_sha256": "f4f5fd01e2b1679b729eacf9ce92cc841521effc552f08b476e1856df90a0051",
+        "source_url": "https://raw.githubusercontent.com/vega/vega-datasets/main/data/zipcodes.csv",
+        "vis_sha256": "e999446b62cca1b5c5bfcd87b11df1cf084296e4d0abf9928b990709399bcc26"
+      },
+      "seal_bytes": 16384,
+      "seal_rel_path": "blocks/S19_seal.bin",
+      "vis_bytes": 8192,
+      "vis_preview": "zip_code,latitude,longitude,city,state,county\n00501,40.922326,-72.637078,Holtsville,NY,Suffolk\n00544,40.922326,-72.637078,Holtsville,NY,Suffolk\n00601,18.165273,-66.722583,Adjuntas,PR,Adjuntas\n00602,18.393103,-67.180953,Aguada,PR,Aguada\n00603,18.455913,-67.14578,Aguadilla,PR,Aguadilla\n00604,18.49352,-67.135883,Aguadilla,PR,Aguadilla\n00605,18.465162,-67.141486,Aguadilla,PR,Aguadilla\n00606,18.172947,-66.944111,Maricao,PR,Maricao\n00610,18.288685,-67.139696,Anasco,PR,Anasco\n00611,18.279531,-66.80217,Angeles,PR,Utuado\n00612,18.450674,-66.698262,Arecibo,PR,Arecibo\n00613,18.458093,-66.732732,Arecibo,PR,Arecibo\n00614,18.429675,-66.674506,Arecibo,PR,Arecibo\n00616,18.444792,-66.640678,Bajadero,PR,Arecibo\n00617,18.447092,-66.544255,Barceloneta,PR,Barceloneta\n00622,17.998531,-67.187318,Boqueron,PR,Cabo Rojo\n00623,18.062201,-67.149541,Cabo Rojo,PR,Cabo Rojo\n00624,18.023535,-66.726156,Penuelas,PR,Penuelas\n00627,18.477891,-66.85477,Camuy,PR,Camuy\n00631,18.269187,-66.864993,Castaner,PR,Lares\n00636,18.113284,-67.039706,Rosario",
+      "vis_rel_path": "blocks/S19_vis.bin",
+      "vis_stats": {
+        "newline_count": 171,
+        "null_byte_count": 0,
+        "printable_ascii_ratio": "1/1",
+        "top_bytes": [
+          {
+            "byte": 44,
+            "count": 856
+          },
+          {
+            "byte": 48,
+            "count": 609
+          },
+          {
+            "byte": 54,
+            "count": 566
+          },
+          {
+            "byte": 97,
+            "count": 517
+          },
+          {
+            "byte": 49,
+            "count": 421
+          },
+          {
+            "byte": 56,
+            "count": 348
+          },
+          {
+            "byte": 46,
+            "count": 341
+          },
+          {
+            "byte": 55,
+            "count": 292
+          }
+        ],
+        "total_bytes": 8192,
+        "unique_bytes": 64
+      }
+    },
+    {
+      "description": "Real-world tabular CSV dataset with headers and numeric/text columns",
+      "domain": "tabular_csv",
+      "id": "S20",
+      "preview_mode": "utf8_text",
+      "provenance": {
+        "fetched_at_utc": "2026-12-28T05:52:48Z",
+        "raw_bytes_read": 94208,
+        "raw_sha256": "29473106eb8022cb9a46ceedf75f3336f5a090b328f1397ea036ae13a7879817",
+        "seal_sha256": "5c4ebe682a4e6016f45f7204e641c9ffb838d3f87efd282bdd7c32aeec1df671",
+        "source_url": "https://raw.githubusercontent.com/mwaskom/seaborn-data/master/diamonds.csv",
+        "vis_sha256": "9b9e820f1771ac65ae484431fec22fce1031cadb132ec64889977c08bfbd4ca1"
+      },
+      "seal_bytes": 16384,
+      "seal_rel_path": "blocks/S20_seal.bin",
+      "vis_bytes": 8192,
+      "vis_preview": "\"carat\",\"cut\",\"color\",\"clarity\",\"depth\",\"table\",\"price\",\"x\",\"y\",\"z\"\n0.23,\"Ideal\",\"E\",\"SI2\",61.5,55,326,3.95,3.98,2.43\n0.21,\"Premium\",\"E\",\"SI1\",59.8,61,326,3.89,3.84,2.31\n0.23,\"Good\",\"E\",\"VS1\",56.9,65,327,4.05,4.07,2.31\n0.29,\"Premium\",\"I\",\"VS2\",62.4,58,334,4.2,4.23,2.63\n0.31,\"Good\",\"J\",\"SI2\",63.3,58,335,4.34,4.35,2.75\n0.24,\"Very Good\",\"J\",\"VVS2\",62.8,57,336,3.94,3.96,2.48\n0.24,\"Very Good\",\"I\",\"VVS1\",62.3,57,336,3.95,3.98,2.47\n0.26,\"Very Good\",\"H\",\"SI1\",61.9,55,337,4.07,4.11,2.53\n0.22,\"Fair\",\"E\",\"VS2\",65.1,61,337,3.87,3.78,2.49\n0.23,\"Very Good\",\"H\",\"VS1\",59.4,61,338,4,4.05,2.39\n0.3,\"Good\",\"J\",\"SI1\",64,55,339,4.25,4.28,2.73\n0.23,\"Ideal\",\"J\",\"VS1\",62.8,56,340,3.93,3.9,2.46\n0.22,\"Premium\",\"F\",\"SI1\",60.4,61,342,3.88,3.84,2.33\n0.31,\"Ideal\",\"J\",\"SI2\",62.2,54,344,4.35,4.37,2.71\n0.2,\"Premium\",\"E\",\"SI2\",60.2,62,345,3.79,3.75,2.27\n0.32,\"Premium\",\"E\",\"I1\",60.9,58,345,4.38,4.42,2.68\n0.3,\"Ideal\",\"I\",\"SI2\",62,54,348,4.31,4.34,2.68\n0.3,\"Good\",\"J\",\"SI1\",63.4,54,351,4.23,4.29,2.7\n0.3,\"Good\",\"J\",\"SI1\",63.8,56,351,4.23,4.26,2.71\n",
+      "vis_rel_path": "blocks/S20_vis.bin",
+      "vis_stats": {
+        "newline_count": 159,
+        "null_byte_count": 0,
+        "printable_ascii_ratio": "1/1",
+        "top_bytes": [
+          {
+            "byte": 44,
+            "count": 1431
+          },
+          {
+            "byte": 34,
+            "count": 968
+          },
+          {
+            "byte": 46,
+            "count": 770
+          },
+          {
+            "byte": 53,
+            "count": 519
+          },
+          {
+            "byte": 50,
+            "count": 479
+          },
+          {
+            "byte": 54,
+            "count": 416
+          },
+          {
+            "byte": 51,
+            "count": 379
+          },
+          {
+            "byte": 52,
+            "count": 343
+          }
+        ],
+        "total_bytes": 8192,
+        "unique_bytes": 42
+      }
+    },
+    {
+      "description": "Public-domain English literary prose or structured XML/HTML markup",
+      "domain": "markup_or_prose",
+      "id": "S21",
+      "preview_mode": "utf8_text",
+      "provenance": {
+        "fetched_at_utc": "2026-12-28T05:52:48Z",
+        "raw_bytes_read": 94208,
+        "raw_sha256": "e169bdc0f75be35c7760e36c5631ce70c4e2928aa9036408e56211294e8bab82",
+        "seal_sha256": "22716812c73ebd9412996be53d96fc0eb9f80f81665a6e666b5fdf2bb8a2ec82",
+        "source_url": "https://www.gutenberg.org/cache/epub/1342/pg1342.txt",
+        "vis_sha256": "c7117f7d4f36b514eb22cbacd25a385c884c8725469f6c116409d9cab24da0ad"
+      },
+      "seal_bytes": 16384,
+      "seal_rel_path": "blocks/S21_seal.bin",
+      "vis_bytes": 8192,
+      "vis_preview": "The Project Gutenberg eBook of Pride and Prejudice\r\n    \r\nThis eBook is for the use of anyone anywhere in the United States and\r\nmost other parts of the world at no cost and with almost no restrictions\r\nwhatsoever. You may copy it, give it away or re-use it under the terms\r\nof the Project Gutenberg License included with this eBook or online\r\nat www.gutenberg.org. If you are not located in the United States,\r\nyou will have to check the laws of the country where you are located\r\nbefore using this eBook.\r\n\r\nTitle: Pride and Prejudice\r\n\r\nAuthor: Jane Austen\r\n\r\n\r\n        \r\nRelease date: June 1, 1998 [eBook #1342]\r\n                Most recently updated: September 1, 2026\r\n\r\nLanguage: English\r\n\r\nIsbn (html): 979-8-238-01342-8\r\n\r\nOther information and formats: www.gutenberg.org/ebooks/1342\r\n\r\nCredits: Chuck Greif and the Online Distributed Proofreading Team at http://www.pgdp.net (This file was produced from images available at The Internet Archive)\r\n\r\n\r\n*** START OF THE PROJECT GUTENBERG EBOOK PRIDE AND PREJUDICE **",
+      "vis_rel_path": "blocks/S21_vis.bin",
+      "vis_stats": {
+        "newline_count": 182,
+        "null_byte_count": 0,
+        "printable_ascii_ratio": "4079/4096",
+        "top_bytes": [
+          {
+            "byte": 32,
+            "count": 2005
+          },
+          {
+            "byte": 101,
+            "count": 640
+          },
+          {
+            "byte": 116,
+            "count": 527
+          },
+          {
+            "byte": 111,
+            "count": 409
+          },
+          {
+            "byte": 97,
+            "count": 390
+          },
+          {
+            "byte": 105,
+            "count": 358
+          },
+          {
+            "byte": 110,
+            "count": 354
+          },
+          {
+            "byte": 115,
+            "count": 351
+          }
+        ],
+        "total_bytes": 8192,
+        "unique_bytes": 82
+      }
+    },
+    {
+      "description": "Public-domain English literary prose or structured XML/HTML markup",
+      "domain": "markup_or_prose",
+      "id": "S22",
+      "preview_mode": "utf8_text",
+      "provenance": {
+        "fetched_at_utc": "2026-12-28T05:52:48Z",
+        "raw_bytes_read": 94208,
+        "raw_sha256": "5ced8616e17eac47b63e88d7beb0965023c77740b7705550bbbe4a64668f5bca",
+        "seal_sha256": "0752f128fc0b0824b521474e601653bef8a3c174e2d6bf0a2a1f31ca4d9f07ef",
+        "source_url": "https://www.gutenberg.org/cache/epub/84/pg84.txt",
+        "vis_sha256": "c5c3f8fe3434d457d41b4b4c5e7d91c77e47dc01127d302fc80f208c096e7e51"
+      },
+      "seal_bytes": 16384,
+      "seal_rel_path": "blocks/S22_seal.bin",
+      "vis_bytes": 8192,
+      "vis_preview": "The Project Gutenberg eBook of Frankenstein; or, The modern Prometheus\r\n    \r\nThis eBook is for the use of anyone anywhere in the United States and\r\nmost other parts of the world at no cost and with almost no restrictions\r\nwhatsoever. You may copy it, give it away or re-use it under the terms\r\nof the Project Gutenberg License included with this eBook or online\r\nat www.gutenberg.org. If you are not located in the United States,\r\nyou will have to check the laws of the country where you are located\r\nbefore using this eBook.\r\n\r\nTitle: Frankenstein; or, The modern Prometheus\r\n\r\nAuthor: Mary Wollstonecraft Shelley\r\n\r\n\r\n        \r\nRelease date: October 1, 1993 [eBook #84]\r\n                Most recently updated: February 10, 2026\r\n\r\nLanguage: English\r\n\r\nOther information and formats: www.gutenberg.org/ebooks/84\r\n\r\nCredits: Judith Boss, Christy Phillips, Lynn Hanninen and David Meltzer. HTML version by Al Haines.\r\n        Further corrections by Menno de Leeuw.\r\n\r\n\r\n*** START OF THE PROJECT GUTENBERG EBOOK FRANKENSTEIN;",
+      "vis_rel_path": "blocks/S22_vis.bin",
+      "vis_stats": {
+        "newline_count": 179,
+        "null_byte_count": 0,
+        "printable_ascii_ratio": "8171/8192",
+        "top_bytes": [
+          {
+            "byte": 32,
+            "count": 1288
+          },
+          {
+            "byte": 101,
+            "count": 836
+          },
+          {
+            "byte": 116,
+            "count": 542
+          },
+          {
+            "byte": 97,
+            "count": 489
+          },
+          {
+            "byte": 110,
+            "count": 424
+          },
+          {
+            "byte": 111,
+            "count": 423
+          },
+          {
+            "byte": 114,
+            "count": 413
+          },
+          {
+            "byte": 105,
+            "count": 399
+          }
+        ],
+        "total_bytes": 8192,
+        "unique_bytes": 80
+      }
+    },
+    {
+      "description": "Public-domain English literary prose or structured XML/HTML markup",
+      "domain": "markup_or_prose",
+      "id": "S23",
+      "preview_mode": "utf8_text",
+      "provenance": {
+        "fetched_at_utc": "2026-12-28T05:52:48Z",
+        "raw_bytes_read": 94208,
+        "raw_sha256": "8848106340df086dd72450c4f73691eac42a0ca3283d76afb75a6d8bcab6f246",
+        "seal_sha256": "04f9225ccfddab12d7596e29d7d00ba27f388272fab775fccfaab3f68fd1f0a3",
+        "source_url": "https://www.gutenberg.org/cache/epub/11/pg11.txt",
+        "vis_sha256": "aa6a5509034aca4e49b98c3f463a57bb69ec94e996a7fdfb76254ab8b7d2eab6"
+      },
+      "seal_bytes": 16384,
+      "seal_rel_path": "blocks/S23_seal.bin",
+      "vis_bytes": 8192,
+      "vis_preview": "The Project Gutenberg eBook of Alice's Adventures in Wonderland\r\n    \r\nThis eBook is for the use of anyone anywhere in the United States and\r\nmost other parts of the world at no cost and with almost no restrictions\r\nwhatsoever. You may copy it, give it away or re-use it under the terms\r\nof the Project Gutenberg License included with this eBook or online\r\nat www.gutenberg.org. If you are not located in the United States,\r\nyou will have to check the laws of the country where you are located\r\nbefore using this eBook.\r\n\r\nTitle: Alice's Adventures in Wonderland\r\n\r\nAuthor: Lewis Carroll\r\n\r\n\r\n        \r\nRelease date: June 27, 2008 [eBook #11]\r\n                Most recently updated: June 26, 2025\r\n\r\nLanguage: English\r\n\r\nOther information and formats: www.gutenberg.org/ebooks/11\r\n\r\nCredits: Arthur DiBianca and David Widger\r\n\r\n\r\n*** START OF THE PROJECT GUTENBERG EBOOK ALICE'S ADVENTURES IN WONDERLAND ***\r\n\r\n[Illustration]\r\n\r\n\r\n\r\n\r\nAlice’s Adventures in Wonderland\r\n\r\nby Lewis Carroll\r\n\r\nTHE MILLENNIUM FULCRUM EDITION ",
+      "vis_rel_path": "blocks/S23_vis.bin",
+      "vis_stats": {
+        "newline_count": 171,
+        "null_byte_count": 0,
+        "printable_ascii_ratio": "7997/8192",
+        "top_bytes": [
+          {
+            "byte": 32,
+            "count": 1390
+          },
+          {
+            "byte": 101,
+            "count": 708
+          },
+          {
+            "byte": 116,
+            "count": 575
+          },
+          {
+            "byte": 111,
+            "count": 455
+          },
+          {
+            "byte": 97,
+            "count": 444
+          },
+          {
+            "byte": 110,
+            "count": 381
+          },
+          {
+            "byte": 104,
+            "count": 369
+          },
+          {
+            "byte": 105,
+            "count": 341
+          }
+        ],
+        "total_bytes": 8192,
+        "unique_bytes": 85
+      }
+    },
+    {
+      "description": "Public-domain English literary prose or structured XML/HTML markup",
+      "domain": "markup_or_prose",
+      "id": "S24",
+      "preview_mode": "utf8_text",
+      "provenance": {
+        "fetched_at_utc": "2026-12-28T05:52:48Z",
+        "raw_bytes_read": 94208,
+        "raw_sha256": "2c8804689da7b09e07034cc8bf89df7a1f9b3d6750f6b644a258f2c5812b9a7d",
+        "seal_sha256": "0db02613f16179e2550619bc4c8d63762a00de1bca2881fe51bdc975f262ac20",
+        "source_url": "https://www.gutenberg.org/cache/epub/1661/pg1661.txt",
+        "vis_sha256": "86658435914c4f9f73e670b776861ec96ee345382872eb950f5803624bff8b50"
+      },
+      "seal_bytes": 16384,
+      "seal_rel_path": "blocks/S24_seal.bin",
+      "vis_bytes": 8192,
+      "vis_preview": "The Project Gutenberg eBook of The Adventures of Sherlock Holmes\r\n    \r\nThis eBook is for the use of anyone anywhere in the United States and\r\nmost other parts of the world at no cost and with almost no restrictions\r\nwhatsoever. You may copy it, give it away or re-use it under the terms\r\nof the Project Gutenberg License included with this eBook or online\r\nat www.gutenberg.org. If you are not located in the United States,\r\nyou will have to check the laws of the country where you are located\r\nbefore using this eBook.\r\n\r\nTitle: The Adventures of Sherlock Holmes\r\n\r\nAuthor: Arthur Conan Doyle\r\n\r\n\r\n        \r\nRelease date: March 1, 1999 [eBook #1661]\r\n                Most recently updated: October 10, 2023\r\n\r\nLanguage: English\r\n\r\nOther information and formats: www.gutenberg.org/ebooks/1661\r\n\r\nCredits: an anonymous Project Gutenberg volunteer and Jose Menendez\r\n\r\n\r\n*** START OF THE PROJECT GUTENBERG EBOOK THE ADVENTURES OF SHERLOCK HOLMES ***\r\n\r\n\r\n\r\n\r\nThe Adventures of Sherlock Holmes\r\n\r\nby Arthur Conan Doyle\r\n\r\n\r\nCo",
+      "vis_rel_path": "blocks/S24_vis.bin",
+      "vis_stats": {
+        "newline_count": 178,
+        "null_byte_count": 0,
+        "printable_ascii_ratio": "4027/4096",
+        "top_bytes": [
+          {
+            "byte": 32,
+            "count": 1365
+          },
+          {
+            "byte": 101,
+            "count": 777
+          },
+          {
+            "byte": 111,
+            "count": 477
+          },
+          {
+            "byte": 116,
+            "count": 473
+          },
+          {
+            "byte": 97,
+            "count": 424
+          },
+          {
+            "byte": 110,
+            "count": 400
+          },
+          {
+            "byte": 115,
+            "count": 381
+          },
+          {
+            "byte": 105,
+            "count": 371
+          }
+        ],
+        "total_bytes": 8192,
+        "unique_bytes": 82
+      }
+    }
+  ],
+  "schema": "astra-gate0-compression-corpus/v1",
+  "slice_spec": {
+    "gap_bytes": 4096,
+    "seal_bytes": 16384,
+    "vis_bytes": 8192
+  },
+  "total_streams": 24
+}

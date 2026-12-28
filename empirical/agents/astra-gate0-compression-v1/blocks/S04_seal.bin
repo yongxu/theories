@@ -1,0 +1,397 @@
+ations can manage a graceful shutdown, endpoints
+   can negotiate a timeout period, errors can cause immediate connection
+   teardown, and a stateless mechanism provides for termination of
+   connections after one endpoint has lost state.
+
+1.1.  Document Structure
+
+   This document describes the core QUIC protocol and is structured as
+   follows:
+
+   *  Streams are the basic service abstraction that QUIC provides.
+
+      -  Section 2 describes core concepts related to streams,
+
+      -  Section 3 provides a reference model for stream states, and
+
+      -  Section 4 outlines the operation of flow control.
+
+   *  Connections are the context in which QUIC endpoints communicate.
+
+      -  Section 5 describes core concepts related to connections,
+
+      -  Section 6 describes version negotiation,
+
+      -  Section 7 details the process for establishing connections,
+
+      -  Section 8 describes address validation and critical denial-of-
+         service mitigations,
+
+      -  Section 9 describes how endpoints migrate a connection to a new
+         network path,
+
+      -  Section 10 lists the options for terminating an open
+         connection, and
+
+      -  Section 11 provides guidance for stream and connection error
+         handling.
+
+   *  Packets and frames are the basic unit used by QUIC to communicate.
+
+      -  Section 12 describes concepts related to packets and frames,
+
+      -  Section 13 defines models for the transmission, retransmission,
+         and acknowledgment of data, and
+
+      -  Section 14 specifies rules for managing the size of datagrams
+         carrying QUIC packets.
+
+   *  Finally, encoding details of QUIC protocol elements are described
+      in:
+
+      -  Section 15 (versions),
+
+      -  Section 16 (integer encoding),
+
+      -  Section 17 (packet headers),
+
+      -  Section 18 (transport parameters),
+
+      -  Section 19 (frames), and
+
+      -  Section 20 (errors).
+
+   Accompanying documents describe QUIC's loss detection and congestion
+   control [QUIC-RECOVERY], and the use of TLS and other cryptographic
+   mechanisms [QUIC-TLS].
+
+   This document defines QUIC version 1, which conforms to the protocol
+   invariants in [QUIC-INVARIANTS].
+
+   To refer to QUIC version 1, cite this document.  References to the
+   limited set of version-independent properties of QUIC can cite
+   [QUIC-INVARIANTS].
+
+1.2.  Terms and Definitions
+
+   The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT",
+   "SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and
+   "OPTIONAL" in this document are to be interpreted as described in BCP
+   14 [RFC2119] [RFC8174] when, and only when, they appear in all
+   capitals, as shown here.
+
+   Commonly used terms in this document are described below.
+
+   QUIC:  The transport protocol described by this document.  QUIC is a
+      name, not an acronym.
+
+   Endpoint:  An entity that can participate in a QUIC connection by
+      generating, receiving, and processing QUIC packets.  There are
+      only two types of endpoints in QUIC: client and server.
+
+   Client:  The endpoint that initiates a QUIC connection.
+
+   Server:  The endpoint that accepts a QUIC connection.
+
+   QUIC packet:  A complete processable unit of QUIC that can be
+      encapsulated in a UDP datagram.  One or more QUIC packets can be
+      encapsulated in a single UDP datagram.
+
+   Ack-eliciting packet:  A QUIC packet that contains frames other than
+      ACK, PADDING, and CONNECTION_CLOSE.  These cause a recipient to
+      send an acknowledgment; see Section 13.2.1.
+
+   Frame:  A unit of structured protocol information.  There are
+      multiple frame types, each of which carries different information.
+      Frames are contained in QUIC packets.
+
+   Address:  When used without qualification, the tuple of IP version,
+      IP address, and UDP port number that represents one end of a
+      network path.
+
+   Connection ID:  An identifier that is used to identify a QUIC
+      connection at an endpoint.  Each endpoint selects one or more
+      connection IDs for its peer to include in packets sent towards the
+      endpoint.  This value is opaque to the peer.
+
+   Stream:  A unidirectional or bidirectional channel of ordered bytes
+      within a QUIC connection.  A QUIC connection can carry multiple
+      simultaneous streams.
+
+   Application:  An entity that uses QUIC to send and receive data.
+
+   This document uses the terms "QUIC packets", "UDP datagrams", and "IP
+   packets" to refer to the units of the respective protocols.  That is,
+   one or more QUIC packets can be encapsulated in a UDP datagram, which
+   is in turn encapsulated in an IP packet.
+
+1.3.  Notational Conventions
+
+   Packet and frame diagrams in this document use a custom format.  The
+   purpose of this format is to summarize, not define, protocol
+   elements.  Prose defines the complete semantics and details of
+   structures.
+
+   Complex fields are named and then followed by a list of fields
+   surrounded by a pair of matching braces.  Each field in this list is
+   separated by commas.
+
+   Individual fields include length information, plus indications about
+   fixed value, optionality, or repetitions.  Individual fields use the
+   following notational conventions, with all lengths in bits:
+
+   x (A):  Indicates that x is A bits long
+
+   x (i):  Indicates that x holds an integer value using the variable-
+      length encoding described in Section 16
+
+   x (A..B):  Indicates that x can be any length from A to B; A can be
+      omitted to indicate a minimum of zero bits, and B can be omitted
+      to indicate no set upper limit; values in this format always end
+      on a byte boundary
+
+   x (L) = C:  Indicates that x has a fixed value of C; the length of x
+      is described by L, which can use any of the length forms above
+
+   x (L) = C..D:  Indicates that x has a value in the range from C to D,
+      inclusive, with the length described by L, as above
+
+   [x (L)]:  Indicates that x is optional and has a length of L
+
+   x (L) ...:  Indicates that x is repeated zero or more times and that
+      each instance has a length of L
+
+   This document uses network byte order (that is, big endian) values.
+   Fields are placed starting from the high-order bits of each byte.
+
+   By convention, individual fields reference a complex field by using
+   the name of the complex field.
+
+   Figure 1 provides an example:
+
+   Example Structure {
+     One-bit Field (1),
+     7-bit Field with Fixed Value (7) = 61,
+     Field with Variable-Length Integer (i),
+     Arbitrary-Length Field (..),
+     Variable-Length Field (8..24),
+     Field With Minimum Length (16..),
+     Field With Maximum Length (..128),
+     [Optional Field (64)],
+     Repeated Field (8) ...,
+   }
+
+                          Figure 1: Example Format
+
+   When a single-bit field is referenced in prose, the position of that
+   field can be clarified by using the value of the byte that carries
+   the field with the field's value set.  For example, the value 0x80
+   could be used to refer to the single-bit field in the most
+   significant bit of the byte, such as One-bit Field in Figure 1.
+
+2.  Streams
+
+   Streams in QUIC provide a lightweight, ordered byte-stream
+   abstraction to an application.  Streams can be unidirectional or
+   bidirectional.
+
+   Streams can be created by sending data.  Other processes associated
+   with stream management -- ending, canceling, and managing flow
+   control -- are all designed to impose minimal overheads.  For
+   instance, a single STREAM frame (Section 19.8) can open, carry data
+   for, and close a stream.  Streams can also be long-lived and can last
+   the entire duration of a connection.
+
+   Streams can be created by either endpoint, can concurrently send data
+   interleaved with other streams, and can be canceled.  QUIC does not
+   provide any means of ensuring ordering between bytes on different
+   streams.
+
+   QUIC allows for an arbitrary number of streams to operate
+   concurrently and for an arbitrary amount of data to be sent on any
+   stream, subject to flow control constraints and stream limits; see
+   Section 4.
+
+2.1.  Stream Types and Identifiers
+
+   Streams can be unidirectional or bidirectional.  Unidirectional
+   streams carry data in one direction: from the initiator of the stream
+   to its peer.  Bidirectional streams allow for data to be sent in both
+   directions.
+
+   Streams are identified within a connection by a numeric value,
+   referred to as the stream ID.  A stream ID is a 62-bit integer (0 to
+   2^62-1) that is unique for all streams on a connection.  Stream IDs
+   are encoded as variable-length integers; see Section 16.  A QUIC
+   endpoint MUST NOT reuse a stream ID within a connection.
+
+   The least significant bit (0x01) of the stream ID identifies the
+   initiator of the stream.  Client-initiated streams have even-numbered
+   stream IDs (with the bit set to 0), and server-initiated streams have
+   odd-numbered stream IDs (with the bit set to 1).
+
+   The second least significant bit (0x02) of the stream ID
+   distinguishes between bidirectional streams (with the bit set to 0)
+   and unidirectional streams (with the bit set to 1).
+
+   The two least significant bits from a stream ID therefore identify a
+   stream as one of four types, as summarized in Table 1.
+
+                +======+==================================+
+                | Bits | Stream Type                      |
+                +======+==================================+
+                | 0x00 | Client-Initiated, Bidirectional  |
+                +------+----------------------------------+
+                | 0x01 | Server-Initiated, Bidirectional  |
+                +------+----------------------------------+
+                | 0x02 | Client-Initiated, Unidirectional |
+                +------+----------------------------------+
+                | 0x03 | Server-Initiated, Unidirectional |
+                +------+----------------------------------+
+
+                          Table 1: Stream ID Types
+
+   The stream space for each type begins at the minimum value (0x00
+   through 0x03, respectively); successive streams of each type are
+   created with numerically increasing stream IDs.  A stream ID that is
+   used out of order results in all streams of that type with lower-
+   numbered stream IDs also being opened.
+
+2.2.  Sending and Receiving Data
+
+   STREAM frames (Section 19.8) encapsulate data sent by an application.
+   An endpoint uses the Stream ID and Offset fields in STREAM frames to
+   place data in order.
+
+   Endpoints MUST be able to deliver stream data to an application as an
+   ordered byte stream.  Delivering an ordered byte stream requires that
+   an endpoint buffer any data that is received out of order, up to the
+   advertised flow control limit.
+
+   QUIC makes no specific allowances for delivery of stream data out of
+   order.  However, implementations MAY choose to offer the ability to
+   deliver data out of order to a receiving application.
+
+   An endpoint could receive data for a stream at the same stream offset
+   multiple times.  Data that has already been received can be
+   discarded.  The data at a given offset MUST NOT change if it is sent
+   multiple times; an endpoint MAY treat receipt of different data at
+   the same offset within a stream as a connection error of type
+   PROTOCOL_VIOLATION.
+
+   Streams are an ordered byte-stream abstraction with no other
+   structure visible to QUIC.  STREAM frame boundaries are not expected
+   to be preserved when data is transmitted, retransmitted after packet
+   loss, or delivered to the application at a receiver.
+
+   An endpoint MUST NOT send data on any stream without ensuring that it
+   is within the flow control limits set by its peer.  Flow control is
+   described in detail in Section 4.
+
+2.3.  Stream Prioritization
+
+   Stream multiplexing can have a significant effect on application
+   performance if resources allocated to streams are correctly
+   prioritized.
+
+   QUIC does not provide a mechanism for exchanging prioritization
+   information.  Instead, it relies on receiving priority information
+   from the application.
+
+   A QUIC implementation SHOULD provide ways in which an application can
+   indicate the relative priority of streams.  An implementation uses
+   information provided by the application to determine how to allocate
+   resources to active streams.
+
+2.4.  Operations on Streams
+
+   This document does not define an API for QUIC; it instead defines a
+   set of functions on streams that application protocols can rely upon.
+   An application protocol can assume that a QUIC implementation
+   provides an interface that includes the operations described in this
+   section.  An implementation designed for use with a specific
+   application protocol might provide only those operations that are
+   used by that protocol.
+
+   On the sending part of a stream, an application protocol can:
+
+   *  write data, understanding when stream flow control credit
+      (Section 4.1) has successfully been reserved to send the written
+      data;
+
+   *  end the stream (clean termination), resulting in a STREAM frame
+      (Section 19.8) with the FIN bit set; and
+
+   *  reset the stream (abrupt termination), resulting in a RESET_STREAM
+      frame (Section 19.4) if the stream was not already in a terminal
+      state.
+
+   On the receiving part of a stream, an application protocol can:
+
+   *  read data; and
+
+   *  abort reading of the stream and request closure, possibly
+      resulting in a STOP_SENDING frame (Section 19.5).
+
+   An application protocol can also request to be informed of state
+   changes on streams, including when the peer has opened or reset a
+   stream, when a peer aborts reading on a stream, when new data is
+   available, and when data can or cannot be written to the stream due
+   to flow control.
+
+3.  Stream States
+
+   This section describes streams in terms of their send or receive
+   components.  Two state machines are described: one for the streams on
+   which an endpoint transmits data (Section 3.1) and another for
+   streams on which an endpoint receives data (Section 3.2).
+
+   Unidirectional streams use either the sending or receiving state
+   machine, depending on the stream type and endpoint role.
+   Bidirectional streams use both state machines at both endpoints.  For
+   the most part, the use of these state machines is the same whether
+   the stream is unidirectional or bidirectional.  The conditions for
+   opening a stream are slightly more complex for a bidirectional stream
+   because the opening of either the send or receive side causes the
+   stream to open in both directions.
+
+   The state machines shown in this section are largely informative.
+   This document uses stream states to describe rules for when and how
+   different types of frames can be sent and the reactions that are
+   expected when different types of frames are received.  Though these
+   state machines are intended to be useful in implementing QUIC, these
+   states are not intended to constrain implementations.  An
+   implementation can define a different state machine as long as its
+   behavior is consistent with an implementation that implements these
+   states.
+
+      |  Note: In some cases, a single event or action can cause a
+      |  transition through multiple states.  For instance, sending
+      |  STREAM with a FIN bit set can cause two state transitions for a
+      |  sending stream: from the "Ready" state to the "Send" state, and
+      |  from the "Send" state to the "Data Sent" state.
+
+3.1.  Sending Stream States
+
+   Figure 2 shows the states for the part of a stream that sends data to
+   a peer.
+
+          o
+          | Create Stream (Sending)
+          | Peer Creates Bidirectional Stream
+          v
+      +-------+
+      | Ready | Send RESET_STREAM
+      |       |-----------------------.
+      +-------+                       |
+          |                           |
+          | Send STREAM /             |
+          |      STREAM_DATA_BLOCKED  |
+          v                           |
+      +-------+                       |
+      | Send  | Send RESET_STREAM     |
+      |       |---------------------->|
+      +-------+                       |
+          |                           |
+          | Send STREAM + FIN         |
+          v               

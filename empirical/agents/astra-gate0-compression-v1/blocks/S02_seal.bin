@@ -1,0 +1,357 @@
+s code is final (see Section 15 of [HTTP]);
+
+   *  if the response status code is 206 or 304, or the must-understand
+      cache directive (see Section 5.2.2.3) is present: the cache
+      understands the response status code;
+
+   *  the no-store cache directive is not present in the response (see
+      Section 5.2.2.5);
+
+   *  if the cache is shared: the private response directive is either
+      not present or allows a shared cache to store a modified response;
+      see Section 5.2.2.7);
+
+   *  if the cache is shared: the Authorization header field is not
+      present in the request (see Section 11.6.2 of [HTTP]) or a
+      response directive is present that explicitly allows shared
+      caching (see Section 3.5); and
+
+   *  the response contains at least one of the following:
+
+      -  a public response directive (see Section 5.2.2.9);
+
+      -  a private response directive, if the cache is not shared (see
+         Section 5.2.2.7);
+
+      -  an Expires header field (see Section 5.3);
+
+      -  a max-age response directive (see Section 5.2.2.1);
+
+      -  if the cache is shared: an s-maxage response directive (see
+         Section 5.2.2.10);
+
+      -  a cache extension that allows it to be cached (see
+         Section 5.2.3); or
+
+      -  a status code that is defined as heuristically cacheable (see
+         Section 4.2.2).
+
+   Note that a cache extension can override any of the requirements
+   listed; see Section 5.2.3.
+
+   In this context, a cache has "understood" a request method or a
+   response status code if it recognizes it and implements all specified
+   caching-related behavior.
+
+   Note that, in normal operation, some caches will not store a response
+   that has neither a cache validator nor an explicit expiration time,
+   as such responses are not usually useful to store.  However, caches
+   are not prohibited from storing such responses.
+
+3.1.  Storing Header and Trailer Fields
+
+   Caches MUST include all received response header fields -- including
+   unrecognized ones -- when storing a response; this assures that new
+   HTTP header fields can be successfully deployed.  However, the
+   following exceptions are made:
+
+   *  The Connection header field and fields whose names are listed in
+      it are required by Section 7.6.1 of [HTTP] to be removed before
+      forwarding the message.  This MAY be implemented by doing so
+      before storage.
+
+   *  Likewise, some fields' semantics require them to be removed before
+      forwarding the message, and this MAY be implemented by doing so
+      before storage; see Section 7.6.1 of [HTTP] for some examples.
+
+   *  The no-cache (Section 5.2.2.4) and private (Section 5.2.2.7) cache
+      directives can have arguments that prevent storage of header
+      fields by all caches and shared caches, respectively.
+
+   *  Header fields that are specific to the proxy that a cache uses
+      when forwarding a request MUST NOT be stored, unless the cache
+      incorporates the identity of the proxy into the cache key.
+      Effectively, this is limited to Proxy-Authenticate (Section 11.7.1
+      of [HTTP]), Proxy-Authentication-Info (Section 11.7.3 of [HTTP]),
+      and Proxy-Authorization (Section 11.7.2 of [HTTP]).
+
+   Caches MAY either store trailer fields separate from header fields or
+   discard them.  Caches MUST NOT combine trailer fields with header
+   fields.
+
+3.2.  Updating Stored Header Fields
+
+   Caches are required to update a stored response's header fields from
+   another (typically newer) response in several situations; for
+   example, see Sections 3.4, 4.3.4, and 4.3.5.
+
+   When doing so, the cache MUST add each header field in the provided
+   response to the stored response, replacing field values that are
+   already present, with the following exceptions:
+
+   *  Header fields excepted from storage in Section 3.1,
+
+   *  Header fields that the cache's stored response depends upon, as
+      described below,
+
+   *  Header fields that are automatically processed and removed by the
+      recipient, as described below, and
+
+   *  The Content-Length header field.
+
+   In some cases, caches (especially in user agents) store the results
+   of processing the received response, rather than the response itself,
+   and updating header fields that affect that processing can result in
+   inconsistent behavior and security issues.  Caches in this situation
+   MAY omit these header fields from updating stored responses on an
+   exceptional basis but SHOULD limit such omission to those fields
+   necessary to assure integrity of the stored response.
+
+   For example, a browser might decode the content coding of a response
+   while it is being received, creating a disconnect between the data it
+   has stored and the response's original metadata.  Updating that
+   stored metadata with a different Content-Encoding header field would
+   be problematic.  Likewise, a browser might store a post-parse HTML
+   tree rather than the content received in the response; updating the
+   Content-Type header field would not be workable in this case because
+   any assumptions about the format made in parsing would now be
+   invalid.
+
+   Furthermore, some fields are automatically processed and removed by
+   the HTTP implementation, such as the Content-Range header field.
+   Implementations MAY automatically omit such header fields from
+   updates, even when the processing does not actually occur.
+
+   Note that the Content-* prefix is not a signal that a header field is
+   omitted from update; it is a convention for MIME header fields, not
+   HTTP.
+
+3.3.  Storing Incomplete Responses
+
+   If the request method is GET, the response status code is 200 (OK),
+   and the entire response header section has been received, a cache MAY
+   store a response that is not complete (Section 6.1 of [HTTP])
+   provided that the stored response is recorded as being incomplete.
+   Likewise, a 206 (Partial Content) response MAY be stored as if it
+   were an incomplete 200 (OK) response.  However, a cache MUST NOT
+   store incomplete or partial-content responses if it does not support
+   the Range and Content-Range header fields or if it does not
+   understand the range units used in those fields.
+
+   A cache MAY complete a stored incomplete response by making a
+   subsequent range request (Section 14.2 of [HTTP]) and combining the
+   successful response with the stored response, as defined in
+   Section 3.4.  A cache MUST NOT use an incomplete response to answer
+   requests unless the response has been made complete, or the request
+   is partial and specifies a range wholly within the incomplete
+   response.  A cache MUST NOT send a partial response to a client
+   without explicitly marking it using the 206 (Partial Content) status
+   code.
+
+3.4.  Combining Partial Content
+
+   A response might transfer only a partial representation if the
+   connection closed prematurely or if the request used one or more
+   Range specifiers (Section 14.2 of [HTTP]).  After several such
+   transfers, a cache might have received several ranges of the same
+   representation.  A cache MAY combine these ranges into a single
+   stored response, and reuse that response to satisfy later requests,
+   if they all share the same strong validator and the cache complies
+   with the client requirements in Section 15.3.7.3 of [HTTP].
+
+   When combining the new response with one or more stored responses, a
+   cache MUST update the stored response header fields using the header
+   fields provided in the new response, as per Section 3.2.
+
+3.5.  Storing Responses to Authenticated Requests
+
+   A shared cache MUST NOT use a cached response to a request with an
+   Authorization header field (Section 11.6.2 of [HTTP]) to satisfy any
+   subsequent request unless the response contains a Cache-Control field
+   with a response directive (Section 5.2.2) that allows it to be stored
+   by a shared cache, and the cache conforms to the requirements of that
+   directive for that response.
+
+   In this specification, the following response directives have such an
+   effect: must-revalidate (Section 5.2.2.2), public (Section 5.2.2.9),
+   and s-maxage (Section 5.2.2.10).
+
+4.  Constructing Responses from Caches
+
+   When presented with a request, a cache MUST NOT reuse a stored
+   response unless:
+
+   *  the presented target URI (Section 7.1 of [HTTP]) and that of the
+      stored response match, and
+
+   *  the request method associated with the stored response allows it
+      to be used for the presented request, and
+
+   *  request header fields nominated by the stored response (if any)
+      match those presented (see Section 4.1), and
+
+   *  the stored response does not contain the no-cache directive
+      (Section 5.2.2.4), unless it is successfully validated
+      (Section 4.3), and
+
+   *  the stored response is one of the following:
+
+      -  fresh (see Section 4.2), or
+
+      -  allowed to be served stale (see Section 4.2.4), or
+
+      -  successfully validated (see Section 4.3).
+
+   Note that a cache extension can override any of the requirements
+   listed; see Section 5.2.3.
+
+   When a stored response is used to satisfy a request without
+   validation, a cache MUST generate an Age header field (Section 5.1),
+   replacing any present in the response with a value equal to the
+   stored response's current_age; see Section 4.2.3.
+
+   A cache MUST write through requests with methods that are unsafe
+   (Section 9.2.1 of [HTTP]) to the origin server; i.e., a cache is not
+   allowed to generate a reply to such a request before having forwarded
+   the request and having received a corresponding response.
+
+   Also, note that unsafe requests might invalidate already-stored
+   responses; see Section 4.4.
+
+   A cache can use a response that is stored or storable to satisfy
+   multiple requests, provided that it is allowed to reuse that response
+   for the requests in question.  This enables a cache to "collapse
+   requests" -- or combine multiple incoming requests into a single
+   forward request upon a cache miss -- thereby reducing load on the
+   origin server and network.  Note, however, that if the cache cannot
+   use the returned response for some or all of the collapsed requests,
+   it will need to forward the requests in order to satisfy them,
+   potentially introducing additional latency.
+
+   When more than one suitable response is stored, a cache MUST use the
+   most recent one (as determined by the Date header field).  It can
+   also forward the request with "Cache-Control: max-age=0" or "Cache-
+   Control: no-cache" to disambiguate which response to use.
+
+   A cache without a clock (Section 5.6.7 of [HTTP]) MUST revalidate
+   stored responses upon every use.
+
+4.1.  Calculating Cache Keys with the Vary Header Field
+
+   When a cache receives a request that can be satisfied by a stored
+   response and that stored response contains a Vary header field
+   (Section 12.5.5 of [HTTP]), the cache MUST NOT use that stored
+   response without revalidation unless all the presented request header
+   fields nominated by that Vary field value match those fields in the
+   original request (i.e., the request that caused the cached response
+   to be stored).
+
+   The header fields from two requests are defined to match if and only
+   if those in the first request can be transformed to those in the
+   second request by applying any of the following:
+
+   *  adding or removing whitespace, where allowed in the header field's
+      syntax
+
+   *  combining multiple header field lines with the same field name
+      (see Section 5.2 of [HTTP])
+
+   *  normalizing both header field values in a way that is known to
+      have identical semantics, according to the header field's
+      specification (e.g., reordering field values when order is not
+      significant; case-normalization, where values are defined to be
+      case-insensitive)
+
+   If (after any normalization that might take place) a header field is
+   absent from a request, it can only match another request if it is
+   also absent there.
+
+   A stored response with a Vary header field value containing a member
+   "*" always fails to match.
+
+   If multiple stored responses match, the cache will need to choose one
+   to use.  When a nominated request header field has a known mechanism
+   for ranking preference (e.g., qvalues on Accept and similar request
+   header fields), that mechanism MAY be used to choose a preferred
+   response.  If such a mechanism is not available, or leads to equally
+   preferred responses, the most recent response (as determined by the
+   Date header field) is chosen, as per Section 4.
+
+   Some resources mistakenly omit the Vary header field from their
+   default response (i.e., the one sent when the request does not
+   express any preferences), with the effect of choosing it for
+   subsequent requests to that resource even when more preferable
+   responses are available.  When a cache has multiple stored responses
+   for a target URI and one or more omits the Vary header field, the
+   cache SHOULD choose the most recent (see Section 4.2.3) stored
+   response with a valid Vary field value.
+
+   If no stored response matches, the cache cannot satisfy the presented
+   request.  Typically, the request is forwarded to the origin server,
+   potentially with preconditions added to describe what responses the
+   cache has already stored (Section 4.3).
+
+4.2.  Freshness
+
+   A "fresh" response is one whose age has not yet exceeded its
+   freshness lifetime.  Conversely, a "stale" response is one where it
+   has.
+
+   A response's "freshness lifetime" is the length of time between its
+   generation by the origin server and its expiration time.  An
+   "explicit expiration time" is the time at which the origin server
+   intends that a stored response can no longer be used by a cache
+   without further validation, whereas a "heuristic expiration time" is
+   assigned by a cache when no explicit expiration time is available.
+
+   A response's "age" is the time that has passed since it was generated
+   by, or successfully validated with, the origin server.
+
+   When a response is fresh, it can be used to satisfy subsequent
+   requests without contacting the origin server, thereby improving
+   efficiency.
+
+   The primary mechanism for determining freshness is for an origin
+   server to provide an explicit expiration time in the future, using
+   either the Expires header field (Section 5.3) or the max-age response
+   directive (Section 5.2.2.1).  Generally, origin servers will assign
+   future explicit expiration times to responses in the belief that the
+   representation is not likely to change in a semantically significant
+   way before the expiration time is reached.
+
+   If an origin server wishes to force a cache to validate every
+   request, it can assign an explicit expiration time in the past to
+   indicate that the response is already stale.  Compliant caches will
+   normally validate a stale cached response before reusing it for
+   subsequent requests (see Section 4.2.4).
+
+   Since origin servers do not always provide explicit expiration times,
+   caches are also allowed to use a heuristic to determine an expiration
+   time under certain circumstances (see Section 4.2.2).
+
+   The calculation to determine if a response is fresh is:
+
+      response_is_fresh = (freshness_lifetime > current_age)
+
+   freshness_lifetime is defined in Section 4.2.1; current_age is
+   defined in Section 4.2.3.
+
+   Clients can send the max-age or min-fresh request directives
+   (Section 5.2.1) to suggest limits on the freshness calculations for
+   the corresponding response.  However, caches are not required to
+   honor them.
+
+   When calculating freshness, to avoid common problems in date parsing:
+
+   *  Although all date formats are specified to be case-sensitive, a
+      cache recipient SHOULD match the field value case-insensitively.
+
+   *  If a cache recipient's internal implementation of time has less
+      resolution than the value of an HTTP-date, the recipient MUST
+      internally represent a parsed Expires date as the nearest time
+      equal to or earlier than the received value.
+
+   *  A cache recipient MUST NOT allow local time zones to influence the
+      calculation or comparison of an age or expiration time.
+
+   *  A cache recipient SHOULD consider a date with a zone abbreviati
