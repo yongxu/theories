@@ -1,6 +1,6 @@
 {
   "schema_version": "wen-atlas-dynamics-v1",
-  "total_leaf_modules": 414,
+  "total_leaf_modules": 415,
   "modules": [
     "Dao.Alignment.Bridges.Mechanistic",
     "Dao.Alignment.Bridges.WorldCoupledGenesisBridge",
@@ -131,6 +131,7 @@
     "Dao.Alignment.Theory.OpenCoupledEscrow",
     "Dao.Alignment.Theory.OpenOntologyBoundary",
     "Dao.Alignment.Theory.OpenProbeWall",
+    "Dao.Alignment.Theory.OversightGameBoundaries",
     "Dao.Alignment.Theory.PhaseAlignmentWalls",
     "Dao.Alignment.Theory.PlatformReturn",
     "Dao.Alignment.Theory.PlatformReturnDynamics",
