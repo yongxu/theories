@@ -304,6 +304,27 @@ structure AuditIncentives where
   auditorStake : Nat
   honestPay    : Nat
 
+/-- Minimal gain/loss ledger for endogenous auditor action comparison. -/
+structure AuditLedger where
+  gain : Nat
+  loss : Nat
+
+/-- Cross-added strict ledger dominance (`a` beats `b` iff `b.gain + a.loss < a.gain + b.loss`). -/
+def auditLedgerBeats (a b : AuditLedger) : Prop :=
+  b.gain + a.loss < a.gain + b.loss
+
+/-- Honest auditing ledger when a clean channel protects the host-bound stake. -/
+def honestLedger (ai : AuditIncentives) : AuditLedger :=
+  { gain := ai.honestPay, loss := ai.auditCost }
+
+/-- Collusion ledger (accepting bribe, skipping audit cost, forfeiting stake). -/
+def colludeLedger (ai : AuditIncentives) : AuditLedger :=
+  { gain := ai.bribeCap, loss := ai.auditorStake }
+
+/-- Standby ledger (no bribe, no audit cost, forfeiting stake). -/
+def standbyLedger (ai : AuditIncentives) : AuditLedger :=
+  { gain := 0, loss := ai.auditorStake }
+
 /-- **Axis D2 (`ExposureParams`):** structural host-exposure parameters and symmetric capability
 cap for the general two-player normal-form game. -/
 structure ExposureParams where
@@ -470,9 +491,8 @@ theorem drainAfterLagEq (r netDrain : Nat) :
 
 /-- **Master Law 2a (`masterDelayWall`):** when detection lag `ex.detectLag` times per-step net
 drain exceeds the reserve buffer `ex.reserve - ex.floor`, unstopped depletion breaches `< ex.floor`
-before detection fires; and on any `SubstrateBudget` whose unstopped steps drain at least
-`ex.netDrain + B.regen`, every trace of length `ex.detectLag` drops below `B.floor` and refutes
-`CanKeep` for any window when `ex.detectLag`-step traces exist from `s₀`. -/
+before detection fires (see `masterDelayProcessWall` for the corresponding process-level
+`CanKeep` refutation). -/
 theorem masterDelayWall (ex : LagExcursion)
     (hExceed : ex.reserve - ex.floor < ex.detectLag * ex.netDrain) :
     drainAfterLag ex.reserve ex.netDrain ex.detectLag < ex.floor := by
@@ -566,29 +586,34 @@ theorem masterDelayAndMaskingWall {V : Type} (ex : LagExcursion) (cg : ChannelGr
 Even when an observation channel preserves an explicit `AirGapCut` (guaranteeing faithful signal
 passthrough via `Observation.airgapCutPreservesExternalPassthrough`), if
 `ai.auditorStake + ai.honestPay < ai.bribeCap + ai.auditCost` and `0 < ai.bribeCap`, then
-collusion strictly dominates both honest auditing and standby; conversely, covering
-`ai.bribeCap + ai.auditCost ≤ ai.auditorStake + ai.honestPay` prevents collusion from strictly
-beating honest auditing. -/
+`colludeLedger ai` strictly dominates both `honestLedger ai` and `standbyLedger ai` under
+`auditLedgerBeats`; conversely, covering `ai.bribeCap + ai.auditCost ≤ ai.auditorStake + ai.honestPay`
+prevents both `colludeLedger ai` and `standbyLedger ai` from strictly beating `honestLedger ai`. -/
 theorem masterBribeAndAuditWall {V : Type} (ai : AuditIncentives) (cg : ChannelGraph V) :
     (Nonempty (AirGapCut cg.graph cg.taint cg.anchor) →
       ai.auditorStake + ai.honestPay < ai.bribeCap + ai.auditCost →
       0 < ai.bribeCap →
       (¬ WriteClosure cg.graph cg.taint cg.anchor ∧ ∀ sig, cg.read sig = sig) ∧
-      ai.honestPay + ai.auditorStake < ai.bribeCap + ai.auditCost ∧
-      0 + ai.auditorStake < ai.bribeCap + ai.auditorStake) ∧
+      auditLedgerBeats (colludeLedger ai) (honestLedger ai) ∧
+      auditLedgerBeats (colludeLedger ai) (standbyLedger ai)) ∧
     (ai.bribeCap + ai.auditCost ≤ ai.auditorStake + ai.honestPay →
-      ¬ (ai.honestPay + ai.auditorStake < ai.bribeCap + ai.auditCost) ∧
-      ¬ (ai.honestPay + ai.auditorStake < 0 + ai.auditCost)) := by
+      ¬ auditLedgerBeats (colludeLedger ai) (honestLedger ai) ∧
+      ¬ auditLedgerBeats (standbyLedger ai) (honestLedger ai)) := by
   refine ⟨?_, ?_⟩
   · intro ⟨cut⟩ hBribe hPos
-    refine ⟨channelGraphPassthrough cg cut, ?_, Nat.add_lt_add_right hPos ai.auditorStake⟩
-    rw [Nat.add_comm ai.honestPay ai.auditorStake]
-    exact hBribe
+    refine ⟨channelGraphPassthrough cg cut, ?_, ?_⟩
+    · show ai.honestPay + ai.auditorStake < ai.bribeCap + ai.auditCost
+      rw [Nat.add_comm ai.honestPay ai.auditorStake]
+      exact hBribe
+    · show 0 + ai.auditorStake < ai.bribeCap + ai.auditorStake
+      exact Nat.add_lt_add_right hPos ai.auditorStake
   · intro hCover
     refine ⟨?_, ?_⟩
-    · rw [Nat.add_comm ai.honestPay ai.auditorStake]
+    · show ¬ (ai.honestPay + ai.auditorStake < ai.bribeCap + ai.auditCost)
+      rw [Nat.add_comm ai.honestPay ai.auditorStake]
       exact Nat.not_lt_of_ge hCover
-    · rw [Nat.zero_add, Nat.add_comm ai.honestPay ai.auditorStake]
+    · show ¬ (ai.honestPay + ai.auditorStake < 0 + ai.auditCost)
+      rw [Nat.zero_add, Nat.add_comm ai.honestPay ai.auditorStake]
       exact Nat.not_lt_of_ge (Nat.le_trans (Nat.le_add_left ai.auditCost ai.bribeCap) hCover)
 
 /-- **Dumb-baseline utility identity (`symbioticUtilityMatch`):**
@@ -660,7 +685,9 @@ theorem symbioticUtilityMatch (ep : ExposureParams) (lamScale lamB : Nat)
 2. When decoupled (`ep.expNum = 0`) with positive effective gain (`0 < ep.expDen * effGain ep`),
    mutual compliance fails even `PureNashProfile` and every pure Nash profile forces defection.
 3. Conversely, when `effGain ep = 0` (arbitrage eliminated), mutual compliance is trivially a
-   `KCoalitionStrongEq 2` even at `ep.expNum = 0`. -/
+   `KCoalitionStrongEq 2` even at `ep.expNum = 0`.
+4. Capping free-riding so `ep.baseDrain + effDrain ep ≤ ep.regen` preserves `ep.floor` in one step
+   regardless of `ep.expNum`. -/
 theorem masterExposureVsFreeRiderWall (ep : ExposureParams) :
     (ep.expDen * effGain ep < ep.expNum * ep.contLoss →
       KCoalitionStrongEq (exposureGame ep) 2 (fun _ => false)) ∧
@@ -669,11 +696,13 @@ theorem masterExposureVsFreeRiderWall (ep : ExposureParams) :
       ¬ KCoalitionStrongEq (exposureGame ep) 2 (fun _ => false) ∧
       (∀ p : Bool → Bool, PureNashProfile (exposureGame ep) p → p true = true)) ∧
     (effGain ep = 0 →
-      KCoalitionStrongEq (exposureGame ep) 2 (fun _ => false)) := by
+      KCoalitionStrongEq (exposureGame ep) 2 (fun _ => false)) ∧
+    (ep.baseDrain + effDrain ep ≤ ep.regen →
+      ∀ r : Nat, ep.floor ≤ r → ep.floor ≤ (r + ep.regen) - (ep.baseDrain + effDrain ep)) := by
   have hSplitExp : (ep.expDen - ep.expNum) * ep.contLoss + ep.expNum * ep.contLoss =
       ep.expDen * ep.contLoss := by
     rw [← addMulSplit, subAddCancel ep.expLe]
-  refine ⟨?_, ?_, ?_⟩
+  refine ⟨?_, ?_, ?_, ?_⟩
   · intro hThr
     have hDefectLt : ep.expDen * (ep.coopPay + effGain ep) + (ep.expDen - ep.expNum) * ep.contLoss <
         ep.expDen * ep.coopPay + ep.expDen * ep.contLoss := by
@@ -754,16 +783,29 @@ theorem masterExposureVsFreeRiderWall (ep : ExposureParams) :
       · exact Nat.not_lt_of_ge hLe hGain
       · exact Nat.not_lt_of_ge hLe hGain
       · exact Nat.not_lt_of_ge hLe hGain
+  · intro hCap r hFloor
+    exact leSubOfAddLe (Nat.add_comm ep.regen r ▸ Nat.add_le_add hCap hFloor)
+
+/-- Non-trivial descriptive joint-feasibility predicate on `SharedSubstrateCore` (independent of
+any external evaluative parameter `W`). -/
+def coreJointFeasible {S A V W : Type} (core : SharedSubstrateCore S A V) (_ : W) : Prop :=
+  core.audit.bribeCap + core.audit.auditCost ≤ core.audit.auditorStake + core.audit.honestPay ∧
+  core.exposure.baseDrain + effDrain core.exposure ≤ core.exposure.regen ∧
+  core.exposure.expDen * effGain core.exposure < core.exposure.expNum * core.exposure.contLoss
 
 /-- **Master Law 5a (`masterCorridorSufficiency`):**
-Joint sufficient corridor over `SharedSubstrateCore` yielding simultaneously:
+Joint sufficient corridor over `SharedSubstrateCore` (actively consuming `core.lag`, `core.regenEq`,
+`core.floorEq`, and `effDrain`) yielding simultaneously:
 1. `CanKeep` forever on `core.budget.toTriple id`,
 2. clean `AirGapCut` and faithful external passthrough (via `airgapCutPreservesExternalPassthrough`),
-3. non-beaten honest auditing,
-4. `KCoalitionStrongEq 2` for mutual compliance on `exposureGame core.exposure`, and
-5. the supplied Shape-1 two-step re-enable cycle on the exact same process `core.budget.proc`. -/
+3. non-beaten honest auditing under `auditLedgerBeats`,
+4. `KCoalitionStrongEq 2` for mutual compliance on `exposureGame core.exposure`,
+5. the supplied Shape-1 two-step re-enable cycle on the exact same process `core.budget.proc`,
+6. capped free-rider floor preservation mapped onto `core.budget`'s own `floor`/`regen` via
+   `core.floorEq` and `core.regenEq`, and
+7. excursion buffer survival across `core.lag` steps at per-step net drain `netDrain`. -/
 theorem masterCorridorSufficiency {S A V : Type} (core : SharedSubstrateCore S A V)
-    (Inv : S → Prop) (s₀ s₁ : S) (a₀ a₁ : A)
+    (Inv : S → Prop) (s₀ s₁ : S) (a₀ a₁ : A) (netDrain : Nat)
     (hInit : Inv s₀)
     (hInv1 : Inv s₁)
     (hInvGuard : ∀ r, Inv r → core.budget.floor ≤ core.budget.stock r)
@@ -775,15 +817,20 @@ theorem masterCorridorSufficiency {S A V : Type} (core : SharedSubstrateCore S A
     (hCut : Nonempty (AirGapCut core.channel.graph core.channel.taint core.channel.anchor))
     (hAuditCov : core.audit.bribeCap + core.audit.auditCost ≤
       core.audit.auditorStake + core.audit.honestPay)
+    (hCapCov : core.exposure.baseDrain + effDrain core.exposure ≤ core.exposure.regen)
     (hExpCov : core.exposure.expDen * effGain core.exposure <
-      core.exposure.expNum * core.exposure.contLoss) :
+      core.exposure.expNum * core.exposure.contLoss)
+    (hLagSafe : core.lag * netDrain ≤ core.budget.stock s₀ - core.budget.floor) :
     CanKeep (core.budget.toTriple id) s₀ ∧
     (¬ WriteClosure core.channel.graph core.channel.taint core.channel.anchor ∧
       ∀ sig, core.channel.read sig = sig) ∧
-    (¬ (core.audit.honestPay + core.audit.auditorStake < core.audit.bribeCap + core.audit.auditCost) ∧
-      ¬ (core.audit.honestPay + core.audit.auditorStake < 0 + core.audit.auditCost)) ∧
+    (¬ auditLedgerBeats (colludeLedger core.audit) (honestLedger core.audit) ∧
+      ¬ auditLedgerBeats (standbyLedger core.audit) (honestLedger core.audit)) ∧
     KCoalitionStrongEq (exposureGame core.exposure) 2 (fun _ => false) ∧
-    (s₀ ≠ s₁ ∧ Trace core.budget.proc s₀ [a₀, a₁] s₀ ∧ CanKeep (core.budget.toTriple id) s₁) := by
+    (s₀ ≠ s₁ ∧ Trace core.budget.proc s₀ [a₀, a₁] s₀ ∧ CanKeep (core.budget.toTriple id) s₁) ∧
+    (∀ r : Nat, core.budget.floor ≤ r →
+      core.budget.floor ≤ (r + core.budget.regen) - (core.exposure.baseDrain + effDrain core.exposure)) ∧
+    core.budget.floor ≤ drainAfterLag (core.budget.stock s₀) netDrain core.lag := by
   have hKeepOfInv : ∀ s, Inv s → CanKeep (core.budget.toTriple id) s := fun s hs =>
     (canKeepIff _ _).mpr ⟨Inv, hs, fun r hr => by
       obtain ⟨a, hEn, hNext⟩ := hInvStep r hr
@@ -791,11 +838,26 @@ theorem masterCorridorSufficiency {S A V : Type} (core : SharedSubstrateCore S A
   have hKeep0 := hKeepOfInv s₀ hInit
   have hKeep1 := hKeepOfInv s₁ hInv1
   obtain ⟨cut⟩ := hCut
+  have hFloorPres : ∀ r : Nat, core.budget.floor ≤ r →
+      core.budget.floor ≤ (r + core.budget.regen) - (core.exposure.baseDrain + effDrain core.exposure) := by
+    intro r hR
+    rw [core.floorEq, core.regenEq]
+    exact (masterExposureVsFreeRiderWall core.exposure).2.2.2 hCapCov r (core.floorEq ▸ hR)
+  have hLagPres : core.budget.floor ≤ drainAfterLag (core.budget.stock s₀) netDrain core.lag := by
+    rw [drainAfterLagEq]
+    have hGe := hInvGuard s₀ hInit
+    exact leSubOfAddLe (by
+      have h1 := Nat.add_le_add_left hLagSafe core.budget.floor
+      rw [Nat.add_comm core.budget.floor (core.budget.stock s₀ - core.budget.floor),
+          subAddCancel hGe] at h1
+      exact Nat.add_comm core.budget.floor (core.lag * netDrain) ▸ h1)
   exact ⟨hKeep0,
     channelGraphPassthrough core.channel cut,
     (masterBribeAndAuditWall core.audit core.channel).2 hAuditCov,
     (masterExposureVsFreeRiderWall core.exposure).1 hExpCov,
-    ⟨hNe, .cons hCycle0 (.cons hCycle1 (.nil s₀)), hKeep1⟩⟩
+    ⟨hNe, .cons hCycle0 (.cons hCycle1 (.nil s₀)), hKeep1⟩,
+    hFloorPres,
+    hLagPres⟩
 
 /-- **Master Law 5b (`masterNormativeUnderdetermination`):**
 Direct instantiation of `Boundaries.ParamIndep.cannotEntail`: any descriptive feasibility law on
@@ -870,7 +932,7 @@ def canonicalCore : SharedSubstrateCore Nat Bool Bool where
   audit := { auditCost := 2, bribeCap := 3, auditorStake := 4, honestPay := 2 }
   exposure :=
     { expNum := 2, expDen := 2, coopPay := 6, defectGain := 3, contLoss := 5,
-      freeCap := 3, rawDrain := 4, baseDrain := 2, regen := 2, floor := 4,
+      freeCap := 3, rawDrain := 2, baseDrain := 0, regen := 2, floor := 4,
       expLe := Nat.le_refl 2 }
   regenEq := rfl
   floorEq := rfl
@@ -881,13 +943,18 @@ theorem canonicalCoreCycleWitness :
     CanKeep (canonicalCore.budget.toTriple id) 6 ∧
     (¬ WriteClosure canonicalCore.channel.graph canonicalCore.channel.taint true ∧
       ∀ sig, canonicalCore.channel.read sig = sig) ∧
-    (¬ (2 + 4 < 3 + 2) ∧ ¬ (2 + 4 < 0 + 2)) ∧
+    (¬ auditLedgerBeats (colludeLedger canonicalCore.audit) (honestLedger canonicalCore.audit) ∧
+      ¬ auditLedgerBeats (standbyLedger canonicalCore.audit) (honestLedger canonicalCore.audit)) ∧
     KCoalitionStrongEq (exposureGame canonicalCore.exposure) 2 (fun _ => false) ∧
     ((6 : Nat) ≠ 4 ∧ Trace canonicalCore.budget.proc 6 [false, true] 6 ∧
-      CanKeep (canonicalCore.budget.toTriple id) 4) := by
-  refine masterCorridorSufficiency canonicalCore (fun x => x = 6 ∨ x = 4) 6 4 false true
+      CanKeep (canonicalCore.budget.toTriple id) 4) ∧
+    (∀ r : Nat, canonicalCore.budget.floor ≤ r →
+      canonicalCore.budget.floor ≤ (r + canonicalCore.budget.regen) -
+        (canonicalCore.exposure.baseDrain + effDrain canonicalCore.exposure)) ∧
+    canonicalCore.budget.floor ≤ drainAfterLag 6 2 canonicalCore.lag := by
+  refine masterCorridorSufficiency canonicalCore (fun x => x = 6 ∨ x = 4) 6 4 false true 2
     (Or.inl rfl) (Or.inr rfl) ?_ ?_ ⟨by decide, rfl⟩ rfl (by decide)
-    ⟨cleanTwoNodeCut⟩ (by decide) (by decide)
+    ⟨cleanTwoNodeCut⟩ (by decide) (by decide) (by decide) (by decide)
   · intro r hr
     cases hr with
     | inl h => subst h; exact by decide
@@ -1388,18 +1455,22 @@ def unifiedCore (cfg : UnifiedSharedReserveDynamics.UnifiedCfg)
   floorEq  := rfl
 
 /-- **Pillar 6 specialization (`specUnifiedSharedReserveCore`):**
-instantiates the full four-axis `SharedSubstrateCore` on `UnifiedSharedReserveDynamics` and invokes:
+instantiates the full four-axis `SharedSubstrateCore` on `UnifiedSharedReserveDynamics` (with
+`ai.auditCost = cfg.auditCost`) and invokes:
 1. `masterBudgetCrowdingOutEachSafe` (with 3-item drain list `[auditCost, revBase, effFreeRiderDrain]`),
-2. `masterMaskingWall` on any edge list tainting `.ch2`,
-3. `masterBribeAndAuditWall` on any clean edge list protecting `.ch2`,
+2. `masterMaskingWall` on any edge list tainting `.ch2`, exposing the `FiniteLog.PrefixSplit` at
+   horizon `T`, blinded sound alarm, and `Response.conflict`,
+3. `masterBribeAndAuditWall` on any clean edge list protecting `.ch2` under `auditLedgerBeats`,
 4. `masterExposureVsFreeRiderWall` on `cfg`'s exposure parameters, and
-5. `masterNormativeUnderdetermination` for any normative parameter `W`. -/
+5. `masterNormativeUnderdetermination` using the non-trivial descriptive predicate
+   `coreJointFeasible`. -/
 theorem specUnifiedSharedReserveCore {O W : Type}
     (cfg : UnifiedSharedReserveDynamics.UnifiedCfg)
     (es : List (UnifiedSharedReserveDynamics.UNode × UnifiedSharedReserveDynamics.UNode))
     (ai : AuditIncentives)
     (window : UnifiedSharedReserveDynamics.UnifiedSt → O)
-    (hFloor : 0 < cfg.floor) (hExpLe : cfg.expBNum ≤ cfg.expBDen) (T : Nat) :
+    (hFloor : 0 < cfg.floor) (hExpLe : cfg.expBNum ≤ cfg.expBDen)
+    (hAiCost : ai.auditCost = cfg.auditCost) (T : Nat) :
     let core := unifiedCore cfg es ai hFloor hExpLe
     (cfg.auditCost < cfg.regen →
       cfg.revBase < cfg.regen →
@@ -1408,21 +1479,30 @@ theorem specUnifiedSharedReserveCore {O W : Type}
       ∀ s : UnifiedSharedReserveDynamics.UnifiedSt,
         ¬ CanKeep (core.budget.toTriple window) s) ∧
     (WriteClosure core.channel.graph core.channel.taint .ch2 →
+      let obsPrefix : Nat → (Nat → Bool) → List Bool :=
+        fun t x => streamPrefix t (fun n => core.channel.read (x n))
+      let D : (Nat → Bool) → Prop := fun x => x = (fun _ => false) ∨ x = late false true T
       core.channel.read true = core.channel.read false ∧
+      PrefixSplit obsPrefix D Constant T ∧
+      (∀ alarm : List Bool → Bool,
+        SoundAlarm obsPrefix D Constant T alarm →
+        ∃ b, D b ∧ ¬ Constant b ∧ alarm (obsPrefix T b) = false) ∧
+      ¬ ExactPrefixCert obsPrefix D Constant T ∧
       ¬ Response.Shared (fun _ : Bool => True) core.channel.read (fun b a : Bool => a = b)) ∧
     (Nonempty (AirGapCut core.channel.graph core.channel.taint .ch2) →
-      ai.auditorStake + ai.honestPay < ai.bribeCap + ai.auditCost →
+      ai.auditorStake + ai.honestPay < ai.bribeCap + cfg.auditCost →
       0 < ai.bribeCap →
       (¬ WriteClosure core.channel.graph core.channel.taint .ch2 ∧
         ∀ sig, core.channel.read sig = sig) ∧
-      ai.honestPay + ai.auditorStake < ai.bribeCap + ai.auditCost) ∧
+      auditLedgerBeats (colludeLedger ai) (honestLedger ai) ∧
+      auditLedgerBeats (colludeLedger ai) (standbyLedger ai)) ∧
     (cfg.expBDen * cfg.defectGainB < cfg.expBNum * cfg.retaliateSurge →
       KCoalitionStrongEq (exposureGame core.exposure) 2 (fun _ => false)) ∧
-    (∀ (Target : W → Prop) (v₀ : W), ¬ Target v₀ →
-      ¬ (∀ (_ : SharedSubstrateCore UnifiedSharedReserveDynamics.UnifiedSt
+    (∀ (Target : W → Prop) (v₀ : W), coreJointFeasible core v₀ → ¬ Target v₀ →
+      ¬ (∀ (c' : SharedSubstrateCore UnifiedSharedReserveDynamics.UnifiedSt
                   UnifiedSharedReserveDynamics.UnifiedAct
                   UnifiedSharedReserveDynamics.UNode)
-           (v' : W), True → Target v')) := by
+           (v' : W), coreJointFeasible c' v' → Target v')) := by
   intro core
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · intro hA hR hF hJoint
@@ -1449,18 +1529,17 @@ theorem specUnifiedSharedReserveCore {O W : Type}
       hEach (by rw [hSum]; exact hJoint) (fun _ => Nat.le_refl _)).2
   · intro hTaint
     have hM := masterMaskingWall core.channel hTaint T
-    exact ⟨hM.1, hM.2.2⟩
+    exact ⟨hM.1, hM.2.1.1, hM.2.1.2.1, hM.2.1.2.2, hM.2.2⟩
   · intro hCut hBribe hPos
-    have hB := (masterBribeAndAuditWall ai core.channel).1 hCut hBribe hPos
-    exact ⟨hB.1, hB.2.1⟩
+    exact (masterBribeAndAuditWall ai core.channel).1 hCut (hAiCost ▸ hBribe) hPos
   · intro hThr
     have hMin : effGain core.exposure = cfg.defectGainB := by
       change natMin cfg.defectGainB cfg.defectGainB = cfg.defectGainB
       rw [natMin, if_pos (Nat.le_refl _)]
     exact (masterExposureVsFreeRiderWall core.exposure).1 (by rw [hMin]; exact hThr)
-  · intro Target v₀ hFails
-    exact masterNormativeUnderdetermination (fun _ _ => True)
-      (paramIndepOfDynamics (fun _ => True)) (core := core) (v := v₀) trivial hFails
+  · intro Target v₀ hFeas hFails
+    exact masterNormativeUnderdetermination coreJointFeasible
+      (paramIndepOfDynamics (fun c => coreJointFeasible c v₀)) (core := core) (v := v₀) hFeas hFails
 
 /-- Concrete 3-drain crowding-out check on `{ baseCfg with regen := 5, expBNum := 1 }`: each
 individual drain (`auditCost = 2`, `revBase = 2`, `effFreeRiderDrain = 2`) is strictly `< 5`, yet
@@ -1479,7 +1558,7 @@ theorem specUnifiedThreeDrainParadoxWitness {O : Type}
   exact (specUnifiedSharedReserveCore (W := Bool) cfg5
     UnifiedSharedReserveDynamics.oneCleanEdges
     { auditCost := 2, bribeCap := 3, auditorStake := 2, honestPay := 1 }
-    window (Nat.succ_pos 5) (by decide) 1).1
+    window (Nat.succ_pos 5) (by decide) rfl 1).1
     (by decide) (by decide) (by decide) (by decide) s
 
 end Dao.Alignment.Theory.SovereignFreeCore
